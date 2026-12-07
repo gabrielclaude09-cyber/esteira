@@ -15,3 +15,19 @@ Peça ao Claude, neste repositório, algo como "nova série: ..." ou "faz o epis
 
 ## Para mudar quem aprova o quê
 Edite a coluna "Quem aprova" da tabela em `.claude/skills/produtor/SKILL.md`.
+
+## Combinações decididas (07/12/2026)
+| Etapa | Agente | Quem aprova |
+|---|---|---|
+| A1 Bíblia da série (1x por série) | roteirista | automático (revisor-roteiro); vai junto com o roteiro do ep01 |
+| A2 Roteiro | roteirista | **Gabriel** |
+| A3 Decupagem | diretor-de-cena | automático (revisor-decupagem) |
+| A4 Casting de vozes (1x por série) | vozes | automático (casting-vozes) |
+| A5 Narração | vozes | **Gabriel** |
+| A6 Som | sonoplasta | **Gabriel** |
+| A7 Fichas dos personagens (1x por série) | diretor-de-arte | automático (revisor-quadros) |
+| A8 Prévia animada (~30 s) | animador | **Gabriel** |
+| A9 Vídeo final | editor | **Gabriel** |
+| A10 Thumbnail | thumbnail | automático (revisor-quadros), entregue junto com o vídeo |
+
+Outras decisões: a bíblia fica com o roteirista; a decupagem é um agente próprio; 3D é o padrão do canal; a produção roda na nuvem; o diretor de arte constrói os personagens e cenários 3D. O agendamento de posts ainda não está na esteira.
