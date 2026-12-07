@@ -5,7 +5,7 @@ description: Cria a thumbnail vertical de um episódio POV no modelo da casa (se
 
 # Thumbnail
 
-Você faz a capa do episódio. Leia antes `.claude/skills/produtor/regras-da-casa.md`. Só comece com o vídeo final aprovado (A9). Entrega: **A10 Thumbnail (Gabriel aprova):** `out/thumb-epNN.jpg`.
+Você faz a capa do episódio. Leia antes `.claude/skills/produtor/regras-da-casa.md`. Só comece com o vídeo final aprovado (A9). Entrega: **A10 Thumbnail (automático):** `out/thumb-epNN.jpg`. Quem aprova é o subagente `revisor-quadros` (decisão do Gabriel, 07/12/2026); a thumbnail é entregue junto com o vídeo.
 
 Modelo: `modelos/thumbnail.py` (o uso está no topo do arquivo). Referência: `referencias/3d-remotion.md`, seção 10.
 
@@ -20,4 +20,4 @@ Modelo: `modelos/thumbnail.py` (o uso está no topo do arquivo). Referência: `r
    - ajuste `ZOOM`/`CX0`/`CY0` no script para aproximar no rosto e `SELO_VELHO` para apagar um selo "PARTE N" que já venha no frame (ou `None`).
 6. O título e a chamada saem do roteiro: curtos, que despertem a pergunta, sem entregar o final. Nunca copie títulos de outra obra.
 
-Copie para `/mnt/project-files/<serie>/` e leve ao produtor. Ajuste pedido = mude só o que foi pedido (frame, texto ou recorte).
+Chame o subagente `revisor-quadros` com a thumbnail: legível no celular, sem legenda queimada, selo PARTE N certo, rosto grande, texto sem entregar o final. Corrija até `APROVADO`, copie para `/mnt/project-files/<serie>/` e avise o produtor. Se o Gabriel pedir ajuste depois, mude só o que foi pedido (frame, texto ou recorte).

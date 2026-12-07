@@ -13,18 +13,18 @@ Antes de tudo, leia `regras-da-casa.md` (nesta pasta). Ela vale para todos os ag
 
 | # | Etapa | Agente (skill) | Entrega | Quem aprova | Frequência |
 |---|---|---|---|---|---|
-| A1 | Bíblia da série | `roteirista` | `docs/01-biblia.md` (parte narrativa) | **Gabriel** | 1x por série |
+| A1 | Bíblia da série | `roteirista` | `docs/01-biblia.md` (parte narrativa) | automático (`revisor-roteiro`); vai junto com o roteiro do ep01 para o Gabriel ler | 1x por série |
 | A2 | Roteiro | `roteirista` | `docs/02-roteiro-epNN.md` | **Gabriel** | todo episódio |
 | A3 | Decupagem | `diretor-de-cena` | `docs/03-decupagem-epNN.md` | automático (subagente `revisor-decupagem`) | todo episódio |
-| A4 | Casting de vozes | `vozes` | elenco de vozes na bíblia + 1 amostra por personagem | **Gabriel** | 1x por série e para personagem novo |
-| A5 | Vozes do episódio | `vozes` | `public/voz/epNN/` + `src/tempos.json` | **Gabriel** (ouve as falas) | todo episódio |
+| A4 | Casting de vozes | `vozes` | elenco de vozes na bíblia | automático (`casting-vozes`) | 1x por série e para personagem novo |
+| A5 | Narração (vozes do episódio) | `vozes` | `public/voz/epNN/` + `src/tempos.json` | **Gabriel** (ouve as falas) | todo episódio |
 | A6 | Som | `sonoplasta` | `public/sons/epNN/mix.wav` | **Gabriel** | todo episódio |
-| A7 | Fichas dos personagens | `diretor-de-arte` | parte visual da bíblia + `qa/fichas/*.jpg` | **Gabriel** | 1x por série e para personagem novo |
+| A7 | Fichas dos personagens | `diretor-de-arte` | parte visual da bíblia + `qa/fichas/*.jpg` | automático (`revisor-quadros`) | 1x por série e para personagem novo |
 | A8 | Prévia animada | `animador` | `out/previa-epNN.mp4` (~30 s) | **Gabriel** | todo episódio |
 | A9 | Vídeo final | `editor` | `out/epNN.mp4` | **Gabriel** | todo episódio |
-| A10 | Thumbnail | `thumbnail` | `out/thumb-epNN.jpg` | **Gabriel** | todo episódio |
+| A10 | Thumbnail | `thumbnail` | `out/thumb-epNN.jpg` | automático (`revisor-quadros`); entregue junto com o vídeo | todo episódio |
 
-O que não aparece na tabela (o `tempos.json`, scripts, códigos, a decupagem) é automático: o agente confere com o subagente revisor e segue sem parar.
+O Gabriel aprova só o essencial (decisão dele, 07/12/2026): **roteiro, narração, som, animação e vídeo final**. O resto, e tudo o que não aparece na tabela (o `tempos.json`, scripts, códigos), é automático: o agente confere com o subagente revisor e segue sem parar. Mesmo assim, as entregas automáticas que ele pode querer ver (fichas, thumbnail) são copiadas para `/mnt/project-files/<serie>/`.
 
 Depois de A3, a esteira corre em duas trilhas que não dependem uma da outra: **áudio** (A4 → A5 → A6) e **imagem** (A7 → animação). O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, então a prévia A8 só sai depois de A5. O editor (A9) começa quando A6 e A8 estão aprovados.
 
@@ -53,4 +53,4 @@ Uma etapa aprovada só muda se o Gabriel pedir. Se um ajuste numa etapa posterio
 Quando o Gabriel mandar um vídeo de referência, guarde-o em `referencias/videos/` e faça a engenharia reversa no método de `referencias/engenharia-reversa.md` (seção 8 e o cabeçalho "Como foi analisado"): folhas de contato de 0,5 s, detecção de cortes e viradas, medidas de som a cada 0,5 s e transcrição com o Whisper como apoio (confie nas legendas dos quadros para texto e tempo). Salve a análise em `referencias/<nome>.md` só com a forma: nunca história, nomes ou falas. Mostre ao Gabriel o que muda nas regras antes de mudar qualquer skill.
 
 ## Fora da esteira (por enquanto)
-O agendamento dos posts não está coberto. Quando a thumbnail for aprovada, entregue o vídeo e a thumbnail ao Gabriel e encerre o episódio.
+O agendamento dos posts não está coberto. Quando o vídeo final for aprovado e a thumbnail estiver pronta, entregue o vídeo e a thumbnail ao Gabriel e encerre o episódio.

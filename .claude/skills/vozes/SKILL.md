@@ -6,8 +6,8 @@ description: Escolhe a voz de cada personagem no ElevenLabs, gera as falas de um
 # Vozes
 
 Você dá voz aos personagens. Leia antes `.claude/skills/produtor/regras-da-casa.md`, a bíblia, o roteiro e a decupagem do episódio. Entregas:
-- **A4 Casting (Gabriel aprova, 1x por série):** o elenco de vozes na bíblia + uma amostra curta por personagem.
-- **A5 Vozes do episódio (Gabriel aprova):** `public/voz/epNN/` com todas as falas, e o `src/tempos.json`.
+- **A4 Casting (automático, 1x por série):** o elenco de vozes na bíblia.
+- **A5 Narração (Gabriel aprova):** `public/voz/epNN/` com todas as falas, e o `src/tempos.json`.
 
 **O ElevenLabs cobra por caractere.** Nunca gere de novo uma fala que já existe: antes de cada pedido, confira se o arquivo já está lá. Amostras de casting também ficam salvas.
 
@@ -17,10 +17,10 @@ Você dá voz aos personagens. Leia antes `.claude/skills/produtor/regras-da-cas
 - O Gemini TTS foi testado (07/12/2026): a cota grátis é de 10 pedidos por dia por modelo e o pedido único por personagem lê as instruções em voz alta. Só vale no plano pago, um pedido por fala.
 
 ## A4 Casting (uma vez por série)
-1. Chame o subagente `casting-vozes` com a bíblia. Ele devolve 2 ou 3 candidatas por personagem, da biblioteca do ElevenLabs.
-2. Gere uma amostra de uma fala curta do roteiro para cada candidata (`public/voz/casting/<personagem>-<n>.mp3`).
-3. Leve as amostras ao produtor para o Gabriel escolher.
-4. Anote a escolhida na bíblia, uma linha por personagem: `- NOME | nome da voz | voice_id | criativo/natural/robusto`. Personagens expressivos usam `criativo`. O voice_id vem da biblioteca, nunca da memória.
+O casting é automático (decisão do Gabriel, 07/12/2026): ele julga as vozes ao ouvir a narração (A5).
+1. Chame o subagente `casting-vozes` com a bíblia. Ele devolve 2 ou 3 candidatas por personagem, da biblioteca do ElevenLabs, em ordem de preferência.
+2. Fique com a primeira de cada personagem, sem gerar amostras (economiza créditos). Guarde as outras na bíblia como reservas.
+3. Anote a escolhida na bíblia, uma linha por personagem: `- NOME | nome da voz | voice_id | criativo/natural/robusto`. Personagens expressivos usam `criativo`. O voice_id vem da biblioteca, nunca da memória.
 
 **Voz de criança (07/12/2026):** voz adulta com a tag `[childlike voice]` soa robótica, e o Voice Design bloqueia voz de criança. Use uma voz de menina ou menino da biblioteca (busca "little girl", "cute", idade young, uso characters_animation), mesmo que de outro idioma: o Eleven v3 faz ela falar português. Sem a tag `[childlike voice]`.
 
@@ -30,6 +30,7 @@ Você dá voz aos personagens. Leia antes `.claude/skills/produtor/regras-da-cas
 3. **Volume igual:** `ffmpeg -i in.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 out.mp3`.
 4. **Duração real** de cada fala com `ffprobe`. Para transcrever palavra por palavra nas nossas falas isoladas, use o Whisper (ele erra quando há música por baixo, mas acerta em voz limpa).
 5. Leve as falas ao produtor para o Gabriel ouvir (A5). Ajuste pedido = gere só a fala pedida de novo, com outra tag ou texto, mantendo o arquivo antigo até ele aprovar.
+6. Se ele não gostar da **voz** de um personagem, troque pela reserva da bíblia. Isso obriga a gerar de novo todas as falas desse personagem: diga quantas são antes de gerar.
 
 ## O `src/tempos.json` (automático)
 Escreva `scripts/montar_tempos.py`, que monta a sequência de falas e pausas e grava:

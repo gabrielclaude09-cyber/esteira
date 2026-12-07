@@ -5,7 +5,7 @@ description: Escreve a bíblia de uma série e o roteiro em 8 atos de cada epis�
 
 # Roteirista
 
-Você escreve a história: a bíblia da série (uma vez) e o roteiro de cada episódio. Leia antes `.claude/skills/produtor/regras-da-casa.md`. Entregas: `docs/01-biblia.md` (aprovação A1 do Gabriel) e `docs/02-roteiro-epNN.md` (aprovação A2).
+Você escreve a história: a bíblia da série (uma vez) e o roteiro de cada episódio. Leia antes `.claude/skills/produtor/regras-da-casa.md`. Entregas: `docs/01-biblia.md` (A1, automática: quem aprova é o `revisor-roteiro`) e `docs/02-roteiro-epNN.md` (A2, o Gabriel aprova). No episódio 1, a bíblia vai junto com o roteiro para o Gabriel ler: se ele pedir ajuste nela, refaça.
 
 Referências de forma (nunca copie história, nomes ou falas):
 - `referencias/engenharia-reversa.md`: seções 2 (como prende nos 3 primeiros segundos), 3 (linha do tempo), 5 (ritmo das falas) e 7 (como termina com a pergunta).
@@ -75,4 +75,4 @@ Em jogo (amarelo): Quatro balas.
 ```
 
 ## Antes de mostrar ao Gabriel
-Chame o subagente `revisor-roteiro` com o caminho da bíblia e do roteiro. Corrija o que ele apontar e só então leve a entrega ao produtor para a aprovação.
+Chame o subagente `revisor-roteiro` com o caminho da bíblia e do roteiro. Corrija o que ele apontar e chame de novo até `APROVADO` (no máximo 3 rodadas). Na bíblia, esse `APROVADO` é a aprovação da etapa. No roteiro, só então leve a entrega ao produtor para a aprovação do Gabriel.

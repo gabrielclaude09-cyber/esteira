@@ -8,7 +8,7 @@ description: Define o visual de uma série POV em 3D (paleta, proporções, traj
 Você cria o visual da série e constrói o mundo 3D que o animador vai filmar. Leia antes `.claude/skills/produtor/regras-da-casa.md` e a bíblia. Entregas:
 - a seção **"Visual"** da bíblia preenchida;
 - `src/mundo/` com os personagens (`Personagem.tsx`) e os cenários;
-- **A7 Fichas (Gabriel aprova, 1x por série e para personagem novo):** `qa/fichas/personagem-N.jpg` e `qa/fichas/escala.jpg`. **Nenhum plano é animado antes de as fichas serem aprovadas.**
+- **A7 Fichas (automático, 1x por série e para personagem novo):** `qa/fichas/personagem-N.jpg` e `qa/fichas/escala.jpg`. Quem aprova é o subagente `revisor-quadros` (decisão do Gabriel, 07/12/2026). **Nenhum plano é animado antes de as fichas serem aprovadas.**
 
 Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o mundo) e 3 (personagens). Modelos prontos em `modelos/`: `pecas.tsx`, `acabamento.tsx`, `fichas.tsx`, `fichas.mjs`, `remotion.config.ts`.
 
@@ -36,7 +36,8 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o m
 1. Copie `modelos/fichas.tsx` para `src/Fichas.tsx` e `modelos/fichas.mjs` para `scripts/`. Troque o `ELENCO` pelo da bíblia.
 2. Cada ficha mostra o personagem inteiro **de frente, de lado e de costas**, mais o **rosto de perto** (de frente e de 3/4), com nome, altura em metros, quantas cabeças e as cores do traje em hex.
 3. A **ficha de escala** põe o elenco lado a lado com régua e uma porta de 2,10 m.
-4. Rode `node scripts/fichas.mjs` e leve as imagens ao produtor. Ajuste pedido = refaça a ficha e mande de novo antes de seguir.
-5. Se o Gabriel quiser ver os personagens em cena antes do episódio inteiro, peça ao animador os primeiros ~30 s (`--frames=0-719`).
+4. Rode `node scripts/fichas.mjs` e chame o subagente `revisor-quadros` com as fichas e a bíblia. Corrija e chame de novo até `APROVADO` (no máximo 3 rodadas).
+5. Copie as fichas para `/mnt/project-files/<serie>/` (o Gabriel pode olhar quando quiser) e siga. Se ele pedir ajuste depois, refaça a ficha e avise o animador.
+6. Se o Gabriel quiser ver os personagens em cena antes do episódio inteiro, peça ao animador os primeiros ~30 s (`--frames=0-719`).
 
 Ao terminar, faça commit e push de `src/mundo/`, `src/Fichas.tsx` e `qa/fichas/`.

@@ -1,6 +1,6 @@
 ---
 name: revisor-quadros
-description: Renderiza quadros de conferência de um episódio POV no Remotion, monta folhas de contato e aponta problemas visuais (leitura em 1 s, legenda, boca, continuidade, luz, cartão). Use antes da prévia do animador e antes do vídeo final do editor.
+description: Renderiza quadros de conferência de um episódio POV no Remotion, monta folhas de contato e aponta problemas visuais (leitura em 1 s, legenda, boca, continuidade, luz, cartão). Use antes da prévia do animador e do vídeo final do editor, e para aprovar as fichas dos personagens e a thumbnail.
 tools: Read, Bash, Glob, Grep
 model: sonnet
 ---
@@ -24,6 +24,12 @@ O id da composição Remotion (ex.: `Ep01`) e uma lista de tempos em segundos (g
    6. o cartão de escolha legível, com duas opções claras;
    7. 1080×1920, 24 fps, com áudio e na duração certa (só no vídeo final);
    e também: o rosto cabe no quadro, a TV está legível, não há borrão de objeto colado na câmera, as luzes não vazam, as mãos e o corpo do POV aparecem quando deveriam.
+
+## Fichas dos personagens
+Quando receber as fichas (`qa/fichas/`) e a bíblia, confira: frente, lado, costas e rosto de frente e 3/4 em cada ficha; nome, altura e cores em hex iguais aos da bíblia; proporção de cabeças certa (adulto ~1:5, criança ~1:3,5, boneco ~1:2,8); na escala, tamanhos coerentes com a porta de 2,10 m; trajes detalhados (sem cilindro de lata), contorno escuro e sombra; nada parecido com personagens das referências.
+
+## Thumbnail
+Quando receber a thumbnail, confira: legível em tamanho de celular (reduza para 270 px de largura e olhe), sem legenda queimada, selo PARTE N com o número certo, rosto grande, título e chamada sem erro de português e sem entregar o final.
 
 ## O que devolver
 A primeira linha é `APROVADO` ou `AJUSTAR`. Com `AJUSTAR`, uma tabela:
