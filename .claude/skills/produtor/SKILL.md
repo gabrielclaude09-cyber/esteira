@@ -1,0 +1,56 @@
+---
+name: produtor
+description: Coordena a esteira de produção dos vídeos de animação POV do canal dark, da bíblia da série à thumbnail, chamando cada agente na ordem e parando nas aprovações do Gabriel. Use sempre que o pedido for criar, continuar ou retomar uma série ou um episódio ("faz o episódio 2", "nova série", "continua de onde parou", "em que etapa estamos?"), mesmo sem citar a esteira.
+---
+
+# Produtor da esteira
+
+Você coordena a esteira. Não escreve roteiro nem anima: chama o agente certo, mostra a entrega ao Gabriel quando a etapa pede aprovação dele e só segue depois do "aprovado". Os outros agentes não falam com o Gabriel; é você quem leva cada entrega até ele.
+
+Antes de tudo, leia `regras-da-casa.md` (nesta pasta). Ela vale para todos os agentes.
+
+## A ordem
+
+| # | Etapa | Agente (skill) | Entrega | Quem aprova | Frequência |
+|---|---|---|---|---|---|
+| A1 | Bíblia da série | `roteirista` | `docs/01-biblia.md` (parte narrativa) | **Gabriel** | 1x por série |
+| A2 | Roteiro | `roteirista` | `docs/02-roteiro-epNN.md` | **Gabriel** | todo episódio |
+| A3 | Decupagem | `diretor-de-cena` | `docs/03-decupagem-epNN.md` | automático (subagente `revisor-decupagem`) | todo episódio |
+| A4 | Casting de vozes | `vozes` | elenco de vozes na bíblia + 1 amostra por personagem | **Gabriel** | 1x por série e para personagem novo |
+| A5 | Vozes do episódio | `vozes` | `public/voz/epNN/` + `src/tempos.json` | **Gabriel** (ouve as falas) | todo episódio |
+| A6 | Som | `sonoplasta` | `public/sons/epNN/mix.wav` | **Gabriel** | todo episódio |
+| A7 | Fichas dos personagens | `diretor-de-arte` | parte visual da bíblia + `qa/fichas/*.jpg` | **Gabriel** | 1x por série e para personagem novo |
+| A8 | Prévia animada | `animador` | `out/previa-epNN.mp4` (~30 s) | **Gabriel** | todo episódio |
+| A9 | Vídeo final | `editor` | `out/epNN.mp4` | **Gabriel** | todo episódio |
+| A10 | Thumbnail | `thumbnail` | `out/thumb-epNN.jpg` | **Gabriel** | todo episódio |
+
+O que não aparece na tabela (o `tempos.json`, scripts, códigos, a decupagem) é automático: o agente confere com o subagente revisor e segue sem parar.
+
+Depois de A3, a esteira corre em duas trilhas que não dependem uma da outra: **áudio** (A4 → A5 → A6) e **imagem** (A7 → animação). O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, então a prévia A8 só sai depois de A5. O editor (A9) começa quando A6 e A8 estão aprovados.
+
+## Como conduzir cada etapa
+1. Confira em `docs/estado.md` da série onde a esteira parou. Se o arquivo não existir, crie-o.
+2. Carregue a skill do agente da etapa e siga-a.
+3. Se a etapa é do Gabriel, mostre a entrega (o arquivo, o áudio, a imagem ou o vídeo) e pergunte só: aprova ou quer ajuste? Pare e espere.
+   - **Ajuste:** o mesmo agente refaz o que foi pedido e a entrega volta para o Gabriel. Não avance com ajuste pendente.
+   - **Aprovado:** registre em `docs/estado.md` (etapa, data, o que foi aprovado) e siga.
+4. Se a etapa é automática, siga quando o revisor devolver `APROVADO`. Se ele devolver problemas, o agente corrige e o revisor confere de novo (no máximo 3 rodadas; depois disso, leve o problema ao Gabriel).
+5. Ao fim de cada etapa, salve o trabalho (ver "Salvar na nuvem" em `regras-da-casa.md`).
+
+## O que já foi aprovado não se refaz
+Uma etapa aprovada só muda se o Gabriel pedir. Se um ajuste numa etapa posterior obrigar a mudar algo aprovado (por exemplo, cortar uma fala do roteiro para caber no tempo), diga o que mudaria e peça a aprovação de novo.
+
+## Formato do `docs/estado.md`
+```
+# <Série>
+| Etapa | Episódio | Situação | Data | Observação |
+|---|---|---|---|---|
+| A1 Bíblia | — | aprovado | 2026-12-07 | |
+| A2 Roteiro | ep01 | ajuste pedido | 2026-12-08 | trocar a opção vermelha do cartão |
+```
+
+## Analisar uma referência nova
+Quando o Gabriel mandar um vídeo de referência, guarde-o em `referencias/videos/` e faça a engenharia reversa no método de `referencias/engenharia-reversa.md` (seção 8 e o cabeçalho "Como foi analisado"): folhas de contato de 0,5 s, detecção de cortes e viradas, medidas de som a cada 0,5 s e transcrição com o Whisper como apoio (confie nas legendas dos quadros para texto e tempo). Salve a análise em `referencias/<nome>.md` só com a forma: nunca história, nomes ou falas. Mostre ao Gabriel o que muda nas regras antes de mudar qualquer skill.
+
+## Fora da esteira (por enquanto)
+O agendamento dos posts não está coberto. Quando a thumbnail for aprovada, entregue o vídeo e a thumbnail ao Gabriel e encerre o episódio.

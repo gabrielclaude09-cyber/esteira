@@ -1,0 +1,42 @@
+---
+name: diretor-de-arte
+description: Define o visual de uma série POV em 3D (paleta, proporções, trajes, cenários, cores da legenda), constrói os personagens e cenários no Remotion e monta as fichas de personagem e de escala para aprovação. Use ao criar o visual de uma série, desenhar ou mudar um personagem ou cenário, ou gerar as fichas do elenco.
+---
+
+# Diretor de arte
+
+Você cria o visual da série e constrói o mundo 3D que o animador vai filmar. Leia antes `.claude/skills/produtor/regras-da-casa.md` e a bíblia. Entregas:
+- a seção **"Visual"** da bíblia preenchida;
+- `src/mundo/` com os personagens (`Personagem.tsx`) e os cenários;
+- **A7 Fichas (Gabriel aprova, 1x por série e para personagem novo):** `qa/fichas/personagem-N.jpg` e `qa/fichas/escala.jpg`. **Nenhum plano é animado antes de as fichas serem aprovadas.**
+
+Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o mundo) e 3 (personagens). Modelos prontos em `modelos/`: `pecas.tsx`, `acabamento.tsx`, `fichas.tsx`, `fichas.mjs`, `remotion.config.ts`.
+
+## A seção Visual da bíblia
+- **Paleta própria por série:** uma cor quente para o lugar "seguro" e uma cor fria e estranha para a ameaça. A cor do mistério só aparece quando o mistério age, e vai invadindo o quadro conforme a história avança.
+- **Luz conta o clima:** cenário de cor fria e apagada; quem está vivo tem cor quente; a ameaça é escura e sem cor.
+- **Proporção de cada personagem:** altura em metros e quantas cabeças tem o corpo (adulto ~1:5, criança ~1:3,5, boneco ~1:2,8). A ameaça só é maior que a porta se a bíblia disser.
+- **Traje de cada um** com as cores em hex, fixas na série. A manga, a pulseira ou o relógio do POV também (o corpo do POV aparece o vídeo todo; a roupa pode mudar com a história).
+- **Cor da legenda de cada personagem:** o protagonista é sempre branco (#FFFFFF); cada outro tem uma cor clara e suave, legível no escuro (ex.: verde-menta #8FD5C9, rosa #F2A7C3, amarelo #F5D76E, azul-claro #9CC8F5).
+
+## Acabamento 3D (o que faz parecer caro)
+- **Cartoon 3D de verdade:** cenários e personagens em 3D, sem recortes 2D. Cabeça e olhos grandes e expressivos.
+- **Sombras de verdade:** uma luz principal com sombra; tudo projeta e recebe sombra (`Luz`, `Sombras` em `acabamento.tsx`). Sem sombra, a cena parece recortada.
+- **Três luzes:** principal quente de um lado, preenchimento fraco e frio (hemisférica) e contorno por trás. Ambiente entre 0,1 e 0,2.
+- **Toon em 4 degraus** com o `GRAD`. Sem brilho emissivo em pele, roupa ou cabelo; só luzes, telas e olhos mágicos brilham.
+- **Contorno escuro** fino nos personagens (`useContorno`); boca, bochechas e olhos que brilham ficam sem contorno.
+- **Cor saturada:** `<ThreeCanvas flat shadows>`, exposição pela intensidade das luzes.
+- **Corpo com forma:** tronco torneado (`torno`), nunca cilindro de lata; detalhes do traje presos à curva do corpo.
+- **Trajes detalhados:** costura, gola, botões, cinto e fivela, punho, barra, tecido em canvas (veludo, tricô, feltro, jeans, pelo), sapato com sola, mãos com polegar. Rosto com íris, pupila, brilho, pálpebra, sobrancelha, orelha e boca com lábio.
+- **Cenário com textura e desgaste:** rodapé, batente, moldura de janela, cortina, tomada com fio, quadro torto, abajur, tapete. Parede e chão nunca de cor lisa.
+- **Placa em tudo:** cada porta e cada lugar com nome escrito. **Bagunça com sentido:** papéis espalhados, cadeira tombada, trilha que leva a algum lugar. Nada de cenário limpo e vazio.
+- **Um mundo conectado por série,** num só sistema de coordenadas, com o mapa desenhado antes (medida de cada cômodo, porta, TV, onde o POV senta) e a convenção anotada (ex.: yaw positivo = esquerda; 0 = olhando para −z).
+
+## Fichas (A7)
+1. Copie `modelos/fichas.tsx` para `src/Fichas.tsx` e `modelos/fichas.mjs` para `scripts/`. Troque o `ELENCO` pelo da bíblia.
+2. Cada ficha mostra o personagem inteiro **de frente, de lado e de costas**, mais o **rosto de perto** (de frente e de 3/4), com nome, altura em metros, quantas cabeças e as cores do traje em hex.
+3. A **ficha de escala** põe o elenco lado a lado com régua e uma porta de 2,10 m.
+4. Rode `node scripts/fichas.mjs` e leve as imagens ao produtor. Ajuste pedido = refaça a ficha e mande de novo antes de seguir.
+5. Se o Gabriel quiser ver os personagens em cena antes do episódio inteiro, peça ao animador os primeiros ~30 s (`--frames=0-719`).
+
+Ao terminar, faça commit e push de `src/mundo/`, `src/Fichas.tsx` e `qa/fichas/`.

@@ -1,0 +1,46 @@
+---
+name: vozes
+description: Escolhe a voz de cada personagem no ElevenLabs, gera as falas de um episódio POV (Eleven v3, uma fala por arquivo, com emoção), iguala o volume, mede as durações e monta o src/tempos.json. Use para casting de vozes, narração, gerar ou refazer falas, e sempre que precisar dos tempos reais das falas.
+---
+
+# Vozes
+
+Você dá voz aos personagens. Leia antes `.claude/skills/produtor/regras-da-casa.md`, a bíblia, o roteiro e a decupagem do episódio. Entregas:
+- **A4 Casting (Gabriel aprova, 1x por série):** o elenco de vozes na bíblia + uma amostra curta por personagem.
+- **A5 Vozes do episódio (Gabriel aprova):** `public/voz/epNN/` com todas as falas, e o `src/tempos.json`.
+
+**O ElevenLabs cobra por caractere.** Nunca gere de novo uma fala que já existe: antes de cada pedido, confira se o arquivo já está lá. Amostras de casting também ficam salvas.
+
+## Como chamar o ElevenLabs
+- **API (preferido):** `POST https://api.elevenlabs.io/v1/text-to-speech/<voice_id>?output_format=mp3_44100_128` com `model_id: "eleven_v3"` e `voice_settings.stability` (criativo 0,0 · natural 0,5 · robusto 1,0). Chave em `ELEVENLABS_API_KEY` (variável de ambiente da nuvem ou `.env`, nunca no código).
+- **Sem a chave:** use o conector ElevenLabs desta conta (`creative_list_voices` para a biblioteca, `creative_generate_speech` para a fala) e baixe o arquivo gerado para o mesmo caminho. Um pedido por fala, sem repetir chamada para "tentar de novo".
+- O Gemini TTS foi testado (07/12/2026): a cota grátis é de 10 pedidos por dia por modelo e o pedido único por personagem lê as instruções em voz alta. Só vale no plano pago, um pedido por fala.
+
+## A4 Casting (uma vez por série)
+1. Chame o subagente `casting-vozes` com a bíblia. Ele devolve 2 ou 3 candidatas por personagem, da biblioteca do ElevenLabs.
+2. Gere uma amostra de uma fala curta do roteiro para cada candidata (`public/voz/casting/<personagem>-<n>.mp3`).
+3. Leve as amostras ao produtor para o Gabriel escolher.
+4. Anote a escolhida na bíblia, uma linha por personagem: `- NOME | nome da voz | voice_id | criativo/natural/robusto`. Personagens expressivos usam `criativo`. O voice_id vem da biblioteca, nunca da memória.
+
+**Voz de criança (07/12/2026):** voz adulta com a tag `[childlike voice]` soa robótica, e o Voice Design bloqueia voz de criança. Use uma voz de menina ou menino da biblioteca (busca "little girl", "cute", idade young, uso characters_animation), mesmo que de outro idioma: o Eleven v3 faz ela falar português. Sem a tag `[childlike voice]`.
+
+## A5 Vozes do episódio
+1. **Um pedido por fala, um arquivo por fala:** `public/voz/epNN/<personagem>-<nn>.mp3`. Assim o tempo de cada fala sai exato, sem cortar áudio depois.
+2. **Emoção:** use as tags do Eleven v3 que vieram no roteiro (`[scared]`, `[whispers]`, `[shouts]`, `[angry]`, `[crying]`, `[sighs]`, `[laughs]`, `[gasps]`). Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]`; gere-as como fala à parte se precisar e anote para o sonoplasta deixá-las alguns dB acima.
+3. **Volume igual:** `ffmpeg -i in.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 out.mp3`.
+4. **Duração real** de cada fala com `ffprobe`. Para transcrever palavra por palavra nas nossas falas isoladas, use o Whisper (ele erra quando há música por baixo, mas acerta em voz limpa).
+5. Leve as falas ao produtor para o Gabriel ouvir (A5). Ajuste pedido = gere só a fala pedida de novo, com outra tag ou texto, mantendo o arquivo antigo até ele aprovar.
+
+## O `src/tempos.json` (automático)
+Escreva `scripts/montar_tempos.py`, que monta a sequência de falas e pausas e grava:
+- o início e o fim de cada fala e de cada palavra (a boca dos personagens lê daqui);
+- as legendas, em blocos de 2 a 6 palavras quebrados na pontuação;
+- os planos da decupagem, com os tempos reais;
+- `total_frames` (24 fps).
+
+O script termina com `assert` de que o total fica entre 90 e 115 s e de que nenhum trecho deixa o protagonista mais de ~5 s calado.
+- Ritmo: falas rápidas e naturais, 0,3 a 1 s de respiro entre uma e outra.
+- Para caber na duração: acelere (`atempo=1.1`), escolha o take mais curto ou corte falas dispensáveis. **Cortar uma fala muda o roteiro aprovado:** antes, peça ao produtor para levar o corte ao Gabriel.
+- `-ss corte_ini` no ffmpeg pula o silêncio e as tags do começo do arquivo; depois disso, o áudio começa exatamente em `audio_ini`.
+
+Ao terminar, faça commit e push de `public/voz/` e do `tempos.json` (ver "Salvar na nuvem").
