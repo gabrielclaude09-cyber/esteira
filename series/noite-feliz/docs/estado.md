@@ -7,4 +7,10 @@ Decisão do Gabriel (08/12/2026): a Parte 2 **não segue o modelo de animação 
 | Etapa | Episódio | Situação | Data | Observação |
 |---|---|---|---|---|
 | A1 Bíblia | — | aprovado | 2026-12-08 | Escrita e enviada pelo Gabriel. Vozes do Gemini já escolhidas na bíblia (casting feito). |
-| A2 Roteiro | ep02 | aguardando o Gabriel | 2026-12-08 | 34 falas, ~163 palavras, ~105 s previstos. APROVADO pelo revisor-roteiro (2ª rodada). Cópia: /mnt/project-files/noite-feliz/roteiro-ep02.md |
+| A2 Roteiro | ep02 | **aprovado pelo Gabriel** | 2026-12-08 | 34 falas, ~163 palavras, ~105 s previstos. APROVADO pelo revisor-roteiro (2ª rodada). Cópia: /mnt/project-files/noite-feliz/roteiro-ep02.md |
+| A3 Decupagem | ep02 | aprovado | 2026-12-08 | 29 planos; aprovada pelo revisor-decupagem (2ª rodada). Sem corte até o cartão. |
+| A4 Casting de vozes | — | feito | 2026-12-08 | Vozes prontas do Gemini da bíblia (as mesmas da Parte 1), sem Voice design: scripts/falas.py → public/voz/ep02/falas.json. |
+| A5 Narração | ep02 | aguardando o Gabriel | 2026-12-08 | 34 falas no Gemini (gemini/bruto/*.wav; scripts/vozes_gemini.py todas, nunca gera de novo o que existe) → normalizar_vozes.sh (atempo 1,2, -16 LUFS) → montar_tempos.py: 99,4 s. Léo calado 6,3 s só na tela preta do sino (exceção da bíblia). Efeitos de telhado e telefone ficam para o som. Para ouvir: /mnt/project-files/noite-feliz/narracao-ep02.mp3 |
+
+## Pendente antes da animação
+- O Gabriel vai mandar um vídeo de referência (08/12): analisar sem cortes, a qualidade do cenário completo e a coerência das falas, antes de ir para a animação.
