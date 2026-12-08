@@ -7,7 +7,7 @@ python3 scripts/vozes_gemini.py todas                      gera as falas que fal
 Chave em GEMINI_API_KEY (variável do ambiente da nuvem). Nunca gera de novo um arquivo que já existe.
 As tags do roteiro (estilo Eleven v3) viram: estado contínuo -> speech_metadata.style; som curto -> tag <...> no texto.
 """
-import base64, json, os, pathlib, re, sys, urllib.request
+import base64, json, os, pathlib, re, sys, time, urllib.error, urllib.request
 
 SERIE = pathlib.Path(__file__).resolve().parent.parent
 EP = os.environ.get("EP", "01")
@@ -43,7 +43,11 @@ def converter(texto):
 def chamar(caminho, corpo):
     req = urllib.request.Request(f"{API}/{caminho}", data=json.dumps(corpo).encode(), method="POST",
                                  headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(req, timeout=180))
+    for tentativa in range(8):  # 429 = limite de pedidos por minuto: espera e tenta de novo (não gasta nada)
+        try: return json.load(urllib.request.urlopen(req, timeout=180))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or tentativa == 7: raise
+            time.sleep(int(e.headers.get("Retry-After") or 30))
 
 
 def vozes():

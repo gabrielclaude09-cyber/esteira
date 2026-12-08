@@ -1,7 +1,7 @@
 {
  "fps": 24,
- "total_s": 164.842,
- "total_frames": 3956,
+ "total_s": 178.792,
+ "total_frames": 4291,
  "falas": [
   {
    "id": "tio-01",
@@ -9,17 +9,17 @@
    "arquivo": "voz/ep01/tio-01.mp3",
    "texto": "Atenção, calouro...",
    "ini": 0.2,
-   "fim": 1.428,
+   "fim": 1.767,
    "palavras": [
     {
      "w": "Atenção,",
-     "ini": 0.0,
-     "fim": 0.552
+     "ini": 0.219,
+     "fim": 0.826
     },
     {
      "w": "calouro...",
-     "ini": 0.552,
-     "fim": 1.228
+     "ini": 0.826,
+     "fim": 1.567
     }
    ]
   },
@@ -28,28 +28,28 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-01.mp3",
    "texto": "Não, não, não, não!",
-   "ini": 1.648,
-   "fim": 3.267,
+   "ini": 1.987,
+   "fim": 2.823,
    "palavras": [
     {
      "w": "Não,",
      "ini": 0.0,
-     "fim": 0.405
+     "fim": 0.169
     },
     {
      "w": "não,",
-     "ini": 0.405,
-     "fim": 0.81
+     "ini": 0.169,
+     "fim": 0.338
     },
     {
      "w": "não,",
-     "ini": 0.81,
-     "fim": 1.215
+     "ini": 0.338,
+     "fim": 0.508
     },
     {
      "w": "não!",
-     "ini": 1.215,
-     "fim": 1.62
+     "ini": 0.508,
+     "fim": 0.677
     }
    ]
   },
@@ -58,43 +58,43 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-02.mp3",
    "texto": "Véio, qual é a senha do wifi?",
-   "ini": 4.167,
+   "ini": 3.723,
    "fim": 6.153,
    "palavras": [
     {
      "w": "Véio,",
      "ini": 0.0,
-     "fim": 0.341
+     "fim": 0.42
     },
     {
      "w": "qual",
-     "ini": 0.341,
-     "fim": 0.626
+     "ini": 0.42,
+     "fim": 0.77
     },
     {
      "w": "é",
-     "ini": 0.626,
-     "fim": 0.739
+     "ini": 0.77,
+     "fim": 0.91
     },
     {
      "w": "a",
-     "ini": 0.739,
-     "fim": 0.853
+     "ini": 0.91,
+     "fim": 1.199
     },
     {
      "w": "senha",
-     "ini": 0.853,
-     "fim": 1.195
+     "ini": 1.199,
+     "fim": 1.619
     },
     {
      "w": "do",
-     "ini": 1.195,
-     "fim": 1.365
+     "ini": 1.619,
+     "fim": 1.829
     },
     {
      "w": "wifi?",
-     "ini": 1.365,
-     "fim": 1.707
+     "ini": 1.829,
+     "fim": 2.249
     }
    ]
   },
@@ -104,32 +104,32 @@
    "arquivo": "voz/ep01/vo-01.mp3",
    "texto": "Totó noventa e oito, moleque.",
    "ini": 6.373,
-   "fim": 10.213,
+   "fim": 9.847,
    "palavras": [
     {
      "w": "Totó",
-     "ini": 0.183,
-     "fim": 0.725
+     "ini": 0.0,
+     "fim": 0.52
     },
     {
      "w": "noventa",
-     "ini": 0.725,
-     "fim": 1.592
+     "ini": 0.52,
+     "fim": 1.495
     },
     {
      "w": "e",
-     "ini": 1.592,
-     "fim": 1.809
+     "ini": 1.495,
+     "fim": 1.703
     },
     {
      "w": "oito,",
-     "ini": 1.809,
-     "fim": 2.459
+     "ini": 1.703,
+     "fim": 2.327
     },
     {
      "w": "moleque.",
-     "ini": 2.459,
-     "fim": 3.435
+     "ini": 2.327,
+     "fim": 3.262
     }
    ]
   },
@@ -138,23 +138,23 @@
    "personagem": "bia",
    "arquivo": "voz/ep01/bia-01.mp3",
    "texto": "Quem é Totó?!",
-   "ini": 10.433,
-   "fim": 11.817,
+   "ini": 10.067,
+   "fim": 11.112,
    "palavras": [
     {
      "w": "Quem",
      "ini": 0.0,
-     "fim": 0.445
+     "fim": 0.373
     },
     {
      "w": "é",
-     "ini": 0.445,
-     "fim": 0.623
+     "ini": 0.373,
+     "fim": 0.522
     },
     {
      "w": "Totó?!",
-     "ini": 0.623,
-     "fim": 1.384
+     "ini": 0.522,
+     "fim": 1.045
     }
    ]
   },
@@ -163,28 +163,28 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-01.mp3",
    "texto": "Cachorro que morreu, filha.",
-   "ini": 12.037,
-   "fim": 14.127,
+   "ini": 11.332,
+   "fim": 13.187,
    "palavras": [
     {
      "w": "Cachorro",
-     "ini": 0.0,
-     "fim": 0.672
+     "ini": 0.192,
+     "fim": 0.726
     },
     {
      "w": "que",
-     "ini": 0.672,
-     "fim": 0.97
+     "ini": 0.726,
+     "fim": 0.964
     },
     {
      "w": "morreu,",
-     "ini": 0.97,
-     "fim": 1.567
+     "ini": 0.964,
+     "fim": 1.439
     },
     {
      "w": "filha.",
-     "ini": 1.567,
-     "fim": 2.09
+     "ini": 1.439,
+     "fim": 1.855
     }
    ]
   },
@@ -193,38 +193,38 @@
    "personagem": "vo",
    "arquivo": "voz/ep01/vo-02.mp3",
    "texto": "Essa é a música da Lurdes...",
-   "ini": 14.347,
-   "fim": 16.437,
+   "ini": 13.407,
+   "fim": 15.209,
    "palavras": [
     {
      "w": "Essa",
      "ini": 0.0,
-     "fim": 0.36
+     "fim": 0.311
     },
     {
      "w": "é",
-     "ini": 0.36,
-     "fim": 0.504
+     "ini": 0.311,
+     "fim": 0.435
     },
     {
      "w": "a",
-     "ini": 0.504,
-     "fim": 0.649
+     "ini": 0.435,
+     "fim": 0.559
     },
     {
      "w": "música",
-     "ini": 0.649,
-     "fim": 1.153
+     "ini": 0.559,
+     "fim": 0.994
     },
     {
      "w": "da",
-     "ini": 1.153,
-     "fim": 1.369
+     "ini": 0.994,
+     "fim": 1.181
     },
     {
      "w": "Lurdes...",
-     "ini": 1.369,
-     "fim": 2.09
+     "ini": 1.181,
+     "fim": 1.802
     }
    ]
   },
@@ -233,28 +233,28 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-03.mp3",
    "texto": "Véio? Cê ouviu isso?",
-   "ini": 16.657,
-   "fim": 18.773,
+   "ini": 15.429,
+   "fim": 18.12,
    "palavras": [
     {
      "w": "Véio?",
      "ini": 0.0,
-     "fim": 0.396
+     "fim": 0.725
     },
     {
      "w": "Cê",
-     "ini": 0.396,
-     "fim": 1.029
+     "ini": 0.725,
+     "fim": 1.087
     },
     {
      "w": "ouviu",
-     "ini": 1.029,
-     "fim": 1.425
+     "ini": 1.087,
+     "fim": 1.811
     },
     {
      "w": "isso?",
-     "ini": 1.425,
-     "fim": 1.82
+     "ini": 1.811,
+     "fim": 2.536
     }
    ]
   },
@@ -263,43 +263,43 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-02.mp3",
    "texto": "Eduardo, pipoca no sofá da sua vó!",
-   "ini": 18.993,
-   "fim": 21.736,
+   "ini": 18.34,
+   "fim": 21.448,
    "palavras": [
     {
      "w": "Eduardo,",
-     "ini": 0.0,
-     "fim": 0.705
+     "ini": 0.222,
+     "fim": 0.921
     },
     {
      "w": "pipoca",
-     "ini": 0.705,
-     "fim": 1.254
+     "ini": 0.921,
+     "fim": 1.464
     },
     {
      "w": "no",
-     "ini": 1.254,
-     "fim": 1.489
+     "ini": 1.464,
+     "fim": 1.697
     },
     {
      "w": "sofá",
-     "ini": 1.489,
-     "fim": 1.881
+     "ini": 1.697,
+     "fim": 2.086
     },
     {
      "w": "da",
-     "ini": 1.881,
-     "fim": 2.116
+     "ini": 2.086,
+     "fim": 2.319
     },
     {
      "w": "sua",
-     "ini": 2.116,
-     "fim": 2.429
+     "ini": 2.319,
+     "fim": 2.63
     },
     {
      "w": "vó!",
-     "ini": 2.429,
-     "fim": 2.743
+     "ini": 2.63,
+     "fim": 2.94
     }
    ]
   },
@@ -308,38 +308,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-04.mp3",
    "texto": "Mãe, a TV tá tocando gaita!",
-   "ini": 21.956,
-   "fim": 24.124,
+   "ini": 21.668,
+   "fim": 24.071,
    "palavras": [
     {
      "w": "Mãe,",
-     "ini": 0.0,
-     "fim": 0.359
+     "ini": 0.162,
+     "fim": 0.562
     },
     {
      "w": "a",
-     "ini": 0.359,
-     "fim": 0.502
+     "ini": 0.562,
+     "fim": 0.723
     },
     {
      "w": "TV",
-     "ini": 0.502,
-     "fim": 0.717
+     "ini": 0.723,
+     "fim": 0.963
     },
     {
      "w": "tá",
-     "ini": 0.717,
-     "fim": 0.932
+     "ini": 0.963,
+     "fim": 1.203
     },
     {
      "w": "tocando",
-     "ini": 0.932,
-     "fim": 1.506
+     "ini": 1.203,
+     "fim": 1.843
     },
     {
      "w": "gaita!",
-     "ini": 1.506,
-     "fim": 2.168
+     "ini": 1.843,
+     "fim": 2.403
     }
    ]
   },
@@ -348,33 +348,33 @@
    "personagem": "bia",
    "arquivo": "voz/ep01/bia-02.mp3",
    "texto": "Olha! Um palhaço na TV!",
-   "ini": 24.344,
-   "fim": 26.486,
+   "ini": 24.291,
+   "fim": 26.251,
    "palavras": [
     {
      "w": "Olha!",
      "ini": 0.0,
-     "fim": 0.687
+     "fim": 0.449
     },
     {
      "w": "Um",
-     "ini": 0.687,
-     "fim": 0.93
+     "ini": 0.449,
+     "fim": 0.673
     },
     {
      "w": "palhaço",
-     "ini": 0.93,
-     "fim": 1.576
+     "ini": 0.673,
+     "fim": 1.271
     },
     {
      "w": "na",
-     "ini": 1.576,
-     "fim": 1.819
+     "ini": 1.271,
+     "fim": 1.495
     },
     {
      "w": "TV!",
-     "ini": 1.819,
-     "fim": 2.142
+     "ini": 1.495,
+     "fim": 1.794
     }
    ]
   },
@@ -383,33 +383,33 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-03.mp3",
    "texto": "Desliga essa TV, Eduardo. Agora.",
-   "ini": 26.706,
-   "fim": 29.501,
+   "ini": 26.471,
+   "fim": 28.691,
    "palavras": [
     {
      "w": "Desliga",
      "ini": 0.0,
-     "fim": 0.619
+     "fim": 0.465
     },
     {
      "w": "essa",
-     "ini": 0.619,
-     "fim": 1.005
+     "ini": 0.465,
+     "fim": 0.756
     },
     {
      "w": "TV,",
-     "ini": 1.005,
-     "fim": 1.315
+     "ini": 0.756,
+     "fim": 0.989
     },
     {
      "w": "Eduardo.",
-     "ini": 1.315,
-     "fim": 2.254
+     "ini": 0.989,
+     "fim": 1.639
     },
     {
      "w": "Agora.",
-     "ini": 2.254,
-     "fim": 2.795
+     "ini": 1.639,
+     "fim": 2.046
     }
    ]
   },
@@ -418,33 +418,33 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-05.mp3",
    "texto": "Pô, esse controle tá embrulhado.",
-   "ini": 29.721,
-   "fim": 32.202,
+   "ini": 28.911,
+   "fim": 31.027,
    "palavras": [
     {
      "w": "Pô,",
      "ini": 0.0,
-     "fim": 0.274
+     "fim": 0.23
     },
     {
      "w": "esse",
-     "ini": 0.274,
-     "fim": 0.616
+     "ini": 0.23,
+     "fim": 0.517
     },
     {
      "w": "controle",
-     "ini": 0.616,
-     "fim": 1.231
+     "ini": 0.517,
+     "fim": 1.034
     },
     {
      "w": "tá",
-     "ini": 1.231,
-     "fim": 1.437
+     "ini": 1.034,
+     "fim": 1.206
     },
     {
      "w": "embrulhado.",
-     "ini": 1.437,
-     "fim": 2.482
+     "ini": 1.206,
+     "fim": 1.895
     }
    ]
   },
@@ -453,28 +453,28 @@
    "personagem": "vo",
    "arquivo": "voz/ep01/vo-03.mp3",
    "texto": "É pra durar, moleque!",
-   "ini": 32.422,
-   "fim": 34.956,
+   "ini": 31.247,
+   "fim": 33.702,
    "palavras": [
     {
      "w": "É",
      "ini": 0.0,
-     "fim": 0.23
+     "fim": 0.223
     },
     {
      "w": "pra",
-     "ini": 0.23,
-     "fim": 0.691
+     "ini": 0.223,
+     "fim": 0.67
     },
     {
      "w": "durar,",
-     "ini": 0.691,
-     "fim": 1.497
+     "ini": 0.67,
+     "fim": 1.451
     },
     {
      "w": "moleque!",
-     "ini": 1.497,
-     "fim": 2.534
+     "ini": 1.451,
+     "fim": 2.456
     }
    ]
   },
@@ -483,33 +483,33 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-06.mp3",
    "texto": "Não desliga, véio! Não desliga!",
-   "ini": 35.176,
-   "fim": 37.736,
+   "ini": 33.922,
+   "fim": 36.221,
    "palavras": [
     {
      "w": "Não",
      "ini": 0.0,
-     "fim": 0.32
+     "fim": 0.244
     },
     {
      "w": "desliga,",
-     "ini": 0.32,
-     "fim": 1.04
+     "ini": 0.244,
+     "fim": 0.792
     },
     {
      "w": "véio!",
-     "ini": 1.04,
-     "fim": 1.52
+     "ini": 0.792,
+     "fim": 1.157
     },
     {
      "w": "Não",
-     "ini": 1.52,
-     "fim": 1.84
+     "ini": 1.157,
+     "fim": 1.4
     },
     {
      "w": "desliga!",
-     "ini": 1.84,
-     "fim": 2.56
+     "ini": 1.4,
+     "fim": 1.948
     }
    ]
   },
@@ -518,18 +518,18 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-02.mp3",
    "texto": "Ôôô, família!",
-   "ini": 39.336,
-   "fim": 40.642,
+   "ini": 37.821,
+   "fim": 39.676,
    "palavras": [
     {
      "w": "Ôôô,",
      "ini": 0.0,
-     "fim": 0.466
+     "fim": 0.602
     },
     {
      "w": "família!",
-     "ini": 0.466,
-     "fim": 1.306
+     "ini": 0.602,
+     "fim": 1.686
     }
    ]
   },
@@ -538,38 +538,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-07.mp3",
    "texto": "Ele... ele tá olhando pra gente?",
-   "ini": 40.862,
-   "fim": 43.501,
+   "ini": 39.896,
+   "fim": 42.247,
    "palavras": [
     {
      "w": "Ele...",
      "ini": 0.0,
-     "fim": 0.585
+     "fim": 0.34
     },
     {
      "w": "ele",
-     "ini": 0.585,
-     "fim": 0.825
+     "ini": 0.34,
+     "fim": 0.797
     },
     {
      "w": "tá",
-     "ini": 0.825,
-     "fim": 1.498
+     "ini": 0.797,
+     "fim": 0.942
     },
     {
      "w": "olhando",
-     "ini": 1.498,
-     "fim": 1.978
+     "ini": 0.942,
+     "fim": 1.53
     },
     {
      "w": "pra",
-     "ini": 1.978,
-     "fim": 2.218
+     "ini": 1.53,
+     "fim": 1.725
     },
     {
      "w": "gente?",
-     "ini": 2.218,
-     "fim": 2.638
+     "ini": 1.725,
+     "fim": 2.064
     }
    ]
   },
@@ -578,28 +578,28 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-03.mp3",
    "texto": "Boa noite, Dona Cláudia.",
-   "ini": 43.721,
-   "fim": 45.288,
+   "ini": 42.467,
+   "fim": 44.818,
    "palavras": [
     {
      "w": "Boa",
      "ini": 0.0,
-     "fim": 0.176
+     "fim": 0.327
     },
     {
      "w": "noite,",
-     "ini": 0.176,
-     "fim": 0.483
+     "ini": 0.327,
+     "fim": 0.898
     },
     {
      "w": "Dona",
-     "ini": 0.483,
-     "fim": 0.703
+     "ini": 0.898,
+     "fim": 1.306
     },
     {
      "w": "Cláudia.",
-     "ini": 0.703,
-     "fim": 1.567
+     "ini": 1.306,
+     "fim": 2.041
     }
    ]
   },
@@ -608,28 +608,28 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-04.mp3",
    "texto": "Pai... tira da tomada.",
-   "ini": 45.508,
-   "fim": 47.363,
+   "ini": 45.038,
+   "fim": 47.885,
    "palavras": [
     {
      "w": "Pai...",
-     "ini": 0.0,
-     "fim": 0.748
+     "ini": 0.165,
+     "fim": 0.977
     },
     {
      "w": "tira",
-     "ini": 0.748,
-     "fim": 1.094
+     "ini": 0.977,
+     "fim": 1.788
     },
     {
      "w": "da",
-     "ini": 1.094,
-     "fim": 1.301
+     "ini": 1.788,
+     "fim": 2.077
     },
     {
      "w": "tomada.",
-     "ini": 1.301,
-     "fim": 1.855
+     "ini": 2.077,
+     "fim": 2.847
     }
    ]
   },
@@ -638,33 +638,33 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-08.mp3",
    "texto": "Ele falou teu nome, mãe.",
-   "ini": 47.583,
-   "fim": 49.359,
+   "ini": 48.105,
+   "fim": 49.751,
    "palavras": [
     {
      "w": "Ele",
      "ini": 0.0,
-     "fim": 0.199
+     "fim": 0.227
     },
     {
      "w": "falou",
-     "ini": 0.199,
-     "fim": 0.496
+     "ini": 0.227,
+     "fim": 0.567
     },
     {
      "w": "teu",
-     "ini": 0.496,
-     "fim": 0.695
+     "ini": 0.567,
+     "fim": 0.793
     },
     {
      "w": "nome,",
-     "ini": 0.695,
-     "fim": 0.993
+     "ini": 0.793,
+     "fim": 1.133
     },
     {
      "w": "mãe.",
-     "ini": 0.993,
-     "fim": 1.241
+     "ini": 1.133,
+     "fim": 1.416
     }
    ]
   },
@@ -673,33 +673,33 @@
    "personagem": "vo",
    "arquivo": "voz/ep01/vo-04.mp3",
    "texto": "Na casa da Lurdes, não!",
-   "ini": 49.579,
-   "fim": 51.695,
+   "ini": 49.971,
+   "fim": 51.747,
    "palavras": [
     {
      "w": "Na",
-     "ini": 0.0,
-     "fim": 0.375
+     "ini": 0.23,
+     "fim": 0.404
     },
     {
      "w": "casa",
-     "ini": 0.375,
-     "fim": 0.79
+     "ini": 0.404,
+     "fim": 0.694
     },
     {
      "w": "da",
-     "ini": 0.79,
-     "fim": 1.038
+     "ini": 0.694,
+     "fim": 0.868
     },
     {
      "w": "Lurdes,",
-     "ini": 1.038,
-     "fim": 1.701
+     "ini": 0.868,
+     "fim": 1.333
     },
     {
      "w": "não!",
-     "ini": 1.701,
-     "fim": 2.116
+     "ini": 1.333,
+     "fim": 1.623
     }
    ]
   },
@@ -708,33 +708,33 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-09.mp3",
    "texto": "Tá desligada... e tá ligada.",
-   "ini": 51.915,
-   "fim": 53.9,
+   "ini": 51.967,
+   "fim": 55.52,
    "palavras": [
     {
      "w": "Tá",
      "ini": 0.0,
-     "fim": 0.16
+     "fim": 0.348
     },
     {
      "w": "desligada...",
-     "ini": 0.16,
-     "fim": 0.854
+     "ini": 0.348,
+     "fim": 1.858
     },
     {
      "w": "e",
-     "ini": 0.854,
-     "fim": 1.399
+     "ini": 1.858,
+     "fim": 2.276
     },
     {
      "w": "tá",
-     "ini": 1.399,
-     "fim": 1.559
+     "ini": 2.276,
+     "fim": 2.624
     },
     {
      "w": "ligada.",
-     "ini": 1.559,
-     "fim": 1.985
+     "ini": 2.624,
+     "fim": 3.553
     }
    ]
   },
@@ -743,33 +743,33 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-10.mp3",
    "texto": "Calouros restantes... quatro. Somos quatro.",
-   "ini": 54.12,
-   "fim": 58.143,
+   "ini": 55.74,
+   "fim": 58.718,
    "palavras": [
     {
      "w": "Calouros",
-     "ini": 0.0,
-     "fim": 0.645
+     "ini": 0.186,
+     "fim": 0.614
     },
     {
      "w": "restantes...",
-     "ini": 0.645,
-     "fim": 1.577
+     "ini": 0.614,
+     "fim": 1.232
     },
     {
      "w": "quatro.",
-     "ini": 1.577,
-     "fim": 2.593
+     "ini": 1.232,
+     "fim": 1.86
     },
     {
      "w": "Somos",
-     "ini": 2.593,
-     "fim": 3.449
+     "ini": 1.86,
+     "fim": 2.394
     },
     {
      "w": "quatro.",
-     "ini": 3.449,
-     "fim": 4.023
+     "ini": 2.394,
+     "fim": 2.774
     }
    ]
   },
@@ -778,28 +778,28 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-04.mp3",
    "texto": "Primeiro calouro... Antônio Souza!",
-   "ini": 58.363,
-   "fim": 60.584,
+   "ini": 58.938,
+   "fim": 63.3,
    "palavras": [
     {
      "w": "Primeiro",
      "ini": 0.0,
-     "fim": 0.491
+     "fim": 1.026
     },
     {
      "w": "calouro...",
-     "ini": 0.491,
-     "fim": 1.402
+     "ini": 1.026,
+     "fim": 2.49
     },
     {
      "w": "Antônio",
-     "ini": 1.402,
-     "fim": 1.838
+     "ini": 2.49,
+     "fim": 3.402
     },
     {
      "w": "Souza!",
-     "ini": 1.838,
-     "fim": 2.22
+     "ini": 3.402,
+     "fim": 4.2
     }
    ]
   },
@@ -808,23 +808,23 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-11.mp3",
    "texto": "Véio! Sai daí!",
-   "ini": 60.804,
-   "fim": 62.345,
+   "ini": 63.52,
+   "fim": 64.827,
    "palavras": [
     {
      "w": "Véio!",
      "ini": 0.0,
-     "fim": 0.476
+     "fim": 0.392
     },
     {
      "w": "Sai",
-     "ini": 0.476,
-     "fim": 0.985
+     "ini": 0.392,
+     "fim": 0.825
     },
     {
      "w": "daí!",
-     "ini": 0.985,
-     "fim": 1.541
+     "ini": 0.825,
+     "fim": 1.151
     }
    ]
   },
@@ -833,28 +833,28 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-05.mp3",
    "texto": "Todo mundo pra cozinha!",
-   "ini": 62.565,
-   "fim": 64.576,
+   "ini": 65.047,
+   "fim": 66.405,
    "palavras": [
     {
      "w": "Todo",
      "ini": 0.0,
-     "fim": 0.419
+     "fim": 0.283
     },
     {
      "w": "mundo",
-     "ini": 0.419,
-     "fim": 0.922
+     "ini": 0.283,
+     "fim": 0.623
     },
     {
      "w": "pra",
-     "ini": 0.922,
-     "fim": 1.257
+     "ini": 0.623,
+     "fim": 0.849
     },
     {
      "w": "cozinha!",
-     "ini": 1.257,
-     "fim": 2.011
+     "ini": 0.849,
+     "fim": 1.358
     }
    ]
   },
@@ -863,33 +863,33 @@
    "personagem": "vo",
    "arquivo": "voz/ep01/vo-05.mp3",
    "texto": "Vai, moleque. Leva tua irmã.",
-   "ini": 64.796,
-   "fim": 67.356,
+   "ini": 66.625,
+   "fim": 68.819,
    "palavras": [
     {
      "w": "Vai,",
      "ini": 0.0,
-     "fim": 0.406
+     "fim": 0.547
     },
     {
      "w": "moleque.",
-     "ini": 0.406,
-     "fim": 1.137
+     "ini": 0.547,
+     "fim": 1.165
     },
     {
      "w": "Leva",
-     "ini": 1.137,
-     "fim": 1.748
+     "ini": 1.165,
+     "fim": 1.508
     },
     {
      "w": "tua",
-     "ini": 1.748,
-     "fim": 2.073
+     "ini": 1.508,
+     "fim": 1.783
     },
     {
      "w": "irmã.",
-     "ini": 2.073,
-     "fim": 2.56
+     "ini": 1.783,
+     "fim": 2.194
     }
    ]
   },
@@ -898,23 +898,23 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-05.mp3",
    "texto": "Se apresente, calouro.",
-   "ini": 67.576,
-   "fim": 68.778,
+   "ini": 69.039,
+   "fim": 72.122,
    "palavras": [
     {
      "w": "Se",
      "ini": 0.0,
-     "fim": 0.157
+     "fim": 0.402
     },
     {
      "w": "apresente,",
-     "ini": 0.157,
-     "fim": 0.731
+     "ini": 0.402,
+     "fim": 1.876
     },
     {
      "w": "calouro.",
-     "ini": 0.731,
-     "fim": 1.202
+     "ini": 1.876,
+     "fim": 3.082
     }
    ]
   },
@@ -923,38 +923,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-12.mp3",
    "texto": "Véio... é a música da vó.",
-   "ini": 68.998,
-   "fim": 71.871,
+   "ini": 72.342,
+   "fim": 74.118,
    "palavras": [
     {
      "w": "Véio...",
      "ini": 0.0,
-     "fim": 0.682
+     "fim": 0.702
     },
     {
      "w": "é",
-     "ini": 0.682,
-     "fim": 0.852
+     "ini": 0.702,
+     "fim": 0.822
     },
     {
      "w": "a",
-     "ini": 0.852,
-     "fim": 1.023
+     "ini": 0.822,
+     "fim": 0.941
     },
     {
      "w": "música",
-     "ini": 1.023,
-     "fim": 2.099
+     "ini": 0.941,
+     "fim": 1.359
     },
     {
      "w": "da",
-     "ini": 2.099,
-     "fim": 2.355
+     "ini": 1.359,
+     "fim": 1.538
     },
     {
      "w": "vó.",
-     "ini": 2.355,
-     "fim": 2.696
+     "ini": 1.538,
+     "fim": 1.776
     }
    ]
   },
@@ -963,23 +963,23 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-06.mp3",
    "texto": "Quem não aplaude...",
-   "ini": 72.091,
-   "fim": 73.267,
+   "ini": 74.338,
+   "fim": 75.383,
    "palavras": [
     {
      "w": "Quem",
      "ini": 0.0,
-     "fim": 0.294
+     "fim": 0.261
     },
     {
      "w": "não",
-     "ini": 0.294,
-     "fim": 0.529
+     "ini": 0.261,
+     "fim": 0.47
     },
     {
      "w": "aplaude...",
-     "ini": 0.529,
-     "fim": 1.176
+     "ini": 0.47,
+     "fim": 1.045
     }
    ]
   },
@@ -988,18 +988,18 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-13.mp3",
    "texto": "NÃO! VÔ!",
-   "ini": 73.487,
-   "fim": 74.793,
+   "ini": 75.603,
+   "fim": 76.569,
    "palavras": [
     {
      "w": "NÃO!",
      "ini": 0.0,
-     "fim": 0.742
+     "fim": 0.415
     },
     {
      "w": "VÔ!",
-     "ini": 0.742,
-     "fim": 1.306
+     "ini": 0.415,
+     "fim": 0.747
     }
    ]
   },
@@ -1008,38 +1008,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-14.mp3",
    "texto": "Ele tá... ele tá batendo palma.",
-   "ini": 75.013,
-   "fim": 76.946,
+   "ini": 76.789,
+   "fim": 79.271,
    "palavras": [
     {
      "w": "Ele",
      "ini": 0.0,
-     "fim": 0.227
+     "fim": 0.31
     },
     {
      "w": "tá...",
-     "ini": 0.227,
-     "fim": 0.567
+     "ini": 0.31,
+     "fim": 0.776
     },
     {
      "w": "ele",
-     "ini": 0.567,
-     "fim": 0.793
+     "ini": 0.776,
+     "fim": 1.086
     },
     {
      "w": "tá",
-     "ini": 0.793,
-     "fim": 0.963
+     "ini": 1.086,
+     "fim": 1.318
     },
     {
      "w": "batendo",
-     "ini": 0.963,
-     "fim": 1.416
+     "ini": 1.318,
+     "fim": 1.939
     },
     {
      "w": "palma.",
-     "ini": 1.416,
-     "fim": 1.933
+     "ini": 1.939,
+     "fim": 2.482
     }
    ]
   },
@@ -1048,18 +1048,18 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-15.mp3",
    "texto": "Restantes... três.",
-   "ini": 77.166,
-   "fim": 79.569,
+   "ini": 79.491,
+   "fim": 81.084,
    "palavras": [
     {
      "w": "Restantes...",
      "ini": 0.0,
-     "fim": 1.441
+     "fim": 1.154
     },
     {
      "w": "três.",
-     "ini": 1.441,
-     "fim": 1.911
+     "ini": 1.154,
+     "fim": 1.593
     }
    ]
   },
@@ -1068,28 +1068,28 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-06.mp3",
    "texto": "Respira. Respira comigo, Bia.",
-   "ini": 79.789,
-   "fim": 81.984,
+   "ini": 81.304,
+   "fim": 83.211,
    "palavras": [
     {
      "w": "Respira.",
      "ini": 0.0,
-     "fim": 0.551
+     "fim": 0.42
     },
     {
      "w": "Respira",
-     "ini": 0.551,
-     "fim": 1.398
+     "ini": 0.42,
+     "fim": 1.143
     },
     {
      "w": "comigo,",
-     "ini": 1.398,
-     "fim": 1.888
+     "ini": 1.143,
+     "fim": 1.517
     },
     {
      "w": "Bia.",
-     "ini": 1.888,
-     "fim": 2.194
+     "ini": 1.517,
+     "fim": 1.75
     }
    ]
   },
@@ -1098,38 +1098,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-16.mp3",
    "texto": "Mãe, o véio sumiu! Sumiu, mãe!",
-   "ini": 82.204,
-   "fim": 85.965,
+   "ini": 83.431,
+   "fim": 88.003,
    "palavras": [
     {
      "w": "Mãe,",
      "ini": 0.0,
-     "fim": 0.535
+     "fim": 0.908
     },
     {
      "w": "o",
-     "ini": 0.535,
-     "fim": 0.749
+     "ini": 0.908,
+     "fim": 1.137
     },
     {
      "w": "véio",
-     "ini": 0.749,
-     "fim": 1.285
+     "ini": 1.137,
+     "fim": 1.87
     },
     {
      "w": "sumiu!",
-     "ini": 1.285,
-     "fim": 2.162
+     "ini": 1.87,
+     "fim": 2.999
     },
     {
      "w": "Sumiu,",
-     "ini": 2.162,
-     "fim": 3.057
+     "ini": 2.999,
+     "fim": 3.8
     },
     {
      "w": "mãe!",
-     "ini": 3.057,
-     "fim": 3.593
+     "ini": 3.8,
+     "fim": 4.373
     }
    ]
   },
@@ -1138,38 +1138,38 @@
    "personagem": "bia",
    "arquivo": "voz/ep01/bia-03.mp3",
    "texto": "Ele tava sorrindo... igual o palhaço.",
-   "ini": 86.185,
-   "fim": 89.398,
+   "ini": 88.223,
+   "fim": 90.966,
    "palavras": [
     {
      "w": "Ele",
      "ini": 0.0,
-     "fim": 0.291
+     "fim": 0.255
     },
     {
      "w": "tava",
-     "ini": 0.291,
-     "fim": 0.654
+     "ini": 0.255,
+     "fim": 0.574
     },
     {
      "w": "sorrindo...",
-     "ini": 0.654,
-     "fim": 1.978
+     "ini": 0.574,
+     "fim": 1.659
     },
     {
      "w": "igual",
-     "ini": 1.978,
-     "fim": 2.414
+     "ini": 1.659,
+     "fim": 2.042
     },
     {
      "w": "o",
-     "ini": 2.414,
-     "fim": 2.559
+     "ini": 2.042,
+     "fim": 2.169
     },
     {
      "w": "palhaço.",
-     "ini": 2.559,
-     "fim": 3.213
+     "ini": 2.169,
+     "fim": 2.743
     }
    ]
   },
@@ -1178,33 +1178,33 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-07.mp3",
    "texto": "Seu avô não sorri assim.",
-   "ini": 89.618,
-   "fim": 92.152,
+   "ini": 91.186,
+   "fim": 94.007,
    "palavras": [
     {
      "w": "Seu",
      "ini": 0.0,
-     "fim": 0.526
+     "fim": 0.475
     },
     {
      "w": "avô",
-     "ini": 0.526,
-     "fim": 0.84
+     "ini": 0.475,
+     "fim": 1.176
     },
     {
      "w": "não",
-     "ini": 0.84,
-     "fim": 1.154
+     "ini": 1.176,
+     "fim": 1.522
     },
     {
      "w": "sorri",
-     "ini": 1.154,
-     "fim": 1.624
+     "ini": 1.522,
+     "fim": 2.04
     },
     {
      "w": "assim.",
-     "ini": 1.624,
-     "fim": 2.172
+     "ini": 2.04,
+     "fim": 2.645
     }
    ]
   },
@@ -1213,38 +1213,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-17.mp3",
    "texto": "Aquela coisa sabia teu nome, mãe.",
-   "ini": 92.372,
-   "fim": 94.41,
+   "ini": 94.227,
+   "fim": 97.649,
    "palavras": [
     {
      "w": "Aquela",
      "ini": 0.0,
-     "fim": 0.419
+     "fim": 0.665
     },
     {
      "w": "coisa",
-     "ini": 0.419,
-     "fim": 0.779
+     "ini": 0.665,
+     "fim": 1.236
     },
     {
      "w": "sabia",
-     "ini": 0.779,
-     "fim": 1.139
+     "ini": 1.236,
+     "fim": 1.806
     },
     {
      "w": "teu",
-     "ini": 1.139,
-     "fim": 1.378
+     "ini": 1.806,
+     "fim": 2.186
     },
     {
      "w": "nome,",
-     "ini": 1.378,
-     "fim": 1.738
+     "ini": 2.186,
+     "fim": 2.757
     },
     {
      "w": "mãe.",
-     "ini": 1.738,
-     "fim": 2.038
+     "ini": 2.757,
+     "fim": 3.232
     }
    ]
   },
@@ -1253,38 +1253,38 @@
    "personagem": "bia",
    "arquivo": "voz/ep01/bia-04.mp3",
    "texto": "Eu não gosto mais de palhaço.",
-   "ini": 94.63,
-   "fim": 97.347,
+   "ini": 97.869,
+   "fim": 100.429,
    "palavras": [
     {
      "w": "Eu",
      "ini": 0.0,
-     "fim": 0.47
+     "fim": 0.23
     },
     {
      "w": "não",
-     "ini": 0.47,
-     "fim": 0.803
+     "ini": 0.23,
+     "fim": 0.793
     },
     {
      "w": "gosto",
-     "ini": 0.803,
-     "fim": 1.302
+     "ini": 0.793,
+     "fim": 1.254
     },
     {
      "w": "mais",
-     "ini": 1.302,
-     "fim": 1.718
+     "ini": 1.254,
+     "fim": 1.638
     },
     {
      "w": "de",
-     "ini": 1.718,
-     "fim": 1.968
+     "ini": 1.638,
+     "fim": 1.869
     },
     {
      "w": "palhaço.",
-     "ini": 1.968,
-     "fim": 2.717
+     "ini": 1.869,
+     "fim": 2.56
     }
    ]
   },
@@ -1293,23 +1293,23 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-18.mp3",
    "texto": "É o pai!",
-   "ini": 97.567,
-   "fim": 98.925,
+   "ini": 100.649,
+   "fim": 101.851,
    "palavras": [
     {
      "w": "É",
      "ini": 0.0,
-     "fim": 0.228
+     "fim": 0.225
     },
     {
      "w": "o",
-     "ini": 0.228,
-     "fim": 0.456
+     "ini": 0.225,
+     "fim": 0.45
     },
     {
      "w": "pai!",
-     "ini": 0.456,
-     "fim": 1.025
+     "ini": 0.45,
+     "fim": 1.014
     }
    ]
   },
@@ -1318,38 +1318,38 @@
    "personagem": "pai",
    "arquivo": "voz/ep01/pai-01.mp3",
    "texto": "Dudu. Cês tão no canal 13?",
-   "ini": 99.145,
-   "fim": 101.261,
+   "ini": 102.071,
+   "fim": 105.989,
    "palavras": [
     {
      "w": "Dudu.",
      "ini": 0.0,
-     "fim": 0.47
+     "fim": 0.804
     },
     {
      "w": "Cês",
-     "ini": 0.47,
-     "fim": 0.784
+     "ini": 0.804,
+     "fim": 1.339
     },
     {
      "w": "tão",
-     "ini": 0.784,
-     "fim": 1.097
+     "ini": 1.339,
+     "fim": 2.177
     },
     {
      "w": "no",
-     "ini": 1.097,
-     "fim": 1.332
+     "ini": 2.177,
+     "fim": 2.579
     },
     {
      "w": "canal",
-     "ini": 1.332,
-     "fim": 1.802
+     "ini": 2.579,
+     "fim": 3.383
     },
     {
      "w": "13?",
-     "ini": 1.802,
-     "fim": 2.116
+     "ini": 3.383,
+     "fim": 3.918
     }
    ]
   },
@@ -1358,38 +1358,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-19.mp3",
    "texto": "Pai, a TV pegou o vô.",
-   "ini": 101.481,
-   "fim": 103.858,
+   "ini": 106.209,
+   "fim": 108.56,
    "palavras": [
     {
      "w": "Pai,",
      "ini": 0.0,
-     "fim": 0.431
+     "fim": 0.466
     },
     {
      "w": "a",
-     "ini": 0.431,
-     "fim": 0.603
+     "ini": 0.466,
+     "fim": 0.952
     },
     {
      "w": "TV",
-     "ini": 0.603,
-     "fim": 0.861
+     "ini": 0.952,
+     "fim": 1.232
     },
     {
      "w": "pegou",
-     "ini": 0.861,
-     "fim": 1.378
+     "ini": 1.232,
+     "fim": 1.791
     },
     {
      "w": "o",
-     "ini": 1.378,
-     "fim": 1.55
+     "ini": 1.791,
+     "fim": 1.978
     },
     {
      "w": "vô.",
-     "ini": 1.55,
-     "fim": 1.895
+     "ini": 1.978,
+     "fim": 2.351
     }
    ]
   },
@@ -1398,33 +1398,33 @@
    "personagem": "pai",
    "arquivo": "voz/ep01/pai-02.mp3",
    "texto": "Ele chamou alguém pelo nome?",
-   "ini": 104.078,
-   "fim": 105.776,
+   "ini": 108.78,
+   "fim": 110.217,
    "palavras": [
     {
      "w": "Ele",
      "ini": 0.0,
-     "fim": 0.234
+     "fim": 0.198
     },
     {
      "w": "chamou",
-     "ini": 0.234,
-     "fim": 0.644
+     "ini": 0.198,
+     "fim": 0.545
     },
     {
      "w": "alguém",
-     "ini": 0.644,
-     "fim": 1.054
+     "ini": 0.545,
+     "fim": 0.892
     },
     {
      "w": "pelo",
-     "ini": 1.054,
-     "fim": 1.347
+     "ini": 0.892,
+     "fim": 1.139
     },
     {
      "w": "nome?",
-     "ini": 1.347,
-     "fim": 1.698
+     "ini": 1.139,
+     "fim": 1.437
     }
    ]
   },
@@ -1433,28 +1433,28 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-20.mp3",
    "texto": "Como cê sabe disso?",
-   "ini": 105.996,
-   "fim": 107.093,
+   "ini": 110.437,
+   "fim": 112.657,
    "palavras": [
     {
      "w": "Como",
-     "ini": 0.0,
-     "fim": 0.231
+     "ini": 0.134,
+     "fim": 0.616
     },
     {
      "w": "cê",
-     "ini": 0.231,
-     "fim": 0.37
+     "ini": 0.616,
+     "fim": 1.063
     },
     {
      "w": "sabe",
-     "ini": 0.37,
-     "fim": 0.601
+     "ini": 1.063,
+     "fim": 1.545
     },
     {
      "w": "disso?",
-     "ini": 0.601,
-     "fim": 0.925
+     "ini": 1.545,
+     "fim": 2.22
     }
    ]
   },
@@ -1463,38 +1463,38 @@
    "personagem": "pai",
    "arquivo": "voz/ep01/pai-03.mp3",
    "texto": "Eu já vi esse programa, filho.",
-   "ini": 107.313,
-   "fim": 109.873,
+   "ini": 112.877,
+   "fim": 115.411,
    "palavras": [
     {
      "w": "Eu",
      "ini": 0.0,
-     "fim": 0.248
+     "fim": 0.245
     },
     {
      "w": "já",
-     "ini": 0.248,
-     "fim": 0.495
+     "ini": 0.245,
+     "fim": 0.49
     },
     {
      "w": "vi",
-     "ini": 0.495,
-     "fim": 0.743
+     "ini": 0.49,
+     "fim": 0.736
     },
     {
      "w": "esse",
-     "ini": 0.743,
-     "fim": 1.156
+     "ini": 0.736,
+     "fim": 1.144
     },
     {
      "w": "programa,",
-     "ini": 1.156,
-     "fim": 1.982
+     "ini": 1.144,
+     "fim": 1.962
     },
     {
      "w": "filho.",
-     "ini": 1.982,
-     "fim": 2.56
+     "ini": 1.962,
+     "fim": 2.534
     }
    ]
   },
@@ -1503,33 +1503,33 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-08.mp3",
    "texto": "Marcos, que história é essa?!",
-   "ini": 110.093,
-   "fim": 112.078,
+   "ini": 115.631,
+   "fim": 117.642,
    "palavras": [
     {
      "w": "Marcos,",
      "ini": 0.0,
-     "fim": 0.464
+     "fim": 0.536
     },
     {
      "w": "que",
-     "ini": 0.464,
-     "fim": 0.696
+     "ini": 0.536,
+     "fim": 0.805
     },
     {
      "w": "história",
-     "ini": 0.696,
-     "fim": 1.218
+     "ini": 0.805,
+     "fim": 1.408
     },
     {
      "w": "é",
-     "ini": 1.218,
-     "fim": 1.334
+     "ini": 1.408,
+     "fim": 1.542
     },
     {
      "w": "essa?!",
-     "ini": 1.334,
-     "fim": 1.74
+     "ini": 1.542,
+     "fim": 2.011
     }
    ]
   },
@@ -1538,33 +1538,33 @@
    "personagem": "pai",
    "arquivo": "voz/ep01/pai-04.mp3",
    "texto": "Desce no porão. Disjuntor geral.",
-   "ini": 112.298,
-   "fim": 114.362,
+   "ini": 117.862,
+   "fim": 121.598,
    "palavras": [
     {
      "w": "Desce",
      "ini": 0.0,
-     "fim": 0.375
+     "fim": 0.609
     },
     {
      "w": "no",
-     "ini": 0.375,
-     "fim": 0.563
+     "ini": 0.609,
+     "fim": 0.914
     },
     {
      "w": "porão.",
-     "ini": 0.563,
-     "fim": 1.001
+     "ini": 0.914,
+     "fim": 1.625
     },
     {
      "w": "Disjuntor",
-     "ini": 1.001,
-     "fim": 1.626
+     "ini": 1.625,
+     "fim": 2.783
     },
     {
      "w": "geral.",
-     "ini": 1.626,
-     "fim": 2.064
+     "ini": 2.783,
+     "fim": 3.736
     }
    ]
   },
@@ -1573,38 +1573,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-21.mp3",
    "texto": "Porão? Pai, cê tá de sacanagem?",
-   "ini": 114.582,
-   "fim": 116.489,
+   "ini": 121.818,
+   "fim": 124.744,
    "palavras": [
     {
      "w": "Porão?",
-     "ini": 0.0,
-     "fim": 0.417
+     "ini": 0.191,
+     "fim": 0.789
     },
     {
      "w": "Pai,",
-     "ini": 0.417,
-     "fim": 0.715
+     "ini": 0.789,
+     "fim": 1.216
     },
     {
      "w": "cê",
-     "ini": 0.715,
-     "fim": 0.894
+     "ini": 1.216,
+     "fim": 1.473
     },
     {
      "w": "tá",
-     "ini": 0.894,
-     "fim": 1.073
+     "ini": 1.473,
+     "fim": 1.729
     },
     {
      "w": "de",
-     "ini": 1.073,
-     "fim": 1.251
+     "ini": 1.729,
+     "fim": 1.986
     },
     {
      "w": "sacanagem?",
-     "ini": 1.251,
-     "fim": 1.907
+     "ini": 1.986,
+     "fim": 2.926
     }
    ]
   },
@@ -1613,28 +1613,28 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-09.mp3",
    "texto": "Ninguém sai dessa cozinha!",
-   "ini": 116.709,
-   "fim": 118.982,
+   "ini": 124.964,
+   "fim": 126.662,
    "palavras": [
     {
      "w": "Ninguém",
      "ini": 0.0,
-     "fim": 0.673
+     "fim": 0.467
     },
     {
      "w": "sai",
-     "ini": 0.673,
-     "fim": 1.01
+     "ini": 0.467,
+     "fim": 0.7
     },
     {
      "w": "dessa",
-     "ini": 1.01,
-     "fim": 1.515
+     "ini": 0.7,
+     "fim": 1.05
     },
     {
      "w": "cozinha!",
-     "ini": 1.515,
-     "fim": 2.273
+     "ini": 1.05,
+     "fim": 1.698
     }
    ]
   },
@@ -1643,38 +1643,38 @@
    "personagem": "pai",
    "arquivo": "voz/ep01/pai-05.mp3",
    "texto": "Desliga tudo, Dudu. Antes que ele...",
-   "ini": 119.202,
-   "fim": 122.65,
+   "ini": 126.882,
+   "fim": 128.867,
    "palavras": [
     {
      "w": "Desliga",
      "ini": 0.0,
-     "fim": 0.664
+     "fim": 0.357
     },
     {
      "w": "tudo,",
-     "ini": 0.664,
-     "fim": 1.3
+     "ini": 0.357,
+     "fim": 0.625
     },
     {
      "w": "Dudu.",
-     "ini": 1.3,
-     "fim": 1.798
+     "ini": 0.625,
+     "fim": 0.893
     },
     {
      "w": "Antes",
-     "ini": 1.798,
-     "fim": 2.295
+     "ini": 0.893,
+     "fim": 1.494
     },
     {
      "w": "que",
-     "ini": 2.295,
-     "fim": 2.627
+     "ini": 1.494,
+     "fim": 1.673
     },
     {
      "w": "ele...",
-     "ini": 2.627,
-     "fim": 3.208
+     "ini": 1.673,
+     "fim": 1.985
     }
    ]
   },
@@ -1683,48 +1683,48 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-07.mp3",
    "texto": "Rá. Rá. Rá. Senha: Totó noventa e oito.",
-   "ini": 123.25,
-   "fim": 126.358,
+   "ini": 129.467,
+   "fim": 134.535,
    "palavras": [
     {
      "w": "Rá.",
      "ini": 0.0,
-     "fim": 0.238
+     "fim": 0.433
     },
     {
      "w": "Rá.",
-     "ini": 0.238,
-     "fim": 0.477
+     "ini": 0.433,
+     "fim": 0.866
     },
     {
      "w": "Rá.",
-     "ini": 0.477,
-     "fim": 0.715
+     "ini": 0.866,
+     "fim": 1.298
     },
     {
      "w": "Senha:",
-     "ini": 0.715,
-     "fim": 1.498
+     "ini": 1.298,
+     "fim": 2.243
     },
     {
      "w": "Totó",
-     "ini": 1.498,
-     "fim": 2.155
+     "ini": 2.243,
+     "fim": 3.008
     },
     {
      "w": "noventa",
-     "ini": 2.155,
-     "fim": 2.632
+     "ini": 3.008,
+     "fim": 3.874
     },
     {
      "w": "e",
-     "ini": 2.632,
-     "fim": 2.751
+     "ini": 3.874,
+     "fim": 4.09
     },
     {
      "w": "oito.",
-     "ini": 2.751,
-     "fim": 3.109
+     "ini": 4.09,
+     "fim": 4.904
     }
    ]
   },
@@ -1733,28 +1733,28 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-22.mp3",
    "texto": "Sai do meu celular!",
-   "ini": 126.578,
-   "fim": 127.519,
+   "ini": 134.755,
+   "fim": 136.4,
    "palavras": [
     {
      "w": "Sai",
      "ini": 0.0,
-     "fim": 0.188
+     "fim": 0.298
     },
     {
      "w": "do",
-     "ini": 0.188,
-     "fim": 0.329
+     "ini": 0.298,
+     "fim": 0.522
     },
     {
      "w": "meu",
-     "ini": 0.329,
-     "fim": 0.517
+     "ini": 0.522,
+     "fim": 0.82
     },
     {
      "w": "celular!",
-     "ini": 0.517,
-     "fim": 0.94
+     "ini": 0.82,
+     "fim": 1.492
     }
    ]
   },
@@ -1763,48 +1763,48 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-08.mp3",
    "texto": "Seu pai saiu antes do fim do show.",
-   "ini": 127.739,
-   "fim": 129.332,
+   "ini": 136.62,
+   "fim": 139.964,
    "palavras": [
     {
      "w": "Seu",
      "ini": 0.0,
-     "fim": 0.182
+     "fim": 0.339
     },
     {
      "w": "pai",
-     "ini": 0.182,
-     "fim": 0.364
+     "ini": 0.339,
+     "fim": 0.677
     },
     {
      "w": "saiu",
-     "ini": 0.364,
-     "fim": 0.592
+     "ini": 0.677,
+     "fim": 1.1
     },
     {
      "w": "antes",
-     "ini": 0.592,
-     "fim": 0.865
+     "ini": 1.1,
+     "fim": 1.608
     },
     {
      "w": "do",
-     "ini": 0.865,
-     "fim": 1.002
+     "ini": 1.608,
+     "fim": 1.862
     },
     {
      "w": "fim",
-     "ini": 1.002,
-     "fim": 1.184
+     "ini": 1.862,
+     "fim": 2.2
     },
     {
      "w": "do",
-     "ini": 1.184,
-     "fim": 1.32
+     "ini": 2.2,
+     "fim": 2.454
     },
     {
      "w": "show.",
-     "ini": 1.32,
-     "fim": 1.593
+     "ini": 2.454,
+     "fim": 2.962
     }
    ]
   },
@@ -1813,38 +1813,38 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-23.mp3",
    "texto": "Mãe... o pai já foi calouro?",
-   "ini": 129.552,
-   "fim": 131.407,
+   "ini": 140.184,
+   "fim": 142.979,
    "palavras": [
     {
      "w": "Mãe...",
      "ini": 0.0,
-     "fim": 0.59
+     "fim": 0.829
     },
     {
      "w": "o",
-     "ini": 0.59,
-     "fim": 0.682
+     "ini": 0.829,
+     "fim": 1.008
     },
     {
      "w": "pai",
-     "ini": 0.682,
-     "fim": 0.867
+     "ini": 1.008,
+     "fim": 1.365
     },
     {
      "w": "já",
-     "ini": 0.867,
-     "fim": 1.005
+     "ini": 1.365,
+     "fim": 1.634
     },
     {
      "w": "foi",
-     "ini": 1.005,
-     "fim": 1.19
+     "ini": 1.634,
+     "fim": 1.991
     },
     {
      "w": "calouro?",
-     "ini": 1.19,
-     "fim": 1.606
+     "ini": 1.991,
+     "fim": 2.795
     }
    ]
   },
@@ -1853,33 +1853,33 @@
    "personagem": "bia",
    "arquivo": "voz/ep01/bia-05.mp3",
    "texto": "A TV da cozinha, Dudu!",
-   "ini": 132.407,
-   "fim": 134.471,
+   "ini": 143.979,
+   "fim": 146.748,
    "palavras": [
     {
      "w": "A",
      "ini": 0.0,
-     "fim": 0.166
+     "fim": 0.229
     },
     {
      "w": "TV",
-     "ini": 0.166,
-     "fim": 0.571
+     "ini": 0.229,
+     "fim": 0.712
     },
     {
      "w": "da",
-     "ini": 0.571,
-     "fim": 0.82
+     "ini": 0.712,
+     "fim": 1.055
     },
     {
      "w": "cozinha,",
-     "ini": 0.82,
-     "fim": 1.566
+     "ini": 1.055,
+     "fim": 2.083
     },
     {
      "w": "Dudu!",
-     "ini": 1.566,
-     "fim": 2.064
+     "ini": 2.083,
+     "fim": 2.769
     }
    ]
   },
@@ -1888,28 +1888,28 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-09.mp3",
    "texto": "Próximo calouro... Eduardo Souza!",
-   "ini": 134.691,
-   "fim": 137.538,
+   "ini": 146.968,
+   "fim": 151.174,
    "palavras": [
     {
      "w": "Próximo",
      "ini": 0.0,
-     "fim": 0.586
+     "fim": 0.872
     },
     {
      "w": "calouro...",
-     "ini": 0.586,
-     "fim": 1.749
+     "ini": 0.872,
+     "fim": 2.43
     },
     {
      "w": "Eduardo",
-     "ini": 1.749,
-     "fim": 2.335
+     "ini": 2.43,
+     "fim": 3.302
     },
     {
      "w": "Souza!",
-     "ini": 2.335,
-     "fim": 2.847
+     "ini": 3.302,
+     "fim": 4.206
     }
    ]
   },
@@ -1918,8 +1918,8 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-24.mp3",
    "texto": "Eu? Por que eu?",
-   "ini": 137.758,
-   "fim": 139.508,
+   "ini": 151.394,
+   "fim": 153.353,
    "palavras": [
     {
      "w": "Eu?",
@@ -1929,17 +1929,17 @@
     {
      "w": "Por",
      "ini": 0.392,
-     "fim": 0.785
+     "fim": 1.032
     },
     {
      "w": "que",
-     "ini": 0.785,
-     "fim": 1.177
+     "ini": 1.032,
+     "fim": 1.424
     },
     {
      "w": "eu?",
-     "ini": 1.177,
-     "fim": 1.569
+     "ini": 1.424,
+     "fim": 1.959
     }
    ]
   },
@@ -1948,28 +1948,28 @@
    "personagem": "mae",
    "arquivo": "voz/ep01/mae-10.mp3",
    "texto": "Você não vai, Eduardo!",
-   "ini": 139.728,
-   "fim": 141.478,
+   "ini": 153.573,
+   "fim": 155.271,
    "palavras": [
     {
      "w": "Você",
-     "ini": 0.0,
-     "fim": 0.38
+     "ini": 0.168,
+     "fim": 0.45
     },
     {
      "w": "não",
-     "ini": 0.38,
-     "fim": 0.685
+     "ini": 0.45,
+     "fim": 0.675
     },
     {
      "w": "vai,",
-     "ini": 0.685,
-     "fim": 1.065
+     "ini": 0.675,
+     "fim": 0.957
     },
     {
      "w": "Eduardo!",
-     "ini": 1.065,
-     "fim": 1.75
+     "ini": 0.957,
+     "fim": 1.464
     }
    ]
   },
@@ -1978,48 +1978,48 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-10.mp3",
    "texto": "Se o calouro não vem... chamo a Beatriz.",
-   "ini": 141.698,
-   "fim": 144.337,
+   "ini": 155.491,
+   "fim": 159.827,
    "palavras": [
     {
      "w": "Se",
      "ini": 0.0,
-     "fim": 0.159
+     "fim": 0.303
     },
     {
      "w": "o",
-     "ini": 0.159,
-     "fim": 0.265
+     "ini": 0.303,
+     "fim": 0.505
     },
     {
      "w": "calouro",
-     "ini": 0.265,
-     "fim": 0.689
+     "ini": 0.505,
+     "fim": 1.314
     },
     {
      "w": "não",
-     "ini": 0.689,
-     "fim": 0.901
+     "ini": 1.314,
+     "fim": 1.718
     },
     {
      "w": "vem...",
-     "ini": 0.901,
-     "fim": 1.738
+     "ini": 1.718,
+     "fim": 2.618
     },
     {
      "w": "chamo",
-     "ini": 1.738,
-     "fim": 2.055
+     "ini": 2.618,
+     "fim": 3.225
     },
     {
      "w": "a",
-     "ini": 2.055,
-     "fim": 2.161
+     "ini": 3.225,
+     "fim": 3.427
     },
     {
      "w": "Beatriz.",
-     "ini": 2.161,
-     "fim": 2.638
+     "ini": 3.427,
+     "fim": 4.336
     }
    ]
   },
@@ -2028,33 +2028,33 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-25.mp3",
    "texto": "Bia, fica atrás de mim!",
-   "ini": 144.557,
-   "fim": 146.072,
+   "ini": 160.047,
+   "fim": 161.641,
    "palavras": [
     {
      "w": "Bia,",
      "ini": 0.0,
-     "fim": 0.29
+     "fim": 0.289
     },
     {
      "w": "fica",
-     "ini": 0.29,
-     "fim": 0.703
+     "ini": 0.289,
+     "fim": 0.577
     },
     {
      "w": "atrás",
-     "ini": 0.703,
-     "fim": 1.051
+     "ini": 0.577,
+     "fim": 0.923
     },
     {
      "w": "de",
-     "ini": 1.051,
-     "fim": 1.225
+     "ini": 0.923,
+     "fim": 1.097
     },
     {
      "w": "mim!",
-     "ini": 1.225,
-     "fim": 1.515
+     "ini": 1.097,
+     "fim": 1.385
     }
    ]
   },
@@ -2063,13 +2063,13 @@
    "personagem": "bia",
    "arquivo": "voz/ep01/bia-06.mp3",
    "texto": "Dudu...",
-   "ini": 146.292,
-   "fim": 148.094,
+   "ini": 161.861,
+   "fim": 162.253,
    "palavras": [
     {
      "w": "Dudu...",
      "ini": 0.0,
-     "fim": 1.802
+     "fim": 0.392
     }
    ]
   },
@@ -2078,28 +2078,28 @@
    "personagem": "pai",
    "arquivo": "voz/ep01/pai-06.mp3",
    "texto": "Porão... Dudu... o disjuntor...",
-   "ini": 148.314,
-   "fim": 151.397,
+   "ini": 162.473,
+   "fim": 164.641,
    "palavras": [
     {
      "w": "Porão...",
      "ini": 0.0,
-     "fim": 0.622
+     "fim": 0.772
     },
     {
      "w": "Dudu...",
-     "ini": 0.622,
-     "fim": 1.628
+     "ini": 0.772,
+     "fim": 1.427
     },
     {
      "w": "o",
-     "ini": 1.628,
-     "fim": 2.184
+     "ini": 1.427,
+     "fim": 1.526
     },
     {
      "w": "disjuntor...",
-     "ini": 2.184,
-     "fim": 3.082
+     "ini": 1.526,
+     "fim": 2.168
     }
    ]
   },
@@ -2108,33 +2108,33 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-26.mp3",
    "texto": "O porão... ou o palco?",
-   "ini": 151.617,
-   "fim": 153.785,
+   "ini": 164.861,
+   "fim": 167.473,
    "palavras": [
     {
      "w": "O",
      "ini": 0.0,
-     "fim": 0.146
+     "fim": 0.184
     },
     {
      "w": "porão...",
-     "ini": 0.146,
-     "fim": 0.803
+     "ini": 0.184,
+     "fim": 1.135
     },
     {
      "w": "ou",
-     "ini": 0.803,
-     "fim": 1.511
+     "ini": 1.135,
+     "fim": 1.411
     },
     {
      "w": "o",
-     "ini": 1.511,
-     "fim": 1.657
+     "ini": 1.411,
+     "fim": 1.764
     },
     {
      "w": "palco?",
-     "ini": 1.657,
-     "fim": 2.168
+     "ini": 1.764,
+     "fim": 2.408
     }
    ]
   },
@@ -2143,28 +2143,28 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-11.mp3",
    "texto": "Quem aplaude, fica, calouro.",
-   "ini": 154.005,
-   "fim": 155.755,
+   "ini": 167.693,
+   "fim": 170.149,
    "palavras": [
     {
      "w": "Quem",
      "ini": 0.0,
-     "fim": 0.27
+     "fim": 0.376
     },
     {
      "w": "aplaude,",
-     "ini": 0.27,
-     "fim": 0.756
+     "ini": 0.376,
+     "fim": 1.326
     },
     {
      "w": "fica,",
-     "ini": 0.756,
-     "fim": 1.08
+     "ini": 1.326,
+     "fim": 1.778
     },
     {
      "w": "calouro.",
-     "ini": 1.08,
-     "fim": 1.565
+     "ini": 1.778,
+     "fim": 2.456
     }
    ]
   },
@@ -2173,18 +2173,18 @@
    "personagem": "tio",
    "arquivo": "voz/ep01/tio-01.mp3",
    "texto": "Atenção, calouro...",
-   "ini": 155.975,
-   "fim": 157.203,
+   "ini": 170.369,
+   "fim": 171.936,
    "palavras": [
     {
      "w": "Atenção,",
-     "ini": 0.0,
-     "fim": 0.552
+     "ini": 0.219,
+     "fim": 0.826
     },
     {
      "w": "calouro...",
-     "ini": 0.552,
-     "fim": 1.228
+     "ini": 0.826,
+     "fim": 1.567
     }
    ]
   },
@@ -2193,28 +2193,28 @@
    "personagem": "dudu",
    "arquivo": "voz/ep01/dudu-01.mp3",
    "texto": "Não, não, não, não!",
-   "ini": 157.423,
-   "fim": 159.042,
+   "ini": 172.156,
+   "fim": 172.992,
    "palavras": [
     {
      "w": "Não,",
      "ini": 0.0,
-     "fim": 0.405
+     "fim": 0.169
     },
     {
      "w": "não,",
-     "ini": 0.405,
-     "fim": 0.81
+     "ini": 0.169,
+     "fim": 0.338
     },
     {
      "w": "não,",
-     "ini": 0.81,
-     "fim": 1.215
+     "ini": 0.338,
+     "fim": 0.508
     },
     {
      "w": "não!",
-     "ini": 1.215,
-     "fim": 1.62
+     "ini": 0.508,
+     "fim": 0.677
     }
    ]
   }
@@ -2224,813 +2224,813 @@
    "personagem": "tio",
    "fala": "tio-01",
    "texto": "Atenção, calouro...",
-   "ini": 0.2,
-   "fim": 1.428
+   "ini": 0.419,
+   "fim": 1.767
   },
   {
    "personagem": "dudu",
    "fala": "dudu-01",
    "texto": "Não, não,",
-   "ini": 1.648,
-   "fim": 2.458
+   "ini": 1.987,
+   "fim": 2.325
   },
   {
    "personagem": "dudu",
    "fala": "dudu-01",
    "texto": "não, não!",
-   "ini": 2.458,
-   "fim": 3.268
+   "ini": 2.325,
+   "fim": 2.664
   },
   {
    "personagem": "dudu",
    "fala": "dudu-02",
    "texto": "Véio, qual é a senha",
-   "ini": 4.167,
-   "fim": 5.362
+   "ini": 3.723,
+   "fim": 5.342
   },
   {
    "personagem": "dudu",
    "fala": "dudu-02",
    "texto": "do wifi?",
-   "ini": 5.362,
-   "fim": 5.874
+   "ini": 5.342,
+   "fim": 5.972
   },
   {
    "personagem": "vo",
    "fala": "vo-01",
    "texto": "Totó noventa e oito, moleque.",
-   "ini": 6.556,
-   "fim": 9.808
+   "ini": 6.373,
+   "fim": 9.635
   },
   {
    "personagem": "bia",
    "fala": "bia-01",
    "texto": "Quem é Totó?!",
-   "ini": 10.433,
-   "fim": 11.817
+   "ini": 10.067,
+   "fim": 11.112
   },
   {
    "personagem": "mae",
    "fala": "mae-01",
    "texto": "Cachorro que morreu, filha.",
-   "ini": 12.037,
-   "fim": 14.127
+   "ini": 11.524,
+   "fim": 13.187
   },
   {
    "personagem": "vo",
    "fala": "vo-02",
    "texto": "Essa é a música da Lurdes...",
-   "ini": 14.347,
-   "fim": 16.437
+   "ini": 13.407,
+   "fim": 15.209
   },
   {
    "personagem": "dudu",
    "fala": "dudu-03",
    "texto": "Véio? Cê ouviu isso?",
-   "ini": 16.657,
-   "fim": 18.477
+   "ini": 15.429,
+   "fim": 17.965
   },
   {
    "personagem": "mae",
    "fala": "mae-02",
    "texto": "Eduardo, pipoca no sofá da",
-   "ini": 18.993,
-   "fim": 21.109
+   "ini": 18.562,
+   "fim": 20.659
   },
   {
    "personagem": "mae",
    "fala": "mae-02",
    "texto": "sua vó!",
-   "ini": 21.109,
-   "fim": 21.736
+   "ini": 20.659,
+   "fim": 21.28
   },
   {
    "personagem": "dudu",
    "fala": "dudu-04",
    "texto": "Mãe, a TV tá tocando gaita!",
-   "ini": 21.956,
-   "fim": 24.124
+   "ini": 21.83,
+   "fim": 24.071
   },
   {
    "personagem": "bia",
    "fala": "bia-02",
    "texto": "Olha! Um palhaço na TV!",
-   "ini": 24.344,
-   "fim": 26.486
+   "ini": 24.291,
+   "fim": 26.085
   },
   {
    "personagem": "mae",
    "fala": "mae-03",
    "texto": "Desliga essa TV,",
-   "ini": 26.706,
-   "fim": 28.021
+   "ini": 26.471,
+   "fim": 27.46
   },
   {
    "personagem": "mae",
    "fala": "mae-03",
    "texto": "Eduardo. Agora.",
-   "ini": 28.021,
-   "fim": 29.501
+   "ini": 27.46,
+   "fim": 28.517
   },
   {
    "personagem": "dudu",
    "fala": "dudu-05",
    "texto": "Pô, esse controle tá embrulhado.",
-   "ini": 29.721,
-   "fim": 32.203
+   "ini": 28.911,
+   "fim": 30.806
   },
   {
    "personagem": "vo",
    "fala": "vo-03",
    "texto": "É pra durar, moleque!",
-   "ini": 32.422,
-   "fim": 34.956
+   "ini": 31.247,
+   "fim": 33.703
   },
   {
    "personagem": "dudu",
    "fala": "dudu-06",
    "texto": "Não desliga,",
-   "ini": 35.176,
-   "fim": 36.216
+   "ini": 33.922,
+   "fim": 34.714
   },
   {
    "personagem": "dudu",
    "fala": "dudu-06",
    "texto": "véio! Não desliga!",
-   "ini": 36.216,
-   "fim": 37.736
+   "ini": 34.714,
+   "fim": 35.87
   },
   {
    "personagem": "tio",
    "fala": "tio-02",
    "texto": "Ôôô, família!",
-   "ini": 39.336,
-   "fim": 40.642
+   "ini": 37.821,
+   "fim": 39.507
   },
   {
    "personagem": "dudu",
    "fala": "dudu-07",
    "texto": "Ele... ele tá olhando pra gente?",
-   "ini": 40.862,
-   "fim": 43.5
+   "ini": 39.896,
+   "fim": 41.96
   },
   {
    "personagem": "tio",
    "fala": "tio-03",
    "texto": "Boa noite,",
-   "ini": 43.721,
-   "fim": 44.204
+   "ini": 42.467,
+   "fim": 43.365
   },
   {
    "personagem": "tio",
    "fala": "tio-03",
    "texto": "Dona Cláudia.",
-   "ini": 44.204,
-   "fim": 45.288
+   "ini": 43.365,
+   "fim": 44.508
   },
   {
    "personagem": "mae",
    "fala": "mae-04",
    "texto": "Pai... tira da tomada.",
-   "ini": 45.508,
-   "fim": 47.363
+   "ini": 45.203,
+   "fim": 47.885
   },
   {
    "personagem": "dudu",
    "fala": "dudu-08",
    "texto": "Ele falou teu nome, mãe.",
-   "ini": 47.583,
-   "fim": 48.824
+   "ini": 48.105,
+   "fim": 49.521
   },
   {
    "personagem": "vo",
    "fala": "vo-04",
    "texto": "Na casa da Lurdes, não!",
-   "ini": 49.579,
-   "fim": 51.695
+   "ini": 50.201,
+   "fim": 51.594
   },
   {
    "personagem": "dudu",
    "fala": "dudu-09",
    "texto": "Tá desligada...",
-   "ini": 51.915,
-   "fim": 52.769
+   "ini": 51.967,
+   "fim": 53.825
   },
   {
    "personagem": "dudu",
    "fala": "dudu-09",
    "texto": "e tá ligada.",
-   "ini": 52.769,
-   "fim": 53.9
+   "ini": 53.825,
+   "fim": 55.52
   },
   {
    "personagem": "dudu",
    "fala": "dudu-10",
    "texto": "Calouros restantes...",
-   "ini": 54.12,
-   "fim": 55.697
+   "ini": 55.926,
+   "fim": 56.972
   },
   {
    "personagem": "dudu",
    "fala": "dudu-10",
    "texto": "quatro. Somos quatro.",
-   "ini": 55.697,
-   "fim": 58.143
+   "ini": 56.972,
+   "fim": 58.514
   },
   {
    "personagem": "tio",
    "fala": "tio-04",
    "texto": "Primeiro calouro...",
-   "ini": 58.363,
-   "fim": 59.765
+   "ini": 58.938,
+   "fim": 61.428
   },
   {
    "personagem": "tio",
    "fala": "tio-04",
    "texto": "Antônio Souza!",
-   "ini": 59.765,
-   "fim": 60.583
+   "ini": 61.428,
+   "fim": 63.138
   },
   {
    "personagem": "dudu",
    "fala": "dudu-11",
    "texto": "Véio! Sai daí!",
-   "ini": 60.804,
-   "fim": 62.345
+   "ini": 63.52,
+   "fim": 64.671
   },
   {
    "personagem": "mae",
    "fala": "mae-05",
    "texto": "Todo mundo pra cozinha!",
-   "ini": 62.565,
-   "fim": 64.576
+   "ini": 65.047,
+   "fim": 66.405
   },
   {
    "personagem": "vo",
    "fala": "vo-05",
    "texto": "Vai, moleque.",
-   "ini": 64.796,
-   "fim": 65.933
+   "ini": 66.625,
+   "fim": 67.79
   },
   {
    "personagem": "vo",
    "fala": "vo-05",
    "texto": "Leva tua irmã.",
-   "ini": 65.933,
-   "fim": 67.356
+   "ini": 67.79,
+   "fim": 68.819
   },
   {
    "personagem": "tio",
    "fala": "tio-05",
    "texto": "Se apresente, calouro.",
-   "ini": 67.576,
-   "fim": 68.778
+   "ini": 69.039,
+   "fim": 72.121
   },
   {
    "personagem": "dudu",
    "fala": "dudu-12",
    "texto": "Véio... é a música da vó.",
-   "ini": 68.998,
-   "fim": 71.694
+   "ini": 72.342,
+   "fim": 74.118
   },
   {
    "personagem": "tio",
    "fala": "tio-06",
    "texto": "Quem não aplaude...",
-   "ini": 72.091,
-   "fim": 73.267
+   "ini": 74.338,
+   "fim": 75.383
   },
   {
    "personagem": "dudu",
    "fala": "dudu-13",
    "texto": "NÃO! VÔ!",
-   "ini": 73.487,
-   "fim": 74.793
+   "ini": 75.603,
+   "fim": 76.35
   },
   {
    "personagem": "dudu",
    "fala": "dudu-14",
    "texto": "Ele tá...",
-   "ini": 75.013,
-   "fim": 75.58
+   "ini": 76.789,
+   "fim": 77.565
   },
   {
    "personagem": "dudu",
    "fala": "dudu-14",
    "texto": "ele tá batendo palma.",
-   "ini": 75.58,
-   "fim": 76.946
+   "ini": 77.565,
+   "fim": 79.271
   },
   {
    "personagem": "dudu",
    "fala": "dudu-15",
    "texto": "Restantes... três.",
-   "ini": 77.166,
-   "fim": 79.077
+   "ini": 79.491,
+   "fim": 81.084
   },
   {
    "personagem": "mae",
    "fala": "mae-06",
    "texto": "Respira. Respira comigo, Bia.",
-   "ini": 79.789,
-   "fim": 81.983
+   "ini": 81.304,
+   "fim": 83.054
   },
   {
    "personagem": "dudu",
    "fala": "dudu-16",
    "texto": "Mãe, o véio sumiu!",
-   "ini": 82.204,
-   "fim": 84.366
+   "ini": 83.431,
+   "fim": 86.43
   },
   {
    "personagem": "dudu",
    "fala": "dudu-16",
    "texto": "Sumiu, mãe!",
-   "ini": 84.366,
-   "fim": 85.797
+   "ini": 86.43,
+   "fim": 87.804
   },
   {
    "personagem": "bia",
    "fala": "bia-03",
    "texto": "Ele tava sorrindo...",
-   "ini": 86.185,
-   "fim": 88.163
+   "ini": 88.223,
+   "fim": 89.882
   },
   {
    "personagem": "bia",
    "fala": "bia-03",
    "texto": "igual o palhaço.",
-   "ini": 88.163,
-   "fim": 89.398
+   "ini": 89.882,
+   "fim": 90.966
   },
   {
    "personagem": "mae",
    "fala": "mae-07",
    "texto": "Seu avô não sorri assim.",
-   "ini": 89.618,
-   "fim": 91.79
+   "ini": 91.186,
+   "fim": 93.831
   },
   {
    "personagem": "dudu",
    "fala": "dudu-17",
    "texto": "Aquela coisa sabia teu nome, mãe.",
-   "ini": 92.372,
-   "fim": 94.41
+   "ini": 94.227,
+   "fim": 97.459
   },
   {
    "personagem": "bia",
    "fala": "bia-04",
    "texto": "Eu não gosto mais de palhaço.",
-   "ini": 94.63,
-   "fim": 97.347
+   "ini": 97.869,
+   "fim": 100.429
   },
   {
    "personagem": "dudu",
    "fala": "dudu-18",
    "texto": "É o pai!",
-   "ini": 97.567,
-   "fim": 98.592
+   "ini": 100.649,
+   "fim": 101.663
   },
   {
    "personagem": "pai",
    "fala": "pai-01",
    "texto": "Dudu. Cês tão no canal 13?",
-   "ini": 99.145,
-   "fim": 101.261
+   "ini": 102.071,
+   "fim": 105.989
   },
   {
    "personagem": "dudu",
    "fala": "dudu-19",
    "texto": "Pai, a TV pegou o vô.",
-   "ini": 101.481,
-   "fim": 103.376
+   "ini": 106.209,
+   "fim": 108.56
   },
   {
    "personagem": "pai",
    "fala": "pai-02",
    "texto": "Ele chamou alguém pelo nome?",
-   "ini": 104.078,
-   "fim": 105.776
+   "ini": 108.78,
+   "fim": 110.217
   },
   {
    "personagem": "dudu",
    "fala": "dudu-20",
    "texto": "Como cê sabe disso?",
-   "ini": 105.996,
-   "fim": 106.921
+   "ini": 110.571,
+   "fim": 112.657
   },
   {
    "personagem": "pai",
    "fala": "pai-03",
    "texto": "Eu já vi esse programa, filho.",
-   "ini": 107.313,
-   "fim": 109.873
+   "ini": 112.877,
+   "fim": 115.411
   },
   {
    "personagem": "mae",
    "fala": "mae-08",
    "texto": "Marcos, que história é essa?!",
-   "ini": 110.093,
-   "fim": 111.833
+   "ini": 115.631,
+   "fim": 117.642
   },
   {
    "personagem": "pai",
    "fala": "pai-04",
    "texto": "Desce no porão.",
-   "ini": 112.298,
-   "fim": 113.299
+   "ini": 117.862,
+   "fim": 119.487
   },
   {
    "personagem": "pai",
    "fala": "pai-04",
    "texto": "Disjuntor geral.",
-   "ini": 113.299,
-   "fim": 114.362
+   "ini": 119.487,
+   "fim": 121.598
   },
   {
    "personagem": "dudu",
    "fala": "dudu-21",
    "texto": "Porão? Pai,",
-   "ini": 114.582,
-   "fim": 115.297
+   "ini": 122.009,
+   "fim": 123.034
   },
   {
    "personagem": "dudu",
    "fala": "dudu-21",
    "texto": "cê tá de sacanagem?",
-   "ini": 115.297,
-   "fim": 116.489
+   "ini": 123.034,
+   "fim": 124.744
   },
   {
    "personagem": "mae",
    "fala": "mae-09",
    "texto": "Ninguém sai dessa cozinha!",
-   "ini": 116.709,
-   "fim": 118.982
+   "ini": 124.964,
+   "fim": 126.662
   },
   {
    "personagem": "pai",
    "fala": "pai-05",
    "texto": "Desliga tudo,",
-   "ini": 119.202,
-   "fim": 120.502
+   "ini": 126.882,
+   "fim": 127.507
   },
   {
    "personagem": "pai",
    "fala": "pai-05",
    "texto": "Dudu. Antes que ele...",
-   "ini": 120.502,
-   "fim": 122.41
+   "ini": 127.507,
+   "fim": 128.867
   },
   {
    "personagem": "tio",
    "fala": "tio-07",
    "texto": "Rá. Rá.",
-   "ini": 123.25,
-   "fim": 123.727
+   "ini": 129.467,
+   "fim": 130.333
   },
   {
    "personagem": "tio",
    "fala": "tio-07",
    "texto": "Rá. Senha: Totó noventa e oito.",
-   "ini": 123.727,
-   "fim": 126.359
+   "ini": 130.333,
+   "fim": 134.371
   },
   {
    "personagem": "dudu",
    "fala": "dudu-22",
    "texto": "Sai do meu celular!",
-   "ini": 126.578,
-   "fim": 127.518
+   "ini": 134.755,
+   "fim": 136.247
   },
   {
    "personagem": "tio",
    "fala": "tio-08",
    "texto": "Seu pai saiu antes do",
-   "ini": 127.739,
-   "fim": 128.741
+   "ini": 136.62,
+   "fim": 138.482
   },
   {
    "personagem": "tio",
    "fala": "tio-08",
    "texto": "fim do show.",
-   "ini": 128.741,
-   "fim": 129.332
+   "ini": 138.482,
+   "fim": 139.582
   },
   {
    "personagem": "dudu",
    "fala": "dudu-23",
    "texto": "Mãe... o pai já foi calouro?",
-   "ini": 129.552,
-   "fim": 131.158
+   "ini": 140.184,
+   "fim": 142.979
   },
   {
    "personagem": "bia",
    "fala": "bia-05",
    "texto": "A TV da cozinha, Dudu!",
-   "ini": 132.407,
-   "fim": 134.471
+   "ini": 143.979,
+   "fim": 146.748
   },
   {
    "personagem": "tio",
    "fala": "tio-09",
    "texto": "Próximo calouro...",
-   "ini": 134.691,
-   "fim": 136.44
+   "ini": 146.968,
+   "fim": 149.398
   },
   {
    "personagem": "tio",
    "fala": "tio-09",
    "texto": "Eduardo Souza!",
-   "ini": 136.44,
-   "fim": 137.538
+   "ini": 149.398,
+   "fim": 151.174
   },
   {
    "personagem": "dudu",
    "fala": "dudu-24",
    "texto": "Eu? Por que eu?",
-   "ini": 137.758,
-   "fim": 139.327
+   "ini": 151.394,
+   "fim": 153.353
   },
   {
    "personagem": "mae",
    "fala": "mae-10",
    "texto": "Você não vai, Eduardo!",
-   "ini": 139.728,
-   "fim": 141.478
+   "ini": 153.741,
+   "fim": 155.037
   },
   {
    "personagem": "tio",
    "fala": "tio-10",
    "texto": "Se o calouro não vem...",
-   "ini": 141.698,
-   "fim": 143.436
+   "ini": 155.491,
+   "fim": 158.109
   },
   {
    "personagem": "tio",
    "fala": "tio-10",
    "texto": "chamo a Beatriz.",
-   "ini": 143.436,
-   "fim": 144.336
+   "ini": 158.109,
+   "fim": 159.827
   },
   {
    "personagem": "dudu",
    "fala": "dudu-25",
    "texto": "Bia, fica atrás de mim!",
-   "ini": 144.557,
-   "fim": 146.072
+   "ini": 160.047,
+   "fim": 161.432
   },
   {
    "personagem": "bia",
    "fala": "bia-06",
    "texto": "Dudu...",
-   "ini": 146.292,
-   "fim": 148.094
+   "ini": 161.861,
+   "fim": 162.253
   },
   {
    "personagem": "pai",
    "fala": "pai-06",
    "texto": "Porão... Dudu...",
-   "ini": 148.314,
-   "fim": 149.942
+   "ini": 162.473,
+   "fim": 163.9
   },
   {
    "personagem": "pai",
    "fala": "pai-06",
    "texto": "o disjuntor...",
-   "ini": 149.942,
-   "fim": 151.396
+   "ini": 163.9,
+   "fim": 164.641
   },
   {
    "personagem": "dudu",
    "fala": "dudu-26",
    "texto": "O porão...",
-   "ini": 151.617,
-   "fim": 152.42
+   "ini": 164.861,
+   "fim": 165.996
   },
   {
    "personagem": "dudu",
    "fala": "dudu-26",
    "texto": "ou o palco?",
-   "ini": 152.42,
-   "fim": 153.785
+   "ini": 165.996,
+   "fim": 167.269
   },
   {
    "personagem": "tio",
    "fala": "tio-11",
    "texto": "Quem aplaude,",
-   "ini": 154.005,
-   "fim": 154.761
+   "ini": 167.693,
+   "fim": 169.019
   },
   {
    "personagem": "tio",
    "fala": "tio-11",
    "texto": "fica, calouro.",
-   "ini": 154.761,
-   "fim": 155.57
+   "ini": 169.019,
+   "fim": 170.149
   },
   {
    "personagem": "tio",
    "fala": "tio-12",
    "texto": "Atenção, calouro...",
-   "ini": 155.975,
-   "fim": 157.203
+   "ini": 170.588,
+   "fim": 171.936
   },
   {
    "personagem": "dudu",
    "fala": "dudu-27",
    "texto": "Não, não,",
-   "ini": 157.423,
-   "fim": 158.233
+   "ini": 172.156,
+   "fim": 172.494
   },
   {
    "personagem": "dudu",
    "fala": "dudu-27",
    "texto": "não, não!",
-   "ini": 158.233,
-   "fim": 159.043
+   "ini": 172.494,
+   "fim": 172.833
   }
  ],
  "planos": [
   {
    "plano": "01",
    "ini": 0.0,
-   "fim": 3.267
+   "fim": 2.823
   },
   {
    "plano": "02",
-   "ini": 3.267,
-   "fim": 4.067
+   "ini": 2.823,
+   "fim": 3.623
   },
   {
    "plano": "03",
-   "ini": 4.067,
-   "fim": 9.573
+   "ini": 3.623,
+   "fim": 9.268
   },
   {
    "plano": "04",
-   "ini": 9.573,
-   "fim": 14.496
+   "ini": 9.268,
+   "fim": 13.536
   },
   {
    "plano": "05",
-   "ini": 14.496,
-   "fim": 18.773
+   "ini": 13.536,
+   "fim": 18.12
   },
   {
    "plano": "06",
-   "ini": 18.773,
-   "fim": 24.124
+   "ini": 18.12,
+   "fim": 24.071
   },
   {
    "plano": "07",
-   "ini": 24.124,
-   "fim": 29.501
+   "ini": 24.071,
+   "fim": 28.691
   },
   {
    "plano": "08",
-   "ini": 29.501,
-   "fim": 34.956
+   "ini": 28.691,
+   "fim": 33.702
   },
   {
    "plano": "09",
-   "ini": 34.956,
-   "fim": 39.136
+   "ini": 33.702,
+   "fim": 37.621
   },
   {
    "plano": "10",
-   "ini": 39.136,
-   "fim": 43.501
+   "ini": 37.621,
+   "fim": 42.247
   },
   {
    "plano": "11",
-   "ini": 43.501,
-   "fim": 47.363
+   "ini": 42.247,
+   "fim": 47.885
   },
   {
    "plano": "12",
-   "ini": 47.363,
-   "fim": 51.695
+   "ini": 47.885,
+   "fim": 51.747
   },
   {
    "plano": "13",
-   "ini": 51.695,
-   "fim": 58.143
+   "ini": 51.747,
+   "fim": 58.718
   },
   {
    "plano": "14",
-   "ini": 58.143,
-   "fim": 62.345
+   "ini": 58.718,
+   "fim": 64.827
   },
   {
    "plano": "15",
-   "ini": 62.345,
-   "fim": 67.356
+   "ini": 64.827,
+   "fim": 68.819
   },
   {
    "plano": "16",
-   "ini": 67.356,
-   "fim": 71.871
+   "ini": 68.819,
+   "fim": 74.118
   },
   {
    "plano": "17",
-   "ini": 71.871,
-   "fim": 74.793
+   "ini": 74.118,
+   "fim": 76.569
   },
   {
    "plano": "18",
-   "ini": 74.793,
-   "fim": 79.569
+   "ini": 76.569,
+   "fim": 81.084
   },
   {
    "plano": "19",
-   "ini": 79.569,
-   "fim": 85.965
+   "ini": 81.084,
+   "fim": 88.003
   },
   {
    "plano": "20",
-   "ini": 85.965,
-   "fim": 92.152
+   "ini": 88.003,
+   "fim": 94.007
   },
   {
    "plano": "21",
-   "ini": 92.152,
-   "fim": 97.567
+   "ini": 94.007,
+   "fim": 100.649
   },
   {
    "plano": "22",
-   "ini": 97.567,
-   "fim": 101.261
+   "ini": 100.649,
+   "fim": 105.989
   },
   {
    "plano": "23",
-   "ini": 101.261,
-   "fim": 105.776
+   "ini": 105.989,
+   "fim": 110.217
   },
   {
    "plano": "24",
-   "ini": 105.776,
-   "fim": 109.873
+   "ini": 110.217,
+   "fim": 115.411
   },
   {
    "plano": "25",
-   "ini": 109.873,
-   "fim": 114.362
+   "ini": 115.411,
+   "fim": 121.598
   },
   {
    "plano": "26",
-   "ini": 114.362,
-   "fim": 118.982
+   "ini": 121.598,
+   "fim": 126.662
   },
   {
    "plano": "27",
-   "ini": 118.982,
-   "fim": 126.358
+   "ini": 126.662,
+   "fim": 134.535
   },
   {
    "plano": "28",
-   "ini": 126.358,
-   "fim": 129.552
+   "ini": 134.535,
+   "fim": 140.184
   },
   {
    "plano": "29",
-   "ini": 129.552,
-   "fim": 132.407
+   "ini": 140.184,
+   "fim": 143.979
   },
   {
    "plano": "30",
-   "ini": 132.407,
-   "fim": 137.538
+   "ini": 143.979,
+   "fim": 151.174
   },
   {
    "plano": "31",
-   "ini": 137.538,
-   "fim": 141.478
+   "ini": 151.174,
+   "fim": 155.271
   },
   {
    "plano": "32",
-   "ini": 141.478,
-   "fim": 145.769
+   "ini": 155.271,
+   "fim": 161.322
   },
   {
    "plano": "33",
-   "ini": 145.769,
-   "fim": 151.978
+   "ini": 161.322,
+   "fim": 165.296
   },
   {
    "plano": "34",
-   "ini": 151.978,
-   "fim": 156.384
+   "ini": 165.296,
+   "fim": 170.891
   },
   {
    "plano": "35",
-   "ini": 156.384,
-   "fim": 160.142
+   "ini": 170.891,
+   "fim": 174.092
   },
   {
    "plano": "36",
-   "ini": 160.142,
-   "fim": 164.842
+   "ini": 174.092,
+   "fim": 178.792
   }
  ],
  "mapa": [
@@ -3044,19 +3044,19 @@
   ],
   [
    1.5,
-   1.428
+   1.767
   ],
   [
    1.5,
-   1.648
+   1.987
   ],
   [
    2.5,
-   3.267
+   2.823
   ],
   [
    3.4,
-   4.167
+   3.723
   ],
   [
    4.7,
@@ -3068,503 +3068,503 @@
   ],
   [
    5.9,
-   10.213
+   9.847
   ],
   [
    5.9,
-   10.433
+   10.067
   ],
   [
    6.9,
-   11.817
+   11.112
   ],
   [
    6.9,
-   12.037
+   11.332
   ],
   [
    8.0,
-   14.127
+   13.187
   ],
   [
    8.0,
-   14.347
+   13.407
   ],
   [
    9.4,
-   16.437
+   15.209
   ],
   [
    9.4,
-   16.657
+   15.429
   ],
   [
    10.4,
-   18.773
+   18.12
   ],
   [
    10.6,
-   18.993
+   18.34
   ],
   [
    12.0,
-   21.736
+   21.448
   ],
   [
    12.0,
-   21.956
+   21.668
   ],
   [
    13.2,
-   24.124
+   24.071
   ],
   [
    13.2,
-   24.344
+   24.291
   ],
   [
    14.4,
-   26.486
+   26.251
   ],
   [
    14.4,
-   26.706
+   26.471
   ],
   [
    15.8,
-   29.501
+   28.691
   ],
   [
    15.8,
-   29.721
+   28.911
   ],
   [
    17.0,
-   32.202
+   31.027
   ],
   [
    17.0,
-   32.422
+   31.247
   ],
   [
    18.2,
-   34.956
+   33.702
   ],
   [
    18.2,
-   35.176
+   33.922
   ],
   [
    19.4,
-   37.736
+   36.221
   ],
   [
    21.0,
-   39.336
+   37.821
   ],
   [
    22.4,
-   40.642
+   39.676
   ],
   [
    22.4,
-   40.862
+   39.896
   ],
   [
    23.4,
-   43.501
+   42.247
   ],
   [
    23.4,
-   43.721
+   42.467
   ],
   [
    24.8,
-   45.288
+   44.818
   ],
   [
    25.0,
-   45.508
+   45.038
   ],
   [
    26.2,
-   47.363
+   47.885
   ],
   [
    26.2,
-   47.583
+   48.105
   ],
   [
    27.4,
-   49.359
+   49.751
   ],
   [
    27.4,
-   49.579
+   49.971
   ],
   [
    28.8,
-   51.695
+   51.747
   ],
   [
    28.8,
-   51.915
+   51.967
   ],
   [
    30.2,
-   53.9
+   55.52
   ],
   [
    30.2,
-   54.12
+   55.74
   ],
   [
    31.6,
-   58.143
+   58.718
   ],
   [
    31.6,
-   58.363
+   58.938
   ],
   [
    33.2,
-   60.584
+   63.3
   ],
   [
    33.2,
-   60.804
+   63.52
   ],
   [
    34.4,
-   62.345
+   64.827
   ],
   [
    34.4,
-   62.565
+   65.047
   ],
   [
    35.6,
-   64.576
+   66.405
   ],
   [
    35.6,
-   64.796
+   66.625
   ],
   [
    37.0,
-   67.356
+   68.819
   ],
   [
    37.0,
-   67.576
+   69.039
   ],
   [
    38.4,
-   68.778
+   72.122
   ],
   [
    38.6,
-   68.998
+   72.342
   ],
   [
    40.0,
-   71.871
+   74.118
   ],
   [
    40.0,
-   72.091
+   74.338
   ],
   [
    41.2,
-   73.267
+   75.383
   ],
   [
    41.4,
-   73.487
+   75.603
   ],
   [
    42.4,
-   74.793
+   76.569
   ],
   [
    42.6,
-   75.013
+   76.789
   ],
   [
    44.0,
-   76.946
+   79.271
   ],
   [
    44.0,
-   77.166
+   79.491
   ],
   [
    45.0,
-   79.569
+   81.084
   ],
   [
    45.4,
-   79.789
+   81.304
   ],
   [
    46.8,
-   81.984
+   83.211
   ],
   [
    46.8,
-   82.204
+   83.431
   ],
   [
    48.4,
-   85.965
+   88.003
   ],
   [
    48.4,
-   86.185
+   88.223
   ],
   [
    49.8,
-   89.398
+   90.966
   ],
   [
    49.8,
-   89.618
+   91.186
   ],
   [
    51.0,
-   92.152
+   94.007
   ],
   [
    51.0,
-   92.372
+   94.227
   ],
   [
    52.4,
-   94.41
+   97.649
   ],
   [
    52.4,
-   94.63
+   97.869
   ],
   [
    53.8,
-   97.347
+   100.429
   ],
   [
    54.0,
-   97.567
+   100.649
   ],
   [
    55.0,
-   98.925
+   101.851
   ],
   [
    55.2,
-   99.145
+   102.071
   ],
   [
    56.6,
-   101.261
+   105.989
   ],
   [
    56.6,
-   101.481
+   106.209
   ],
   [
    58.0,
-   103.858
+   108.56
   ],
   [
    58.0,
-   104.078
+   108.78
   ],
   [
    59.4,
-   105.776
+   110.217
   ],
   [
    59.4,
-   105.996
+   110.437
   ],
   [
    60.4,
-   107.093
+   112.657
   ],
   [
    60.4,
-   107.313
+   112.877
   ],
   [
    61.8,
-   109.873
+   115.411
   ],
   [
    61.8,
-   110.093
+   115.631
   ],
   [
    63.0,
-   112.078
+   117.642
   ],
   [
    63.0,
-   112.298
+   117.862
   ],
   [
    64.6,
-   114.362
+   121.598
   ],
   [
    64.6,
-   114.582
+   121.818
   ],
   [
    65.8,
-   116.489
+   124.744
   ],
   [
    65.8,
-   116.709
+   124.964
   ],
   [
    67.0,
-   118.982
+   126.662
   ],
   [
    67.0,
-   119.202
+   126.882
   ],
   [
    68.2,
-   122.65
+   128.867
   ],
   [
    68.8,
-   123.25
+   129.467
   ],
   [
    70.2,
-   126.358
+   134.535
   ],
   [
    70.2,
-   126.578
+   134.755
   ],
   [
    71.2,
-   127.519
+   136.4
   ],
   [
    71.2,
-   127.739
+   136.62
   ],
   [
    72.6,
-   129.332
+   139.964
   ],
   [
    72.8,
-   129.552
+   140.184
   ],
   [
    74.2,
-   131.407
+   142.979
   ],
   [
    75.2,
-   132.407
+   143.979
   ],
   [
    76.4,
-   134.471
+   146.748
   ],
   [
    76.4,
-   134.691
+   146.968
   ],
   [
    78.0,
-   137.538
+   151.174
   ],
   [
    78.0,
-   137.758
+   151.394
   ],
   [
    79.2,
-   139.508
+   153.353
   ],
   [
    79.2,
-   139.728
+   153.573
   ],
   [
    80.4,
-   141.478
+   155.271
   ],
   [
    80.4,
-   141.698
+   155.491
   ],
   [
    82.0,
-   144.337
+   159.827
   ],
   [
    82.0,
-   144.557
+   160.047
   ],
   [
    83.0,
-   146.072
+   161.641
   ],
   [
    83.0,
-   146.292
+   161.861
   ],
   [
    83.8,
-   148.094
+   162.253
   ],
   [
    83.8,
-   148.314
+   162.473
   ],
   [
    85.0,
-   151.397
+   164.641
   ],
   [
    85.0,
-   151.617
+   164.861
   ],
   [
    86.2,
-   153.785
+   167.473
   ],
   [
    86.2,
-   154.005
+   167.693
   ],
   [
    87.2,
-   155.755
+   170.149
   ],
   [
    87.2,
-   155.975
+   170.369
   ],
   [
    88.4,
-   157.203
+   171.936
   ],
   [
    88.4,
-   157.423
+   172.156
   ],
   [
    89.2,
-   159.042
+   172.992
   ]
  ]
 }
