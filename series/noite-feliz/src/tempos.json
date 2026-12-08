@@ -1,7 +1,7 @@
 {
  "fps": 24,
- "total_s": 99.37,
- "total_frames": 2385,
+ "total_s": 100.938,
+ "total_frames": 2423,
  "falas": [
   {
    "id": "leo-01",
@@ -9,17 +9,17 @@
    "arquivo": "voz/ep02/leo-01.mp3",
    "texto": "CORRE, NINA!",
    "ini": 0.2,
-   "fim": 1.193,
+   "fim": 1.245,
    "palavras": [
     {
      "w": "CORRE,",
      "ini": 0.0,
-     "fim": 0.452
+     "fim": 0.463
     },
     {
      "w": "NINA!",
-     "ini": 0.452,
-     "fim": 0.839
+     "ini": 0.463,
+     "fim": 0.86
     }
    ]
   },
@@ -28,8 +28,8 @@
    "personagem": "noel",
    "arquivo": "voz/ep02/noel-01.mp3",
    "texto": "Ho, ho… agora é pega-pega?",
-   "ini": 1.413,
-   "fim": 5.618,
+   "ini": 1.465,
+   "fim": 5.671,
    "palavras": [
     {
      "w": "Ho,",
@@ -63,8 +63,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-02.mp3",
    "texto": "Guizo dos dois lados!",
-   "ini": 5.838,
-   "fim": 7.693,
+   "ini": 5.891,
+   "fim": 7.745,
    "palavras": [
     {
      "w": "Guizo",
@@ -93,8 +93,8 @@
    "personagem": "vo",
    "arquivo": "voz/ep02/vo-01.mp3",
    "texto": "Pra dentro! Rápido!",
-   "ini": 7.913,
-   "fim": 9.611,
+   "ini": 7.965,
+   "fim": 9.663,
    "palavras": [
     {
      "w": "Pra",
@@ -118,8 +118,8 @@
    "personagem": "noel",
    "arquivo": "voz/ep02/noel-02.mp3",
    "texto": "Cidinha… quanto tempo.",
-   "ini": 9.831,
-   "fim": 12.704,
+   "ini": 9.883,
+   "fim": 12.757,
    "palavras": [
     {
      "w": "Cidinha…",
@@ -143,8 +143,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-03.mp3",
    "texto": "Ele te chamou de… Cidinha?",
-   "ini": 12.924,
-   "fim": 15.067,
+   "ini": 12.977,
+   "fim": 15.119,
    "palavras": [
     {
      "w": "Ele",
@@ -178,8 +178,8 @@
    "personagem": "vo",
    "arquivo": "voz/ep02/vo-02.mp3",
    "texto": "Até meia-noite ninguém sai. Promete.",
-   "ini": 15.287,
-   "fim": 18.291,
+   "ini": 15.339,
+   "fim": 18.343,
    "palavras": [
     {
      "w": "Até",
@@ -213,38 +213,38 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-04.mp3",
    "texto": "Quarenta e oito minutos… tá. Prometo.",
-   "ini": 18.511,
-   "fim": 20.548,
+   "ini": 18.563,
+   "fim": 20.365,
    "palavras": [
     {
      "w": "Quarenta",
      "ini": 0.0,
-     "fim": 0.425
+     "fim": 0.344
     },
     {
      "w": "e",
-     "ini": 0.425,
-     "fim": 0.52
+     "ini": 0.344,
+     "fim": 0.42
     },
     {
      "w": "oito",
-     "ini": 0.52,
-     "fim": 0.756
+     "ini": 0.42,
+     "fim": 0.611
     },
     {
      "w": "minutos…",
-     "ini": 0.756,
-     "fim": 1.423
+     "ini": 0.611,
+     "fim": 1.306
     },
     {
      "w": "tá.",
-     "ini": 1.423,
-     "fim": 1.612
+     "ini": 1.306,
+     "fim": 1.459
     },
     {
      "w": "Prometo.",
-     "ini": 1.612,
-     "fim": 2.038
+     "ini": 1.459,
+     "fim": 1.802
     }
    ]
   },
@@ -253,8 +253,8 @@
    "personagem": "nina",
    "arquivo": "voz/ep02/nina-01.mp3",
    "texto": "Eu só pedi a família junta…",
-   "ini": 20.768,
-   "fim": 23.302,
+   "ini": 20.585,
+   "fim": 23.119,
    "palavras": [
     {
      "w": "Eu",
@@ -293,33 +293,33 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-05.mp3",
    "texto": "Nina… o que você escreveu?!",
-   "ini": 23.522,
-   "fim": 24.959,
+   "ini": 23.339,
+   "fim": 24.985,
    "palavras": [
     {
      "w": "Nina…",
      "ini": 0.0,
-     "fim": 0.203
+     "fim": 0.353
     },
     {
      "w": "o",
-     "ini": 0.203,
-     "fim": 0.587
+     "ini": 0.353,
+     "fim": 0.47
     },
     {
      "w": "que",
-     "ini": 0.587,
-     "fim": 0.723
+     "ini": 0.47,
+     "fim": 0.705
     },
     {
      "w": "você",
-     "ini": 0.723,
-     "fim": 0.892
+     "ini": 0.705,
+     "fim": 0.999
     },
     {
      "w": "escreveu?!",
-     "ini": 0.892,
-     "fim": 1.265
+     "ini": 0.999,
+     "fim": 1.646
     }
    ]
   },
@@ -328,8 +328,8 @@
    "personagem": "noel",
    "arquivo": "voz/ep02/noel-03.mp3",
    "texto": "Juntinha. Lá no telhado. Pra sempre.",
-   "ini": 25.179,
-   "fim": 29.593,
+   "ini": 25.205,
+   "fim": 29.62,
    "palavras": [
     {
      "w": "Juntinha.",
@@ -368,8 +368,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-06.mp3",
    "texto": "Pai?! Cadê você?",
-   "ini": 30.693,
-   "fim": 32.052,
+   "ini": 30.72,
+   "fim": 32.078,
    "palavras": [
     {
      "w": "Pai?!",
@@ -393,8 +393,8 @@
    "personagem": "pai",
    "arquivo": "voz/ep02/pai-01.mp3",
    "texto": "Debaixo da mesa. Tem guizo aqui.",
-   "ini": 32.272,
-   "fim": 35.459,
+   "ini": 32.298,
+   "fim": 35.485,
    "palavras": [
     {
      "w": "Debaixo",
@@ -433,8 +433,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-07.mp3",
    "texto": "O sino! Fecha o olho, pai!",
-   "ini": 36.959,
-   "fim": 38.892,
+   "ini": 36.985,
+   "fim": 38.918,
    "palavras": [
     {
      "w": "O",
@@ -473,8 +473,8 @@
    "personagem": "pai",
    "arquivo": "voz/ep02/pai-02.mp3",
    "texto": "Oi, Papai Noel! Que barba bonita!",
-   "ini": 40.692,
-   "fim": 43.644,
+   "ini": 40.718,
+   "fim": 43.67,
    "palavras": [
     {
      "w": "Oi,",
@@ -513,23 +513,23 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-08.mp3",
    "texto": "Pai? Pai, responde…",
-   "ini": 45.144,
-   "fim": 46.711,
+   "ini": 45.17,
+   "fim": 47.73,
    "palavras": [
     {
      "w": "Pai?",
-     "ini": 0.163,
-     "fim": 0.467
+     "ini": 0.0,
+     "fim": 0.457
     },
     {
      "w": "Pai,",
-     "ini": 0.467,
-     "fim": 0.959
+     "ini": 0.457,
+     "fim": 1.374
     },
     {
      "w": "responde…",
-     "ini": 0.959,
-     "fim": 1.567
+     "ini": 1.374,
+     "fim": 2.289
     }
    ]
   },
@@ -538,8 +538,8 @@
    "personagem": "pai",
    "arquivo": "voz/ep02/pai-03.mp3",
    "texto": "Léo! Sobe! Tá tão lindo!",
-   "ini": 46.931,
-   "fim": 50.249,
+   "ini": 47.95,
+   "fim": 51.267,
    "palavras": [
     {
      "w": "Léo!",
@@ -573,8 +573,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-09.mp3",
    "texto": "Os dois… no telhado.",
-   "ini": 50.469,
-   "fim": 52.48,
+   "ini": 51.487,
+   "fim": 53.499,
    "palavras": [
     {
      "w": "Os",
@@ -603,43 +603,43 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-10.mp3",
    "texto": "Quarenta e cinco minutos… feliz Natal, hein?",
-   "ini": 54.28,
-   "fim": 57.049,
+   "ini": 55.299,
+   "fim": 58.277,
    "palavras": [
     {
      "w": "Quarenta",
-     "ini": 0.0,
-     "fim": 0.878
+     "ini": 0.344,
+     "fim": 0.837
     },
     {
      "w": "e",
-     "ini": 0.878,
-     "fim": 0.966
+     "ini": 0.837,
+     "fim": 0.946
     },
     {
      "w": "cinco",
-     "ini": 0.966,
-     "fim": 1.232
+     "ini": 0.946,
+     "fim": 1.275
     },
     {
      "w": "minutos…",
-     "ini": 1.232,
-     "fim": 1.63
+     "ini": 1.275,
+     "fim": 1.767
     },
     {
      "w": "feliz",
-     "ini": 1.63,
-     "fim": 2.193
+     "ini": 1.767,
+     "fim": 2.096
     },
     {
      "w": "Natal,",
-     "ini": 2.193,
-     "fim": 2.503
+     "ini": 2.096,
+     "fim": 2.479
     },
     {
      "w": "hein?",
-     "ini": 2.503,
-     "fim": 2.769
+     "ini": 2.479,
+     "fim": 2.808
     }
    ]
   },
@@ -648,43 +648,43 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-11.mp3",
    "texto": "Vó… o tio Beto escreveu pra ele?",
-   "ini": 58.149,
-   "fim": 60.004,
+   "ini": 59.377,
+   "fim": 61.44,
    "palavras": [
     {
      "w": "Vó…",
      "ini": 0.0,
-     "fim": 0.195
+     "fim": 0.21
     },
     {
      "w": "o",
-     "ini": 0.195,
-     "fim": 0.541
+     "ini": 0.21,
+     "fim": 0.315
     },
     {
      "w": "tio",
-     "ini": 0.541,
-     "fim": 0.736
+     "ini": 0.315,
+     "fim": 0.683
     },
     {
      "w": "Beto",
-     "ini": 0.736,
-     "fim": 0.979
+     "ini": 0.683,
+     "fim": 0.946
     },
     {
      "w": "escreveu",
-     "ini": 0.979,
-     "fim": 1.417
+     "ini": 0.946,
+     "fim": 1.419
     },
     {
      "w": "pra",
-     "ini": 1.417,
-     "fim": 1.611
+     "ini": 1.419,
+     "fim": 1.629
     },
     {
      "w": "ele?",
-     "ini": 1.611,
-     "fim": 1.855
+     "ini": 1.629,
+     "fim": 1.892
     }
    ]
   },
@@ -693,8 +693,8 @@
    "personagem": "vo",
    "arquivo": "voz/ep02/vo-03.mp3",
    "texto": "Guarda isso, Léo. Agora.",
-   "ini": 60.224,
-   "fim": 62.575,
+   "ini": 61.66,
+   "fim": 64.011,
    "palavras": [
     {
      "w": "Guarda",
@@ -723,38 +723,38 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-12.mp3",
    "texto": "Tio! Tô no quarto da vó!",
-   "ini": 63.675,
-   "fim": 65.111,
+   "ini": 65.111,
+   "fim": 66.574,
    "palavras": [
     {
      "w": "Tio!",
      "ini": 0.0,
-     "fim": 0.252
+     "fim": 0.23
     },
     {
      "w": "Tô",
-     "ini": 0.252,
-     "fim": 0.403
+     "ini": 0.23,
+     "fim": 0.682
     },
     {
      "w": "no",
-     "ini": 0.403,
-     "fim": 0.554
+     "ini": 0.682,
+     "fim": 0.82
     },
     {
      "w": "quarto",
-     "ini": 0.554,
-     "fim": 0.906
+     "ini": 0.82,
+     "fim": 1.141
     },
     {
      "w": "da",
-     "ini": 0.906,
-     "fim": 1.057
+     "ini": 1.141,
+     "fim": 1.279
     },
     {
      "w": "vó!",
-     "ini": 1.057,
-     "fim": 1.258
+     "ini": 1.279,
+     "fim": 1.463
     }
    ]
   },
@@ -763,8 +763,8 @@
    "personagem": "tio",
    "arquivo": "voz/ep02/tio-01.mp3",
    "texto": "Sai daí! Não confia na vó!",
-   "ini": 65.331,
-   "fim": 67.317,
+   "ini": 66.794,
+   "fim": 68.78,
    "palavras": [
     {
      "w": "Sai",
@@ -803,23 +803,23 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-13.mp3",
    "texto": "Quê?! Por quê?!",
-   "ini": 67.537,
-   "fim": 69.078,
+   "ini": 69.0,
+   "fim": 70.515,
    "palavras": [
     {
      "w": "Quê?!",
      "ini": 0.0,
-     "fim": 0.527
+     "fim": 0.65
     },
     {
      "w": "Por",
-     "ini": 0.527,
-     "fim": 1.014
+     "ini": 0.65,
+     "fim": 0.996
     },
     {
      "w": "quê?!",
-     "ini": 1.014,
-     "fim": 1.541
+     "ini": 0.996,
+     "fim": 1.515
     }
    ]
   },
@@ -828,8 +828,8 @@
    "personagem": "tio",
    "arquivo": "voz/ep02/tio-02.mp3",
    "texto": "Em setenta e nove, ela me entreg—",
-   "ini": 69.298,
-   "fim": 71.257,
+   "ini": 70.735,
+   "fim": 72.694,
    "palavras": [
     {
      "w": "Em",
@@ -873,28 +873,28 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-14.mp3",
    "texto": "A maçaneta… tá girando.",
-   "ini": 72.557,
-   "fim": 74.464,
+   "ini": 73.994,
+   "fim": 76.084,
    "palavras": [
     {
      "w": "A",
      "ini": 0.0,
-     "fim": 0.135
+     "fim": 0.174
     },
     {
      "w": "maçaneta…",
-     "ini": 0.135,
-     "fim": 0.81
+     "ini": 0.174,
+     "fim": 1.045
     },
     {
      "w": "tá",
-     "ini": 0.81,
-     "fim": 1.013
+     "ini": 1.045,
+     "fim": 1.306
     },
     {
      "w": "girando.",
-     "ini": 1.013,
-     "fim": 1.75
+     "ini": 1.306,
+     "fim": 2.09
     }
    ]
   },
@@ -903,8 +903,8 @@
    "personagem": "noel",
    "arquivo": "voz/ep02/noel-04.mp3",
    "texto": "Eu não entro, Cidinha. Mas eles entram.",
-   "ini": 74.684,
-   "fim": 79.229,
+   "ini": 76.304,
+   "fim": 80.849,
    "palavras": [
     {
      "w": "Eu",
@@ -948,28 +948,28 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-15.mp3",
    "texto": "Segura a porta, vó!",
-   "ini": 79.449,
-   "fim": 80.729,
+   "ini": 81.069,
+   "fim": 82.297,
    "palavras": [
     {
      "w": "Segura",
      "ini": 0.0,
-     "fim": 0.392
+     "fim": 0.43
     },
     {
      "w": "a",
-     "ini": 0.392,
-     "fim": 0.504
+     "ini": 0.43,
+     "fim": 0.552
     },
     {
      "w": "porta,",
-     "ini": 0.504,
-     "fim": 0.897
+     "ini": 0.552,
+     "fim": 0.982
     },
     {
      "w": "vó!",
-     "ini": 0.897,
-     "fim": 1.121
+     "ini": 0.982,
+     "fim": 1.228
     }
    ]
   },
@@ -978,8 +978,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-16.mp3",
    "texto": "A fita caiu…",
-   "ini": 82.229,
-   "fim": 83.431,
+   "ini": 83.797,
+   "fim": 84.998,
    "palavras": [
     {
      "w": "A",
@@ -1003,8 +1003,8 @@
    "personagem": "nina",
    "arquivo": "voz/ep02/nina-02.mp3",
    "texto": "A escada! Pela janela!",
-   "ini": 83.651,
-   "fim": 85.61,
+   "ini": 85.218,
+   "fim": 87.178,
    "palavras": [
     {
      "w": "A",
@@ -1033,8 +1033,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-17.mp3",
    "texto": "Nina, não! Volta aqui!",
-   "ini": 85.83,
-   "fim": 87.345,
+   "ini": 87.398,
+   "fim": 88.913,
    "palavras": [
     {
      "w": "Nina,",
@@ -1063,8 +1063,8 @@
    "personagem": "vo",
    "arquivo": "voz/ep02/vo-04.mp3",
    "texto": "Debaixo da cama, já!",
-   "ini": 87.565,
-   "fim": 89.577,
+   "ini": 89.133,
+   "fim": 91.144,
    "palavras": [
     {
      "w": "Debaixo",
@@ -1093,8 +1093,8 @@
    "personagem": "mae",
    "arquivo": "voz/ep02/mae-01.mp3",
    "texto": "Nina! Mamãe tá aqui!",
-   "ini": 89.797,
-   "fim": 92.148,
+   "ini": 91.364,
+   "fim": 93.715,
    "palavras": [
     {
      "w": "Nina!",
@@ -1123,8 +1123,8 @@
    "personagem": "leo",
    "arquivo": "voz/ep02/leo-18.mp3",
    "texto": "Debaixo da cama… ou pela janela?",
-   "ini": 92.368,
-   "fim": 94.17,
+   "ini": 93.935,
+   "fim": 95.738,
    "palavras": [
     {
      "w": "Debaixo",
@@ -1165,511 +1165,511 @@
    "fala": "leo-01",
    "texto": "CORRE, NINA!",
    "ini": 0.2,
-   "fim": 1.039
+   "fim": 1.06
   },
   {
    "personagem": "noel",
    "fala": "noel-01",
    "texto": "Ho, ho…",
-   "ini": 1.413,
-   "fim": 2.618
+   "ini": 1.465,
+   "fim": 2.67
   },
   {
    "personagem": "noel",
    "fala": "noel-01",
    "texto": "agora é pega-pega?",
-   "ini": 2.618,
-   "fim": 5.619
+   "ini": 2.67,
+   "fim": 5.671
   },
   {
    "personagem": "leo",
    "fala": "leo-02",
    "texto": "Guizo dos dois lados!",
-   "ini": 5.838,
-   "fim": 7.524
+   "ini": 5.891,
+   "fim": 7.577
   },
   {
    "personagem": "vo",
    "fala": "vo-01",
    "texto": "Pra dentro! Rápido!",
-   "ini": 7.913,
-   "fim": 9.404
+   "ini": 7.965,
+   "fim": 9.456
   },
   {
    "personagem": "noel",
    "fala": "noel-02",
    "texto": "Cidinha… quanto tempo.",
-   "ini": 9.831,
-   "fim": 12.704
+   "ini": 9.883,
+   "fim": 12.756
   },
   {
    "personagem": "leo",
    "fala": "leo-03",
    "texto": "Ele te chamou de… Cidinha?",
-   "ini": 12.924,
-   "fim": 15.066
+   "ini": 12.977,
+   "fim": 15.119
   },
   {
    "personagem": "vo",
    "fala": "vo-02",
    "texto": "Até meia-noite ninguém sai. Promete.",
-   "ini": 15.287,
-   "fim": 18.291
+   "ini": 15.339,
+   "fim": 18.343
   },
   {
    "personagem": "leo",
    "fala": "leo-04",
    "texto": "Quarenta e oito minutos…",
-   "ini": 18.511,
-   "fim": 19.934
+   "ini": 18.563,
+   "fim": 19.869
   },
   {
    "personagem": "leo",
    "fala": "leo-04",
    "texto": "tá. Prometo.",
-   "ini": 19.934,
-   "fim": 20.549
+   "ini": 19.869,
+   "fim": 20.365
   },
   {
    "personagem": "nina",
    "fala": "nina-01",
    "texto": "Eu só pedi a família junta…",
-   "ini": 20.768,
-   "fim": 23.302
+   "ini": 20.585,
+   "fim": 23.119
   },
   {
    "personagem": "leo",
    "fala": "leo-05",
    "texto": "Nina… o que você escreveu?!",
-   "ini": 23.522,
-   "fim": 24.787
+   "ini": 23.339,
+   "fim": 24.985
   },
   {
    "personagem": "noel",
    "fala": "noel-03",
    "texto": "Juntinha. Lá no telhado.",
-   "ini": 25.179,
-   "fim": 28.238
+   "ini": 25.205,
+   "fim": 28.264
   },
   {
    "personagem": "noel",
    "fala": "noel-03",
    "texto": "Pra sempre.",
-   "ini": 28.238,
-   "fim": 29.594
+   "ini": 28.264,
+   "fim": 29.62
   },
   {
    "personagem": "leo",
    "fala": "leo-06",
    "texto": "Pai?! Cadê você?",
-   "ini": 30.693,
-   "fim": 32.051
+   "ini": 30.72,
+   "fim": 32.078
   },
   {
    "personagem": "pai",
    "fala": "pai-01",
    "texto": "Debaixo da mesa.",
-   "ini": 32.272,
-   "fim": 33.995
+   "ini": 32.298,
+   "fim": 34.021
   },
   {
    "personagem": "pai",
    "fala": "pai-01",
    "texto": "Tem guizo aqui.",
-   "ini": 33.995,
-   "fim": 35.459
+   "ini": 34.021,
+   "fim": 35.485
   },
   {
    "personagem": "leo",
    "fala": "leo-07",
    "texto": "O sino!",
-   "ini": 36.959,
-   "fim": 37.34
+   "ini": 36.985,
+   "fim": 37.366
   },
   {
    "personagem": "leo",
    "fala": "leo-07",
    "texto": "Fecha o olho, pai!",
-   "ini": 37.34,
-   "fim": 38.517
+   "ini": 37.366,
+   "fim": 38.543
   },
   {
    "personagem": "pai",
    "fala": "pai-02",
    "texto": "Oi, Papai Noel!",
-   "ini": 40.692,
-   "fim": 42.021
+   "ini": 40.718,
+   "fim": 42.047
   },
   {
    "personagem": "pai",
    "fala": "pai-02",
    "texto": "Que barba bonita!",
-   "ini": 42.021,
-   "fim": 43.644
+   "ini": 42.047,
+   "fim": 43.67
   },
   {
    "personagem": "leo",
    "fala": "leo-08",
    "texto": "Pai? Pai, responde…",
-   "ini": 45.307,
-   "fim": 46.711
+   "ini": 45.17,
+   "fim": 47.459
   },
   {
    "personagem": "pai",
    "fala": "pai-03",
    "texto": "Léo! Sobe!",
-   "ini": 46.931,
-   "fim": 48.248
+   "ini": 47.95,
+   "fim": 49.267
   },
   {
    "personagem": "pai",
    "fala": "pai-03",
    "texto": "Tá tão lindo!",
-   "ini": 48.248,
-   "fim": 50.249
+   "ini": 49.267,
+   "fim": 51.268
   },
   {
    "personagem": "leo",
    "fala": "leo-09",
    "texto": "Os dois…",
-   "ini": 50.469,
-   "fim": 51.534
+   "ini": 51.487,
+   "fim": 52.552
   },
   {
    "personagem": "leo",
    "fala": "leo-09",
    "texto": "no telhado.",
-   "ini": 51.534,
-   "fim": 52.48
+   "ini": 52.552,
+   "fim": 53.498
   },
   {
    "personagem": "leo",
    "fala": "leo-10",
    "texto": "Quarenta e cinco minutos…",
-   "ini": 54.28,
-   "fim": 55.91
+   "ini": 55.643,
+   "fim": 57.066
   },
   {
    "personagem": "leo",
    "fala": "leo-10",
    "texto": "feliz Natal, hein?",
-   "ini": 55.91,
-   "fim": 57.049
+   "ini": 57.066,
+   "fim": 58.107
   },
   {
    "personagem": "leo",
    "fala": "leo-11",
    "texto": "Vó… o tio Beto escreveu",
-   "ini": 58.149,
-   "fim": 59.566
+   "ini": 59.377,
+   "fim": 60.796
   },
   {
    "personagem": "leo",
    "fala": "leo-11",
    "texto": "pra ele?",
-   "ini": 59.566,
-   "fim": 60.004
+   "ini": 60.796,
+   "fim": 61.269
   },
   {
    "personagem": "vo",
    "fala": "vo-03",
    "texto": "Guarda isso,",
-   "ini": 60.224,
-   "fim": 61.21
+   "ini": 61.66,
+   "fim": 62.646
   },
   {
    "personagem": "vo",
    "fala": "vo-03",
    "texto": "Léo. Agora.",
-   "ini": 61.21,
-   "fim": 62.336
+   "ini": 62.646,
+   "fim": 63.772
   },
   {
    "personagem": "leo",
    "fala": "leo-12",
    "texto": "Tio! Tô no quarto da vó!",
-   "ini": 63.675,
-   "fim": 64.933
+   "ini": 65.111,
+   "fim": 66.574
   },
   {
    "personagem": "tio",
    "fala": "tio-01",
    "texto": "Sai daí!",
-   "ini": 65.331,
-   "fim": 65.993
+   "ini": 66.794,
+   "fim": 67.456
   },
   {
    "personagem": "tio",
    "fala": "tio-01",
    "texto": "Não confia na vó!",
-   "ini": 65.993,
-   "fim": 67.316
+   "ini": 67.456,
+   "fim": 68.779
   },
   {
    "personagem": "leo",
    "fala": "leo-13",
    "texto": "Quê?! Por quê?!",
-   "ini": 67.537,
-   "fim": 69.078
+   "ini": 69.0,
+   "fim": 70.515
   },
   {
    "personagem": "tio",
    "fala": "tio-02",
    "texto": "Em setenta e nove,",
-   "ini": 69.298,
-   "fim": 70.393
+   "ini": 70.735,
+   "fim": 71.83
   },
   {
    "personagem": "tio",
    "fala": "tio-02",
    "texto": "ela me entreg—",
-   "ini": 70.393,
-   "fim": 71.257
+   "ini": 71.83,
+   "fim": 72.694
   },
   {
    "personagem": "leo",
    "fala": "leo-14",
    "texto": "A maçaneta…",
-   "ini": 72.557,
-   "fim": 73.367
+   "ini": 73.994,
+   "fim": 75.039
   },
   {
    "personagem": "leo",
    "fala": "leo-14",
    "texto": "tá girando.",
-   "ini": 73.367,
-   "fim": 74.307
+   "ini": 75.039,
+   "fim": 76.084
   },
   {
    "personagem": "noel",
    "fala": "noel-04",
    "texto": "Eu não entro,",
-   "ini": 74.684,
-   "fim": 76.103
+   "ini": 76.304,
+   "fim": 77.723
   },
   {
    "personagem": "noel",
    "fala": "noel-04",
    "texto": "Cidinha. Mas eles entram.",
-   "ini": 76.103,
-   "fim": 79.057
+   "ini": 77.723,
+   "fim": 80.677
   },
   {
    "personagem": "leo",
    "fala": "leo-15",
    "texto": "Segura a porta, vó!",
-   "ini": 79.449,
-   "fim": 80.57
+   "ini": 81.069,
+   "fim": 82.297
   },
   {
    "personagem": "leo",
    "fala": "leo-16",
    "texto": "A fita caiu…",
-   "ini": 82.229,
-   "fim": 83.431
+   "ini": 83.797,
+   "fim": 84.999
   },
   {
    "personagem": "nina",
    "fala": "nina-02",
    "texto": "A escada!",
-   "ini": 83.651,
-   "fim": 84.423
+   "ini": 85.218,
+   "fim": 85.99
   },
   {
    "personagem": "nina",
    "fala": "nina-02",
    "texto": "Pela janela!",
-   "ini": 84.423,
-   "fim": 85.61
+   "ini": 85.99,
+   "fim": 87.177
   },
   {
    "personagem": "leo",
    "fala": "leo-17",
    "texto": "Nina, não!",
-   "ini": 85.83,
-   "fim": 86.424
+   "ini": 87.398,
+   "fim": 87.992
   },
   {
    "personagem": "leo",
    "fala": "leo-17",
    "texto": "Volta aqui!",
-   "ini": 86.424,
-   "fim": 87.345
+   "ini": 87.992,
+   "fim": 88.913
   },
   {
    "personagem": "vo",
    "fala": "vo-04",
    "texto": "Debaixo da cama, já!",
-   "ini": 87.686,
-   "fim": 89.281
+   "ini": 89.254,
+   "fim": 90.849
   },
   {
    "personagem": "mae",
    "fala": "mae-01",
    "texto": "Nina! Mamãe tá aqui!",
-   "ini": 89.976,
-   "fim": 92.148
+   "ini": 91.543,
+   "fim": 93.715
   },
   {
    "personagem": "leo",
    "fala": "leo-18",
    "texto": "Debaixo da cama…",
-   "ini": 92.368,
-   "fim": 93.297
+   "ini": 93.935,
+   "fim": 94.864
   },
   {
    "personagem": "leo",
    "fala": "leo-18",
    "texto": "ou pela janela?",
-   "ini": 93.297,
-   "fim": 94.17
+   "ini": 94.864,
+   "fim": 95.737
   }
  ],
  "planos": [
   {
    "plano": "01",
    "ini": 0.0,
-   "fim": 5.691
+   "fim": 5.744
   },
   {
    "plano": "02",
-   "ini": 5.691,
-   "fim": 7.913
+   "ini": 5.744,
+   "fim": 7.965
   },
   {
    "plano": "03",
-   "ini": 7.913,
-   "fim": 12.851
+   "ini": 7.965,
+   "fim": 12.904
   },
   {
    "plano": "04",
-   "ini": 12.851,
-   "fim": 15.14
+   "ini": 12.904,
+   "fim": 15.192
   },
   {
    "plano": "05",
-   "ini": 15.14,
-   "fim": 18.438
+   "ini": 15.192,
+   "fim": 18.49
   },
   {
    "plano": "06",
-   "ini": 18.438,
-   "fim": 20.621
+   "ini": 18.49,
+   "fim": 20.438
   },
   {
    "plano": "07",
-   "ini": 20.621,
-   "fim": 23.375
+   "ini": 20.438,
+   "fim": 23.192
   },
   {
    "plano": "08",
-   "ini": 23.375,
-   "fim": 25.106
+   "ini": 23.192,
+   "fim": 25.132
   },
   {
    "plano": "09",
-   "ini": 25.106,
-   "fim": 30.193
+   "ini": 25.132,
+   "fim": 30.22
   },
   {
    "plano": "10",
-   "ini": 30.193,
-   "fim": 32.125
+   "ini": 30.22,
+   "fim": 32.151
   },
   {
    "plano": "11",
-   "ini": 32.125,
-   "fim": 35.759
+   "ini": 32.151,
+   "fim": 35.785
   },
   {
    "plano": "12",
-   "ini": 35.759,
-   "fim": 38.992
+   "ini": 35.785,
+   "fim": 39.018
   },
   {
    "plano": "13",
-   "ini": 38.992,
-   "fim": 44.944
+   "ini": 39.018,
+   "fim": 44.97
   },
   {
    "plano": "14",
-   "ini": 44.944,
-   "fim": 50.396
+   "ini": 44.97,
+   "fim": 51.414
   },
   {
    "plano": "15",
-   "ini": 50.396,
-   "fim": 53.08
+   "ini": 51.414,
+   "fim": 54.099
   },
   {
    "plano": "16",
-   "ini": 53.08,
-   "fim": 55.572
+   "ini": 54.099,
+   "fim": 56.689
   },
   {
    "plano": "17",
-   "ini": 55.572,
-   "fim": 57.849
+   "ini": 56.689,
+   "fim": 59.077
   },
   {
    "plano": "18",
-   "ini": 57.849,
-   "fim": 60.077
+   "ini": 59.077,
+   "fim": 61.513
   },
   {
    "plano": "19",
-   "ini": 60.077,
-   "fim": 63.075
+   "ini": 61.513,
+   "fim": 64.511
   },
   {
    "plano": "20",
-   "ini": 63.075,
-   "fim": 65.258
+   "ini": 64.511,
+   "fim": 66.721
   },
   {
    "plano": "21",
-   "ini": 65.258,
-   "fim": 67.464
+   "ini": 66.721,
+   "fim": 68.927
   },
   {
    "plano": "22",
-   "ini": 67.464,
-   "fim": 71.457
+   "ini": 68.927,
+   "fim": 72.894
   },
   {
    "plano": "23",
-   "ini": 71.457,
-   "fim": 79.302
+   "ini": 72.894,
+   "fim": 80.922
   },
   {
    "plano": "24",
-   "ini": 79.302,
-   "fim": 81.029
+   "ini": 80.922,
+   "fim": 82.597
   },
   {
    "plano": "25",
-   "ini": 81.029,
-   "fim": 83.504
+   "ini": 82.597,
+   "fim": 85.071
   },
   {
    "plano": "26",
-   "ini": 83.504,
-   "fim": 87.418
+   "ini": 85.071,
+   "fim": 88.986
   },
   {
    "plano": "27",
-   "ini": 87.418,
-   "fim": 92.295
+   "ini": 88.986,
+   "fim": 93.862
   },
   {
    "plano": "28",
-   "ini": 92.295,
-   "fim": 94.67
+   "ini": 93.862,
+   "fim": 96.238
   },
   {
    "plano": "29",
-   "ini": 94.67,
-   "fim": 99.37
+   "ini": 96.238,
+   "fim": 100.938
   }
  ],
  "mapa": [
@@ -1683,271 +1683,271 @@
   ],
   [
    1.6,
-   1.193
+   1.245
   ],
   [
    1.9,
-   1.413
+   1.465
   ],
   [
    4.3,
-   5.618
+   5.671
   ],
   [
    4.6,
-   5.838
+   5.891
   ],
   [
    6.7,
-   7.693
+   7.745
   ],
   [
    7.0,
-   7.913
+   7.965
   ],
   [
    8.8,
-   9.611
+   9.663
   ],
   [
    9.1,
-   9.831
+   9.883
   ],
   [
    10.8,
-   12.704
+   12.757
   ],
   [
    11.1,
-   12.924
+   12.977
   ],
   [
    13.5,
-   15.067
+   15.119
   ],
   [
    13.8,
-   15.287
+   15.339
   ],
   [
    16.2,
-   18.291
+   18.343
   ],
   [
    16.5,
-   18.511
+   18.563
   ],
   [
    19.3,
-   20.548
+   20.365
   ],
   [
    19.6,
-   20.768
+   20.585
   ],
   [
    22.3,
-   23.302
+   23.119
   ],
   [
    22.6,
-   23.522
+   23.339
   ],
   [
    25.0,
-   24.959
+   24.985
   ],
   [
    25.3,
-   25.179
+   25.205
   ],
   [
    28.0,
-   29.593
+   29.62
   ],
   [
    29.1,
-   30.693
+   30.72
   ],
   [
    30.9,
-   32.052
+   32.078
   ],
   [
    31.2,
-   32.272
+   32.298
   ],
   [
    33.9,
-   35.459
+   35.485
   ],
   [
    35.4,
-   36.959
+   36.985
   ],
   [
    38.1,
-   38.892
+   38.918
   ],
   [
    39.9,
-   40.692
+   40.718
   ],
   [
    42.6,
-   43.644
+   43.67
   ],
   [
    44.1,
-   45.144
+   45.17
   ],
   [
    45.9,
-   46.711
+   47.73
   ],
   [
    46.2,
-   46.931
+   47.95
   ],
   [
    48.6,
-   50.249
+   51.267
   ],
   [
    48.9,
-   50.469
+   51.487
   ],
   [
    51.0,
-   52.48
+   53.499
   ],
   [
    52.8,
-   54.28
+   55.299
   ],
   [
    55.8,
-   57.049
+   58.277
   ],
   [
    56.9,
-   58.149
+   59.377
   ],
   [
    59.9,
-   60.004
+   61.44
   ],
   [
    60.2,
-   60.224
+   61.66
   ],
   [
    62.3,
-   62.575
+   64.011
   ],
   [
    63.4,
-   63.675
-  ],
-  [
-   66.1,
    65.111
   ],
   [
+   66.1,
+   66.574
+  ],
+  [
    66.4,
-   65.331
+   66.794
   ],
   [
    69.2,
-   67.317
+   68.78
   ],
   [
    69.5,
-   67.537
+   69.0
   ],
   [
    71.2,
-   69.078
+   70.515
   ],
   [
    71.5,
-   69.298
+   70.735
   ],
   [
    74.6,
-   71.257
+   72.694
   ],
   [
    75.9,
-   72.557
+   73.994
   ],
   [
    77.9,
-   74.464
+   76.084
   ],
   [
    78.2,
-   74.684
+   76.304
   ],
   [
    81.3,
-   79.229
+   80.849
   ],
   [
    81.6,
-   79.449
+   81.069
   ],
   [
    83.7,
-   80.729
+   82.297
   ],
   [
    85.2,
-   82.229
+   83.797
   ],
   [
    86.9,
-   83.431
+   84.998
   ],
   [
    87.2,
-   83.651
+   85.218
   ],
   [
    89.3,
-   85.61
+   87.178
   ],
   [
    89.6,
-   85.83
+   87.398
   ],
   [
    91.7,
-   87.345
+   88.913
   ],
   [
    92.0,
-   87.565
+   89.133
   ],
   [
    94.1,
-   89.577
+   91.144
   ],
   [
    94.4,
-   89.797
+   91.364
   ],
   [
    96.4,
-   92.148
+   93.715
   ],
   [
    96.7,
-   92.368
+   93.935
   ],
   [
    99.5,
-   94.17
+   95.738
   ]
  ]
 }
