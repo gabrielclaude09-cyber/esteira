@@ -215,7 +215,7 @@ const foto = (fundo: string, pessoas: string[]) => (c: CanvasRenderingContext2D)
 // ---------- QUARTO DA VÓ ----------
 export type EstadoVo = {
   t?: number;
-  /** porta: alavanca girando (rad), porta tremendo 0..1 */ giro?: number; treme?: number;
+  /** porta: aberta (rad, abre para dentro do quarto), alavanca girando (rad), tremendo 0..1 */ aberta?: number; giro?: number; treme?: number;
   /** fita: 0 amarrada · 0..1 caindo · 1 no chão; `fitaTreme` balança as pontas */ fita?: number; fitaTreme?: number;
   /** luz gelada por baixo da porta 0..1 e as botas na soleira */ vao?: number; botas?: boolean;
   /** cadeira: 0 no canto · 1 escorando a porta */ cadeira?: number;
@@ -226,7 +226,7 @@ export type EstadoVo = {
 };
 
 export const QuartoVo = (e: EstadoVo) => {
-  const { t = 0, giro = 0, treme = 0, fita = 0, fitaTreme = 0, vao = 0, botas = false, cadeira = 0, gaveta = 0, carta = true, janela = 0, poeira } = e;
+  const { t = 0, aberta = 0, giro = 0, treme = 0, fita = 0, fitaTreme = 0, vao = 0, botas = false, cadeira = 0, gaveta = 0, carta = true, janela = 0, poeira } = e;
   const papel = T.papelVo(), taco = T.taco(), madeira = T.madeira();
   const luzVao = useCanvas(256, 128, (c) => { // a luz gelada que entra por baixo da porta, sumindo para dentro
     const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgba(207,233,255,0.95)"); g.addColorStop(1, "rgba(207,233,255,0)");
@@ -250,7 +250,7 @@ export const QuartoVo = (e: EstadoVo) => {
       {[[0.1, -1.74, 4.4, 0], [0.1, 2.29, 4.4, 0], [-2.09, 0.275, 4.05, 1], [2.29, 0.275, 4.05, 1]].map(([x, z, w, rot], i) => <Caixa key={i} p={[x, 0.06, z]} s={rot ? [0.02, 0.12, w] : [w, 0.12, 0.02]} cor="#4A2E1C" />)}
 
       {/* porta (fita vermelha na alavanca) + a luz gelada por baixo + a soleira */}
-      <Porta p={[0, 0, -1.75]} ry={0} giro={giro} treme={treme} t={t} fita={{ cai: fita, treme: fitaTreme }} />
+      <Porta p={[0, 0, -1.75]} ry={0} aberta={aberta} giro={giro} treme={treme} t={t} fita={{ cai: fita, treme: fitaTreme }} />
       <Caixa p={[0, 0.006, -1.75]} s={[0.9, 0.012, 0.16]} cor="#3A2418" />
       {vao > 0 && <>
         <Caixa p={[0, 0.012, -1.73]} s={[0.86, 0.008, 0.01]} cor="#CFE9FF" emissivo={2 * vao} />
@@ -474,7 +474,7 @@ export const Hospedes = ({ t = 0, armario = 0 }: { t?: number; armario?: number 
       <Plano p={[-0.6, 1.25, -9.9]} r={[0, Math.PI / 2, 0]} w={2.6} h={2.5} cor="#9FA8B4" map={papel} />
       <ParedeVao p={[2.6, 0, -9.9]} ry={-Math.PI / 2} w={2.6} h={2.5} vao={[-0.72, 0.52, 0, 2.12]} cor="#9FA8B4" map={papel} />
       <Plano p={[1.0, 2.5, -9.9]} r={[Math.PI / 2, 0, 0]} w={3.2} h={2.6} cor="#D8CFB8" />
-      <Porta p={[0, 0, -8.6]} ry={Math.PI} aberta={1.5} t={t} />
+      <Porta p={[0, 0, -8.6]} ry={0} aberta={-1.5} t={t} />
       {/* armário embutido de veneziana: as duas portas abrem para fora (−x) */}
       <group position={[2.6, 0, -10]}>
         <Caixa p={[0.3, 1.05, -0.62]} s={[0.6, 2.1, 0.04]} cor="#3A2418" />
