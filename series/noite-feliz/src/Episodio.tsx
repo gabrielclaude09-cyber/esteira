@@ -46,7 +46,7 @@ const Legenda = ({ t }: { t: number }) => {
 /** Olhos fechados (decupagem): 1 = tela preta, 0,86 = espiando por uma fresta, a borda escura tremendo. */
 const fechado = (t: number) => {
   const fecha = entre(t, mapear(38.2), mapear(38.2) + 0.2), fresta = entre(t, mapear(43.9), mapear(43.9) + 0.25), abre = entre(t, mapear(46.1), mapear(46.1) + 0.3);
-  return fecha * (1 - 0.14 * fresta) * (1 - abre);
+  return fecha * (1 - 0.2 * fresta) * (1 - abre);
 };
 const Palpebras = ({ t }: { t: number }) => {
   const f = fechado(t);

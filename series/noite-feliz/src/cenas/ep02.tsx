@@ -55,7 +55,7 @@ const PASSOS: Passo[] = [
   { t: 28.6, alvo: [0.05, 0.75, -0.4], dur: 0.3 }, // 10 o celular vibrando: PAI
   { t: 31.0, alvo: [0, 0.95, -0.22], dur: 0.5 }, // 11 a cabeça inclinada sobre o peito
   { t: 35.3, alvo: "porta", dur: 0.3 }, // 12 o sino: vira para a porta
-  { t: 43.9, alvo: [0, 0.9, -0.3], dur: 0.3 }, // 14 espiando o celular
+  { t: 43.9, alvo: [1.0, 1.05, -1.0], dur: 0.3 }, // 14 espiando: o celular e a vela na fresta
   { t: 46.1, alvo: "forro", dur: 0.4 }, // passos nas telhas
   { t: 51.0, alvo: [0, 1.9, -0.8], dur: 0.6 }, // 15 desce devagar
   { t: 51.6, alvo: [0.05, 0.75, -0.4], dur: 0.4 }, // 16 o celular: 23:15
@@ -67,7 +67,7 @@ const PASSOS: Passo[] = [
   { t: 60.0, alvo: [0.85, 1.1, -0.45], dur: 0.4 }, // 19 a vó olha duro
   { t: 62.8, pos: POS_CRIADO, alvo: "criado_mudo", dur: 0.9 }, // 20 vai até o criado-mudo
   { t: 63.7, alvo: [2.0, 0.66, -1.1], dur: 0.3 }, // o celular vibrando na madeira
-  { t: 66.3, pos: POS_LONGE, alvo: [0.6, 0.6, -0.2], dur: 0.9 }, // 21 recua com o celular na mão, baixo
+  { t: 66.3, pos: POS_LONGE, alvo: [0.7, 0.85, -0.35], dur: 0.9 }, // 21 recua com o celular na mão, baixo
   { t: 69.4, alvo: [0.85, 1.05, -0.45], dur: 0.5 }, // 22 o celular sobe na frente da cama
   { t: 71.5, alvo: [0.85, 1.45, -0.5], dur: 0.35 }, // por cima do celular: a vó
   { t: 73.6, alvo: [0.85, 1.05, -0.45], dur: 0.35 }, // volta à tela
@@ -79,7 +79,7 @@ const PASSOS: Passo[] = [
   { t: 89.6, alvo: [0.35, 0.9, 1.9], dur: 0.4 }, // desce para a Nina
   { t: 90.6, alvo: [0.3, 1.6, 2.3], dur: 0.4 }, // e volta à escada
   { t: 91.8, alvo: "porta", dur: 0.4 }, // 27 a vó contra a porta
-  { t: 94.4, alvo: "forro", dur: 0.4 }, // a mãe chama do telhado
+  { t: 94.4, alvo: [0, 2.7, -0.7], dur: 0.4 }, // a mãe chama do telhado
   { t: 96.6, pos: POS_MEIO, alvo: "cama", dur: 0.8 }, // 28 entre a cama e a janela
   { t: 98.0, alvo: "janela", dur: 0.4 }, // "ou pela janela?"
 ];
@@ -136,7 +136,7 @@ const Celular = ({ grande, pequeno = "qua, 24 dez", botoes, sinal, acesa = 1 }: 
   const tela = useCanvas(256, 512, (c) => {
     const g = c.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, "#1B2A4A"); g.addColorStop(1, "#0A0F1E"); c.fillStyle = g; c.fillRect(0, 0, 256, 512);
     c.fillStyle = "#FFFFFF"; c.textAlign = "center";
-    c.font = `bold ${grande.length > 6 ? 54 : 92}px sans-serif`; c.fillText(grande, 128, 200);
+    c.font = `bold ${Math.min(92, Math.floor(230 / (grande.length * 0.62)))}px sans-serif`; c.fillText(grande, 128, 200);
     c.font = "bold 24px sans-serif"; c.fillStyle = "#CFE9FF"; c.fillText(pequeno, 128, 250);
     if (botoes) for (const [x, cor] of [[64, "#D93A3A"], [192, "#3A8AFF"]] as const) { c.fillStyle = cor; c.beginPath(); c.arc(x, 420, 34, 0, Math.PI * 2); c.fill(); }
     if (sinal !== undefined) for (let i = 0; i < 4; i++) { c.fillStyle = i < sinal ? "#FFFFFF" : "rgba(255,255,255,0.2)"; c.fillRect(196 + i * 12, 40 - i * 7, 8, 10 + i * 7); }
@@ -192,7 +192,7 @@ export const MaosPOV = ({ t }: { t: number }) => {
   }
   if (t >= m(15.2) && t < m(18.4)) { // 05–06: o celular acende 23:12; sobe até a frente do rosto e baixa
     const sobe = entre(t, m(16.2), m(16.6)) * (1 - entre(t, m(16.9), m(17.3)));
-    const y = lerp(-0.25, -0.06, sobe), z = lerp(-0.38, -0.36, sobe);
+    const y = lerp(-0.32, -0.06, sobe), z = lerp(-0.38, -0.36, sobe);
     return <BracoPOV lado={-1} mao={[lerp(0.06, 0.02, sobe), y, z]} dedos={[0, 1, -0.15]} objeto={<group scale={[-1, 1, 1]}><Celular grande="23:12" acesa={entre(t, m(15.3), m(15.5))} /></group>} />;
   }
   if (t >= m(22.6) && t < m(25.2)) { // 08: a mão se estende para a Nina, sem o corpo avançar
@@ -202,17 +202,17 @@ export const MaosPOV = ({ t }: { t: number }) => {
   const cel = (props: React.ComponentProps<typeof Celular>) => <group scale={[-1, 1, 1]}><Celular {...props} /></group>;
   if (t >= m(28.6) && t < m(38.2)) { // 10–12: PAI ligando; atende, abafa no peito, as mãos em concha
     const vib = t < m(29.9) ? 0.004 * Math.sin(t * 90) : 0, peito = entre(t, m(30.3), m(30.9));
-    const y = lerp(-0.24, -0.3, peito), z = lerp(-0.38, -0.3, peito);
+    const y = lerp(-0.32, -0.36, peito), z = lerp(-0.38, -0.3, peito);
     const tela = t < m(29.9) ? cel({ grande: "PAI", pequeno: "chamando…", botoes: true }) : cel({ grande: "PAI", pequeno: "em ligação" });
     return <><BracoPOV lado={-1} mao={[0.03 + vib, y, z]} dedos={[0, 1, -0.2]} objeto={tela} />
       {peito > 0.5 && <BracoPOV lado={1} mao={[-0.07, y - 0.02, z + 0.02]} dedos={[0.4, 1, -0.2]} fecha={0.5} />}</>;
   }
   if (t >= m(43.9) && t < m(47.0)) { // 14: espiando: "Chamada encerrada"; afasta o celular quando os olhos abrem
     const afasta = entre(t, m(46.1), m(46.8));
-    return <BracoPOV lado={-1} mao={[0.04, lerp(-0.24, -0.42, afasta), -0.36]} dedos={[0, 1, -0.2]} objeto={cel({ grande: "Chamada", pequeno: "encerrada" })} />;
+    return <BracoPOV lado={-1} mao={[-0.02, lerp(-0.1, -0.42, afasta), -0.36]} dedos={[0, 1, -0.2]} objeto={cel({ grande: "Chamada", pequeno: "encerrada" })} />;
   }
   if (t >= m(51.6) && t < m(52.9)) // 16: 23:15
-    return <BracoPOV lado={-1} mao={[0.04, lerp(-0.24, -0.42, entre(t, m(52.4), m(52.9))), -0.37]} dedos={[0, 1, -0.2]} objeto={cel({ grande: "23:15" })} />;
+    return <BracoPOV lado={-1} mao={[0.04, lerp(-0.32, -0.45, entre(t, m(52.4), m(52.9))), -0.37]} dedos={[0, 1, -0.2]} objeto={cel({ grande: "23:15" })} />;
   if (t >= m(57.4) && t < m(60.5)) { // 18: a mão esquerda tira a carta da gaveta e ergue até o rosto; o fundo escurece
     const pega = entre(t, m(57.6), m(58.1)), sobe = entre(t, m(58.4), m(58.9)) * (1 - entre(t, m(60.0), m(60.4)));
     const mao: V3 = [lerp(-0.08, -0.07, sobe), lerp(-0.3, -0.13, sobe), lerp(-0.42, -0.33, sobe)];
@@ -227,7 +227,7 @@ export const MaosPOV = ({ t }: { t: number }) => {
     const caiu = t > m(74.6), treme = t > m(69.4) && !caiu ? 0.006 * Math.sin(t * 47) : 0;
     const tela = caiu ? cel({ grande: "Chamada", pequeno: "encerrada" }) : t < m(64.9) ? cel({ grande: "TIO BETO", pequeno: "chamando…", botoes: true })
       : cel({ grande: "TIO BETO", pequeno: "em ligação", sinal: Math.floor(t * 6) % 4 });
-    return <BracoPOV lado={-1} mao={[lerp(0.1, 0.02, sobe) + treme, lerp(lerp(-0.34, -0.24, pega), -0.06, sobe), lerp(-0.42, -0.36, sobe)]} dedos={[0, 1, -0.15]} objeto={tela} />;
+    return <BracoPOV lado={-1} mao={[lerp(0.1, 0.02, sobe) + treme, lerp(lerp(-0.4, -0.32, pega), -0.06, sobe), lerp(-0.42, -0.36, sobe)]} dedos={[0, 1, -0.15]} objeto={tela} />;
   }
   if (t >= m(81.4) && t < m(84.6)) { // 24: as mãos se erguem para a porta
     const s = 0.008 * Math.sin(t * 40), x = entre(t, m(81.5), m(82.0));
