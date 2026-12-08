@@ -67,6 +67,15 @@ Sábado à noite. A família Souza passa o fim de semana na casa do **Vô Tonho*
 - **Tags do Eleven v3 que ele usa:** `[showman]`, `[excited]`, `[sweetly]`, `[mocking]`, `[whispers]`, `[cold]`.
 
 ### Escolha das vozes
+**Narração no Gemini TTS (decisão do Gabriel, 08/12/2026); ElevenLabs só para efeitos sonoros.** Modelo `gemini-3.8-flash-tts`, ids em `docs/vozes-gemini.json`, script `scripts/vozes_gemini.py`:
+- DUDU | voz pronta pt-BR "Tech Advisor 4" (rapaz de 22, energético) | `pt-br-techagent-4` (o Gemini não cria voz de adolescente)
+- MÃE | voz desenhada (41 anos, técnica de enfermagem, firme e rápida) | `voice_z90w2h0zos7z`
+- BIA | voz pronta `Leda` (jovem; o Gemini não cria voz de criança)
+- VÔ TONHO | voz desenhada (72 anos, rouco, arrastado) | `voice_kmccnabkw9nm`
+- PAI | voz desenhada (45 anos, seco, cansado) | `voice_v8bxj655p1ct`
+- TIO PIPOCA | voz desenhada (apresentador de auditório anos 80, sinistro) | `voice_kjopkj23drg5`
+
+Antigas (ElevenLabs, reprovadas pelo Gabriel em 08/12), só para consulta:
 Vozes escolhidas na biblioteca do ElevenLabs (modelo Eleven v3, flow `t7UWQn0bURq8BDJyeDvj`). Formato: personagem | voz | voice_id | estabilidade.
 - DUDU | Zel | `O4zHchxaTYyyLhoM3tNt` | criativo
 - MÃE | Lala B. | `Jcktwk9Pl4yzm5vqSdT1` | natural
