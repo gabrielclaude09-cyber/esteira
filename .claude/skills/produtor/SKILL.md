@@ -26,7 +26,13 @@ Antes de tudo, leia `regras-da-casa.md` (nesta pasta). Ela vale para todos os ag
 
 O Gabriel aprova só o essencial (decisão dele, 07/12/2026): **roteiro, narração, som, animação e vídeo final**. O resto, e tudo o que não aparece na tabela (o `tempos.json`, scripts, códigos), é automático: o agente confere com o subagente revisor e segue sem parar. Mesmo assim, as entregas automáticas que ele pode querer ver (fichas, thumbnail) são copiadas para `/mnt/project-files/<serie>/`.
 
-Depois de A3, a esteira corre em duas trilhas que não dependem uma da outra: **áudio** (A4 → A5 → A6) e **imagem** (A7 → animação). O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, então a prévia A8 só sai depois de A5. O editor (A9) começa quando A6 e A8 estão aprovados.
+**Duas trilhas ao mesmo tempo, desde o começo (decisão do Gabriel, 08/12/2026):** assim que a bíblia existe, abra dois agentes em paralelo (subagentes, um para cada trilha), sem esperar um pelo outro:
+- **História e áudio:** `roteirista` (A2) → depois do roteiro aprovado, `diretor-de-cena` (A3) e `vozes` (A4 → A5) → `sonoplasta` (A6).
+- **Imagem:** `diretor-de-arte` faz as fichas do elenco (A7) e o mundo 3D com as folhas dos locais (`qa/cenarios/`), partindo só da bíblia e dos episódios anteriores.
+
+Leve ao Gabriel o **roteiro junto com as fichas e as folhas dos locais**, numa mensagem só: ele aprova os dois de uma vez e você segue. A qualidade não muda, porque o visual depende da bíblia, não do roteiro. Só um cuidado: se o roteiro aprovado trouxer um lugar, objeto ou personagem que a bíblia não tinha, o `diretor-de-arte` constrói essa parte logo depois da aprovação e mostra a folha nova ao Gabriel junto com a narração. Numa série nova, a bíblia (A1) vem antes das duas trilhas.
+
+O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, então a prévia A8 só sai depois de A5. O editor (A9) começa quando A6 e A8 estão aprovados.
 
 ## Como conduzir cada etapa
 1. Confira em `docs/estado.md` da série onde a esteira parou. Se o arquivo não existir, crie-o.

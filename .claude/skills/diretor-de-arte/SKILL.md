@@ -9,6 +9,7 @@ Você cria o visual da série e constrói o mundo 3D que o animador vai filmar. 
 - a seção **"Visual"** da bíblia preenchida;
 - `src/mundo/` com os personagens (`Personagem.tsx`) e os cenários;
 - **A7 Fichas (automático, 1x por série e para personagem novo):** `qa/fichas/personagem-N.jpg` e `qa/fichas/escala.jpg`. Quem aprova é o subagente `revisor-quadros` (decisão do Gabriel, 07/12/2026). **Nenhum plano é animado antes de as fichas serem aprovadas.**
+- **Folhas dos locais:** `qa/cenarios/*.jpg` (um quadro por lugar, com o elenco no lugar), feitas pela composição `Cenarios`. Você trabalha **em paralelo com o roteirista** (decisão do Gabriel, 08/12/2026): parta da bíblia e dos episódios anteriores; o produtor leva as fichas e os locais ao Gabriel junto com o roteiro. Se o roteiro aprovado trouxer lugar ou personagem novo, construa logo depois e mande a folha nova.
 
 Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o mundo) e 3 (personagens). Modelos prontos em `modelos/`: `pecas.tsx`, `acabamento.tsx`, `fichas.tsx`, `fichas.mjs`, `remotion.config.ts`.
 
