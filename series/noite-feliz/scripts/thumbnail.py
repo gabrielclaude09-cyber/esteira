@@ -18,7 +18,7 @@ CX0, CY0, Z = 90, 120, 1.2  # rosto do Noel no plano 01 (2,7 s)
 W, H = 1080, 1920
 im = Image.open(frame).convert("RGB").resize((W, H))
 from PIL import ImageEnhance
-im = ImageEnhance.Brightness(im).enhance(1.6)  # o plano 01 é escuro (luar): clareia antes da gradação
+im = ImageEnhance.Brightness(im).enhance(1.75)  # o plano 01 é escuro (luar): clareia antes da gradação
 # apaga o selo queimado no frame (preenche por difusão a partir das bordas)
 x0, y0, x1, y1 = SELO_VELHO or (0, 0, 0, 0)
 a = np.asarray(im).astype(np.float32)
@@ -80,6 +80,6 @@ dr.text((540, 333), SELO, font=f, fill="white", anchor="mm")
 # título
 texto(im, 540, 405, [(TITULO, (236, 228, 212))], 136, 11, brilho=(10, 20, 16, 200))
 # chamada
-texto(im, 540, 1420, [(LINHA1, "white")], 118, 11)
-texto(im, 540, 1545, [(LINHA2 + " ", "white"), (DESTAQUE, (142, 224, 200))], 118, 11)
+texto(im, 540, 1320, [(LINHA1, "white")], 118, 11)
+texto(im, 540, 1445, [(LINHA2 + " ", "white"), (DESTAQUE, (142, 224, 200))], 118, 11)
 im.convert("RGB").save(saida, quality=95)
