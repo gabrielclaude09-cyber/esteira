@@ -13,10 +13,10 @@ export type Onde = "sala" | "cozinha" | "preto";
 
 // ---------- câmera ----------
 type Passo = { t: number; onde?: Onde; pos?: V3; alvo?: string | V3; dur?: number; corte?: boolean };
-const OLHO_COZ_PERTO: V3 = [COZ_X, 1.52, 0.15];
+const OLHO_COZ_PERTO: V3 = [COZ_X, 1.67, 0.22];
 const PASSOS: Passo[] = [
   { t: 0, onde: "cozinha", pos: OLHO_COZ_PERTO, alvo: [COZ_X - 0.035, 1.84, -0.55], corte: true }, // 01 colado na TV, olhando para cima
-  { t: 1.5, pos: [COZ_X + 0.05, 1.46, 0.95], alvo: [COZ_X, 1.75, -0.55], dur: 0.45 }, // recua e cambaleia
+  { t: 1.5, pos: [COZ_X + 0.05, 1.58, 0.75], alvo: [COZ_X, 1.8, -0.55], dur: 0.45 }, // recua e cambaleia
   { t: 2.5, onde: "preto", corte: true }, // 02 tela preta
   { t: 3.3, onde: "sala", pos: OLHO_SALA, alvo: "colo", corte: true }, // 03
   { t: 4.0, alvo: "vo", dur: 0.4 },
@@ -79,7 +79,8 @@ const Controle = () => (
   <group rotation={[0.5, 0, 0]}>
     <Caixa p={[0, 0, 0]} s={[0.055, 0.2, 0.025]} cor="#2A2A2E" />
     {[...Array(6)].map((_, i) => <Bola key={i} p={[((i % 2) - 0.5) * 0.024, 0.06 - Math.floor(i / 2) * 0.03, 0.014]} r={0.007} cor={i ? "#8A8A90" : "#D23A2E"} />)}
-    <Caixa p={[0, 0, 0]} s={[0.064, 0.21, 0.034]} cor="#E8F2FF" opac={0.28} />
+    <Caixa p={[0, 0, 0]} s={[0.068, 0.215, 0.036]} cor="#F4FAFF" opac={0.45} emissivo={0.35} />
+    {[-0.09, -0.03, 0.03, 0.09].map((y) => <Caixa key={"d" + y} p={[0.028, y, 0.019]} r={[0, 0, 0.5]} s={[0.004, 0.05, 0.002]} cor="#FFFFFF" emissivo={0.8} />)}
     {[-0.06, 0.07].map((y) => <Caixa key={y} p={[0, y, 0]} s={[0.066, 0.025, 0.036]} cor="#141416" />)}
   </group>
 );
@@ -88,7 +89,7 @@ export const MaosPOV = ({ t }: { t: number }) => {
   const P = (n: number) => plano(n);
   if (t < P(1).fim) { // 01: mãos abertas na frente do rosto
     const s = 0.01 * Math.sin(t * 40);
-    return <><BracoPOV lado={1} mao={[-0.12 + s, -0.12, -0.34]} giro={[-1.2, 0, 0.3]} /><BracoPOV lado={-1} mao={[0.13, -0.14 + s, -0.35]} giro={[-1.2, 0, -0.3]} /></>;
+    return <><BracoPOV lado={1} mao={[-0.16 + s, -0.17, -0.42]} giro={[-1.2, 0, 0.3]} /><BracoPOV lado={-1} mao={[0.16, -0.18 + s, -0.43]} giro={[-1.2, 0, -0.3]} /></>;
   }
   if (t < P(3).ini) return null;
   if (t >= P(6).ini && t < P(6).fim) { // 06: as mãos erguem o pote, se defendendo
@@ -104,7 +105,7 @@ export const MaosPOV = ({ t }: { t: number }) => {
   return noColo ? ( // 03: uma mão segura o celular, a outra pega pipoca
     <><BracoPOV lado={-1} mao={[0.11, -0.2, -0.4]} objeto={<Celular />} />
       <BracoPOV lado={1} mao={[-0.09, -0.24 + 0.02 * Math.abs(Math.sin(t * 3)), -0.44]} /></>
-  ) : <BracoPOV lado={-1} mao={[0.15, -0.3, -0.4]} objeto={<Celular />} />;
+  ) : <BracoPOV lado={-1} mao={[0.17, -0.36, -0.4]} objeto={<Celular />} />;
 };
 
 // ---------- personagens ----------
@@ -135,7 +136,7 @@ export const PersonagensSala = ({ t }: { t: number }) => {
     mae = { p: [lerp(2.2, -1.2, x), 0, lerp(-0.25, -0.45, x)], ry: -Math.PI / 2 + 0.5 * Math.sin(Math.PI * x), bracoD: [0.2, 0.1], anda: x > 0 && x < 1 ? 1 : 0 };
   } else if (t >= P(6).ini && t < P(7).ini) {
     const x = entre(t, P(6).ini, P(6).ini + 0.6);
-    mae = { p: [lerp(1.9, 0.95, x), 0, lerp(0.95, 0.55, x)], ry: -0.67, bracoD: [lerp(0.2, 1.25, entre(t, P(6).ini + 0.4, P(6).ini + 0.7)), 0.15], anda: x < 1 ? 1 : 0 };
+    mae = { p: [lerp(1.9, 0.95, x), 0, lerp(0.95, 0.55, x)], ry: -0.67, bracoD: [lerp(0.2, 1.25, entre(t, P(6).ini + 0.4, P(6).ini + 0.7)) + (boca("mae", t) ? 0.12 * Math.sin(t * 9) : 0), 0.15], anda: x < 1 ? 1 : 0 };
   } else if (t >= P(7).ini) {
     mae = { p: [0.72, 0, -0.15], ry: -0.5, bracoD: boca("mae", t) ? [1.1, -0.2] : [0.2, 0.1], anda: 0 };
   }
@@ -148,7 +149,7 @@ export const PersonagensSala = ({ t }: { t: number }) => {
         cabeca={[-0.25 * riso, 0, 0.05 * riso]} boca={boca("vo", t) || 0.5 * riso} bracoE={[0.5, 0.15]} bracoD={[0.5 + 0.2 * riso, 0.15]} />
       <Personagem tipo="bia" p={[0.3, 0, 0.25]} ry={lerp(lerp(Math.PI, -1.3, biaVira), 3.4, biaAponta)} pose="chao"
         cabeca={[0, 1.0 * biaAponta, 0]} boca={boca("bia", t) || 0.15} olhos={biaAponta ? "arregalado" : "normal"}
-        bracoD={biaAponta ? [1.5, 0.1] : [0.6, 0.1]} bracoE={[0.6, 0.1]} />
+        bracoD={biaAponta ? [lerp(0.6, 2.4, biaAponta), 0.25] : [0.6, 0.1]} bracoE={[0.6, 0.1]} />
       <Personagem tipo="mae" p={[mae.p[0], mae.p[1] + 0.015 * Math.abs(passo), mae.p[2]]} ry={mae.ry} boca={boca("mae", t)}
         bracoD={[mae.bracoD[0] + 0.3 * passo, mae.bracoD[1]]} bracoE={[-0.3 * passo, 0.1]} />
     </>
