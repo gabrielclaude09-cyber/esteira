@@ -156,7 +156,7 @@ const Abajur = ({ p }: { p: V3 }) => (
 );
 
 // ---------- SALA ----------
-export const Sala = ({ t = 0, telaTV, mostrarSofa = true }: { t?: number; telaTV?: React.ReactNode; mostrarSofa?: boolean }) => {
+export const Sala = ({ t = 0, telaTV, mostrarSofa = true, porta = 1.2 }: { t?: number; telaTV?: React.ReactNode; mostrarSofa?: boolean; porta?: number }) => {
   const papel = T.papel(), taco = T.taco(), madeira = T.madeira();
   const santo = useCanvas(256, 320, (c) => {
     c.fillStyle = "#2A3A6A"; c.fillRect(0, 0, 256, 320); c.fillStyle = "#F2D27A"; c.beginPath(); c.arc(128, 90, 55, 0, Math.PI * 2); c.fill();
@@ -241,7 +241,7 @@ export const Sala = ({ t = 0, telaTV, mostrarSofa = true }: { t?: number; telaTV
       <Quadro p={[-2.48, 1.5, -1.3]} r={[0, Math.PI / 2, 0]} w={0.3} h={0.42} tx={calendario} />
       {/* direita: cuco e porta do corredor */}
       <Cuco p={[2.47, 1.75, 0.9]} ry={-Math.PI / 2} />
-      <Porta p={[2.48, 0, 1.95]} ry={-Math.PI / 2} aberta={1.2} />
+      <Porta p={[2.48, 0, 1.95]} ry={-Math.PI / 2} aberta={porta} />
     </group>
   );
 };

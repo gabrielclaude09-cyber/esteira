@@ -119,10 +119,21 @@ const Calota = ({ rc, cor, y = 0.1, frente = 0.45, nuca = 0.75, s = 1.06 }: { rc
 );
 
 // ---------- partes ----------
-const Mao = ({ r, cor, map }: { r: number; cor: string; map?: THREE.Texture }) => (
+/** Mão de desenho: palma, quatro dedos com a ponta redonda (meio dobrados) e o polegar. Os dedos descem (−y); `fecha` 0..1 dobra os dedos. */
+const Mao = ({ r, cor, map, fecha = 0.25 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number }) => (
   <group>
-    <Esf s={[r, r * 1.15, r * 0.6]} cor={cor} map={map} />
-    <Tubo p={[r * 0.75, r * 0.25, r * 0.2]} r={[0, 0, -0.7]} r1={r * 0.28} h={r * 0.9} cor={cor} map={map} />
+    <Esf p={[0, -r * 0.35, 0]} s={[r * 0.95, r * 0.95, r * 0.48]} cor={cor} map={map} />
+    {[-1.5, -0.5, 0.5, 1.5].map((i) => {
+      const h = r * (0.95 - Math.abs(i) * 0.12);
+      return <group key={i} position={[i * r * 0.43, -r * 1.05, 0]} rotation={[fecha * 1.3, 0, -i * 0.07]}>
+        <Tubo p={[0, -h / 2, 0]} r1={r * 0.21} r2={r * 0.19} h={h} cor={cor} map={map} />
+        <Esf p={[0, -h, 0]} s={[r * 0.19, r * 0.19, r * 0.19]} cor={cor} map={map} />
+      </group>;
+    })}
+    <group position={[r * 0.8, -r * 0.25, r * 0.12]} rotation={[0.3, 0, 0.75]}>
+      <Tubo p={[0, -r * 0.35, 0]} r1={r * 0.25} r2={r * 0.21} h={r * 0.7} cor={cor} map={map} />
+      <Esf p={[0, -r * 0.7, 0]} s={[r * 0.21, r * 0.21, r * 0.21]} cor={cor} map={map} />
+    </group>
   </group>
 );
 
@@ -223,6 +234,7 @@ export type Pose = "em_pe" | "sentado" | "chao";
 export type Props = {
   tipo: Tipo; p?: V3; ry?: number; pose?: Pose; olhos?: Olhos; bracoE?: Braco; bracoD?: Braco;
   cabeca?: V3; boca?: number; pb?: boolean; escala?: number; assento?: number; sorrisoReal?: number;
+  /** objeto na mão direita no lugar do de sempre (ex.: a gaita do Vô) */ maoD?: React.ReactNode;
 };
 
 /** Formato do tronco de cada um (raio, altura acima do quadril, em k). */
@@ -454,7 +466,7 @@ export const Personagem = (props: Props) => {
         <Membro lado={1} k={k} ombro={[ombroX, ombroY, 0]} braco={bracoE} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} pele={v.pele} curta={roupa.curta}
           maoCor={tipo === "tio" ? TRAJE.tio.luva : undefined} maoMap={tipo === "tio" ? T.luva() : undefined} objeto={objE} />
         <Membro lado={-1} k={k} ombro={[-ombroX, ombroY, 0]} braco={bracoD} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} pele={v.pele} curta={roupa.curta}
-          maoCor={tipo === "tio" ? TRAJE.tio.luva : undefined} maoMap={tipo === "tio" ? T.luva() : undefined} objeto={objD} />
+          maoCor={tipo === "tio" ? TRAJE.tio.luva : undefined} maoMap={tipo === "tio" ? T.luva() : undefined} objeto={props.maoD ?? objD} />
         <Perna lado={1} k={k} yQ={yQ} pose={pose} calca={roupa.calca} calcaMap={roupa.calcaMap} sapato={sapato} pele={v.pele} />
         <Perna lado={-1} k={k} yQ={yQ} pose={pose} calca={roupa.calca} calcaMap={roupa.calcaMap} sapato={sapato} pele={v.pele} />
         {cab}
@@ -465,26 +477,25 @@ export const Personagem = (props: Props) => {
 
 /** Braço do Dudu na câmera (POV), em coordenadas de câmera (−z à frente). A manga sai do canto de baixo até `mao`.
  *  lado 1 = mão esquerda do Dudu (com a pulseira), que aparece à esquerda da tela. */
-export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], objeto }: { lado: 1 | -1; mao: V3; giro?: V3; objeto?: React.ReactNode }) => {
+export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, objeto }: { lado: 1 | -1; mao: V3; giro?: V3; dedos?: V3; objeto?: React.ReactNode }) => {
   const ref = useRef<THREE.Group>(null);
   useContorno(ref);
   const k = (VISUAL.dudu.altura - 2 * VISUAL.dudu.rc) / 1.48, rb = 0.062 * k;
   const ombro = new THREE.Vector3(-lado * 0.3, -0.48, -0.1), m = new THREE.Vector3(...mao);
   const dir = m.clone().sub(ombro), comp = dir.length();
-  const rot = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize()));
+  const ang = (d: THREE.Vector3) => { const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); return [e.x, e.y, e.z] as V3; };
+  const rot = ang(dir), rotMao = dedos ? ang(new THREE.Vector3(...dedos)) : rot; // `dedos`: para onde os dedos apontam (coordenadas de câmera)
   const meio = ombro.clone().add(m).multiplyScalar(0.5);
   return (
     <group ref={ref}>
-      <Tubo p={meio.toArray() as V3} r={[rot.x, rot.y, rot.z]} r1={rb * 0.85} r2={rb * 1.15} h={comp} cor={TRAJE.dudu.moletom} map={T.moletom()} />
-      <group position={mao} rotation={[rot.x, rot.y, rot.z]}>
+      <Tubo p={meio.toArray() as V3} r={rot} r1={rb * 0.85} r2={rb * 1.15} h={comp} cor={TRAJE.dudu.moletom} map={T.moletom()} />
+      <group position={mao} rotation={rot}>
         <Tubo p={[0, 0.01, 0]} r1={rb * 1.0} h={0.06 * k} cor={TRAJE.dudu.punho} map={T.puido()} />
-        <group position={[0, 0.06 * k, 0]} rotation={giro} scale={[lado, 1, 1]}>
-          {lado === 1 && <group position={[0, -0.07, 0]}><Pulseira k={k} /></group>}
-          <group position={[0, 0.03, 0]}>
-            <Esf p={[0, 0.045, 0]} s={[0.042, 0.052, 0.02]} cor={VISUAL.dudu.pele} />
-            {[-1.5, -0.5, 0.5, 1.5].map((i) => <Tubo key={i} p={[i * 0.019, 0.112 - Math.abs(i) * 0.006, 0]} r={[0, 0, -i * 0.06]} r1={0.0085} h={0.055} cor={VISUAL.dudu.pele} />)}
-            <Tubo p={[-0.045, 0.045, 0.006]} r={[0, 0, 0.9]} r1={0.0095} h={0.045} cor={VISUAL.dudu.pele} />
-          </group>
+        {lado === 1 && <group position={[0, -0.01, 0]}><Pulseira k={k} /></group>}
+      </group>
+      <group position={mao} rotation={rotMao}>
+        <group position={[0, 0.05 * k, 0]} rotation={giro} scale={[lado, 1, 1]}>
+          <group position={[0, 0.02, 0]} rotation={[Math.PI, 0, 0]}><Mao r={0.058 * k} cor={VISUAL.dudu.pele} fecha={0.1} /></group>
           {objeto}
         </group>
       </group>

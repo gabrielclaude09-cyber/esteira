@@ -27,7 +27,7 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o m
 - **Contorno escuro** fino nos personagens (`useContorno`); boca, bochechas e olhos que brilham ficam sem contorno.
 - **Cor saturada:** `<ThreeCanvas flat shadows>`, exposição pela intensidade das luzes.
 - **Corpo com forma:** tronco torneado (`torno`), nunca cilindro de lata; detalhes do traje presos à curva do corpo.
-- **Trajes detalhados:** costura, gola, botões, cinto e fivela, punho, barra, tecido em canvas (veludo, tricô, feltro, jeans, pelo), sapato com sola, mãos com polegar. Rosto com íris, pupila, brilho, pálpebra, sobrancelha, orelha e boca com lábio.
+- **Trajes detalhados:** costura, gola, botões, cinto e fivela, punho, barra, tecido em canvas (veludo, tricô, feltro, jeans, pelo), sapato com sola, **mãos com palma, quatro dedos de ponta redonda e polegar** (pedido do Gabriel, 08/12/2026: nunca a mão de bola). Rosto com íris, pupila, brilho, pálpebra, sobrancelha, orelha e boca com lábio.
 - **Cenário com textura e desgaste:** rodapé, batente, moldura de janela, cortina, tomada com fio, quadro torto, abajur, tapete. Parede e chão nunca de cor lisa.
 - **Placa em tudo:** cada porta e cada lugar com nome escrito. **Bagunça com sentido:** papéis espalhados, cadeira tombada, trilha que leva a algum lugar. Nada de cenário limpo e vazio.
 - **Um mundo conectado por série,** num só sistema de coordenadas, com o mapa desenhado antes (medida de cada cômodo, porta, TV, onde o POV senta) e a convenção anotada (ex.: yaw positivo = esquerda; 0 = olhando para −z).
