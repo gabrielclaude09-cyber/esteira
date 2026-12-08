@@ -118,7 +118,8 @@ const Cartao = ({ t }: { t: number }) => {
   );
 };
 
-export const Episodio = () => {
+/** limpo: sem selo nem legenda (quadro para a thumbnail). */
+export const Episodio = ({ limpo = false }: { limpo?: boolean }) => {
   const frame = useCurrentFrame(), real = frame / FPS, noCartao = real >= CARTAO;
   // no cartão o último quadro fica congelado (só o 3D; o som segue)
   const t = noCartao ? CARTAO - 1 / FPS : real, c = camera(t), c0 = camera(t - 1 / FPS);
@@ -141,8 +142,8 @@ export const Episodio = () => {
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) ${55 - 12 * pulso(real)}%, rgba(0,0,0,${0.6 + 0.25 * pulso(real)}) 100%)` }} />
       {gl && <Glitch frame={frame} />}
       <Palpebras t={real} />
-      {!noCartao && <Selo />}
-      <Legenda t={real} />
+      {!noCartao && !limpo && <Selo />}
+      {!limpo && <Legenda t={real} />}
       {noCartao && <Cartao t={real} />}
     </AbsoluteFill>
   );
