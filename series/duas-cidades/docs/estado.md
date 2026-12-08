@@ -8,6 +8,8 @@
 | A4 Vozes (casting) | — | teste aprovado pelo Gabriel | 2026-12-08 | Davi Fenrir, Mãe Kore, Bento Leda, Prefeito Algieba, Molhados Enceladus (Gemini) |
 | A5 Narração | ep02 | aprovada (Gabriel liberou aprovar automático, 08/12) | 2026-12-08 | 35 falas no Gemini, total 98,4 s; src/tempos.json montado |
 | A6 Som | ep02 | aprovado automático (Gabriel liberou, 08/12) | 2026-12-08 | mix.wav -18 LUFS, pico -1,9 dBFS; voz ≥7 dB acima do fundo; impacto = estalo de água (plano 14) |
+| A8 Prévia | ep02 | aprovada automático (Gabriel liberou, 08/12) | 2026-12-08 | out/previa-ep02.mp4 (quadros 0–719) |
+| A10 Thumbnail | ep02 | feita | 2026-12-08 | Frame limpo (composição Ep02Limpo, quadro 1956: o Prefeito sorrindo atrás do portão, plano 25) + `scripts/thumbnail.py`. "PARTE 2" / "AS DUAS CIDADES" / "300 DEGRAUS" / "SEM" / "PISCAR". out/thumb-ep02.jpg |
 
 ## Desempenho
 | Episódio | Views | Opção vencedora | Data |

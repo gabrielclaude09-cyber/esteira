@@ -63,12 +63,14 @@ const posBase = (t: number): V3 => {
 /** Bento: na mão do Molhado (01), puxado e correndo na frente (02–05), à esquerda no pé (06), do lado da parede na subida. */
 export const posBento = (t: number): V3 => {
   if (t < CORRIDA.ini) return lerp3([-0.25, 0, -1.45], [-0.5, 0, -0.95], entre(t, m(1.0), m(1.4)));
-  if (t < m(25.0)) {
+  if (t >= plano(7).ini + 0.4) return t < VIRA_ESCADA ? lerp3([-4.9, 0, -1.4], noDegrau(0, X_BENTO), entre(t, m(26.9), m(29.0))) : t < ESC[1] ? noDegrau(nDavi(t), X_BENTO) : posBentoAlto(t);
+  {
     const d = posBase(t), f = [-0.949, -0.316]; // direção da corrida até o pé da escada
-    const corre: V3 = [d[0] + f[0] * 1.45 - f[1] * 0.45, 0, d[2] + f[1] * 1.45 + f[0] * 0.45];
+    const corre: V3 = [d[0] + f[0] * 1.3 + f[1] * 0.45, 0, d[2] + f[1] * 1.3 - f[0] * 0.45]; // à frente e à esquerda
     return lerp3([-0.5, 0, -0.95], corre, entre(t, CORRIDA.ini, CORRIDA.ini + 0.5));
   }
-  if (t < ESC[1]) return t < VIRA_ESCADA ? [posBase(t)[0] + 0.85, 0, posBase(t)[2]] : noDegrau(nDavi(t), X_BENTO);
+};
+const posBentoAlto = (t: number): V3 => {
   if (t < ESC[2]) {
     const sobe = entre(t, m(77.2), m(79.6));
     return [X_BENTO, yDegrau(200), zDegrau(200) - 0.75 - 1.2 * sobe];
@@ -79,7 +81,7 @@ export const posBento = (t: number): V3 => {
 const MAE_PE: V3 = [-6.8, 0, -3.0];
 const SUMIU = m(45.4);
 export const posMae = (t: number): V3 | null => {
-  if (t < plano(6).ini || t >= SUMIU) return null;
+  if (t < plano(7).ini + 0.4 || t >= SUMIU) return null;
   if (t < VIRA_ESCADA) return lerp3(MAE_PE, noDegrau(-1, X_MAE), entre(t, m(26.9), m(29.0)));
   return noDegrau(nDavi(t) - 1, X_MAE);
 };
@@ -126,7 +128,7 @@ const PASSOS: Passo[] = [
   { t: 21.2, alvo: rostoMae, dur: 0.4 }, // 09
   { t: 23.9, alvo: A.escada_sobe, dur: 0.3 }, // 10
   { t: 25.0, alvo: A.fileiras, dur: 0.4 }, // os Molhados parados a ~8 m
-  { t: 26.6, alvo: rostoMae, dur: 0.4 }, // volta para a Mãe
+  { t: 26.4, alvo: rostoMae, dur: 0.4 }, // volta para a Mãe
   { t: 29.2, alvo: A.degraus_baixo, dur: 0.45 }, // 11 de costas para a subida
   { t: 36.2, alvo: A.degraus_cima, dur: 0.4 }, // 13 escorrega: olha para cima
   { t: 38.3, alvo: A.degraus_baixo, dur: 0.3 }, // 14
@@ -226,7 +228,7 @@ export const MaosPOV = ({ t }: { t: number }) => {
   let esq: React.ReactNode = null;
   if (t < m(2.0)) { // 01: agarra a capa e puxa
     const vai = entre(t, m(0.2), m(0.7)), puxa = entre(t, m(1.0), m(1.4));
-    esq = <BracoPOV lado={1} mao={[lerp(-0.26, -0.08, vai) - 0.1 * puxa, lerp(-0.4, -0.2, vai) - 0.08 * puxa, lerp(-0.38, -0.5, vai) + 0.14 * puxa]} dedos={[0.1, -0.3, -1]} fecha={lerp(0.1, 0.85, entre(t, m(0.7), m(0.9)))} />;
+    esq = <BracoPOV lado={1} mao={[lerp(-0.26, -0.05, vai) - 0.08 * puxa, lerp(-0.4, -0.17, vai) - 0.06 * puxa, lerp(-0.38, -0.46, vai) + 0.1 * puxa]} dedos={[0.2, 0.3, -1]} fecha={lerp(0.1, 0.85, entre(t, m(0.7), m(0.9)))} />;
   } else if (t < m(4.2) || em(t, 9.2, 9.6)) // 02: puxa o Bento pela capa (05: solta)
     esq = <BracoPOV lado={1} mao={[-0.16, -0.27 + 0.012 * Math.sin(t * Math.PI * 2.8), -0.44]} dedos={[0.1, -0.2, -1]} fecha={t < m(4.2) ? 0.85 : 0.1} />;
   else if (em(t, 36.4, 38.3)) { // 13: bate na parede de pedra para não cair
@@ -240,7 +242,8 @@ export const MaosPOV = ({ t }: { t: number }) => {
     const s = em(t, 88.3, 90.2) ? 0.02 * Math.sin(t * 38) : 0;
     esq = <BracoPOV lado={1} mao={[-0.2 + s, -0.2 + 0.6 * s, -0.46]} dedos={[0.1, 1, -0.2]} fecha={0.75} />;
   }
-  return <>{dir_}{esq}</>;
+  // luz fraca só nas mãos (a lanterna sai à frente delas)
+  return <><pointLight position={[0, -0.05, -0.15]} intensity={0.9} distance={0.9} decay={2} color="#E8D9A8" />{dir_}{esq}</>;
 };
 
 /** A lanterna do celular: cone amarelo doentio com sombra, saindo da mão direita (abaixo e à direita do olho). */
@@ -249,7 +252,7 @@ export const Lanterna = ({ pos, alvo, forca = 1 }: { pos: V3; alvo: V3; forca?: 
   alvoObj.position.set(...alvo); alvoObj.updateMatrixWorld();
   const d = new THREE.Vector3(...alvo).sub(new THREE.Vector3(...pos)).normalize();
   const lado = new THREE.Vector3(-d.z, 0, d.x).normalize();
-  const p = new THREE.Vector3(...pos).addScaledVector(lado, 0.22).add(new THREE.Vector3(0, -0.3, 0));
+  const p = new THREE.Vector3(...pos).addScaledVector(d, 0.55).addScaledVector(lado, 0.15).add(new THREE.Vector3(0, -0.22, 0)); // à frente da mão: a mão não faz sombra no cone
   return <>
     <primitive object={alvoObj} />
     <spotLight position={p.toArray()} target={alvoObj} intensity={9 * forca} color="#F2D46B" angle={0.42} penumbra={0.55} decay={1.1} distance={22}
@@ -271,9 +274,10 @@ const estadoBento = (t: number): Estado => {
   const p = posBento(t), cam = posBase(t);
   if (t < m(1.0)) return { p, ry: 0.3, bracoD: [0.6, 0.1], olhos: "arregalado" }; // 01 de mão dada com o Molhado
   if (t < CORRIDA.ini) return { p, ry: virar(p, cam), olhos: "arregalado", bracoD: [0.2, 0.1] };
-  if (t < m(12.6)) return { p, ry: virar(p, PE) + 0.1, anda: 1.4, olhos: "arregalado", bracoE: em(t, 9.2, 12.6) ? [0.9, 0.15] : [0.2, 0.1] }; // 05 mostra a mão
-  if (t < m(25.0)) return { p, ry: virar(p, cam), olhos: "arregalado", bracoE: [0.3, 0.1], cabeca: [0, 0, em(t, 13.7, 15.8) ? 0.3 : 0] }; // 06 aperta a orelha
-  if (t < VIRA_ESCADA) return { p, ry: Math.PI, anda: em(t, 26.9, 29.0) ? 1 : 0 };
+  if (t < m(12.6)) return em(t, 9.4, 12.6) ? { p, ry: virar(p, cam), anda: 0.8, olhos: "arregalado", bracoE: [1.25, -0.2], bracoD: [1.25, 0.2] } // 05 vira e mostra as mãos
+    : { p, ry: virar(p, PE) + 0.1, anda: 1.4, olhos: "arregalado", bracoE: [0.2, 0.1] };
+  if (t < plano(7).ini + 0.4) return { p, ry: virar(p, cam), olhos: "arregalado", bracoE: [0.3, 0.1], cabeca: [0, 0, em(t, 13.7, 15.8) ? 0.3 : 0] }; // 06 aperta a orelha
+  if (t < VIRA_ESCADA) return { p, ry: Math.PI, anda: em(t, 26.9, 29.0) ? 1 : 0, olhos: "arregalado" };
   if (t < ESC[1]) return { p, ry: em(t, 51.2, 52.8) ? virar(p, cam) : 0, olhos: "arregalado", bracoD: [0.4, 0.2] }; // de olho nos Molhados; 18 olha o Davi
   if (t < ESC[2]) { // patamar: tremendo; 20 ergue os olhos; 22 balança a cabeça com os dedos na boca
     const treme = 0.04 * Math.sin(t * 23), nao = em(t, 69.6, 74.1) ? 0.35 * Math.sin((t - m(69.6)) * 3.2) : 0;
@@ -292,7 +296,7 @@ const estadoMae = (t: number): Estado | null => {
 
 /** As fileiras da praça: viradas para o horizonte; em 4,4 viram todas para o Davi (0,4 s) e ficam olhando. */
 const Fileiras = ({ t }: { t: number }) => {
-  const vira = entre(t, m(4.4), m(4.8)), cam = posBase(t), b = boca("molhados", t);
+  const vira = entre(t, m(4.7), m(5.1)), cam = posBase(t), b = boca("molhados", t);
   return <>{[...Array(30)].map((_, i) => {
     const l = Math.floor(i / 6), c = i % 6, p: V3 = [-3 + c * 1.2 + (l % 2) * 0.4, 0, 4.5 + l * 1.3];
     return <Personagem key={i} tipo={(i * 7) % 3 === 0 ? "molhada" : "molhado"} p={p} ry={lerp(0, virar(p, cam), vira)} boca={b} bracoD={[0.05, 0.06]} bracoE={[0.05, 0.06]} />;
@@ -301,7 +305,7 @@ const Fileiras = ({ t }: { t: number }) => {
 /** O Molhado que segurava a mão do Bento (01): solta em 1,2 e fica parado olhando. */
 const MolhadoDaMao = ({ t }: { t: number }) => {
   const solta = entre(t, m(1.1), m(1.4)), p: V3 = [0.55, 0, -1.9];
-  return <Personagem tipo="molhado" p={p} ry={lerp(-0.6, virar(p, posBase(t)), entre(t, m(4.4), m(4.8)))} bracoE={[lerp(0.9, 0.05, solta), lerp(0.2, 0.06, solta)]} bracoD={[0.05, 0.06]} boca={boca("molhados", t)} />;
+  return <Personagem tipo="molhado" p={p} ry={lerp(-0.6, virar(p, posBase(t)), entre(t, m(4.7), m(5.1)))} bracoE={[lerp(0.9, 0.05, solta), lerp(0.2, 0.06, solta)]} bracoD={[0.05, 0.06]} boca={boca("molhados", t)} />;
 };
 /** Seis Molhados na escada, virados para cima, a primeira fileira no degrau n. */
 const NaEscada = ({ n }: { n: number }) => (
@@ -343,6 +347,8 @@ export const Mundo = ({ t }: { t: number }) => {
       </>}
       {(onde === "praca" && em(t, 15.8, 21.2)) && <mesh position={[ESCADA_X + 0.6, Y_TOPO + 1.7, Z_PORTAO - 0.3]}><sphereGeometry args={[0.12, 10, 8]} /><meshBasicMaterial color="#FFE2A0" toneMapped={false} /></mesh>}
       {onde === "praca" && <Personagem tipo="prefeito" p={PREFEITO} ry={0} bracoD={[1.6, 0.1]} />}
+      {onde === "praca" && [-4, -2.4, -0.8, 0.8, 2.4, 4, -3.2, 3.2].map((x, i) => <mesh key={i} position={[ESCADA_X + x, Y_TOPO + 2.6 + (i > 5 ? 2.2 : 0.4 * Math.sin(i)), Z_PORTAO - 3 - (i > 5 ? 6 : 0)]}>
+        <sphereGeometry args={[1.0, 10, 8]} /><meshBasicMaterial color={i % 2 ? "#FFC46B" : "#FFE2A0"} toneMapped={false} /></mesh>)}
       <Ator tipo="bento" e={estadoBento(t)} t={t} />
       <Ator tipo="mae" e={estadoMae(t)} t={t} />
     </>
