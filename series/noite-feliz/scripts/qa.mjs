@@ -2,9 +2,12 @@
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
-const BROWSER = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+import { existsSync } from "node:fs";
+// Na nuvem: Chromium da máquina e WebGL por software. No PC: o Remotion baixa o navegador dele e usa a placa de vídeo.
+const NUVEM = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+const BROWSER = existsSync(NUVEM) ? NUVEM : null;
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-const opts = { serveUrl, id: process.env.COMP ?? "Ep02", browserExecutable: BROWSER, chromiumOptions: { gl: "swangle" } };
+const opts = { serveUrl, id: process.env.COMP ?? "Ep02", browserExecutable: BROWSER, chromiumOptions: { gl: BROWSER ? "swangle" : "angle" } };
 const composition = await selectComposition(opts);
 for (const s of process.argv.slice(2)) {
   const frame = Math.round(Number(s) * 24);
