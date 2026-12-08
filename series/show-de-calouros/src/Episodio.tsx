@@ -4,7 +4,7 @@ import { useThree } from "@react-three/fiber";
 import "@fontsource/nunito/900.css";
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
-import { Sombras } from "./mundo/acabamento";
+import { Sombras, MAXIMA } from "./mundo/acabamento";
 import { MaosPOV, Mundo, camera } from "./cenas/ep01";
 import { FPS, entre, mapear, plano } from "./tempo";
 
@@ -33,7 +33,7 @@ export const Episodio = () => {
       <Audio src={staticFile("sons/ep01/mix.wav")} />
       {c.onde !== "preto" && (
         <AbsoluteFill style={{ filter: borrao > 0.3 ? `blur(${borrao.toFixed(1)}px)` : undefined }}>
-          <ThreeCanvas width={1080} height={1920} shadows flat camera={{ fov: 72, near: 0.02, far: 60 }}>
+          <ThreeCanvas width={1080} height={1920} dpr={MAXIMA ? 2 : 1} gl={{ antialias: true }} shadows flat camera={{ fov: 72, near: 0.02, far: 60 }}>
             <Camera t={t} />
             <Sombras />
             <Mundo t={t} frame={frame} onde={c.onde} />

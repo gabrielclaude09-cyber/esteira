@@ -16,7 +16,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - O protagonista fala com sotaque neutro de capital (paulistano). Nada de R caipira ou "puxado".
 - Roteiros com no máximo ~35 falas / ~170 palavras (o Gemini fala devagar, ~2,7 s por fala). Episódio de 90 a 115 s.
 - Mãos sempre com dedos. Sem luz verde perto de rostos. Sem cortes até o cartão. Terror sem violência explícita.
-- Do ep seguinte em diante, a esteira roda no PC do Gabriel, com o render na placa de vídeo dele (decisão de 08/12).
+- O render final roda no PC do Gabriel, na placa de vídeo, sempre na qualidade máxima, pela skill `render-pc` (decisão de 08/12). A produção continua na nuvem.
 - O Gabriel revisa pelo CELULAR: entregue MP4 H.264 leve (720x1280, crf 24, `+faststart`), MP3 e JPG.
 - Apagar = mandar para a Lixeira. Nunca copiar a referência ZUMBIDO. Moyses aparece só no @ e no nome do banner.
 - Commit e push depois de cada etapa.
@@ -28,6 +28,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - Antes de cada novo episódio, perguntar ao Gabriel como foram as views e qual opção venceu; anotar em "Desempenho" no `docs/estado.md`.
 
 ## Rodando no PC do Gabriel (Windows)
+- A sessão do PC é **só de render**: use a skill `render-pc` (baixa o episódio pronto, renderiza na qualidade máxima, entrega em `entregas/<serie>/`).
 - As skills foram escritas para a nuvem. No PC:
   - Entregas que iam para `/mnt/project-files/<serie>/` vão para `entregas/<serie>/` na raiz do repo (pasta fora do git). Diga ao Gabriel o caminho do arquivo.
   - Use `python` em vez de `python3`. Os `.sh` rodam no Git Bash (`"C:\Program Files\Git\bin\bash.exe" scripts/arquivo.sh`).

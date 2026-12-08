@@ -3,7 +3,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
-import { Sombras } from "./mundo/acabamento";
+import { Sombras, MAXIMA } from "./mundo/acabamento";
 import { MaosPOV, Mundo, camera } from "./cenas/ep02";
 import { FPS, T, entre, mapear, plano } from "./tempo";
 
@@ -132,7 +132,7 @@ export const Episodio = ({ limpo = false }: { limpo?: boolean }) => {
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("sons/ep02/mix.wav")} />
       <AbsoluteFill style={{ filter: [borrao > 0.3 ? `blur(${borrao.toFixed(1)}px)` : "", noCartao ? `brightness(${1 - 0.6 * entre(real, CARTAO, CARTAO + 0.3)})` : "", gl ? "saturate(1.3) contrast(1.25)" : ""].join(" ").trim() || undefined, transform: gl ? `translateX(${((frame * 37) % 7) * 6 - 18}px) scale(1.04)` : noCartao ? "scale(1.04)" : undefined }}>
-        <ThreeCanvas width={1080} height={1920} shadows flat camera={{ fov: 72, near: 0.02, far: 60 }}>
+        <ThreeCanvas width={1080} height={1920} dpr={MAXIMA ? 2 : 1} gl={{ antialias: true }} shadows flat camera={{ fov: 72, near: 0.02, far: 60 }}>
           <Camera t={t} />
           <Sombras />
           <Mundo t={t} onde={c.onde} />

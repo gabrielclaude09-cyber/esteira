@@ -60,5 +60,8 @@ O Gabriel sempre cria séries novas, e a série **não tem número fixo de epis�
 - Antes de começar o próximo episódio de uma série (do ep02 em diante), pergunte ao Gabriel como foram as visualizações dos últimos e qual opção do cartão venceu, se ele não disser. Anote no `docs/estado.md`, na seção "Desempenho" (episódio, views ou "bom/fraco", data), e diga a ele em que ponto a regra coloca a série (continua, último ep da fase fraca, ou acabar).
 - Quem decide continuar ou encerrar é o Gabriel. Se a regra apontar para o fim, pergunte se ele quer um episódio de desfecho ou só parar.
 
+## Render final no PC do Gabriel (decisão dele, 08/12/2026)
+O render final roda no PC dele, com a placa de vídeo e na qualidade máxima, pela skill `render-pc`. Na nuvem, o editor vai até a revisão de quadros (`revisor-quadros` APROVADO) e a thumbnail; aí salve tudo (commit e push) e mande ao Gabriel: "Pronto para renderizar: <série>, epNN, ramo <ramo>". Ele roda a sessão de render no PC e confere o vídeo (A9). Só renderize na nuvem se ele pedir.
+
 ## Fora da esteira (por enquanto)
 O agendamento dos posts não está coberto. Quando o vídeo final for aprovado e a thumbnail estiver pronta, entregue o vídeo e a thumbnail ao Gabriel e encerre o episódio.

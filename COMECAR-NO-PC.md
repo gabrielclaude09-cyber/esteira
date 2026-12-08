@@ -8,13 +8,14 @@ Abra o **PowerShell** e rode, um de cada vez:
 ```
 winget install OpenJS.NodeJS.LTS
 winget install Git.Git
-winget install Python.Python.3.12
 winget install Gyan.FFmpeg
+winget install Python.Python.3.12
 ```
 **Feche e abra o PowerShell** e depois rode:
 ```
 python -m pip install numpy pillow
 ```
+(O Python só é usado se precisar refazer a thumbnail no PC. Para renderizar bastam Node, Git e ffmpeg.)
 
 ## 2. Baixar o projeto
 Na pasta onde você quer guardar (ex.: Documentos):
@@ -25,7 +26,7 @@ git checkout claude/project-thread-nk2qy0
 ```
 O repositório é privado: o Git abre uma janela para você entrar na sua conta do GitHub.
 
-## 3. Chave do Gemini (para as vozes)
+## 3. Chave do Gemini (opcional: o PC só renderiza, não gera vozes)
 Pegue a chave em https://aistudio.google.com (API keys) e rode, trocando `SUA_CHAVE`:
 ```
 setx GEMINI_API_KEY "SUA_CHAVE"
@@ -37,7 +38,7 @@ Dentro da pasta `esteira`:
 ```
 powershell -ExecutionPolicy Bypass -File scripts\verificar-pc.ps1
 ```
-Tudo deve sair `[OK]` em verde. O que sair `[FALTA]` já mostra o comando para instalar.
+Para renderizar, o que importa é Node, Git e ffmpeg sair `[OK]` em verde (Python e a chave do Gemini são opcionais). O que sair `[FALTA]` já mostra o comando para instalar.
 
 ## 5. Abrir o Claude Code na pasta
 Abra o app do Claude para desktop, vá na aba **Code** e escolha a pasta `esteira`.
@@ -46,14 +47,15 @@ As skills (`produtor`, `roteirista`, `vozes`, `animador`, `editor`...) aparecem 
 
 ## 6. Primeira mensagem para o Claude (copie e cole)
 ```
-Oi! Estou continuando no meu PC a esteira dos canais que a gente fazia na nuvem.
-Leia o CLAUDE.md e o COMECAR-NO-PC.md, rode o scripts\verificar-pc.ps1 e me diga se falta alguma coisa.
-Depois use a skill produtor e me diga em que etapa está cada série.
-Lembre da regra das séries: sem número fixo de episódios, continua enquanto tiver audiência, e cada episódio traz um problema novo.
-Antes de começar qualquer episódio, instale as dependências da série com npm ci.
+Oi! Esta sessão no meu PC é só para renderizar os vídeos da esteira, que são produzidos na nuvem.
+Leia o CLAUDE.md e a skill render-pc, rode o scripts\verificar-pc.ps1 e me diga se falta alguma coisa.
+Depois renderiza o ep02 da Noite Feliz (ramo claude/project-thread-nk2qy0) na qualidade máxima, como teste.
 ```
 
 ## Depois, a cada episódio
-É só pedir no chat, como antes: "faz a Parte 3 da Noite Feliz", "continua o Show de Calouros".
-O Claude para nas mesmas aprovações (roteiro, narração, som, prévia e vídeo final).
-O render final, agora com a placa de vídeo, deve levar uns 5 a 15 minutos (o passo a passo está em `RENDER-NO-PC.md`).
+A nuvem avisa "pronto para renderizar" com a série, o episódio e o ramo. Abra o Claude Code na pasta `esteira` e escreva:
+```
+Renderiza o epNN da <série> (ramo <ramo>) com a skill render-pc.
+```
+Os arquivos ficam em `esteira\entregas\<serie>\`: o vídeo final, a versão de celular e a thumbnail.
+O render na placa de vídeo deve levar de 5 a 15 minutos.
