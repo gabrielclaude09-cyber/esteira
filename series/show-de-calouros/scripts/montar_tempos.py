@@ -12,7 +12,7 @@ import json, re, subprocess, sys, pathlib
 
 SERIE = pathlib.Path(__file__).resolve().parent.parent
 EP = next((a for a in sys.argv[1:] if not a.startswith("-")), "01")
-FPS, RESPIRO, MIN_PREVISTO = 24, 0.3, 0.45
+FPS, RESPIRO, MIN_PREVISTO = 24, 0.22, 0.45
 VOZ = SERIE / f"public/voz/ep{EP}"
 
 
@@ -52,13 +52,15 @@ def palavras(texto, voz):
 
 def legendas(ws, fala):
     blocos, atual = [], []
-    for w in ws:
+    for i, w in enumerate(ws):
         atual.append(w)
-        if len(atual) >= 6 or (len(atual) >= 2 and re.search(r"[.,!?…]$", w["w"])):
+        resto = len(ws) - i - 1
+        if (len(atual) >= 5 and resto != 1) or len(atual) >= 6 or (len(atual) >= 2 and re.search(r"[.,!?…]$", w["w"])):
             blocos.append(atual); atual = []
     if atual:
         if blocos and len(atual) == 1 and len(blocos[-1]) < 6: blocos[-1] += atual
         else: blocos.append(atual)
+    assert all(2 <= len(b) <= 6 for b in blocos if len(ws) >= 2), [[w["w"] for w in b] for b in blocos]
     return [{"personagem": fala["personagem"], "fala": fala["id"], "texto": " ".join(w["w"] for w in b),
              "ini": round(fala["ini"] + b[0]["ini"], 3), "fim": round(fala["ini"] + b[-1]["fim"], 3)} for b in blocos]
 
@@ -111,7 +113,10 @@ if __name__ == "__main__":
     print(f"total {t['total_s']:.1f} s ({t['total_frames']} quadros); Dudu mais calado: {calado[0]:.1f} s depois de {calado[1]}")
     if "--medir" in sys.argv: sys.exit()
     assert all(a["fim"] <= b["ini"] for a, b in zip(t["falas"], t["falas"][1:])), "falas encavaladas"
-    assert 90 <= t["total_s"] <= 115, f"duração fora de 90–115 s: {t['total_s']:.1f}"
-    assert calado[0] <= 5.5, f"Dudu calado {calado[0]:.1f} s depois de {calado[1]}"
+    # Decisão do Gabriel 08/12 (ep01): manter as 66 falas, ~2min40, acima dos 115 s da casa.
+    # Por isso o Dudu passa de 5 s calado em trechos de conversa dos outros; o animador cobre com reação (respiração, mãos).
+    LIMITE, CALADO = (170, 11) if EP == "01" else (115, 5.5)
+    assert 90 <= t["total_s"] <= LIMITE, f"duração fora de 90–{LIMITE} s: {t['total_s']:.1f}"
+    assert calado[0] <= CALADO, f"Dudu calado {calado[0]:.1f} s depois de {calado[1]}"
     (SERIE / "src/tempos.json").write_text(json.dumps(t, ensure_ascii=False, indent=1))
     print("src/tempos.json gravado")
