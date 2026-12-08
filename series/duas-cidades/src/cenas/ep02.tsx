@@ -73,7 +73,7 @@ export const posBento = (t: number): V3 => {
 const posBentoAlto = (t: number): V3 => {
   if (t < ESC[2]) {
     const sobe = entre(t, m(77.2), m(79.6));
-    return [X_BENTO, yDegrau(200), zDegrau(200) - 0.75 - 1.2 * sobe];
+    return [X_BENTO - 0.15, yDegrau(200), zDegrau(200) - 0.2 - 1.6 * sobe]; // fora da linha entre o Davi e a placa
   }
   return noDegrau(298, X_DAVI - 1.2); // no topo, de frente para o portão, ele fica à esquerda (lado do corrimão)
 };
@@ -95,7 +95,7 @@ const nMolhados = (t: number) => {
   if (t < m(51.6)) return 80;
   if (t < ESC[1]) return 81; // 18: um degrau mais perto
   if (t < ESC[2]) return 165; // patamar: lá embaixo, no breu
-  return 294; // topo: logo atrás, com um degrau vazio no meio
+  return 293; // topo: logo atrás, ~1,3 m
 };
 
 // ---------- câmera ----------
@@ -112,7 +112,7 @@ const PREFEITO: V3 = [ESCADA_X + 0.2, Y_TOPO, Z_PORTAO - 0.55];
 const A = {
   mao_bento: [0.15, 0.7, -1.3] as V3, escada_pe: [-6, 1.2, -4] as V3, fileiras: [0.5, 1.2, 6.5] as V3,
   placa_300: [ESCADA_X + 1.0, 1.0, -2.6] as V3, topo_longe: [ESCADA_X, 22, -48] as V3, escada_sobe: [ESCADA_X, 2.6, -8] as V3,
-  degraus_baixo: dir(180, -26), degraus_cima: dir(0, 25), escada_breu: dir(180, -35), poca: POCA,
+  degraus_baixo: dir(180, -26), degraus_cima: dir(0, 25), escada_breu: dir(180, -30), poca: POCA,
   placa_200: [ESCADA_X + 1.5, yDegrau(200) + 1.5, zDegrau(200) - 1.1] as V3,
   portao: [ESCADA_X, Y_TOPO + 1.3, Z_PORTAO] as V3, prefeito: somar(PREFEITO, [0, 1.62, 0]),
 };
@@ -255,7 +255,7 @@ export const Lanterna = ({ pos, alvo, forca = 1 }: { pos: V3; alvo: V3; forca?: 
   const p = new THREE.Vector3(...pos).addScaledVector(d, 0.55).addScaledVector(lado, 0.15).add(new THREE.Vector3(0, -0.22, 0)); // à frente da mão: a mão não faz sombra no cone
   return <>
     <primitive object={alvoObj} />
-    <spotLight position={p.toArray()} target={alvoObj} intensity={9 * forca} color="#F2D46B" angle={0.42} penumbra={0.55} decay={1.1} distance={22}
+    <spotLight position={p.toArray()} target={alvoObj} intensity={12 * forca} color="#F2D46B" angle={0.42} penumbra={0.55} decay={1.1} distance={22}
       castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-camera-near={0.2} shadow-camera-far={25} />
   </>;
 };

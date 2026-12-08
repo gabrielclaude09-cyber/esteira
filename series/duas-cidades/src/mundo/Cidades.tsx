@@ -246,7 +246,7 @@ export const Escada = ({ n0, n1 }: { n0: number; n1: number }) => {
 export const AguaSubindo = ({ nivel, t }: { nivel: number; t: number }) => (
   <group>
     <mesh position={[ESCADA_X, nivel, zDegrau(Math.max(1, nivel / DEGRAU.h)) + 6]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[14, 12]} /><meshToonMaterial gradientMap={GRAD} color="#10302B" emissive="#8FE3C8" emissiveIntensity={0.03} transparent opacity={0.95} />
+      <planeGeometry args={[14, 12]} /><meshToonMaterial gradientMap={GRAD} color="#0A1F1B" transparent opacity={0.95} />
     </mesh>
     {[...Array(10)].map((_, i) => <mesh key={i} position={[ESCADA_X - 0.8 + i * 0.18, nivel + 0.01, zDegrau(Math.max(1, nivel / DEGRAU.h)) + 0.3 + 0.05 * Math.sin(t * 3 + i)]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[0.16, 0.05]} /><meshBasicMaterial color="#8FE3C8" transparent opacity={0.5} toneMapped={false} />
@@ -342,7 +342,7 @@ export const Topo = () => {
 /** Embaixo: quase breu. Céu nublado frio e fraco; a luz de verdade é a lanterna do celular (na cena, presa à câmera). */
 export const LuzBaixo = () => (
   <>
-    <hemisphereLight args={["#3A4A50", "#050807", 0.35]} />
+    <hemisphereLight args={["#3A4A50", "#050807", 0.45]} />
     <directionalLight position={[10, 20, 30]} intensity={0.25} color="#6A7E86" />
     <directionalLight position={[-6, 6, -20]} intensity={0.2} color="#8FA0A8" />
   </>

@@ -36,7 +36,7 @@ const Legenda = ({ t }: { t: number }) => {
     <div style={{ position: "absolute", top: "65.5%", left: 0, right: 0, display: "flex", justifyContent: "center", fontFamily: FONTE }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10 }}>
         <div style={{ background: cor, color: "#1E2A30", fontWeight: 900, fontSize: 26, letterSpacing: 3, padding: "4px 16px", borderRadius: 10 }}>{nome}</div>
-        <div style={{ color: cor, fontWeight: 900, fontSize: tam, textShadow: "0 3px 10px rgba(0,0,0,0.7)", ...contorno(6) }}>{l.texto}</div>
+        <div style={{ color: cor, fontWeight: 900, fontSize: tam, textShadow: "0 3px 10px rgba(0,0,0,0.7)", background: "rgba(10,16,20,0.45)", padding: "2px 14px", borderRadius: 12, ...contorno(6) }}>{l.texto}</div>
       </div>
     </div>
   );
@@ -45,7 +45,7 @@ const Legenda = ({ t }: { t: number }) => {
 /** Glitch (decupagem: 38,3–39,0 e 90,8–93,6 do roteiro): quadros soltos com a imagem deslocada e faixas coloridas. */
 const glitchEm = (t: number, f: number) => {
   const dentro = (t >= mapear(38.3) && t < mapear(39.0)) || (t >= mapear(90.8) && t < CARTAO);
-  return dentro && Math.abs((Math.sin(f * 12.9898) * 43758.5453) % 1) > 0.5;
+  return dentro && Math.abs((Math.sin(f * 12.9898) * 43758.5453) % 1) > 0.72;
 };
 const Glitch = ({ frame }: { frame: number }) => {
   const r = (k: number) => Math.abs((Math.sin(frame * 78.233 + k * 12.9898) * 43758.5453) % 1);
