@@ -21,8 +21,8 @@ export const ELENCO: { tipo: Tipo; nome: string; legenda: string; quem: string; 
   { tipo: "mae", nome: "MÃE · SÔNIA", legenda: "#FFC857", quem: "Firme, protetora, esconde o medo.", cores: [["casaco", "#2B3A67"], ["gola", "#1F2B4E"], ["botões", "#C9B48A"], ["calça", "#25262C"], ["bota", "#3A2518"]] },
   { tipo: "bento", nome: "BENTO", legenda: "#9BE38A", quem: "7 anos, curioso, fala com quem não devia. A capa amarela lê no escuro.", cores: [["capa", "#F2C230"], ["faixa", "#E9E4D4"], ["calça", "#3E5A86"], ["galocha", "#A8402E"]] },
   { tipo: "prefeito", nome: "PREFEITO OTÁVIO", legenda: "#D7A6FF", quem: "O anfitrião da Cidade de Cima. Sorri sempre.", cores: [["terno", "#CDBB97"], ["gravata", "#6B2A3A"], ["flor", "#E8556B"], ["luvas", "#FAF8F2"], ["cabelo", "#C9C4BA"]] },
-  { tipo: "molhado", nome: "MOLHADO", legenda: "#8FE3C8", quem: "Antigo morador da Cidade de Baixo. Olhos fechados, algas, só anda quando você não olha.", cores: [["sobretudo", "#2C3532"], ["pele", "#AEBAB0"], ["alga", "#1B2A22"], ["lodo", "#3B4638"], ["água", "#8FE3C8"]] },
-  { tipo: "molhada", nome: "MOLHADA", legenda: "#8FE3C8", quem: "Antiga moradora. Vestido de época encharcado, cabelo colado e algas.", cores: [["vestido", "#323B3F"], ["xale", "#4C5551"], ["pele", "#B4C0B6"], ["alga", "#1B2A22"], ["água", "#8FE3C8"]] },
+  { tipo: "molhado", nome: "MOLHADO", legenda: "#8FE3C8", quem: "Antigo morador da Cidade de Baixo. Olhos fechados, algas, só anda quando você não olha.", cores: [["sobretudo", "#3A4743"], ["pele", "#AEBAB0"], ["alga", "#1B2A22"], ["lodo", "#3B4638"], ["água", "#8FE3C8"]] },
+  { tipo: "molhada", nome: "MOLHADA", legenda: "#8FE3C8", quem: "Antiga moradora. Vestido de época encharcado, cabelo colado e algas.", cores: [["vestido", "#3E484C"], ["xale", "#4C5551"], ["pele", "#B4C0B6"], ["alga", "#1B2A22"], ["água", "#8FE3C8"]] },
 ];
 
 /** Estúdio neutro: chão que recebe sombra, luz principal, preenchimento e contorno (as mesmas regras da cena). */

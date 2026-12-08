@@ -27,8 +27,8 @@ export const TRAJE = {
   mae: { casaco: "#2B3A67", gola: "#1F2B4E", botao: "#C9B48A", calca: "#25262C", bota: "#3A2518", brinco: "#D8A531" },
   bento: { capa: "#F2C230", faixa: "#E9E4D4", botao: "#3A2A14", calca: "#3E5A86", galocha: "#A8402E", sola: "#16181D" },
   prefeito: { terno: "#CDBB97", lapela: "#B9A57E", camisa: "#F4F1EA", gravata: "#6B2A3A", flor: "#E8556B", miolo: "#F2A541", luva: "#FAF8F2", sapato: "#5A3A22" },
-  molhado: { casaco: "#2C3532", camisa: "#5E6A60", calca: "#252D2A", chapeu: "#1E2422", sapato: "#161B19", alga: "#1B2A22", lodo: "#3B4638", agua: "#8FE3C8" },
-  molhada: { vestido: "#323B3F", xale: "#4C5551", renda: "#9AA69A", sapato: "#161B19", alga: "#1B2A22", lodo: "#3B4638", agua: "#8FE3C8" },
+  molhado: { casaco: "#3A4743", camisa: "#5E6A60", calca: "#252D2A", chapeu: "#1E2422", sapato: "#161B19", alga: "#1B2A22", lodo: "#3B4638", agua: "#8FE3C8" },
+  molhada: { vestido: "#3E484C", xale: "#4C5551", renda: "#9AA69A", sapato: "#161B19", alga: "#1B2A22", lodo: "#3B4638", agua: "#8FE3C8" },
 };
 
 // ---------- texturas da série ----------
@@ -46,8 +46,8 @@ const encharcado = (chave: string, fundo: string) => tex("encharcado-" + chave, 
 /** Pele enrugada dos Molhados: base pálida com rugas finas. */
 const enrugada = (pele: string) => tex("enrugada-" + pele, (c, w) => {
   c.fillStyle = pele; c.fillRect(0, 0, w, w);
-  c.strokeStyle = "rgba(40,60,50,0.22)"; c.lineWidth = 1.5;
-  for (let i = 0; i < 70; i++) { const x = rnd(i) * w, y = rnd(i + 3) * w; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 10, y + 3 - rnd(i + 8) * 6, x + 22, y); c.stroke(); }
+  c.strokeStyle = "rgba(40,60,50,0.5)"; c.lineWidth = 2.5;
+  for (let i = 0; i < 110; i++) { const x = rnd(i) * w, y = rnd(i + 3) * w; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 10, y + 3 - rnd(i + 8) * 6, x + 22, y); c.stroke(); }
   pontilhado(c, w, 600, "rgba(143,227,200,0.10)", 2);
 }, [2, 2]);
 /** Capa de chuva plástica: amarelo liso com reflexo vertical. */
@@ -196,6 +196,10 @@ const Olho = ({ x, rc, iris, olhos, pele, tam = 1, cilios }: { x: number; rc: nu
         <sphereGeometry args={[1, 20, 12, 0, Math.PI * 2, 0, palp === 1 ? Math.PI : Math.PI / 2 + palp * 0.9]} />
         <Mat cor={pele} />
       </mesh>
+      {olhos === "fechado" && <>{/* olho fechado: linha escura curvada para baixo, com cílios */}
+        <mesh position={[0, re * 0.05, re * 0.62]} rotation={[0, 0, Math.PI]} userData={{ sem: true }}><torusGeometry args={[re * 0.7, re * 0.09, 6, 16, Math.PI]} /><Mat cor="#1B1214" /></mesh>
+        {[-0.5, 0, 0.5].map((i) => <Bloco key={i} p={[i * re * 0.9, -re * 0.62, re * 0.58]} r={[0, 0, i * 0.6]} d={[re * 0.07, re * 0.25, re * 0.04]} cor="#1B1214" sem />)}
+      </>}
     </group>
   );
 };
@@ -214,7 +218,7 @@ const Tenis = ({ k }: { k: number }) => (
   <group>
     <Esf p={[0, 0.025 * k, 0.03 * k]} s={[0.072 * k, 0.055 * k, 0.135 * k]} cor={TRAJE.davi.tenis} />
     <Bloco p={[0, -0.015 * k, 0.03 * k]} d={[0.14 * k, 0.04 * k, 0.28 * k]} cor={TRAJE.davi.sola} />
-    {[0, 1, 2].map((i) => <Bloco key={i} p={[0, 0.07 * k, (0.06 + i * 0.03) * k]} r={[-0.5, 0, 0]} d={[0.07 * k, 0.008 * k, 0.01 * k]} cor="#D8D2C6" />)}
+    {[0, 1, 2].map((i) => <Bloco key={i} p={[0, 0.07 * k, (0.06 + i * 0.03) * k]} r={[-0.5, 0, 0]} d={[0.07 * k, 0.008 * k, 0.01 * k]} cor="#D8D2C6" sem />)}
     <Bloco p={[0, 0.04 * k, -0.095 * k]} d={[0.06 * k, 0.05 * k, 0.012 * k]} cor={TRAJE.davi.moletom} />
   </group>
 );
@@ -224,8 +228,8 @@ const Algas = ({ pontos, cor, comp }: { pontos: V3[]; cor: string; comp: number 
   <>{pontos.map((p, i) => {
     const h = comp * (0.6 + rnd(i + 20) * 0.6);
     return <group key={i} position={p} rotation={[0.1 * (rnd(i) - 0.5), 0, 0.25 * (rnd(i + 1) - 0.5)]}>
-      <Tubo p={[0, -h / 2, 0]} r1={0.012} r2={0.006} h={h} cor={i % 3 ? cor : TRAJE.molhado.lodo} seg={6} />
-      <Esf p={[0, -h, 0]} s={[0.012, 0.02, 0.008]} cor={cor} />
+      <Tubo p={[0, -h / 2, 0]} r1={0.02} r2={0.01} h={h} cor={i % 2 ? "#4E6B4A" : TRAJE.molhado.lodo} seg={6} />
+      <Esf p={[0, -h, 0]} s={[0.022, 0.035, 0.012]} cor="#4E6B4A" />
     </group>;
   })}</>
 );
@@ -370,9 +374,10 @@ export const Personagem = (props: Props) => {
           <mesh scale={[rc * 0.9, rc * 0.62, rc * 0.92]}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><Mat cor={TRAJE.molhado.chapeu} /></mesh>
           <Tubo p={[0, 0.005, 0]} r1={rc * 1.25} h={rc * 0.05} cor={TRAJE.molhado.chapeu} seg={24} />
           <Tubo p={[0, rc * 0.07, 0]} r1={rc * 0.91} h={rc * 0.1} cor={TRAJE.molhado.lodo} seg={24} />
+          <Algas cor={TRAJE.molhado.alga} comp={rc * 0.6} pontos={[[rc * 1.1, 0, rc * 0.3], [-rc * 1.15, 0, -rc * 0.2], [rc * 0.3, 0, -rc * 1.2]]} />
         </group>}
         <Algas cor={TRAJE.molhado.alga} comp={rc * (tipo === "molhada" ? 1.5 : 1.0)}
-          pontos={[[rc * 0.85, rc * 0.4, -rc * 0.1], [-rc * 0.9, rc * 0.3, 0], [rc * 0.5, rc * 0.7, -rc * 0.6], [-rc * 0.4, rc * 0.6, -rc * 0.8], [0, rc * 0.2, -rc * 1.0], [rc * 0.7, rc * 0.75, rc * 0.4]]} />
+          pontos={[[rc * 0.85, rc * 0.4, -rc * 0.1], [rc * 0.95, rc * 0.75, 0], [-rc * 0.95, rc * 0.8, rc * 0.1], [-rc * 0.6, rc * 0.85, -rc * 0.6], [-rc * 0.9, rc * 0.3, 0], [rc * 0.5, rc * 0.7, -rc * 0.6], [-rc * 0.4, rc * 0.6, -rc * 0.8], [0, rc * 0.2, -rc * 1.0], [rc * 0.7, rc * 0.75, rc * 0.4]]} />
       </>}
     </group>
   );
@@ -407,10 +412,10 @@ export const Personagem = (props: Props) => {
       {tipo === "prefeito" && <>
         {/* paletó aberto: camisa branca em V, gravata vinho, lapelas e a flor na lapela */}
         {saia(0.16 * k, frente(0) * 1.1, TRAJE.prefeito.terno, T.terno())}
-        <Bloco p={[0, 0.48 * k, frente(0.48) - 0.004]} r={[-0.2, 0, 0]} d={[0.13 * k, 0.2 * k, 0.01]} cor={TRAJE.prefeito.camisa} />
+        <Bloco p={[0, 0.48 * k, frente(0.48) - 0.006]} d={[0.13 * k, 0.2 * k, 0.01]} cor={TRAJE.prefeito.camisa} />
         <Bloco p={[0, 0.42 * k, frente(0.42) + 0.006]} r={[-0.12, 0, 0]} d={[0.04 * k, 0.24 * k, 0.012]} cor={TRAJE.prefeito.gravata} />
         <Bloco p={[0, 0.555 * k, frente(0.555) + 0.004]} d={[0.05 * k, 0.035 * k, 0.014]} cor={TRAJE.prefeito.gravata} />
-        {[1, -1].map((l) => <Bloco key={l} p={[l * 0.075 * k, 0.45 * k, frente(0.45) + 0.004]} r={[-0.15, 0, l * 0.35]} d={[0.06 * k, 0.24 * k, 0.012]} cor={TRAJE.prefeito.lapela} map={T.terno()} />)}
+        {[1, -1].map((l) => <Bloco key={l} p={[l * 0.075 * k, 0.45 * k, frente(0.45) - 0.002]} r={[0, 0, l * 0.35]} d={[0.06 * k, 0.24 * k, 0.012]} cor={TRAJE.prefeito.lapela} map={T.terno()} />)}
         {[0.26, 0.14].map((y) => <Esf key={y} p={[0, y * k, frente(y) + 0.004]} s={[0.013, 0.013, 0.006]} cor="#6B5A3A" />)}
         <group position={[0.1 * k, 0.48 * k, frente(0.48) + 0.02]}>
           {[...Array(6)].map((_, i) => { const a = (i / 6) * Math.PI * 2; return <Esf key={i} p={[Math.sin(a) * 0.018, Math.cos(a) * 0.018, 0]} s={[0.014, 0.014, 0.008]} cor={TRAJE.prefeito.flor} sem />; })}
@@ -422,7 +427,7 @@ export const Personagem = (props: Props) => {
         {saia(0.4 * k, frente(0) * 1.22, TRAJE.molhado.casaco, T.casacoM())}
         <Bloco p={[0, 0.54 * k, frente(0.54) - 0.006]} r={[-0.25, 0, 0]} d={[0.08 * k, 0.1 * k, 0.01]} cor={TRAJE.molhado.camisa} />
         {[0.36, 0.24, 0.12].map((y) => <Esf key={y} p={[0, y * k, frente(y) + 0.004]} s={[0.013, 0.013, 0.006]} cor={TRAJE.molhado.lodo} />)}
-        <Algas cor={TRAJE.molhado.alga} comp={0.12} pontos={[[frente(0.5) * 0.7, 0.55 * k, frente(0.5) * 0.6], [-frente(0.3), 0.3 * k, 0.02], [0.05, 0.08 * k, -frente(0.08)]]} />
+        <Algas cor={TRAJE.molhado.alga} comp={0.16} pontos={[[frente(0.5) * 0.7, 0.55 * k, frente(0.5) * 0.6], [frente(0.55), 0.56 * k, 0], [-frente(0.55), 0.56 * k, 0.02], [-frente(0.55) * 0.6, 0.57 * k, frente(0.55) * 0.6], [-frente(0.3), 0.3 * k, 0.02], [0.05, 0.08 * k, -frente(0.08)]]} />
         <Pingos r={frente(0) * 1.15} y={-0.42 * k} n={7} />
       </>}
       {tipo === "molhada" && <>
@@ -430,7 +435,7 @@ export const Personagem = (props: Props) => {
         {saia(0.72 * k, frente(0) * 1.45, TRAJE.molhada.vestido, T.vestidoM())}
         <Tubo p={[0, 0.5 * k, 0]} r1={frente(0.56) + 0.02} r2={frente(0.42) + 0.035} h={0.2 * k} cor={TRAJE.molhada.xale} map={T.xaleM()} aberto seg={24} />
         <mesh position={[0, 0.6 * k, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.075 * k, 0.016 * k, 6, 20]} /><Mat cor={TRAJE.molhada.renda} /></mesh>
-        <Algas cor={TRAJE.molhada.alga} comp={0.16} pontos={[[frente(0.4), 0.42 * k, 0.03], [-frente(0.4), 0.4 * k, -0.02], [0.04, 0.45 * k, -frente(0.45)]]} />
+        <Algas cor={TRAJE.molhada.alga} comp={0.2} pontos={[[frente(0.55), 0.56 * k, 0], [-frente(0.55), 0.56 * k, 0.02], [frente(0.4), 0.42 * k, 0.03], [-frente(0.4), 0.4 * k, -0.02], [0.04, 0.45 * k, -frente(0.45)]]} />
         <Pingos r={frente(0) * 1.4} y={-0.74 * k} n={9} />
       </>}
     </group>
