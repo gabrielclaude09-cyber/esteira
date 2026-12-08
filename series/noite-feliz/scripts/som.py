@@ -8,6 +8,7 @@ Uso: python3 scripts/som.py [EP]  ->  public/sons/epNN/mix.wav (mono, 44,1 kHz)
 """
 import importlib.util, json, re, subprocess, sys, pathlib
 import numpy as np
+sys.dont_write_bytecode = True  # não sujar o __pycache__ versionado do Show de Calouros
 
 SERIE = pathlib.Path(__file__).resolve().parent.parent
 EP = sys.argv[1] if len(sys.argv) > 1 else "02"
