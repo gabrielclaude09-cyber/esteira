@@ -58,6 +58,12 @@ A referência usou outros nomes de atos (Confirmação, A regra, A proteção, A
 
 **Continuação (episódio 2 em diante):** a história retoma exatamente onde a escolha parou, pela opção mais comentada (pergunte ao Gabriel qual foi, se ele não disser). Reaproveite elenco e cenários.
 
+**Série sem fim marcado (decisão do Gabriel, 08/12/2026):** a série dura enquanto tiver audiência (regra em `produtor/SKILL.md`, "Vida da série"). Por isso:
+- **Cada episódio traz um problema novo**, diferente dos anteriores: uma regra nova do vilão, um lugar novo, uma ameaça nova, um aliado que vira suspeito, um objeto de contagem novo. Nunca repita a mesma situação com outra roupa.
+- Guarde na bíblia a seção **"Problemas já usados"** (episódio e o problema em uma linha) e consulte antes de escrever. Tenha ali também 3 ou 4 **ideias de problemas futuros**, para a série poder seguir.
+- Todo episódio fecha uma pergunta pequena e abre outra maior. Mantenha o mistério principal aberto, mas de um jeito que dê para fechar num único episódio de desfecho, se o Gabriel encerrar a série.
+- A bíblia não promete número de episódios: escreva "episódios conforme a audiência".
+
 ## Formato do roteiro
 ```
 # <Série> — Parte N — "<título>"

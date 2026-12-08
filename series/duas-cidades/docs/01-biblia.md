@@ -1,6 +1,6 @@
 # AS DUAS CIDADES: bíblia da série
 
-**Formato:** POV em 3D cartoon low-poly (você é o Davi), vertical 1080×1920, 24 fps, 90 a 115 s por episódio, **5 episódios**, cada um terminando num cartão de escolha.
+**Formato:** POV em 3D cartoon low-poly (você é o Davi), vertical 1080×1920, 24 fps, 90 a 115 s por episódio, **episódios conforme a audiência** (regra da casa, 08/12/2026), cada um terminando num cartão de escolha.
 **Gênero:** terror de verdade, sem violência explícita. Ninguém se machuca na tela: as pessoas somem, são puxadas, ficam. O medo vem do escuro, do que se aproxima quando você não olha e de quem é gentil demais.
 
 ## A premissa

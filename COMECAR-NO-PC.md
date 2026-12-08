@@ -49,6 +49,7 @@ As skills (`produtor`, `roteirista`, `vozes`, `animador`, `editor`...) aparecem 
 Oi! Estou continuando no meu PC a esteira dos canais que a gente fazia na nuvem.
 Leia o CLAUDE.md e o COMECAR-NO-PC.md, rode o scripts\verificar-pc.ps1 e me diga se falta alguma coisa.
 Depois use a skill produtor e me diga em que etapa está cada série.
+Lembre da regra das séries: sem número fixo de episódios, continua enquanto tiver audiência, e cada episódio traz um problema novo.
 Antes de começar qualquer episódio, instale as dependências da série com npm ci.
 ```
 

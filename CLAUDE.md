@@ -21,6 +21,12 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - Apagar = mandar para a Lixeira. Nunca copiar a referência ZUMBIDO. Moyses aparece só no @ e no nome do banner.
 - Commit e push depois de cada etapa.
 
+## Vida das séries (decisão do Gabriel, 08/12/2026)
+- Séries não têm número fixo de episódios. Série fraca: 2 a 3 eps; se algum performar, continua.
+- Série que performa no ep01 ou ep02 continua até a audiência cair. Caiu 2 eps seguidos: a série acaba.
+- Por isso, cada episódio precisa de um problema novo (o roteirista guarda "Problemas já usados" na bíblia).
+- Antes de cada novo episódio, perguntar ao Gabriel como foram as views e qual opção venceu; anotar em "Desempenho" no `docs/estado.md`.
+
 ## Rodando no PC do Gabriel (Windows)
 - As skills foram escritas para a nuvem. No PC:
   - Entregas que iam para `/mnt/project-files/<serie>/` vão para `entregas/<serie>/` na raiz do repo (pasta fora do git). Diga ao Gabriel o caminho do arquivo.

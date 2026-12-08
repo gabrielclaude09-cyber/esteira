@@ -23,6 +23,7 @@ O caminho da bíblia (`docs/01-biblia.md`) e, se houver, do roteiro (`docs/02-ro
    - objetos do dilema mostrados antes; a contagem dita em voz alta e repetida;
    - cartão: duas ações concretas (azul ficar/obedecer, vermelho ir/arriscar), cada uma ligada a um personagem que falou nos últimos 10 s, o que está em jogo em amarelo, "Comenta aqui 👇";
    - "PARTE N" no cabeçalho; no episódio 2 em diante, a história retoma onde a escolha parou;
+   - no episódio 2 em diante, o problema central é novo: compare com a seção "Problemas já usados" da bíblia e aponte se repete um anterior;
    - nada copiado das referências (nomes, falas, lugares e objetos-chave de `referencias/`).
 
 ## O que devolver

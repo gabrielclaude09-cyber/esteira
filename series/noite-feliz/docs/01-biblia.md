@@ -1,6 +1,6 @@
 # NOITE FELIZ: bíblia da série
 
-**Formato:** POV em 3D cartoon low-poly (você é o Léo), vertical 1080×1920, 24 fps, 90 a 115 s por episódio, **5 episódios**, cada um terminando num cartão de escolha.
+**Formato:** POV em 3D cartoon low-poly (você é o Léo), vertical 1080×1920, 24 fps, 90 a 115 s por episódio, **episódios conforme a audiência** (regra da casa, 08/12/2026), cada um terminando num cartão de escolha.
 **Gênero:** terror de verdade, sem violência explícita. Ninguém se machuca na tela: quem é achado some e reaparece só como voz no telhado. O medo vem do escuro, do som que chega perto e de uma figura de Natal que deveria ser inofensiva.
 **Canal:** moysespov (segunda série). O nome do canal nunca aparece na história.
 
@@ -57,3 +57,11 @@ Celular do Léo (mensagem do tio, lanterna e hora) · relógio cuco · o **sino*
 - **Sem corte e sem zoom:** dentro do mesmo lugar, a cabeça vira, abaixa e espia.
 - **O som:** ventilador e grilos de verão no começo, "Noite Feliz" cantarolada por ele (só a melodia, sem letra), o cuco, os guizos e ~1 s de silêncio total antes de cada susto grande.
 - **O Léo fala o tempo todo,** quase sempre sussurrando. As exclamações altas são poucas e custam caro, porque atraem os ajudantes.
+
+## Problemas já usados
+| Parte | Problema central |
+|---|---|
+| 1 — "A visita" | o Papai Noel perfeito chega e propõe o esconde-esconde até a meia-noite; esconder no armário |
+| 2 — "O quarto da vó" | trancados com a vó, que sabe de algo; o pai é levado pro telhado; o tio Beto (que escreveu ao Noel em 1979) liga e diz para não confiar nela; a fita da porta cai |
+
+**Ideias de problemas futuros:** quem está no telefone de verdade; o que a vó fez com o Beto em 1979; os ajudantes que só escutam (silêncio como arma); o telhado e quem já foi levado chamando de lá.

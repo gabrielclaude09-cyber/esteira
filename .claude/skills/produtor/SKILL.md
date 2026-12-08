@@ -52,5 +52,13 @@ Uma etapa aprovada só muda se o Gabriel pedir. Se um ajuste numa etapa posterio
 ## Analisar uma referência nova
 Quando o Gabriel mandar um vídeo de referência, guarde-o em `referencias/videos/` e faça a engenharia reversa no método de `referencias/engenharia-reversa.md` (seção 8 e o cabeçalho "Como foi analisado"): folhas de contato de 0,5 s, detecção de cortes e viradas, medidas de som a cada 0,5 s e transcrição com o Whisper como apoio (confie nas legendas dos quadros para texto e tempo). Salve a análise em `referencias/<nome>.md` só com a forma: nunca história, nomes ou falas. Mostre ao Gabriel o que muda nas regras antes de mudar qualquer skill.
 
+## Vida da série: quantos episódios (decisão do Gabriel, 08/12/2026)
+O Gabriel sempre cria séries novas, e a série **não tem número fixo de episódios**: quem decide é a audiência.
+- **Série fraca** desde o começo: fazemos 2 a 3 episódios. Se algum deles performar, ela continua.
+- **Série que performa no ep01 ou ep02:** continua enquanto a audiência se mantiver.
+- **Fim:** se a audiência cair **2 episódios seguidos**, a série acaba.
+- Antes de começar o próximo episódio de uma série (do ep02 em diante), pergunte ao Gabriel como foram as visualizações dos últimos e qual opção do cartão venceu, se ele não disser. Anote no `docs/estado.md`, na seção "Desempenho" (episódio, views ou "bom/fraco", data), e diga a ele em que ponto a regra coloca a série (continua, último ep da fase fraca, ou acabar).
+- Quem decide continuar ou encerrar é o Gabriel. Se a regra apontar para o fim, pergunte se ele quer um episódio de desfecho ou só parar.
+
 ## Fora da esteira (por enquanto)
 O agendamento dos posts não está coberto. Quando o vídeo final for aprovado e a thumbnail estiver pronta, entregue o vídeo e a thumbnail ao Gabriel e encerre o episódio.

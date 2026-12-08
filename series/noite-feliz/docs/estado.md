@@ -20,3 +20,10 @@ Decisão do Gabriel (08/12/2026): a Parte 2 **não segue o modelo de animação 
 ## Pendente antes da animação
 - Referência de vídeo: o Gabriel não conseguiu mandar (08/12); fica para os próximos vídeos. Pedido dele que vale já: sem cortes, cenário completo de qualidade, falas coerentes.
 - 08/12 (prévia): Gabriel aprovou a animação, mas o R do Léo saiu caipira ("puxado"). BASE["leo"] em scripts/vozes_gemini.py agora pede sotaque paulistano neutro. 10 falas do Léo com R refeitas em public/voz/ep02/gemini/refeito/ (comando `refazer`); Gabriel aprovou as falas refeitas; trocadas no bruto/ (antigas em gemini/antigo/), tempos (100,9 s) e som refeitos.
+
+## Desempenho
+Regra da casa (08/12/2026): série sem número fixo de episódios; continua enquanto tiver audiência, acaba se cair 2 eps seguidos.
+| Episódio | Audiência | Opção vencedora | Data |
+|---|---|---|---|
+| Parte 1 | (perguntar ao Gabriel) | 🔴 CORRER PRO QUARTO DA VÓ | 2026-12-08 |
+| Parte 2 | (publicar e perguntar) | (enquete) | 2026-12-08 |
