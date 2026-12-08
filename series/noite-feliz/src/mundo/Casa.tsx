@@ -23,7 +23,7 @@ export const ALVOS: Record<string, V3> = {
   // quarto da vó
   porta: [0, 1.25, -1.75], vao_porta: [0.05, 0.02, -1.6], macaneta: [0.33, 1.0, -1.72], chao_porta: [0.3, 0, -1.4],
   vo: [-0.72, 1.38, -1.42], cama: [1.3, 0.8, 0], criado_mudo: [2.0, 0.72, -1.1], comoda: [-1.85, 0.95, -0.25],
-  janela: [0.3, 1.5, 2.3], escada: [0.35, 1.6, 6.2], forro: [0, 2.7, -0.2],
+  janela: [0.3, 1.5, 2.3], escada: [0.35, 1.6, 6.2], forro: [0, 2.6, -1.4],
   // armário, quarto de hóspedes e corredor
   fresta: [2.58, 1.62, -10], noel: [0.9, 2.1, -10], porta_hospedes: [0, 1.3, -8.6],
   corredor_fim: [0, 1.3, -1.75], porta_vo: [0, 1.15, -1.75], ajudante_sala: [-0.8, 0.9, -7.2], banheiro: [0.6, 1.0, -5.5],
