@@ -1,13 +1,13 @@
-"""Monta public/voz/ep01/falas.json a partir do roteiro (uma fala por linha "NOME (ini–fim): texto")."""
+"""Monta public/voz/epNN/falas.json a partir do roteiro (uma fala por linha "NOME (ini–fim): texto")."""
 import json, re, sys, pathlib
 SERIE = pathlib.Path(__file__).resolve().parent.parent
 ep = sys.argv[1] if len(sys.argv) > 1 else "01"
-NOMES = {"LÉO": "leo", "PAPAI NOEL": "noel", "VÓ": "vo", "NINA": "nina", "PAI": "pai", "MÃE": "mae", "TIO BETO": "tio"}
-# Vozes prontas do Gemini, as mesmas da Parte 1 (bíblia).
-VOZES = {"leo": "Puck", "noel": "Algenib", "vo": "Gacrux", "nina": "Leda", "pai": "Sadachbia", "mae": "Despina", "tio": "Iapetus"}
-linha = re.compile(r"^(LÉO|PAPAI NOEL|VÓ|NINA|PAI|MÃE|TIO BETO) \(([\d,]+)–([\d,]+)\): (.+)$")
+NOMES = {"DAVI": "davi", "MÃE": "mae", "BENTO": "bento", "PREFEITO": "prefeito", "MOLHADOS": "molhados"}
+# Vozes prontas do Gemini (bíblia de As Duas Cidades).
+VOZES = {"davi": "Fenrir", "mae": "Kore", "bento": "Leda", "prefeito": "Algieba", "molhados": "Enceladus"}
+linha = re.compile(r"^(DAVI|MÃE|BENTO|PREFEITO|MOLHADOS) \(([\d,]+)–([\d,]+)\): (.+)$")
 # Direção entre parênteses seria lida em voz alta: vira tag (o efeito de telhado/telefone fica com o sonoplasta).
-DIRECAO = [("feliz demais", "[eerie]"), ("telefone", "[phone]")]
+DIRECAO = [("longe, abaixo", "[far]")]
 falas, vistos = [], {}
 for l in (SERIE / f"docs/02-roteiro-ep{ep}.md").read_text().splitlines():
     m = linha.match(l.strip())
@@ -26,7 +26,7 @@ for l in (SERIE / f"docs/02-roteiro-ep{ep}.md").read_text().splitlines():
     else:
         vistos[(p, texto)] = id_
     falas.append(f)
-assert len(falas) == 34, len(falas)
+assert len(falas) == 35, len(falas)
 assert not any("(" in f["texto"] for f in falas)
 out = SERIE / f"public/voz/ep{ep}/falas.json"
 out.parent.mkdir(parents=True, exist_ok=True)

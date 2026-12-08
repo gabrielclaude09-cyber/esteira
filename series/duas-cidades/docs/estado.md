@@ -3,7 +3,9 @@
 |---|---|---|---|---|
 | A1 Bíblia | — | entregue pelo Gabriel; completada e aprovada pelo revisor-roteiro | 2026-12-08 | ep01 feito fora da esteira (PC do Gabriel) |
 | A7 Fichas | — | aprovado (revisor-quadros, 3 rodadas) | 2026-12-08 | 6 fichas + escala em qa/fichas (Davi, Mãe, Bento, Prefeito, Molhado, Molhada) |
-| A2 Roteiro | ep02 | aguardando Gabriel (revisor-roteiro ok, 2 rodadas + ajustes de tempo) | 2026-12-08 | "Os 300 degraus", 35 falas, ~98 s |
+| A2 Roteiro | ep02 | APROVADO pelo Gabriel | 2026-12-08 | "Os 300 degraus", 35 falas, ~98 s |
+| A3 Decupagem | ep02 | aprovado (revisor-decupagem, 2 rodadas) | 2026-12-08 | 30 planos |
+| A4 Vozes (casting) | — | teste aprovado pelo Gabriel | 2026-12-08 | Davi Fenrir, Mãe Kore, Bento Leda, Prefeito Algieba, Molhados Enceladus (Gemini) |
 
 ## Desempenho
 | Episódio | Views | Opção vencedora | Data |

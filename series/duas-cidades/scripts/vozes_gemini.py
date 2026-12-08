@@ -15,16 +15,20 @@ MODELO = "gemini-3.8-flash-tts"
 API = "https://generativelanguage.googleapis.com/v1beta"
 
 # Vozes prontas do Gemini (bíblia); nada de Voice design nesta série. Timbre base de cada personagem vai no style.
-BASE = {"noel": "deep, slow, warm-too-warm and uncanny voice", "vo": "old Brazilian grandmother, firm",
-        "nina": "7-year-old little girl",
-        # Gabriel (08/12): o R do Léo saía caipira, "puxado". Sotaque neutro de capital, R de fim de sílaba leve.
-        "leo": "16-year-old boy, fast and nervous, neutral Brazilian Portuguese accent from São Paulo city (paulistano), "
-               "the R at the end of syllables is a light tap, never the curled retroflex caipira or interior R"}
+BASE = {
+    # Gabriel (08/12): protagonista sem R caipira/"puxado". Sotaque neutro de capital, R de fim de sílaba leve.
+    "davi": "16-year-old boy, fast, nervous and breathless, neutral Brazilian Portuguese accent from São Paulo city (paulistano), "
+            "the R at the end of syllables is a light tap, never the curled retroflex caipira or interior R",
+    "mae": "Brazilian mother in her forties, firm and protective, hiding her fear",
+    "bento": "7-year-old little boy, small and curious",
+    "prefeito": "gentle elderly mayor, soft, smiling and too kind, never stops smiling while talking",
+    "molhados": "slow, polite, hollow voice, as if the mouth were full of water, gurgling",
+}
 ESTADO = {  # tag do roteiro -> direção contínua (style)
     "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
     "excited": "excited", "crying": "crying, voice breaking", "showman": "booming game-show host, theatrical",
     "sweetly": "sickly sweet, fake kindness", "cold": "cold, flat and menacing", "mocking": "mocking, sarcastic",
-    "eerie": "eerily over-cheerful, unnaturally happy, sing-song", "phone": "urgent, fast, talking on a bad phone line",
+    "eerie": "eerily over-cheerful, unnaturally happy, sing-song", "far": "calling from far away, distant",
 }
 SOM = {"laughs": "<laugh>", "sighs": "<sigh>", "gasps": "<gasp>"}  # som curto -> tag no começo
 
@@ -68,7 +72,7 @@ if __name__ == "__main__":
     assert converter("[angry][shouts] Oi!") == ("Oi!", "angry, shouting")
     assert converter("[laughs][excited] É!") == ("<laugh> É!", "excited")
     cmd = sys.argv[1]
-    assert converter("[whispers] Oi.", "noel")[1].startswith("deep")
+    assert converter("[whispers] Oi.", "davi")[1].startswith("16-year-old")
     if cmd == "teste":
         p, i = sys.argv[2], sys.argv[3]
         f = next(x for x in falas() if x["id"] == i)

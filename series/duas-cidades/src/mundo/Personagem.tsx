@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { GRAD, rnd } from "./pecas";
 import { PERFIL_ADULTO, Perfil, TECIDO, raio, tex, torno, useContorno, pontilhado } from "./acabamento";
 
-export type Tipo = "davi" | "mae" | "bento" | "prefeito" | "molhado" | "molhada";
+export type Tipo = "davi" | "mae" | "bento" | "prefeito" | "molhado" | "molhada" | "morador" | "moradora";
 type V3 = [number, number, number];
 
 export const VISUAL: Record<Tipo, { altura: number; rc: number; pele: string; iris: string; cabelo: string }> = {
@@ -17,7 +17,10 @@ export const VISUAL: Record<Tipo, { altura: number; rc: number; pele: string; ir
   prefeito: { altura: 1.8, rc: 0.178, pele: "#E2B596", iris: "#6E8FA8", cabelo: "#C9C4BA" },
   molhado: { altura: 1.74, rc: 0.176, pele: "#AEBAB0", iris: "#2A3330", cabelo: "#1A221F" },
   molhada: { altura: 1.62, rc: 0.165, pele: "#B4C0B6", iris: "#2A3330", cabelo: "#161D1A" },
+  morador: { altura: 1.72, rc: 0.172, pele: "#D9A47E", iris: "#4A3A2A", cabelo: "#5A3A22" },
+  moradora: { altura: 1.6, rc: 0.162, pele: "#C99272", iris: "#3A2416", cabelo: "#2A1D15" },
 };
+const SORRI = (t: Tipo) => t === "prefeito" || t === "morador" || t === "moradora"; // a Cidade de Cima sorri sempre
 export const alturaDe = (t: Tipo) => VISUAL[t].altura;
 const MOLHADO = (t: Tipo) => t === "molhado" || t === "molhada";
 
@@ -28,6 +31,8 @@ export const TRAJE = {
   bento: { capa: "#F2C230", faixa: "#E9E4D4", botao: "#3A2A14", calca: "#3E5A86", galocha: "#A8402E", sola: "#16181D" },
   prefeito: { terno: "#CDBB97", lapela: "#B9A57E", camisa: "#F4F1EA", gravata: "#6B2A3A", flor: "#E8556B", miolo: "#F2A541", luva: "#FAF8F2", sapato: "#5A3A22" },
   molhado: { casaco: "#3A4743", camisa: "#5E6A60", calca: "#252D2A", chapeu: "#1E2422", sapato: "#161B19", alga: "#1B2A22", lodo: "#3B4638", agua: "#8FE3C8" },
+  morador: { camisa: "#F2A541", suspensorio: "#6B2A3A", calca: "#6B5A3A", sapato: "#3A2518" },
+  moradora: { vestido: "#E8556B", avental: "#F7F3EA", sapato: "#5A3A22", lenco: "#F2A541" },
   molhada: { vestido: "#3E484C", xale: "#4C5551", renda: "#9AA69A", sapato: "#161B19", alga: "#1B2A22", lodo: "#3B4638", agua: "#8FE3C8" },
 };
 
@@ -252,6 +257,8 @@ const PERFIS: Record<Tipo, Perfil> = {
   bento: [[0.18, -0.09], [0.21, 0], [0.22, 0.18], [0.215, 0.35], [0.2, 0.48], [0.14, 0.58], [0.07, 0.64]],
   prefeito: PERFIL_ADULTO,
   molhado: [[0.15, -0.09], [0.18, 0], [0.175, 0.15], [0.18, 0.32], [0.19, 0.47], [0.17, 0.55], [0.12, 0.61], [0.065, 0.64]],
+  morador: PERFIL_ADULTO,
+  moradora: [[0.17, -0.09], [0.21, 0], [0.175, 0.16], [0.165, 0.28], [0.2, 0.44], [0.185, 0.54], [0.12, 0.61], [0.065, 0.64]],
   molhada: [[0.16, -0.09], [0.2, 0], [0.165, 0.16], [0.16, 0.28], [0.185, 0.44], [0.175, 0.54], [0.11, 0.61], [0.06, 0.64]],
 };
 /** Rosto de cada um: escala da cabeça [largura, altura, fundura], tamanho dos olhos e cílios. */
@@ -262,6 +269,8 @@ const ROSTO: Record<Tipo, { s: V3; olho: number; cilios?: boolean; sob: [number,
   bento: { s: [1.06, 1.0, 1.0], olho: 1.25, sob: [0.52, 0.04, 0.26, -0.05] },
   prefeito: { s: [1.02, 1.04, 0.98], olho: 0.85, sob: [0.46, 0.06, 0.34, 0.08] },
   molhado: { s: [0.96, 1.08, 0.94], olho: 0.78, sob: [0.44, 0.04, 0.32, 0] },
+  morador: { s: [1.04, 1.0, 0.98], olho: 0.9, sob: [0.48, 0.06, 0.34, 0.1] },
+  moradora: { s: [0.95, 1.04, 0.95], olho: 0.95, cilios: true, sob: [0.5, 0.04, 0.3, 0.1] },
   molhada: { s: [0.92, 1.08, 0.94], olho: 0.8, cilios: true, sob: [0.46, 0.035, 0.3, 0] },
 };
 
@@ -291,15 +300,19 @@ export const Personagem = (props: Props) => {
       case "bento": return { tronco: TRAJE.bento.capa, map: T.capa(), manga: TRAJE.bento.capa, mangaMap: T.capa(), punho: TRAJE.bento.faixa, calca: TRAJE.bento.calca, calcaMap: T.jeansBento() };
       case "prefeito": return { tronco: TRAJE.prefeito.terno, map: T.terno(), manga: TRAJE.prefeito.terno, mangaMap: T.terno(), punho: TRAJE.prefeito.camisa, calca: TRAJE.prefeito.terno, calcaMap: T.terno() };
       case "molhado": return { tronco: TRAJE.molhado.casaco, map: T.casacoM(), manga: TRAJE.molhado.casaco, mangaMap: T.casacoM(), punho: TRAJE.molhado.camisa, calca: TRAJE.molhado.calca, calcaMap: T.calcaM() };
+      case "morador": return { tronco: TRAJE.morador.camisa, map: TECIDO.canelado(TRAJE.morador.camisa), manga: TRAJE.morador.camisa, mangaMap: TECIDO.canelado(TRAJE.morador.camisa), curta: true, calca: TRAJE.morador.calca };
+      case "moradora": return { tronco: TRAJE.moradora.vestido, map: TECIDO.feltro(TRAJE.moradora.vestido), manga: TRAJE.moradora.vestido, mangaMap: TECIDO.feltro(TRAJE.moradora.vestido), curta: true, calca: v.pele };
       case "molhada": return { tronco: TRAJE.molhada.vestido, map: T.vestidoM(), manga: TRAJE.molhada.vestido, mangaMap: T.vestidoM(), punho: TRAJE.molhada.renda, calca: TRAJE.molhada.vestido, calcaMap: T.vestidoM() };
     }
-  }, [tipo]) as { tronco: string; map?: THREE.Texture; manga: string; mangaMap?: THREE.Texture; punho?: string; punhoMap?: THREE.Texture; calca: string; calcaMap?: THREE.Texture };
+  }, [tipo, v.pele]) as { tronco: string; map?: THREE.Texture; manga: string; mangaMap?: THREE.Texture; punho?: string; punhoMap?: THREE.Texture; calca: string; calcaMap?: THREE.Texture; curta?: boolean };
 
   const sapato =
     tipo === "davi" ? <Tenis k={k} /> :
     tipo === "mae" ? <Bota k={k} cor={TRAJE.mae.bota} sola="#1A110B" /> :
     tipo === "bento" ? <Bota k={k * 1.15} cor={TRAJE.bento.galocha} sola={TRAJE.bento.sola} cano={0.26} /> :
     tipo === "prefeito" ? <Sapato k={k} cor={TRAJE.prefeito.sapato} sola="#2A1A10" /> :
+    tipo === "morador" ? <Sapato k={k} cor={TRAJE.morador.sapato} sola="#1A110B" /> :
+    tipo === "moradora" ? <Sapato k={k} cor={TRAJE.moradora.sapato} sola="#1A110B" /> :
     <Sapato k={k} cor={TRAJE.molhado.sapato} sola={TRAJE.molhado.lodo} />;
 
   const luva = tipo === "prefeito" ? TRAJE.prefeito.luva : undefined;
@@ -314,7 +327,7 @@ export const Personagem = (props: Props) => {
       {/* bochechas: coradas nos vivos; nos Molhados, olheiras escuras */}
       {[1, -1].map((l) => mol
         ? <Esf key={l} p={[l * rc * 0.36, -rc * 0.08, rc * 0.84]} s={[rc * 0.2, rc * 0.07, rc * 0.04]} cor="#6F7E74" sem />
-        : <Esf key={l} p={[l * rc * 0.55, -rc * 0.22, rc * 0.74]} s={tipo === "prefeito" ? [rc * 0.17, rc * 0.1, rc * 0.05] : [rc * 0.15, rc * 0.08, rc * 0.04]} cor={tipo === "prefeito" ? "#E88A7E" : "#C46A55"} sem />)}
+        : <Esf key={l} p={[l * rc * 0.55, -rc * 0.22, rc * 0.74]} s={SORRI(tipo) ? [rc * 0.17, rc * 0.1, rc * 0.05] : [rc * 0.15, rc * 0.08, rc * 0.04]} cor={SORRI(tipo) ? "#E88A7E" : "#C46A55"} sem />)}
       {/* olhos */}
       <Olho x={rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
       <Olho x={-rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
@@ -322,7 +335,7 @@ export const Personagem = (props: Props) => {
       {[1, -1].map((l) => { const [sy, se, sl, sg] = ROSTO[tipo].sob, a = Math.asin(0.36) * 0.95;
         return <Bloco key={"s" + l} p={[l * Math.sin(a) * rc * 0.9, rc * sy, Math.cos(a) * rc * 0.9]} r={[0, l * a, l * sg]} d={[rc * sl, rc * se, rc * 0.08]} cor={tipo === "prefeito" ? "#A8A296" : v.cabelo} sem />; })}
       {/* boca: o Prefeito sorri sempre (arco largo com dentes); os Molhados ficam de boca entreaberta */}
-      {tipo === "prefeito" ? (
+      {SORRI(tipo) ? (
         <group position={[0, -rc * 0.42, rc * 0.86]}>
           <mesh rotation={[0, 0, Math.PI]} userData={{ sem: true }}><torusGeometry args={[rc * 0.24, rc * (0.05 + 0.04 * boca), 8, 24, Math.PI]} /><Mat cor="#3A0F12" /></mesh>
           <Bloco p={[0, -rc * 0.06, rc * 0.03]} d={[rc * 0.3, rc * (0.05 + 0.03 * boca), rc * 0.02]} cor="#F7F3EA" sem />
@@ -361,6 +374,22 @@ export const Personagem = (props: Props) => {
         <Esf p={[-rc * 0.2, rc * 0.82, rc * 0.25]} r={[0.3, 0, 0.4]} s={[rc * 0.65, rc * 0.2, rc * 0.45]} cor={v.cabelo} />
         <Bloco p={[rc * 0.32, rc * 0.92, rc * 0.2]} r={[0.2, 0, -0.3]} d={[rc * 0.02, rc * 0.04, rc * 0.6]} cor="#8F8A80" sem />
         {[1, -1].map((l) => <Esf key={"g" + l} p={[l * rc * 0.12, -rc * 0.29, rc * 0.93]} r={[0, 0, l * 0.25]} s={[rc * 0.13, rc * 0.035, rc * 0.04]} cor="#9E988C" sem />)}
+      </>}
+      {tipo === "morador" && <>
+        <Calota rc={rc} cor={v.cabelo} frente={0.38} s={1.05} />
+        {/* chapéu de palha de festa */}
+        <group position={[0, rc * 0.8, 0]} rotation={[-0.08, 0, 0]}>
+          <Tubo r1={rc * 1.45} h={rc * 0.06} cor="#E2C27A" seg={24} />
+          <Tubo p={[0, rc * 0.2, 0]} r1={rc * 0.82} r2={rc * 0.9} h={rc * 0.4} cor="#E2C27A" seg={24} />
+          <Tubo p={[0, rc * 0.06, 0]} r1={rc * 0.91} h={rc * 0.1} cor="#E8556B" seg={24} />
+        </group>
+      </>}
+      {tipo === "moradora" && <>
+        <Calota rc={rc} cor={v.cabelo} frente={0.42} s={1.05} />
+        {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.85, -rc * 0.3, -rc * 0.2]} s={[rc * 0.3, rc * 0.55, rc * 0.4]} cor={v.cabelo} />)}
+        {/* lenço amarelo e uma flor no cabelo */}
+        <mesh position={[0, rc * 0.35, -rc * 0.05]} rotation={[-0.35, 0, 0]} scale={[rc * 1.1, rc * 1.0, rc * 1.12]}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.32]} /><Mat cor={TRAJE.moradora.lenco} /></mesh>
+        <Esf p={[rc * 0.75, rc * 0.55, rc * 0.4]} s={[rc * 0.16, rc * 0.16, rc * 0.1]} cor={TRAJE.prefeito.flor} sem />
       </>}
       {mol && <>
         {/* cabelo escuro colado de molhado e algas penduradas */}
@@ -423,6 +452,18 @@ export const Personagem = (props: Props) => {
           <Esf p={[0, 0, 0.006]} s={[0.01, 0.01, 0.008]} cor={TRAJE.prefeito.miolo} sem />
         </group>
       </>}
+      {tipo === "morador" && <>
+        {/* suspensórios e lenço no pescoço */}
+        {[1, -1].map((l) => <Bloco key={l} p={[l * 0.07 * k, 0.3 * k, frente(0.3) + 0.004]} d={[0.03 * k, 0.6 * k, 0.008]} cor={TRAJE.morador.suspensorio} />)}
+        <mesh position={[0, 0.6 * k, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.08 * k, 0.02 * k, 6, 20]} /><Mat cor={TRAJE.prefeito.flor} /></mesh>
+        <Tubo p={[0, 0.02 * k, 0]} r1={frente(0.02) + 0.006} h={0.05 * k} cor="#4A3A24" />
+      </>}
+      {tipo === "moradora" && <>
+        {/* saia rodada e avental branco */}
+        {saia(0.48 * k, frente(0) * 1.6, TRAJE.moradora.vestido, TECIDO.feltro(TRAJE.moradora.vestido))}
+        <Bloco p={[0, -0.2 * k, frente(0) * 1.25]} r={[0.25, 0, 0]} d={[0.26 * k, 0.42 * k, 0.01]} cor={TRAJE.moradora.avental} />
+        <Bloco p={[0, 0.25 * k, frente(0.25) + 0.004]} d={[0.2 * k, 0.3 * k, 0.008]} cor={TRAJE.moradora.avental} />
+      </>}
       {tipo === "molhado" && <>
         {/* sobretudo antigo encharcado até o joelho, camisa de colarinho, algas e pingos */}
         {saia(0.4 * k, frente(0) * 1.22, TRAJE.molhado.casaco, T.casacoM())}
@@ -452,8 +493,8 @@ export const Personagem = (props: Props) => {
         <mesh geometry={torno(P, k)}><Mat cor={roupa.tronco} map={roupa.map} /></mesh>
         <Tubo p={[0, 0.66 * k, 0]} r1={0.06 * k} h={0.12 * k} cor={v.pele} map={peleMap} />
         {detalhes}
-        <Membro lado={1} k={k} ombro={[ombroX, ombroY, 0]} braco={bracoE} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} />
-        <Membro lado={-1} k={k} ombro={[-ombroX, ombroY, 0]} braco={bracoD} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} objeto={props.maoD} />
+        <Membro lado={1} k={k} ombro={[ombroX, ombroY, 0]} braco={bracoE} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} curta={roupa.curta} />
+        <Membro lado={-1} k={k} ombro={[-ombroX, ombroY, 0]} braco={bracoD} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} curta={roupa.curta} objeto={props.maoD} />
         {cab}
       </group>
     </group>

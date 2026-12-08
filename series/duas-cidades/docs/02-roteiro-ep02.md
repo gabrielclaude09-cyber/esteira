@@ -40,7 +40,7 @@ BENTO (31,7–33,6): [whispers] Eles tão esperando a gente piscar.
 ## Ato 5 — Deslocamento (33,8–54,5 s) · perder a mãe
 [imagem] Subindo de costas, ofegante, a lanterna tremendo nos Molhados lá embaixo.
 DAVI (34,0–36,1): [scared] Quarenta… quarenta e um…
-[imagem] O pé escorrega no lodo: o Davi olha para trás para achar o degrau (2 s). Volta a cabeça: os Molhados estão dez degraus acima.
+[imagem] O pé escorrega no lodo: o Davi olha para trás para achar o degrau (2 s). Volta a cabeça: os Molhados subiram dez degraus, dez degraus mais perto.
 DAVI (38,3–40,2): [shouts] EITA! Subiram dez!
 MÃE (40,5–42,6): [shouts] Olha pra eles! Eu te guio!
 [imagem] A lanterna firme nos Molhados, parados de novo, a água pingando dos chapéus.

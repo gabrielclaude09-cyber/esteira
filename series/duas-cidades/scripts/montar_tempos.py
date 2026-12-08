@@ -102,20 +102,20 @@ def montar():
             "planos": planos, "mapa": [[round(p, 3), round(r, 3)] for p, r in mapa]}
 
 
-def maior_silencio_do_leo(t):
-    d = [f for f in t["falas"] if f["personagem"] == "leo"]
+def maior_silencio_do_davi(t):
+    d = [f for f in t["falas"] if f["personagem"] == "davi"]
     return max(((b["ini"] - a["fim"]), a["id"]) for a, b in zip(d, d[1:]))
 
 
 if __name__ == "__main__":
     t = montar()
-    calado = maior_silencio_do_leo(t)
-    print(f"total {t['total_s']:.1f} s ({t['total_frames']} quadros); Léo mais calado: {calado[0]:.1f} s depois de {calado[1]}")
+    calado = maior_silencio_do_davi(t)
+    print(f"total {t['total_s']:.1f} s ({t['total_frames']} quadros); Davi mais calado: {calado[0]:.1f} s depois de {calado[1]}")
     if "--medir" in sys.argv: sys.exit()
     assert all(a["fim"] <= b["ini"] for a, b in zip(t["falas"], t["falas"][1:])), "falas encavaladas"
-    # A tela preta do sino (bíblia) é a exceção aos ~5 s calado: lá quem fala é o som.
+    # Limite com folga: o protagonista não pode ficar muito mais que ~5 s calado.
     LIMITE, CALADO = 115, 6.5
     assert 90 <= t["total_s"] <= LIMITE, f"duração fora de 90–{LIMITE} s: {t['total_s']:.1f}"
-    assert calado[0] <= CALADO, f"Léo calado {calado[0]:.1f} s depois de {calado[1]}"
+    assert calado[0] <= CALADO, f"Davi calado {calado[0]:.1f} s depois de {calado[1]}"
     (SERIE / "src/tempos.json").write_text(json.dumps(t, ensure_ascii=False, indent=1))
     print("src/tempos.json gravado")
