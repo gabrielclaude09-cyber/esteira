@@ -1,6 +1,7 @@
 """Vozes pelo Gemini TTS (gemini-3.8-flash-tts), uma fala por pedido.
 
 python3 scripts/vozes_gemini.py teste <personagem> <id>    gera só a fala <id> em public/voz/epNN/gemini/teste/
+python3 scripts/vozes_gemini.py refazer <id>...           gera de novo só essas falas em public/voz/epNN/gemini/refeito/ (pedido do Gabriel)
 python3 scripts/vozes_gemini.py todas                      gera as falas que faltam em public/voz/epNN/gemini/bruto/
 
 Chave em GEMINI_API_KEY (variável do ambiente da nuvem). Nunca gera de novo um arquivo que já existe.
@@ -15,7 +16,10 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 
 # Vozes prontas do Gemini (bíblia); nada de Voice design nesta série. Timbre base de cada personagem vai no style.
 BASE = {"noel": "deep, slow, warm-too-warm and uncanny voice", "vo": "old Brazilian grandmother, firm",
-        "nina": "7-year-old little girl", "leo": "16-year-old boy, fast and nervous"}
+        "nina": "7-year-old little girl",
+        # Gabriel (08/12): o R do Léo saía caipira, "puxado". Sotaque neutro de capital, R de fim de sílaba leve.
+        "leo": "16-year-old boy, fast and nervous, neutral Brazilian Portuguese accent from São Paulo city (paulistano), "
+               "the R at the end of syllables is a light tap, never the curled retroflex caipira or interior R"}
 ESTADO = {  # tag do roteiro -> direção contínua (style)
     "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
     "excited": "excited", "crying": "crying, voice breaking", "showman": "booming game-show host, theatrical",
@@ -69,6 +73,10 @@ if __name__ == "__main__":
         p, i = sys.argv[2], sys.argv[3]
         f = next(x for x in falas() if x["id"] == i)
         print(falar(f["texto"], f["voice_id"], SERIE / f"public/voz/ep{EP}/gemini/teste/{i}-{p}.wav", p))
+    elif cmd == "refazer":
+        for i in sys.argv[2:]:
+            f = next(x for x in falas() if x["id"] == i)
+            if falar(f["texto"], f["voice_id"], SERIE / f"public/voz/ep{EP}/gemini/refeito/{i}.wav", f["personagem"]): print("ok", i, flush=True)
     elif cmd == "todas":
         for f in falas():
             if "igual_a" in f: continue
