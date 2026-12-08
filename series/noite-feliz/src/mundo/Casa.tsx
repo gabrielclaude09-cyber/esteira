@@ -217,7 +217,7 @@ export type EstadoVo = {
   t?: number;
   /** porta: aberta (rad, abre para dentro do quarto), alavanca girando (rad), tremendo 0..1 */ aberta?: number; giro?: number; treme?: number;
   /** fita: 0 amarrada · 0..1 caindo · 1 no chão; `fitaTreme` balança as pontas */ fita?: number; fitaTreme?: number;
-  /** luz gelada por baixo da porta 0..1 e as botas na soleira */ vao?: number; botas?: boolean;
+  /** luz gelada por baixo da porta 0..1 e as botas na soleira 0..1 */ vao?: number; botas?: number;
   /** cadeira: 0 no canto · 1 escorando a porta */ cadeira?: number;
   /** gaveta de cima da cômoda 0..1 (a carta lá dentro some quando o Léo pega) */ gaveta?: number; carta?: boolean;
   /** veneziana da janela 0..1 */ janela?: number;
@@ -226,7 +226,7 @@ export type EstadoVo = {
 };
 
 export const QuartoVo = (e: EstadoVo) => {
-  const { t = 0, aberta = 0, giro = 0, treme = 0, fita = 0, fitaTreme = 0, vao = 0, botas = false, cadeira = 0, gaveta = 0, carta = true, janela = 0, poeira } = e;
+  const { t = 0, aberta = 0, giro = 0, treme = 0, fita = 0, fitaTreme = 0, vao = 0, botas = 0, cadeira = 0, gaveta = 0, carta = true, janela = 0, poeira } = e;
   const papel = T.papelVo(), taco = T.taco(), madeira = T.madeira();
   const luzVao = useCanvas(256, 128, (c) => { // a luz gelada que entra por baixo da porta, sumindo para dentro
     const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgba(207,233,255,0.95)"); g.addColorStop(1, "rgba(207,233,255,0)");
@@ -234,9 +234,9 @@ export const QuartoVo = (e: EstadoVo) => {
   }, "luz-vao");
   const sombraBotas = useCanvas(256, 128, (c) => {
     c.fillStyle = "rgba(0,0,0,0)"; c.fillRect(0, 0, 256, 128); c.fillStyle = "rgba(6,8,14,0.95)";
-    for (const x of [78, 150]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 30, 0); c.lineTo(x + 46, 128); c.lineTo(x - 14, 128); c.fill(); }
-  }, "sombra-botas");
-  const cad: V3 = [-1.25 + cadeira * 1.3, 0, -1.25 - cadeira * 0.2];
+    for (const x of [52, 104]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 30, 0); c.lineTo(x + 46, 128); c.lineTo(x - 14, 128); c.fill(); }
+  }, "sombra-botas-2");
+  const cad: V3 = [-1.25 + cadeira * 1.63, 0, -1.25 - cadeira * 0.12];
   return (
     <group>
       {/* chão de taco, rodapé, paredes de papel de rosinhas, forro de madeira com vigas */}
@@ -255,7 +255,7 @@ export const QuartoVo = (e: EstadoVo) => {
       {vao > 0 && <>
         <Caixa p={[0, 0.012, -1.73]} s={[0.86, 0.008, 0.01]} cor="#CFE9FF" emissivo={2 * vao} />
         <mesh position={[0, 0.004, -1.5]} rotation={[-Math.PI / 2, 0, 0]} userData={{ sem: true, sombra: true }}><planeGeometry args={[1.0, 0.45]} /><meshBasicMaterial map={luzVao} transparent opacity={0.75 * vao} depthWrite={false} toneMapped={false} /></mesh>
-        {botas && <mesh position={[0, 0.005, -1.5]} rotation={[-Math.PI / 2, 0, 0]} userData={{ sem: true, sombra: true }}><planeGeometry args={[1.0, 0.45]} /><meshBasicMaterial map={sombraBotas} transparent opacity={vao} depthWrite={false} /></mesh>}
+        {botas > 0 && <mesh position={[0, 0.005, -1.5]} rotation={[-Math.PI / 2, 0, 0]} userData={{ sem: true, sombra: true }}><planeGeometry args={[1.0, 0.45]} /><meshBasicMaterial map={sombraBotas} transparent opacity={vao * botas} depthWrite={false} /></mesh>}
       </>}
 
       {/* tapete oval de retalho no meio */}
@@ -459,7 +459,7 @@ export const Corredor = ({ t = 0, pisca = 1 }: { t?: number; pisca?: number }) =
 export const LuzCorredor = ({ t = 0, pisca = 1 }: { t?: number; pisca?: number }) => (<>
   <pointLight position={[-1.6, 1.2, -7.2]} intensity={1.3 * pisca * (0.75 + 0.25 * Math.sin(t * 5))} color={Math.sin(t * 2.5) > 0 ? "#FF7A5A" : "#7AA8FF"} decay={1.4} distance={6} />
   <Luz pos={[-1.5, 1.9, -7.6]} alvo={[0.4, 0.4, -4.6]} intensidade={0.7 * pisca} cor="#FFB890" angulo={0.8} />
-  <hemisphereLight args={["#1A2440", "#0C0A08", 0.22]} />
+  <hemisphereLight args={["#24304F", "#0C0A08", 0.32]} />
   <ambientLight intensity={0.06} />
 </>);
 
@@ -517,6 +517,7 @@ export const LuzHospedes = ({ armario = 1 }: { armario?: number }) => (<>
   {/* luar pela janela do fundo, frio, desenhando o Noel de lado */}
   <Luz pos={[1.6, 2.2, -12.6]} alvo={[1.2, 0.6, -9.6]} intensidade={2.0} cor="#CFE9FF" angulo={0.75} />
   <pointLight position={[0.2, 1.2, -8.9]} intensity={0.5} color="#7A88B8" decay={1.5} distance={4} />
-  <hemisphereLight args={["#2A3654", "#0C0A08", 0.25 + 0.15 * armario]} />
+  <hemisphereLight args={["#3A4A70", "#0C0A08", 0.35 + 0.3 * armario]} />
+  <pointLight position={[2.4, 1.9, -9.3]} intensity={0.9 * armario} color="#AFC4E8" decay={1.5} distance={4} />
   <ambientLight intensity={0.05} />
 </>);

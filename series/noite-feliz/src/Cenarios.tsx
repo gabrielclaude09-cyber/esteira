@@ -26,7 +26,7 @@ const CENAS: Cena[] = [
     elenco: <Personagem tipo="ajudante" p={[0.42, 0, -5.7]} ry={-Math.PI / 2 - 0.4} cabeca={[0, 0, 0.35]} /> },
   { nome: "corredor: a boca da sala", onde: "corredor", pos: [0, 1.62, -5.8], alvo: ALVOS.ajudante_sala,
     elenco: <Personagem tipo="ajudante" p={[-0.85, 0, -6.6]} ry={Math.PI / 2 + 0.3} cabeca={[0, 0, -0.3]} /> },
-  { nome: "quarto da vó: a porta", onde: "vo", pos: OLHO_VO, alvo: ALVOS.porta, vo: { vao: 1, botas: true }, elenco: VO_PORTA },
+  { nome: "quarto da vó: a porta", onde: "vo", pos: OLHO_VO, alvo: ALVOS.porta, vo: { vao: 1, botas: 1 }, elenco: VO_PORTA },
   { nome: "quarto da vó: a cama", onde: "vo", pos: OLHO_VO, alvo: ALVOS.cama, elenco: NINA_CAMA },
   { nome: "quarto da vó: a cômoda", onde: "vo", pos: OLHO_VO, alvo: ALVOS.comoda, vo: { gaveta: 0.7 } },
   { nome: "quarto da vó: a janela", onde: "vo", pos: OLHO_VO, alvo: ALVOS.janela, vo: { janela: 0.85 } },

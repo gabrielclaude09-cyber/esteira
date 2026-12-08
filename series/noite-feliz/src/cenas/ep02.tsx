@@ -28,7 +28,7 @@ type Passo = { t: number; pos?: V3; alvo?: string | V3; dur?: number };
 const FORA: V3 = [2.55, 1.62, -10]; // meio passo para fora do armário
 const DENTRO: V3 = [0, 1.62, -1.05]; // acabou de entrar no quarto da vó
 /** A corrida: armário → porta do quarto de hóspedes → corredor → quarto da vó (roteiro 4,0 → 8,4). */
-const CORRIDA: V3[] = [FORA, [1.5, 1.6, -9.1], [0.1, 1.6, -8.75], [0, 1.6, -5.5], [0, 1.6, -2.2], DENTRO];
+const CORRIDA: V3[] = [FORA, [1.3, 1.6, -9.45], [0.05, 1.6, -9.1], [0, 1.6, -8.4], [0, 1.6, -5.5], [0, 1.6, -2.2], DENTRO];
 const RUN = { ini: mapear(4.0), fim: mapear(8.4) };
 const PASSOS: Passo[] = [
   { t: 0, pos: OLHO_ARMARIO, alvo: "fresta" }, // 01 escuro do armário
@@ -41,14 +41,16 @@ const PASSOS: Passo[] = [
   { t: 6.2, alvo: "porta_vo", dur: 0.3 }, // 03 de volta à porta da vó
   { t: 8.4, pos: OLHO_VO, alvo: "porta", dur: 0.45 }, // dentro: gira 180° e recua
   { t: 9.0, alvo: "vao_porta", dur: 0.4 }, // desce para o vão
-  { t: 11.0, alvo: "vo", dur: 0.4 }, // 04
-  { t: 13.7, alvo: [-0.45, 1.38, -1.0], dur: 0.35 }, // 05 segue a vó até a cadeira
-  { t: 14.6, alvo: [0.06, 0.6, -0.55], dur: 0.3 }, // olha o celular na mão
-  { t: 17.8, alvo: [-0.45, 1.38, -0.95], dur: 0.35 }, // 06 a vó olha firme
+  { t: 9.4, pos: [0, 1.38, -0.45], dur: 1.6 }, // e se agacha devagar, chegando perto do vão
+  { t: 11.0, pos: OLHO_VO, alvo: "vo", dur: 0.5 }, // 04 levanta e olha a vó
+  { t: 13.7, alvo: [-0.9, 1.2, -1.1], dur: 0.35 }, // 05 segue a vó até a cadeira
+  { t: 14.4, alvo: [-0.2, 0.8, -1.3], dur: 0.9 }, // e a cadeira sendo arrastada até a porta
+  { t: 15.4, alvo: [0.06, 0.6, -0.55], dur: 0.3 }, // olha o celular na mão
+  { t: 17.3, alvo: [-0.45, 1.38, -0.95], dur: 0.35 }, // 06 a vó olha firme
   { t: 19.4, alvo: "cama", dur: 0.4 }, // 07
   { t: 23.2, alvo: [1.15, 0.95, 0.1], dur: 0.6 }, // 08 a Nina olha da lente para a porta
   { t: 25.2, alvo: "porta", dur: 0.4 }, // 09
-  { t: 25.8, alvo: [0.05, 0.35, -1.6], dur: 0.6 }, // desce para o vão
+  { t: 25.8, alvo: [-0.1, 0.3, -1.6], dur: 0.6 }, // desce para o vão (as botas saindo)
 ];
 const ponto = (a: string | V3): V3 => (typeof a === "string" ? ALVOS[a] : a);
 const angulos = (pos: V3, alvo: V3) => {
@@ -103,7 +105,7 @@ const Celular = ({ hora, acesa = 1 }: { hora: string; acesa?: number }) => {
   const tela = useCanvas(256, 512, (c) => {
     const g = c.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, "#1B2A4A"); g.addColorStop(1, "#0A0F1E"); c.fillStyle = g; c.fillRect(0, 0, 256, 512);
     c.fillStyle = "#FFFFFF"; c.textAlign = "center"; c.font = "bold 92px sans-serif"; c.fillText(hora, 128, 200);
-    c.font = "bold 26px sans-serif"; c.fillStyle = "#CFE9FF"; c.fillText("quarta, 24 de dezembro", 128, 250);
+    c.font = "bold 24px sans-serif"; c.fillStyle = "#CFE9FF"; c.fillText("qua, 24 dez", 128, 250);
     c.fillStyle = "rgba(255,255,255,0.5)"; c.fillRect(98, 480, 60, 6);
   }, "cel-" + hora);
   return (
@@ -143,10 +145,10 @@ export const MaosPOV = ({ t }: { t: number }) => {
     const mao: V3 = [0.2, -0.27, -0.4];
     return <><BracoPOV lado={1} mao={[lerp(-0.18, -0.06, vai), lerp(-0.3, -0.12, vai), lerp(-0.38, -0.5, vai)]} dedos={[0, 0.2, -1]} /><BracoPOV lado={-1} mao={mao} dedos={[0.3, -1, 0.3]} fecha={0.8} /><PulsoNina m={mao} /></>;
   }
-  if (t >= m(14.4) && t < m(19.0)) { // 05–06: o celular acende 23:12; sobe até a frente do rosto e baixa
-    const sobe = entre(t, m(16.6), m(17.0)) * (1 - entre(t, m(17.6), m(18.0)));
+  if (t >= m(15.2) && t < m(18.4)) { // 05–06: o celular acende 23:12; sobe até a frente do rosto e baixa
+    const sobe = entre(t, m(16.2), m(16.6)) * (1 - entre(t, m(16.9), m(17.3)));
     const y = lerp(-0.25, -0.06, sobe), z = lerp(-0.38, -0.36, sobe);
-    return <BracoPOV lado={-1} mao={[lerp(0.06, 0.02, sobe), y, z]} dedos={[0, 1, -0.15]} objeto={<group scale={[-1, 1, 1]}><Celular hora="23:12" acesa={entre(t, m(14.5), m(14.7))} /></group>} />;
+    return <BracoPOV lado={-1} mao={[lerp(0.06, 0.02, sobe), y, z]} dedos={[0, 1, -0.15]} objeto={<group scale={[-1, 1, 1]}><Celular hora="23:12" acesa={entre(t, m(15.3), m(15.5))} /></group>} />;
   }
   if (t >= m(22.6) && t < m(25.2)) { // 08: a mão se estende para a Nina, sem o corpo avançar
     const x = entre(t, m(22.6), m(23.1)) * (1 - entre(t, m(24.6), m(25.1)));
@@ -196,8 +198,11 @@ const estadoVo = (t: number): Estado => {
     return { p, ry: c > 0 ? 0.3 : b > 0 ? 1.9 : -2.2, anda: (a > 0 && a < 1) || (b > 0 && b < 1) || (c > 0 && c < 1) ? 1 : 0, bracoD: [b > 0 && b < 1 ? 0.9 : 0.2, 0.1], bracoE: [b > 0 && b < 1 ? 0.9 : 0.2, 0.1] };
   }
   // 05 fim → 09: na frente do Léo, estende a mão (até 17,8) e depois olha firme para a lente
-  const estende = t < m(17.8) ? entre(t, m(16.2), m(16.6)) : 1 - entre(t, m(17.8), m(18.2));
-  return { p: FRENTE, ry: 0.42, bracoD: [lerp(0.2, 1.3, estende), 0.05], cabeca: [0.05, 0, 0] };
+  const estende = t < m(17.3) ? entre(t, m(16.2), m(16.6)) : 1 - entre(t, m(17.3), m(17.7));
+  if (t < m(19.6)) return { p: FRENTE, ry: 0.42, bracoD: [lerp(0.2, 1.3, estende), 0.05], cabeca: [0.05, 0, 0] };
+  // 07 → 09: volta para o lado da porta (fora do quadro enquanto o Léo olha a cama) e fica olhando o Léo
+  const x = entre(t, m(19.6), m(20.8)), p = lerp3(FRENTE, CANTO, x);
+  return { p, ry: x < 1 ? virar(FRENTE, CANTO) : 0.45, anda: x > 0 && x < 1 ? 1 : 0 };
 };
 /** Nina na cama: encolhida, chorando para a porta (07); olha a lente e a porta (08); encolhe quando as botas saem (09). */
 const estadoNina = (t: number): Estado | null => {
@@ -223,7 +228,7 @@ const casaVo = (t: number) => {
   const abre = entre(t, m(7.1), m(7.5)) * (1 - entre(t, m(8.7), m(8.85)));
   return {
     t, aberta: 1.5 * abre,
-    vao: entre(t, m(8.85), m(9.2)) * (1 - entre(t, m(27.8), m(28.4))), botas: t < m(27.8),
+    vao: entre(t, m(8.85), m(9.2)) * (1 - entre(t, m(28.0), m(28.6))), botas: 1 - entre(t, m(27.4), m(28.0)),
     cadeira: entre(t, m(14.4), m(15.4)),
     fitaTreme: t > m(7.0) && t < m(9.6) ? 1 : 0.2,
   };
