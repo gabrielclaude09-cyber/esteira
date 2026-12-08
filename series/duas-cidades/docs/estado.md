@@ -2,7 +2,7 @@
 | Etapa | Episódio | Situação | Data | Observação |
 |---|---|---|---|---|
 | A1 Bíblia | — | entregue pelo Gabriel | 2026-12-08 | ep01 feito fora da esteira (PC do Gabriel) |
-| A7 Fichas | — | em revisão | 2026-12-08 | 6 fichas + escala em qa/fichas (Davi, Mãe, Bento, Prefeito, Molhado, Molhada) |
+| A7 Fichas | — | aprovado (revisor-quadros, 3 rodadas) | 2026-12-08 | 6 fichas + escala em qa/fichas (Davi, Mãe, Bento, Prefeito, Molhado, Molhada) |
 | A2 Roteiro | ep02 | aguardando roteiro do ep01 e opção vencedora | 2026-12-08 | |
 
 ## Desempenho

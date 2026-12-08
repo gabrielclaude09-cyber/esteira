@@ -412,12 +412,13 @@ export const Personagem = (props: Props) => {
       {tipo === "prefeito" && <>
         {/* paletó aberto: camisa branca em V, gravata vinho, lapelas e a flor na lapela */}
         {saia(0.16 * k, frente(0) * 1.1, TRAJE.prefeito.terno, T.terno())}
-        <Bloco p={[0, 0.48 * k, frente(0.48) - 0.006]} d={[0.13 * k, 0.2 * k, 0.01]} cor={TRAJE.prefeito.camisa} />
-        <Bloco p={[0, 0.42 * k, frente(0.42) + 0.006]} r={[-0.12, 0, 0]} d={[0.04 * k, 0.24 * k, 0.012]} cor={TRAJE.prefeito.gravata} />
-        <Bloco p={[0, 0.555 * k, frente(0.555) + 0.004]} d={[0.05 * k, 0.035 * k, 0.014]} cor={TRAJE.prefeito.gravata} />
-        {[1, -1].map((l) => <Bloco key={l} p={[l * 0.075 * k, 0.45 * k, frente(0.45) - 0.002]} r={[0, 0, l * 0.35]} d={[0.06 * k, 0.24 * k, 0.012]} cor={TRAJE.prefeito.lapela} map={T.terno()} />)}
+        <Bloco p={[0, 0.44 * k, frente(0.44) - 0.004]} d={[0.08 * k, 0.16 * k, 0.006]} cor={TRAJE.prefeito.camisa} />
+        <Bloco p={[0, 0.42 * k, frente(0.42) + 0.002]} d={[0.04 * k, 0.24 * k, 0.006]} cor={TRAJE.prefeito.gravata} />
+        <Bloco p={[0, 0.555 * k, frente(0.555)]} d={[0.05 * k, 0.035 * k, 0.008]} cor={TRAJE.prefeito.gravata} />
+        {[1, -1].map((l) => { const R = frente(0.42), a = Math.asin((0.075 * k) / R); /* lapela colada à curva do peito */
+          return <Bloco key={l} p={[l * Math.sin(a) * R, 0.42 * k, Math.cos(a) * R - 0.004]} r={[0, l * a, l * 0.3]} d={[0.05 * k, 0.17 * k, 0.005]} cor={TRAJE.prefeito.lapela} map={T.terno()} />; })}
         {[0.26, 0.14].map((y) => <Esf key={y} p={[0, y * k, frente(y) + 0.004]} s={[0.013, 0.013, 0.006]} cor="#6B5A3A" />)}
-        <group position={[0.1 * k, 0.48 * k, frente(0.48) + 0.02]}>
+        <group position={[0.1 * k, 0.48 * k, Math.sqrt(frente(0.48) ** 2 - (0.1 * k) ** 2) + 0.012]} rotation={[0, Math.asin((0.1 * k) / frente(0.48)), 0]}>
           {[...Array(6)].map((_, i) => { const a = (i / 6) * Math.PI * 2; return <Esf key={i} p={[Math.sin(a) * 0.018, Math.cos(a) * 0.018, 0]} s={[0.014, 0.014, 0.008]} cor={TRAJE.prefeito.flor} sem />; })}
           <Esf p={[0, 0, 0.006]} s={[0.01, 0.01, 0.008]} cor={TRAJE.prefeito.miolo} sem />
         </group>
