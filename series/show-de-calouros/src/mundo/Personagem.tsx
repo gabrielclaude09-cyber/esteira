@@ -126,6 +126,12 @@ const Mao = ({ r, cor, map }: { r: number; cor: string; map?: THREE.Texture }) =
   </group>
 );
 
+/** Pulseira de miçanga do Dudu (punho esquerdo). */
+const Pulseira = ({ k }: { k: number }) => <group position={[0, 0.06 * k, 0]} rotation={[0.2, 0, 0.15]}>{[...Array(12)].map((_, i) => {
+  const a = (i / 12) * Math.PI * 2, rr = 0.072 * k;
+  return <Esf key={i} p={[Math.cos(a) * rr, 0, Math.sin(a) * rr]} s={[0.0145, 0.0145, 0.0145]} cor={["#FF5A5F", "#F5D76E", "#4FC3F7", "#8FD5C9", "#F49AC2"][i % 5]} sem />;
+})}</group>;
+
 type Braco = [number, number]; // [frente, abertura] em radianos
 const Membro = ({ lado, k, ombro, braco, manga, mangaMap, punho, pele, maoCor, maoMap, curta, objeto }: {
   lado: 1 | -1; k: number; ombro: V3; braco: Braco; manga: string; mangaMap?: THREE.Texture; punho?: string; pele: string; maoCor?: string; maoMap?: THREE.Texture; curta?: boolean; objeto?: React.ReactNode;
@@ -289,10 +295,7 @@ export const Personagem = (props: Props) => {
       </mesh>
     </group> : null;
   const objE =
-    tipo === "dudu" ? <group position={[0, 0.06 * k, 0]} rotation={[0.2, 0, 0.15]}>{[...Array(12)].map((_, i) => {
-      const a = (i / 12) * Math.PI * 2, rr = 0.072 * k;
-      return <Esf key={i} p={[Math.cos(a) * rr, 0, Math.sin(a) * rr]} s={[0.0145, 0.0145, 0.0145]} cor={["#FF5A5F", "#F5D76E", "#4FC3F7", "#8FD5C9", "#F49AC2"][i % 5]} sem />;
-    })}</group> :
+    tipo === "dudu" ? <Pulseira k={k} /> :
     tipo === "bia" ? <group position={[0, -0.02, 0.05 * k]}>
       <Tubo r1={0.022} h={0.05} cor={TRAJE.bia.potinho} />
       <Tubo p={[0, 0.03, 0]} r1={0.024} h={0.014} cor="#FFFFFF" />
@@ -457,5 +460,34 @@ export const Personagem = (props: Props) => {
         {cab}
       </group>
     </PB.Provider>
+  );
+};
+
+/** Braço do Dudu na câmera (POV), em coordenadas de câmera (−z à frente). A manga sai do canto de baixo até `mao`.
+ *  lado 1 = mão esquerda do Dudu (com a pulseira), que aparece à esquerda da tela. */
+export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], objeto }: { lado: 1 | -1; mao: V3; giro?: V3; objeto?: React.ReactNode }) => {
+  const ref = useRef<THREE.Group>(null);
+  useContorno(ref);
+  const k = (VISUAL.dudu.altura - 2 * VISUAL.dudu.rc) / 1.48, rb = 0.062 * k;
+  const ombro = new THREE.Vector3(-lado * 0.3, -0.48, -0.1), m = new THREE.Vector3(...mao);
+  const dir = m.clone().sub(ombro), comp = dir.length();
+  const rot = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize()));
+  const meio = ombro.clone().add(m).multiplyScalar(0.5);
+  return (
+    <group ref={ref}>
+      <Tubo p={meio.toArray() as V3} r={[rot.x, rot.y, rot.z]} r1={rb * 0.85} r2={rb * 1.15} h={comp} cor={TRAJE.dudu.moletom} map={T.moletom()} />
+      <group position={mao} rotation={[rot.x, rot.y, rot.z]}>
+        <Tubo p={[0, 0.01, 0]} r1={rb * 1.0} h={0.06 * k} cor={TRAJE.dudu.punho} map={T.puido()} />
+        <group position={[0, 0.06 * k, 0]} rotation={giro} scale={[lado, 1, 1]}>
+          {lado === 1 && <group position={[0, -0.07, 0]}><Pulseira k={k} /></group>}
+          <group position={[0, 0.03, 0]}>
+            <Esf p={[0, 0.045, 0]} s={[0.042, 0.052, 0.02]} cor={VISUAL.dudu.pele} />
+            {[-1.5, -0.5, 0.5, 1.5].map((i) => <Tubo key={i} p={[i * 0.019, 0.112 - Math.abs(i) * 0.006, 0]} r={[0, 0, -i * 0.06]} r1={0.0085} h={0.055} cor={VISUAL.dudu.pele} />)}
+            <Tubo p={[-0.045, 0.045, 0.006]} r={[0, 0, 0.9]} r1={0.0095} h={0.045} cor={VISUAL.dudu.pele} />
+          </group>
+          {objeto}
+        </group>
+      </group>
+    </group>
   );
 };
