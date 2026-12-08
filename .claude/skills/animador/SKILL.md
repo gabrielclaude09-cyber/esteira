@@ -31,6 +31,14 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 4 (câ
 ## Mãos e corpo do POV
 - Um `group` com a mesma posição e rotação da câmera (`rotation={[pitch, yaw, 0, "YXZ"]}`); as mãos ficam à frente em −z: manga na cor fixa, pulseira, objeto na mão.
 - As mãos fazem as ações: empurram a porta, pegam o objeto, se erguem no susto. Olhar para baixo mostra o colo, a roupa e os pés.
+- **Cuidado com as mãos (pedido do Gabriel, 08/12/2026, depois da prévia do ep01 de Show de Calouros):**
+  - Mão sempre com **palma, quatro dedos com ponta redonda e polegar**; nunca uma bola só. Use a `Mao` do `Personagem.tsx` (personagens) e o `BracoPOV` (POV), que já fazem isso.
+  - **Ombro do POV fora do quadro** (coordenadas de câmera: x ±0,3, y −0,48, z −0,1). Ombro perto da lente vira um cone gigante de manga.
+  - **Mão a 0,35–0,45 m da lente e com y entre −0,1 e −0,3.** Abaixo de −0,31 ela sai do quadro e só aparece o punho.
+  - **Diga para onde os dedos apontam** (`dedos` no `BracoPOV`): para cima no susto e na frente do rosto, para baixo nos joelhos, para a frente ao segurar. Se não, a mão continua a linha do braço e some atrás do punho.
+  - A pulseira fica no punho, não solta na frente da mão. O objeto na mão (pote, celular, controle) não cobre o rosto de quem fala.
+  - **Confira toda pose de mão num quadro de teste** antes de renderizar: as duas mãos, os dedos e o objeto.
+- **Câmera perto de porta:** confira se a folha aberta não fica na frente da lente (no ep01, o quadro inteiro ficou marrom). Abra a porta contra a parede (`porta` da `Sala`) quando a câmera passa por ela.
 
 ## Personagens em cena
 - **A boca vem das palavras:** `boca(personagem, t)` usa os tempos de cada palavra do `tempos.json`, abre e fecha em sílabas (~7 por segundo) e fecha no fim de cada palavra. **Só quem fala mexe a boca.**

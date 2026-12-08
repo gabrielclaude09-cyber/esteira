@@ -7,6 +7,7 @@
 - **3D é o padrão do canal** (decisão do Gabriel, 07/12/2026). 2D só se o Gabriel pedir para uma série.
 - **Terror de verdade, sem violência explícita** (decisão do Gabriel, 06/12/2026): dá frio na barriga, mas ninguém se machuca na tela. As pessoas somem, são puxadas, ficam.
 - Etiqueta **"PARTE N" desde o episódio 1** (decisão do Gabriel, 06/12/2026).
+- **O Gabriel aprova pelo celular** (pedido dele, 08/12/2026): todo vídeo enviado vai numa versão leve que abre no celular (`ffmpeg -i X.mp4 -vf "scale=720:1280,format=yuv420p" -c:v libx264 -profile:v main -crf 24 -c:a aac -b:a 128k -movflags +faststart X-celular.mp4`, ~5 MB por 30 s); áudio em MP3. Mensagem curta: o que é e "aprova ou o que mudar".
 
 ## Nunca copiar
 Inspire-se nas referências (`referencias/`), mas **nunca copie** história, personagens, nomes, falas, lugares, objetos-chave ou arte de outra obra. Delas usamos só a estrutura e a linguagem.
@@ -41,6 +42,7 @@ A produção roda na nuvem (decisão do Gabriel, 07/12/2026), e o contêiner é 
 - vídeos e thumbnails (`out/`) não vão para o git: copie-os para a pasta de arquivos do projeto (`/mnt/project-files/<serie>/`) e entregue por lá.
 
 ## Chaves de API
+- **Narração no Gemini TTS, efeitos no ElevenLabs** (decisão do Gabriel, 08/12/2026). Chave do Gemini em `GEMINI_API_KEY` (variável do ambiente de nuvem).
 - Na nuvem, a chave do ElevenLabs fica como variável de ambiente `ELEVENLABS_API_KEY` do ambiente de nuvem (configurada pelo Gabriel nas configurações do projeto), ou num `.env` que nunca vai para o git.
 - Nunca escreva uma chave no código, num commit ou numa mensagem.
 
