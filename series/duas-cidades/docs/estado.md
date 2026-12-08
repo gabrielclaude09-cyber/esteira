@@ -6,7 +6,8 @@
 | A2 Roteiro | ep02 | APROVADO pelo Gabriel | 2026-12-08 | "Os 300 degraus", 35 falas, ~98 s |
 | A3 Decupagem | ep02 | aprovado (revisor-decupagem, 2 rodadas) | 2026-12-08 | 30 planos |
 | A4 Vozes (casting) | — | teste aprovado pelo Gabriel | 2026-12-08 | Davi Fenrir, Mãe Kore, Bento Leda, Prefeito Algieba, Molhados Enceladus (Gemini) |
-| A5 Narração | ep02 | aguardando o Gabriel | 2026-12-08 | 35 falas no Gemini, total 98,4 s; src/tempos.json montado |
+| A5 Narração | ep02 | aprovada (Gabriel liberou aprovar automático, 08/12) | 2026-12-08 | 35 falas no Gemini, total 98,4 s; src/tempos.json montado |
+| A6 Som | ep02 | aprovado automático (Gabriel liberou, 08/12) | 2026-12-08 | mix.wav -18 LUFS, pico -1,9 dBFS; voz ≥7 dB acima do fundo; impacto = estalo de água (plano 14) |
 
 ## Desempenho
 | Episódio | Views | Opção vencedora | Data |

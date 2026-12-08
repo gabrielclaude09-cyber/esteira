@@ -1,122 +1,142 @@
-"""Som da Noite Feliz (sem créditos): ambiente, efeitos e trilha sintetizados com numpy, mixados com as falas.
+"""Som de As Duas Cidades (sem créditos): ambiente, efeitos e trilha sintetizados com numpy, mixados com as falas.
 
 Uso: python3 scripts/som.py [EP]  ->  public/sons/epNN/mix.wav (mono, 44,1 kHz)
 - Tempos: coluna "Som-chave" da decupagem (tempo do roteiro, passado pelo "mapa" do src/tempos.json);
   item sem tempo cai no início do plano; efeito contínuo vai até o fim do plano.
-- "~1 s de silêncio total (a–b)" no "O que se vê" zera o fundo nesse trecho; o plano de olhos fechados não tem ambiente.
-- O impacto principal é o item com "mais alto" (o SINO): canal à parte, não abaixa sob a voz.
+- "silêncio total (a–b)" na decupagem zera fundo e efeitos nesse trecho.
+- O impacto principal é o item com "mais alto": canal à parte, não abaixa sob a voz.
 """
 import importlib.util, json, re, subprocess, sys, pathlib
 import numpy as np
-sys.dont_write_bytecode = True  # não sujar o __pycache__ versionado do Show de Calouros
+sys.dont_write_bytecode = True
 
 SERIE = pathlib.Path(__file__).resolve().parent.parent
 EP = sys.argv[1] if len(sys.argv) > 1 else "02"
-# shortcut: os sons genéricos vêm do som.py do Show de Calouros; mover para modelos/ quando uma terceira série usar.
+# shortcut: os sons genéricos vêm do som.py do Show de Calouros; mover para modelos/ quando uma quarta série usar.
 _spec = importlib.util.spec_from_file_location("base", SERIE.parent / "show-de-calouros/scripts/som.py")
 B = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(B); B.SERIE = SERIE  # carregar() lê desta série
-SR, tt, ruido, db, pico, lp, hp, bp, env, decai, nota, batidas = (B.SR, B.tt, B.ruido, B.db, B.pico, B.lp, B.hp, B.bp,
-                                                                  B.env, B.decai, B.nota, B.batidas)
-rng = np.random.default_rng(25)
+SR, tt, ruido, db, pico, lp, hp, bp, env, decai, batidas = (B.SR, B.tt, B.ruido, B.db, B.pico, B.lp, B.hp, B.bp,
+                                                           B.env, B.decai, B.batidas)
+rng = np.random.default_rng(32)
 num = lambda s: float(s.replace(",", "."))
 TEMPO = r"(\d+,\d+)"
 
 
 # ---------- sons da série ----------
-def guizo():  # um sacudir: vários sininhos metálicos inarmônicos, curtos
-    out = np.zeros(int(0.12 * SR))
-    for _ in range(5):
-        f = rng.uniform(4200, 8200); t = tt(0.12); a = int(rng.uniform(0, 0.03) * SR)
-        s = (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.48 * t)) * decai(0.12, 0.025)
-        out[a:] += s[:len(out) - a]
-    return out
+def mar(d, periodo=6.0, acelera=False):  # o mar "respirando": ondas graves que sobem e descem
+    t = tt(d); p = periodo / (1 + 1.5 * t / d) if acelera else periodo
+    fase = 2 * np.pi * np.cumsum(1 / np.broadcast_to(p, t.shape)) / SR
+    return lp(ruido(d), 500) * (0.25 + 0.75 * (0.5 - 0.5 * np.cos(fase)) ** 2)
 
 
-def guizos(d, ritmo=3.0, acelera=False):  # ritmo = sacudidas por segundo
-    vezes, t = [], 0.0
-    while t < d:
-        vezes.append(t); r = ritmo * (1 + 2.5 * t / d if acelera else 1); t += rng.uniform(0.6, 1.4) / r
-    return batidas(d, vezes, guizo)
+def pingo():  # gota grossa: "plic" que sobe de tom
+    t = tt(0.09); f = 700 + 1400 * t / 0.09
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * decai(0.09, 0.02)
 
 
-def sino():  # sino de bronze grande: parciais de sino, decaimento longo
-    t = tt(4.0); f = 196
-    x = sum(w * np.sin(2 * np.pi * f * k * t) * decai(4.0, tau) for k, w, tau in
-            ((0.5, .6, 2.5), (1, 1, 1.8), (1.19, .5, 1.2), (1.5, .45, 1.0), (2, .4, .8), (2.52, .3, .5), (3.01, .2, .4)))
-    return x + np.pad(B.clique(1800) * 2, (0, len(t) - len(B.clique(1800))))
+def pingos(d, por_s=2.5): return batidas(d, np.sort(rng.uniform(0, d, int(por_s * d) + 1)), lambda: pingo() * rng.uniform(0.3, 1))
 
 
-def grilos(d):
-    t = tt(d); trem = (np.sin(2 * np.pi * 28 * t) > 0) * ((t % 0.9) < 0.35)
-    return np.sin(2 * np.pi * 4600 * t) * trem + 0.6 * np.sin(2 * np.pi * 5100 * t) * np.roll(trem, int(0.4 * SR))
+def gargarejo(d=1.2):  # bolhas na garganta: ruído médio picado por bolhas rápidas
+    t = tt(d); bolhas = (np.sin(2 * np.pi * (18 + 6 * np.sin(2 * np.pi * 1.3 * t)) * t) > 0.3).astype(float)
+    return bp(ruido(d), 180, 1100) * lp(bolhas, 60) * env(len(t), 0.1, 0.3)
 
 
-def vela(d): return batidas(d, rng.uniform(0, d, int(3 * d)), lambda: bp(ruido(0.01), 1500, 6000) * decai(0.01, 0.002))
-def respiracao(d): t = tt(d); return bp(ruido(d), 300, 1800) * np.sin(np.pi * (t % 1.3) / 1.3) ** 4
-def batida_porta(): return B.pancada()[:int(0.5 * SR)] * decai(0.5, 0.08)
-def veneziana(): return batidas(0.3, [0, 0.07], lambda: B.clique(1200) * 3 + 0.5 * np.sin(2 * np.pi * 180 * tt(0.02)))
-def tremer(d): return batidas(d, np.arange(0, d, 0.11) + rng.uniform(0, 0.03, len(np.arange(0, d, 0.11))), lambda: B.toc()[:int(0.12 * SR)])
-def arrastar(d=0.9): t = tt(d); return bp(ruido(d), 200, 1500) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t)) * env(len(t), 0.05, 0.1)
-def telha(): c = B.clique(2200) * 2; return B.passo() + np.pad(c, (0, int(0.12 * SR) - len(c)))
-def passos_telhado(d, passo=0.55): return batidas(d, np.arange(0.05, d, passo), telha)
-def chinelos(d): return batidas(d, np.arange(0.05, d, 0.28), lambda: bp(ruido(0.05), 800, 3000) * decai(0.05, 0.01))
+def estalos(d=0.6):  # pescoços molhados virando juntos
+    return batidas(d, np.sort(rng.uniform(0, d * 0.7, 14)), lambda: bp(ruido(0.03), 600, 2500) * decai(0.03, 0.006) * rng.uniform(0.4, 1))
 
 
-def risadinha():  # "hi-hi" agudo e abafado de boneco de pano
-    t = tt(0.6); x = np.sin(2 * np.pi * (900 + 80 * np.sin(2 * np.pi * 7 * t)) * t) * (np.sin(2 * np.pi * 6 * t) > 0.2)
-    return lp(x + 0.3 * bp(ruido(0.6), 1000, 3000), 1800) * env(len(t), 0.02, 0.2)
+def lama(): return lp(ruido(0.15), 600) * decai(0.15, 0.05) + 0.4 * bp(ruido(0.15), 1200, 3000) * decai(0.15, 0.02)
+def passos_lama(d, passo=0.3): return batidas(d, np.arange(0.05, d, passo), lama)
+def pedra(): return B.passo() + 0.6 * np.pad(B.clique(1600), (0, int(0.12 * SR) - len(B.clique(1600))))
+def passos_pedra(d, passo=0.4): return batidas(d, np.arange(0.05, d, passo), pedra)
+def trancos(d): return batidas(d, np.arange(0.1, d, 0.8), lambda: pedra() * 1.6)
+def respiracao(d, ciclo=0.7): t = tt(d); return bp(ruido(d), 300, 1800) * np.sin(np.pi * (t % ciclo) / ciclo) ** 4
 
 
-# "Noite Feliz" (Gruber, 1818, domínio público), só a melodia, cantarolada (mmm): (nota MIDI, colcheias)
-NOITE_FELIZ = [(67, 3), (69, 1), (67, 2), (64, 6), (67, 3), (69, 1), (67, 2), (64, 6), (74, 4), (74, 2), (71, 6),
-               (72, 4), (72, 2), (67, 6), (69, 4), (69, 2), (72, 3), (71, 1), (69, 2), (67, 3), (69, 1), (67, 2), (64, 6)]
+def escorregao():
+    d = 0.45; t = tt(d); x = bp(ruido(d), 300, 2500) * np.sin(np.pi * t / d) * (1 - t / d * 0.5)
+    return np.concatenate([x, pedra() * 2])
 
 
-def cantarolar(d, oitava=0, colcheia=0.26):
-    partes = []
-    for m, c in NOITE_FELIZ:
-        t = tt(c * colcheia); f = nota(m + 12 * oitava) * (1 + 0.006 * np.sin(2 * np.pi * 5 * t))
-        fase = 2 * np.pi * np.cumsum(f) / SR
-        partes.append((np.sin(fase) + 0.35 * np.sin(2 * fase) + 0.12 * np.sin(3 * fase)) * env(len(t), 0.06, 0.08))
-    x = np.concatenate(partes); x = np.tile(x, int(np.ceil(d * SR / len(x))))[:int(d * SR)]
-    return lp(x, 900) * env(len(x), 0.4, 0.8)
+def splash():  # estalo de água: tapa grave + espirro
+    t = tt(1.2); f = 45 + 80 * np.exp(-t / 0.05)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * decai(1.2, 0.25) + 0.8 * bp(ruido(1.2), 400, 5000) * decai(1.2, 0.12)
+            + 0.5 * pingos(1.2, 12) * np.linspace(1, 0, len(t)))
 
 
-def trecho_voz(arq, a, b):  # pedaço de uma fala pronta (o "ho, ho" do noel-01), sem gerar nada
-    x = B.carregar(arq); return x[int(a * SR):int(b * SR)]
+def arrasto(d=1.0): t = tt(d); return bp(ruido(d), 150, 1200) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t)) * env(len(t), 0.1, 0.3)
 
 
-def telefone(x): return np.tanh(2 * bp(x, 300, 3400)) / 2
-def telhado(x, d=0.4):  # abafado pelas telhas, com um pouco de sala
-    x = lp(np.pad(x, (0, int(d * SR))), 700)
-    return x + 0.3 * np.roll(x, int(0.09 * SR)) + 0.15 * np.roll(x, int(0.19 * SR))
+def concha(d):  # o mar dentro da orelha: grave, abafado, com ressonância
+    t = tt(d); x = lp(ruido(d), 300) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.4 * t))
+    return x + 0.3 * np.sin(2 * np.pi * 110 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.4 * t))
+
+
+def murmurio(d):  # moradores contentes, longe: sílabas de ruído vocal
+    t = tt(d); s = lp((rng.random(int(d * 5) + 1).repeat(SR // 5 + 1)[:len(t)] > 0.4).astype(float), 15)
+    return bp(ruido(d), 250, 2200) * s * (0.7 + 0.3 * np.sin(2 * np.pi * 0.7 * t))
+
+
+def flores(d): return hp(ruido(d), 3000) * (0.4 + 0.6 * np.sin(2 * np.pi * 0.5 * tt(d)) ** 2)
+
+
+def metal():  # uma batida de grade de ferro
+    t = tt(0.5)
+    return sum(w * np.sin(2 * np.pi * f * t) * decai(0.5, tau) for f, w, tau in ((310, 1, .2), (747, .6, .12), (1190, .4, .08), (1730, .25, .05)))
+
+
+def grade_batendo(d=1.6): return batidas(d, np.arange(0, d, 0.17) + rng.uniform(0, 0.03, len(np.arange(0, d, 0.17))), lambda: metal() * rng.uniform(0.6, 1))
+def rangido(): return B.porta()[:int(0.9 * SR)]
+
+
+def agua_subindo(d):  # o mar subindo a escada: ronco que cresce e abre
+    t = tt(d); x = lp(ruido(d), 250) + 0.5 * bp(ruido(d), 400, 2000) * (t / d)
+    return x * np.linspace(0.3, 1, len(t)) ** 1.5
+
+
+def sino():  # sino de bronze afundado: grave, longo, abafado pela água
+    t = tt(5.0); f = 98
+    x = sum(w * np.sin(2 * np.pi * f * k * t) * decai(5.0, tau) for k, w, tau in
+            ((0.5, .7, 3.0), (1, 1, 2.2), (1.19, .5, 1.4), (1.5, .45, 1.1), (2, .4, .9), (2.52, .3, .6)))
+    return lp(x, 1500)
+
+
+def megafone(x):  # voz do Prefeito no megafone, lá do alto, com eco no penhasco
+    x = np.tanh(3 * bp(x, 450, 3200)) / 3; x = np.pad(x, (0, int(1.0 * SR)))
+    return x + 0.45 * np.roll(x, int(0.32 * SR)) + 0.2 * np.roll(x, int(0.64 * SR))
+
+
+def de_baixo(x, d=0.8):  # voz vindo escada abaixo: abafada, com eco de pedra (180 ms)
+    x = lp(np.pad(x, (0, int(d * SR))), 2200)
+    return x + 0.4 * np.roll(x, int(0.18 * SR)) + 0.2 * np.roll(x, int(0.36 * SR))
 
 
 # ---------- decupagem ----------
 def ler_decupagem():
     planos = []
     for l in (SERIE / f"docs/03-decupagem-ep{EP}.md").read_text().splitlines():
-        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        c = [x.strip().replace("**", "") for x in l.strip().strip("|").split("|")]
         if len(c) == 9 and re.fullmatch(r"\d\d", c[0]):
             planos.append({"n": c[0], "ini": num(c[1]), "fim": num(c[2]), "lugar": c[3], "ve": c[4], "cabeca": c[5], "fala": c[6], "som": c[8]})
     return planos
 
 
-# (padrão, nome, contínuo?) - o texto achado é "consumido" para não casar de novo
+# (padrão, nome, contínuo?) - o texto achado é "consumido" para não casar de novo; nome None = feito na voz ou de propósito mudo
 CATALOGO = [
-    (r"pancada da veneziana", "veneziana", False), (r"veneziana batendo", "veneziana", False),
-    (r"guizos acelerando", "guizos_rapido", True), (r"guizos pelo telefone", "guizos_tel", True),
-    (r"guizos somem|guizos voltando", "guizos_longe", True), (r"guizos longe", "guizos_longe", True),
-    (r"guizos param", None, False), (r"guizos", "guizos", True), (r"chinelos", "chinelos", True),
-    (r"porta batendo", "batida_porta", False), (r"porta tremendo", "tremer", True), (r"velas crepitando", "vela", True),
-    (r"cadeira arrastando", "arrastar", False), (r'"ho, ho, ho" baixinho se afastando', "hoho_longe", False),
-    (r"vibração abafada", "vibracao_abafada", False), (r"vibração alta", "vibracao", False), (r"sino", "sino", False),
-    (r"passos pesados", "passos_tel", True), (r"tique-taque do cuco", "tique_tel", True), (r'"ho, ho, ho" baixinho', "hoho_tel", False),
-    (r"ligação cai", "bipe", False), (r"passos nas telhas", "telhado", False), (r"passos se afastando no telhado", "telhado_longe", False),
-    (r"respiração", "respiracao", True), (r"cantarolando", "cantarolar", True), (r"grilos mais altos", "grilos_alto", True),
-    (r"gaveta rangendo", "gaveta", False), (r"papel", "papel", False), (r"chiado forte", "chiado_tel", True),
-    (r"rangido da maçaneta", "macaneta", False), (r"risadinha", "risadinha", False), (r"pancada grave", "pancada", False),
-    (r"cantarolada, grave e lenta", "cantarolar_grave", True),
+    (r"blo+m do sino", "sino", False), (r"o sino ecoando", None, False), (r"respiração do mar acelerando", "mar_rapido", True),
+    (r"respiração do mar, lenta, até o fim", "mar_fim", False), (r"respiração do mar", "mar_forte", True),
+    (r"passos na lama", "passos_lama", True), (r"passos subindo", "passos_pedra", True), (r"passos", "passos_lama", True),
+    (r"estalo úmido dos pescoços virando", "estalos", False), (r"gargarejo", "gargarejo", False),
+    (r"respiração ofegante", "ofegante", True), (r"só a respiração", "respiracao", True),
+    (r"pingos grossos|pingos|goteiras", "pingos", True), (r"concha", "concha", True),
+    (r"megafone", None, False), (r"um degrau por fala, tranco a cada passo", "trancos", True),
+    (r"escorregão no lodo", "escorregao", False), (r"tranco", None, False), (r"glitch", "glitch", False),
+    (r"estalo de água", "splash", False), (r"arrastado molhado", "arrasto", False), (r"voz da mãe", None, False),
+    (r"choro do davi", None, False), (r"silêncio total", None, False), (r"até as goteiras param", None, False),
+    (r"murmúrio alegre", "murmurio", True), (r"flores balançando", "flores", True), (r"grade rangendo", "rangido", False),
+    (r"grade batendo", "grade", False), (r"água subindo", "agua", True), (r"ronco do mar", None, False),
+    (r"pancada grave", "pancada", False),
 ]
 
 
@@ -139,6 +159,20 @@ def eventos(planos):
     return ev, sobra
 
 
+def viradas(planos):
+    out = []
+    for p in planos:
+        c = p["cabeca"]
+        vezes = [num(x) for x in re.findall(r"em " + TEMPO, c)]
+        if "→" in c or "desce" in c or "sobe" in c or "vira" in c: vezes.append(p["ini"])
+        out += vezes
+    out = sorted(out)
+    return [t for k, t in enumerate(out) if k == 0 or t - out[k - 1] > 0.25]
+
+
+def db_lin(x): return np.sqrt(np.mean(x[:SR * 5] ** 2)) + 1e-12
+
+
 # ---------- montagem ----------
 def montar():
     tem = json.loads((SERIE / "src/tempos.json").read_text())
@@ -156,52 +190,39 @@ def montar():
     i = lambda t: int(t * SR)
     k50 = np.hanning(int(0.1 * SR)); k50 /= k50.sum()
 
-    # ambiente: grilos de verão lá fora (sempre, menos de olhos fechados e no cartão); vela só no quarto da vó
-    gr, ve = grilos(D), vela(D)
-    g_gr, g_ve = np.zeros(N), np.zeros(N)
+    # ambiente: o mar respirando lá embaixo (some aos poucos lá no alto), goteiras na escada, moradores no topo
+    m, go, mu = mar(D), pingos(D, 1.5), murmurio(D)
+    g_m, g_go, g_mu = np.zeros(N), np.zeros(N), np.zeros(N)
     for p in planos:
-        a, b = i(p["rini"]), i(p["rfim"])
-        if p["lugar"].startswith("—") or p["lugar"] == "cartão": continue
-        g_gr[a:b] = 10 ** (-44 / 20) / db_lin(gr); g_ve[a:b] = (10 ** (-50 / 20) / db_lin(ve)) if "vó" in p["lugar"] else 0
-    fundo = gr * np.convolve(g_gr, k50, "same") + ve * np.convolve(g_ve, k50, "same")
+        a, b, l = i(p["rini"]), i(p["rfim"]), p["lugar"]
+        if l == "cartão": continue
+        g_m[a:b] = 10 ** ((-48 if "topo" in l else -40) / 20)
+        if "escada (" in l or l == "escada" or "patamar" in l: g_go[a:b] = 10 ** (-46 / 20)
+        if "topo" in l: g_mu[a:b] = 10 ** (-46 / 20)
+    fundo = sum(x / db_lin(x) * np.convolve(g, k50, "same") for x, g in ((m, g_m), (go, g_go), (mu, g_mu)))
 
-    # trilha: drone grave que cresce até o último plano antes do cartão; some de olhos fechados e no cartão
+    # trilha: drone grave que cresce até o último plano antes do cartão; some no cartão
     ult = planos[-2]; dr = B.drone(D)
     curva = np.interp(np.arange(N) / SR, [0, ult["rini"], ult["rfim"]], [10 ** (-50 / 20), 10 ** (-34 / 20), 10 ** (-30 / 20)])
-    for p in planos:
-        if p["lugar"].startswith("—"): curva[i(p["rini"]):i(p["rfim"])] *= 0.15
-        if p["lugar"] == "cartão": curva[i(p["rini"]):] = 0
+    curva[i(planos[-1]["rini"]):] = 0
     fundo += dr / db_lin(dr) * np.convolve(curva, k50, "same")
 
-    # silêncios de ~1 s antes dos sustos (coluna "O que se vê")
-    silencios = [(mapear(num(a)), mapear(num(b))) for p in planos for a, b in re.findall(r"silêncio total \(" + TEMPO + "–" + TEMPO + r"\)", p["ve"])]
-    for a, b in silencios: fundo[i(a):i(b)] *= 0.03
-
-    # efeitos (nível de pico em dBFS antes da mixagem)
-    NIVEL = dict(veneziana=-12, guizos=-20, guizos_rapido=-17, guizos_tel=-30, guizos_longe=-28, chinelos=-26, batida_porta=-10,
-                 tremer=-20, vela=-40, arrastar=-22, hoho_longe=-24, vibracao_abafada=-28, vibracao=-16, passos_tel=-30,
-                 tique_tel=-32, hoho_tel=-28, bipe=-24, telhado=-16, telhado_longe=-24, respiracao=-30, cantarolar=-27,
-                 grilos_alto=-34, gaveta=-26, papel=-31, chiado_tel=-30, macaneta=-20, risadinha=-22, pancada=-4, cantarolar_grave=-18)
+    NIVEL = dict(sino=-8, mar_rapido=-24, mar_fim=-22, mar_forte=-28, passos_lama=-22, passos_pedra=-22, estalos=-16, gargarejo=-20,
+                 ofegante=-28, respiracao=-30, pingos=-26, concha=-20, trancos=-18, escorregao=-14, glitch=-16, splash=-1,
+                 arrasto=-18, murmurio=-30, flores=-38, rangido=-20, grade=-12, agua=-14, pancada=-4)
     efeitos, impacto = np.zeros(N), np.zeros(N)
     ev, sobra = eventos(planos)
-    hoho = trecho_voz("voz/ep02/noel-01.mp3", 0, 1.3)
     for e in ev:
         nome, t = e["nome"], mapear(e["t"])
         d = (mapear(e["fim"]) - t) if e["fim"] is not None else 1.5
-        if nome == "cantarolar_grave": d = D - t
-        if nome == "cantarolar":  # a melodia para no plano 19 ("a melodia para")
-            d = mapear(next(p["ini"] for p in planos if "melodia para" in p["som"])) - t
-        g = {"veneziana": veneziana, "guizos": lambda: guizos(d), "guizos_rapido": lambda: guizos(d, 3, True),
-             "guizos_tel": lambda: telefone(guizos(d)), "guizos_longe": lambda: lp(guizos(d, 2), 2500) * np.linspace(1, 0.3, int(d * SR)),
-             "chinelos": lambda: chinelos(d), "batida_porta": batida_porta, "tremer": lambda: tremer(d), "vela": lambda: vela(d),
-             "arrastar": arrastar, "hoho_longe": lambda: lp(hoho, 1200) * np.linspace(1, 0.2, len(hoho)),
-             "vibracao_abafada": lambda: lp(B.vibracao(), 200), "vibracao": lambda: B.vibracao(0.9),  # para quando ele atende
-             "sino": sino, "passos_tel": lambda: telefone(B.passos(d) * 1.0), "tique_tel": lambda: telefone(B.tique(d)),
-             "hoho_tel": lambda: telefone(hoho), "bipe": B.bipe, "telhado": lambda: passos_telhado(2.4),
-             "telhado_longe": lambda: passos_telhado(d, 0.7) * np.linspace(1, 0.1, int(d * SR)), "respiracao": lambda: respiracao(d),
-             "cantarolar": lambda: cantarolar(d), "grilos_alto": lambda: grilos(d), "gaveta": lambda: B.porta()[:int(0.6 * SR)],
-             "papel": lambda: B.plastico(0.4), "chiado_tel": lambda: B.chiado_tel(d), "macaneta": lambda: B.porta()[:int(0.9 * SR)],
-             "risadinha": risadinha, "pancada": B.pancada, "cantarolar_grave": lambda: cantarolar(d, -1, 0.42)}[nome]
+        if nome == "mar_fim": d = D - t
+        g = {"sino": sino, "mar_rapido": lambda: mar(d, 3.0, True), "mar_fim": lambda: mar(d, 3.5) * env(int(d * SR), 0.5, 1.0),
+             "mar_forte": lambda: mar(d, 4.0), "passos_lama": lambda: passos_lama(d), "passos_pedra": lambda: passos_pedra(d),
+             "estalos": estalos, "gargarejo": gargarejo, "ofegante": lambda: respiracao(d, 0.55), "respiracao": lambda: respiracao(d, 1.1),
+             "pingos": lambda: pingos(d, 4), "concha": lambda: concha(d), "trancos": lambda: trancos(d), "escorregao": escorregao,
+             "glitch": lambda: B.glitch(0.6), "splash": splash, "arrasto": arrasto, "murmurio": lambda: murmurio(d),
+             "flores": lambda: flores(d), "rangido": rangido, "grade": grade_batendo, "agua": lambda: agua_subindo(d),
+             "pancada": B.pancada}[nome]
         s = g()
         if not len(s): continue
         alvo = impacto if "mais alto" in e["item"] else efeitos
@@ -210,13 +231,22 @@ def montar():
     for t in viradas(planos):
         s = pico(B.whoosh(), -26); a = i(mapear(t)); efeitos[a:a + len(s)] += s
 
-    # vozes: pelo celular (pai no Ato 5, tio) com passa-banda; do telhado (pai-03, mãe) abafadas; exclamação +2 dB
+    # silêncios (decupagem): fundo e efeitos quase zerados, com rampa curta
+    textos = " ".join(p["ve"] + " " + p["som"] for p in planos)
+    silencios = [(mapear(num(a)), mapear(num(b))) for a, b in re.findall(r"silêncio total \(" + TEMPO + "–" + TEMPO + r"\)", textos)]
+    assert silencios, "a decupagem pede ~1 s de silêncio total"
+    mudo = np.ones(N)
+    for a, b in silencios: mudo[i(a):i(b)] = 0.03
+    mudo = np.convolve(mudo, k50, "same")
+
+    # vozes: Prefeito do alto no megafone (plano do "megafone"); Mãe [far] e [sweetly] vêm escada abaixo; exclamação +2 dB
     tags = {f["id"]: f["texto"] for f in json.loads((SERIE / f"public/voz/ep{EP}/falas.json").read_text())}
+    p_mega = next(p for p in planos if "megafone" in p["som"].lower())
     voz = np.zeros(N)
     for f in tem["falas"]:
         x = B.carregar(f["arquivo"]); tg = tags[f["id"]]
-        if "[phone]" in tg or f["id"] in ("pai-01", "pai-02"): x = pico(telefone(x), -3)
-        elif "[eerie]" in tg: x = pico(telhado(x), -4)
+        if f["personagem"] == "prefeito" and p_mega["rini"] <= f["ini"] < p_mega["rfim"]: x = pico(megafone(x), -3)
+        elif f["personagem"] == "mae" and ("[far]" in tg or "[sweetly]" in tg): x = pico(de_baixo(x), -5 if "[far]" in tg else -3)
         if "[shouts]" in tg: x *= 10 ** (2 / 20)
         a = i(f["ini"]); k = min(len(x), N - a); voz[a:a + k] += x[:k]
 
@@ -224,22 +254,8 @@ def montar():
     tem_voz = np.convolve(np.abs(voz) > 10 ** (-45 / 20), np.ones(int(0.05 * SR)), "same") > 0
     r = np.hanning(int(0.16 * SR)); r /= r.sum()
     duck = 1 - (1 - 10 ** (-8 / 20)) * np.clip(np.convolve(tem_voz.astype(float), r, "same"), 0, 1)
-    fundo_final = (fundo * 10 ** (7 / 20) + efeitos) * duck
+    fundo_final = (fundo * 10 ** (7 / 20) + efeitos) * duck * mudo
     return voz + fundo_final + impacto, voz, fundo_final, impacto, tem, sobra
-
-
-def db_lin(x): return np.sqrt(np.mean(x[:SR * 5] ** 2)) + 1e-12
-
-
-def viradas(planos):
-    out = []
-    for p in planos:
-        c = p["cabeca"]
-        vezes = [num(x) for x in re.findall(r"em " + TEMPO, c)]
-        if "→" in c or "desce" in c or "sobe" in c or "vira" in c: vezes.append(p["ini"])
-        out += vezes
-    out = sorted(out)
-    return [t for k, t in enumerate(out) if k == 0 or t - out[k - 1] > 0.25]
 
 
 if __name__ == "__main__":
