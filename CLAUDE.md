@@ -16,6 +16,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - O protagonista fala com sotaque neutro de capital (paulistano). Nada de R caipira ou "puxado".
 - Roteiros com no máximo ~35 falas / ~170 palavras (o Gemini fala devagar, ~2,7 s por fala). Episódio de 90 a 115 s.
 - Mãos sempre com dedos. Sem luz verde perto de rostos. Sem cortes até o cartão. Terror sem violência explícita.
+- Do ep seguinte em diante, a esteira roda no PC do Gabriel, com o render na placa de vídeo dele (decisão de 08/12).
 - O Gabriel revisa pelo CELULAR: entregue MP4 H.264 leve (720x1280, crf 24, `+faststart`), MP3 e JPG.
 - Apagar = mandar para a Lixeira. Nunca copiar a referência ZUMBIDO. Moyses aparece só no @ e no nome do banner.
 - Commit e push depois de cada etapa.
@@ -28,7 +29,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - Para conferir o PC: `powershell -ExecutionPolicy Bypass -File scripts\verificar-pc.ps1`.
 
 ## Onde cada série está (08/12/2026)
-- **Noite Feliz** (`series/noite-feliz`): Parte 2 (ep02) pronta, vídeo final enviado para aprovação (A9). Parte 1 foi feita fora da esteira. Próximo: a Parte 3, depois da enquete.
+- **Noite Feliz** (`series/noite-feliz`): Parte 2 (ep02) pronta e APROVADA pelo Gabriel (08/12). Parte 1 foi feita fora da esteira. Próximo: a Parte 3, depois da enquete.
 - **Show de Calouros** (`series/show-de-calouros`): ep01 pausado a pedido do Gabriel, com prévia aprovada. Retoma pelos planos 09–18 (ver `docs/estado.md`).
 - **As Duas Cidades** (`series/duas-cidades`): só a bíblia salva, sem produção por ora.
 - Ramo com tudo: `claude/project-thread-nk2qy0`.
