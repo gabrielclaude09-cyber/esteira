@@ -8,7 +8,7 @@
 | A2 Roteiro | ep01 | aprovado | 2026-12-08 | Aprovado pelo Gabriel sem ajustes |
 | A3 Decupagem | ep01 | aprovado | 2026-12-08 | 36 planos; aprovada pelo revisor-decupagem (2ª rodada) |
 | A5 Narração | ep01 | aguardando Gabriel | 2026-12-08 | 66 falas geradas pelo conector (flow 6ESRH5wP9Og6KwMWs8Dj; ids em public/voz/ep01/geracoes.tsv), ~2.400 créditos. Brutas em public/voz/ep01/bruto/, prontas (sem silêncio nas pontas, -16 LUFS) em public/voz/ep01/. Problema: somadas dão ~198 s (o roteiro previa ~90 s); acelerar 15% e encurtar pausas leva a ~2min40. Decisão do Gabriel pendente: manter tudo ou cortar falas. |
-| Cenários 3D | — | em andamento | 2026-12-08 | `src/mundo/Casa.tsx` com Sala, Cozinha, TV de tubo, vidro com chuvisco e alvos com nome (rascunho: compila, ainda sem quadro de conferência). Falta o palco do programa e a plateia em miniatura (`src/mundo/Programa.tsx`) e conferir com quadros. |
+| Cenários 3D | — | feito | 2026-12-08 | `src/mundo/Casa.tsx` (sala, cozinha, TV de tubo agora oca) e `src/mundo/Programa.tsx` (palco com cortina, letreiro de lâmpadas com o P piscando, escadaria, púlpito da BUZINA, placas APLAUSOS/SILÊNCIO; vista plateia em P&B com `recentes`; `Sobreposicao` com rodapé CALOUROS RESTANTES e logo). Conferido em `qa/cenarios/` (composição `Cenarios`, `node scripts/cenarios.mjs`). Exemplo de uso: `Transmissao` em `src/Cenarios.tsx`. Falta a vinheta das pipocas (animador). |
 
 ## Para a próxima sessão (retomar daqui)
 0. Vozes já geradas: NÃO gerar de novo. scripts/falas.py → falas.json; scripts/baixar_vozes.sh baixa pelo geracoes.tsv; scripts/normalizar_vozes.sh; scripts/montar_tempos.py [--medir]. Falta a decisão do Gabriel sobre a duração (ver A5).

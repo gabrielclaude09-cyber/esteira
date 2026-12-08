@@ -65,17 +65,26 @@ const T = {
 };
 
 // ---------- objetos ----------
-/** TV de tubo. A tela é um slot: passe `tela` (chuvisco, programa) e ela fica atrás do vidro. */
+/** TV de tubo. A tela é um slot no centro da abertura (larg·0,76 × larg·0,67), à frente: passe o VidroTV e o
+ *  <Programa> recuado (z negativo, até −larg·0,7). `telaTV(larg)` dá as medidas da abertura. */
+export const telaTV = (larg = 0.62) => ({ w: larg * 0.76, h: larg * 0.78 * 0.86, fundo: larg * 0.72 });
 export const TVTubo = ({ p, ry = 0, larg = 0.62, tela, antena = true }: { p: V3; ry?: number; larg?: number; tela?: React.ReactNode; antena?: boolean }) => {
   const a = larg * 0.78, f = larg * 0.75;
   return (
     <group position={p} rotation={[0, ry, 0]}>
-      <Caixa p={[0, a / 2, -f / 2]} s={[larg, a, f]} cor="#5A3A24" />
+      {/* gabinete oco: o programa é um palco em miniatura lá dentro (ver Programa.tsx) */}
+      <Caixa p={[0, a / 2, -f + 0.01]} s={[larg, a, 0.02]} cor="#120C0A" />
+      {[-1, 1].map((l) => <Caixa key={"l" + l} p={[l * (larg / 2 - 0.01), a / 2, -f / 2]} s={[0.02, a, f]} cor="#5A3A24" />)}
+      {[0, 1].map((i) => <Caixa key={"h" + i} p={[0, i * (a - 0.01) + 0.005, -f / 2]} s={[larg, 0.02, f]} cor="#5A3A24" />)}
       <Caixa p={[0, a / 2, -f - 0.08]} s={[larg * 0.7, a * 0.7, 0.2]} cor="#3E2818" />
-      <Caixa p={[0, a / 2, 0.004]} s={[larg * 0.92, a * 0.86, 0.01]} cor="#1B1410" />
+      {/* moldura da tela (o vidro e o programa entram pelo slot `tela`) */}
+      {[-1, 1].map((l) => <Caixa key={"mv" + l} p={[l * larg * 0.48, a / 2, 0.004]} s={[larg * 0.04, a, 0.012]} cor="#1B1410" />)}
+      <Caixa p={[0, a * 0.965, 0.004]} s={[larg, a * 0.07, 0.012]} cor="#1B1410" />
+      <Caixa p={[0, a * 0.035, 0.004]} s={[larg, a * 0.07, 0.012]} cor="#1B1410" />
+      <Caixa p={[larg * 0.38, a / 2, 0.006]} s={[larg * 0.16, a * 0.92, 0.014]} cor="#5A3A24" />
       <Caixa p={[larg * 0.38, a * 0.25, 0.012]} s={[larg * 0.12, a * 0.3, 0.01]} cor="#2A1E16" />
       {[0, 1].map((i) => <Cil key={i} p={[larg * 0.38, a * (0.32 - i * 0.14), 0.02]} r={[Math.PI / 2, 0, 0]} r1={0.018} h={0.02} cor="#C9B48A" />)}
-      <group position={[-larg * 0.06, a / 2, 0.02]}>{tela}</group>
+      <group position={[-larg * 0.08, a / 2, 0.012]}>{tela}</group>
       {antena && <group position={[0, a, -f / 2]}>
         <Bola p={[0, 0.02, 0]} r={0.05} cor="#2A2A2A" s={[1, 0.5, 1]} />
         {[1, -1].map((l) => <group key={l} rotation={[0, 0, l * 0.5]}><Cil p={[0, 0.25, 0]} r1={0.005} h={0.5} cor="#B0B4B8" /><Bola p={[0, 0.52, 0]} r={0.035} cor="#9A9A92" /></group>)}
