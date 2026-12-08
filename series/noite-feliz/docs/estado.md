@@ -2,7 +2,7 @@
 
 A Parte 1 foi feita no PC do Gabriel, fora da esteira (vozes Gemini, 41 falas, 114,5 s). Na nuvem só existem a bíblia e o roteiro dela (enviados pelo Gabriel em 08/12/2026). Opção vencedora da Parte 1: 🔴 CORRER PRO QUARTO DA VÓ.
 
-Decisão do Gabriel (08/12/2026): a Parte 2 **não segue o modelo de animação da Parte 1**: anima no estilo 3D da esteira (como Show de Calouros). Personagens e cenários 3D ainda não existem na nuvem (diretor de arte faz).
+Decisão do Gabriel (08/12/2026): a Parte 2 **não segue o modelo de animação da Parte 1**: anima no estilo 3D da esteira (como Show de Calouros). Personagens e cenário 3D feitos na nuvem (A7).
 
 | Etapa | Episódio | Situação | Data | Observação |
 |---|---|---|---|---|
@@ -11,7 +11,8 @@ Decisão do Gabriel (08/12/2026): a Parte 2 **não segue o modelo de animação 
 | A3 Decupagem | ep02 | aprovado | 2026-12-08 | 29 planos; aprovada pelo revisor-decupagem (2ª rodada). Sem corte até o cartão. |
 | A4 Casting de vozes | — | feito | 2026-12-08 | Vozes prontas do Gemini da bíblia (as mesmas da Parte 1), sem Voice design: scripts/falas.py → public/voz/ep02/falas.json. |
 | A5 Narração | ep02 | **aprovada pelo Gabriel** | 2026-12-08 | 34 falas no Gemini (gemini/bruto/*.wav; scripts/vozes_gemini.py todas, nunca gera de novo o que existe) → normalizar_vozes.sh (atempo 1,2, -16 LUFS) → montar_tempos.py: 99,4 s. Léo calado 6,3 s só na tela preta do sino (exceção da bíblia). Efeitos de telhado e telefone ficam para o som. Para ouvir: /mnt/project-files/noite-feliz/narracao-ep02.mp3 |
-| A6 Som | ep02 | aguardando o Gabriel | 2026-12-08 | `scripts/som.py 02` → `public/sons/ep02/mix.wav` (sintetizado, sem créditos; usa os sons genéricos do som.py do Show de Calouros). -18,1 LUFS, pico -2,3 dBFS; SINO (0:37) é o maior pico; voz 7,1 dB acima do fundo no pior trecho, 16,5 dB na mediana. Voz do pai/tio no telefone com passa-banda; pai e mãe no telhado abafados. "Noite Feliz" cantarolada (domínio público). Cópia: /mnt/project-files/noite-feliz/som-ep02-mix.mp3 |
+| A6 Som | ep02 | **aprovado pelo Gabriel** | 2026-12-08 | `scripts/som.py 02` → `public/sons/ep02/mix.wav` (sintetizado, sem créditos; usa os sons genéricos do som.py do Show de Calouros). -18,1 LUFS, pico -2,3 dBFS; SINO (0:37) é o maior pico; voz 7,1 dB acima do fundo no pior trecho, 16,5 dB na mediana. Voz do pai/tio no telefone com passa-banda; pai e mãe no telhado abafados. "Noite Feliz" cantarolada (domínio público). Cópia: /mnt/project-files/noite-feliz/som-ep02-mix.mp3 |
+| A7 Visual (personagens e cenário) | ep02 | revisão automática; enviado ao Gabriel para ver | 2026-12-08 | `src/mundo/Personagem.tsx` (7 personagens) e `src/mundo/Casa.tsx` (quarto de hóspedes com armário de veneziana, corredor, quarto da vó; ALVOS da decupagem). Fichas: `node scripts/fichas.mjs` → qa/fichas (revisor-quadros 1ª rodada: 14 ajustes, corrigidos). Cenário: `node scripts/cenarios.mjs` → qa/cenarios. Gabriel pediu para ver antes da prévia: /mnt/project-files/noite-feliz/fichas/ e cenario/. Alturas sem gorro/chifres. |
 
 ## Pendente antes da animação
-- O Gabriel vai mandar um vídeo de referência (08/12): analisar sem cortes, a qualidade do cenário completo e a coerência das falas, antes de ir para a animação.
+- Referência de vídeo: o Gabriel não conseguiu mandar (08/12); fica para os próximos vídeos. Pedido dele que vale já: sem cortes, cenário completo de qualidade, falas coerentes.
