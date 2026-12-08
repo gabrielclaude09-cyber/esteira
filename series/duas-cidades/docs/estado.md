@@ -1,13 +1,15 @@
 # As Duas Cidades
 | Etapa | Episódio | Situação | Data | Observação |
 |---|---|---|---|---|
-| A1 Bíblia | — | entregue pelo Gabriel | 2026-12-08 | ep01 feito fora da esteira (PC do Gabriel) |
+| A1 Bíblia | — | entregue pelo Gabriel; completada e aprovada pelo revisor-roteiro | 2026-12-08 | ep01 feito fora da esteira (PC do Gabriel) |
 | A7 Fichas | — | aprovado (revisor-quadros, 3 rodadas) | 2026-12-08 | 6 fichas + escala em qa/fichas (Davi, Mãe, Bento, Prefeito, Molhado, Molhada) |
-| A2 Roteiro | ep02 | aguardando roteiro do ep01 e opção vencedora | 2026-12-08 | |
+| A2 Roteiro | ep02 | aguardando Gabriel (revisor-roteiro ok, 2 rodadas + ajustes de tempo) | 2026-12-08 | "Os 300 degraus", 35 falas, ~98 s |
 
 ## Desempenho
 | Episódio | Views | Opção vencedora | Data |
 |---|---|---|---|
-| ep01 | ? | ? | |
+| ep01 | boas (abaixo da Noite Feliz) | 🔴 CORRER PRA ESCADARIA | 2026-12-08 |
 
 Render final: no PC do Gabriel, skill render-pc (decisão de 08/12).
+
+Regra de vida da série: ep01 foi bom → série segue. Gabriel quer pelo menos ~4 episódios a mais (08/12).
