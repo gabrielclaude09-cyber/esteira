@@ -71,7 +71,20 @@ const T = {
     c.fillStyle = "rgba(160,150,140,0.5)"; // tinta descascada
     for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(rnd(i + 70) * w, rnd(i + 80) * w, 8 + rnd(i) * 8, 5, rnd(i + 3) * 3, 0, Math.PI * 2); c.fill(); }
   }, [2, 1], 512),
-  luva: () => tex("luva", (c, w) => { c.fillStyle = TRAJE.tio.luva; c.fillRect(0, 0, w, w); c.fillStyle = TRAJE.tio.manteiga + "aa"; for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(rnd(i + 5) * w, rnd(i + 15) * w, 18, 12, rnd(i) * 3, 0, Math.PI * 2); c.fill(); } }),
+  luva: () => tex("luva", (c, w) => { c.fillStyle = TRAJE.tio.luva; c.fillRect(0, 0, w, w); for (let i = 0; i < 12; i++) { c.fillStyle = i % 3 ? TRAJE.tio.manteiga : "#C9A043"; c.beginPath(); c.ellipse(rnd(i + 5) * w, rnd(i + 15) * w, 22 + rnd(i) * 16, 14 + rnd(i + 2) * 10, rnd(i) * 3, 0, Math.PI * 2); c.fill(); } }),
+  puido: () => tex("puido", (c, w) => {
+    c.fillStyle = TRAJE.dudu.punho; c.fillRect(0, 0, w, w);
+    pontilhado(c, w, 1200, "rgba(0,0,0,0.18)", 2);
+    c.fillStyle = "rgba(230,225,200,0.45)"; for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(rnd(i + 40) * w, w * 0.75, 20, 14, 0, 0, Math.PI * 2); c.fill(); }
+    c.strokeStyle = "#D8D2B0"; c.lineWidth = 2; for (let i = 0; i < 30; i++) { const x = rnd(i + 60) * w; c.beginPath(); c.moveTo(x, w * 0.85); c.lineTo(x + (rnd(i) - 0.5) * 10, w); c.stroke(); }
+  }, [3, 1]),
+  capinha: () => tex("capinha", (c, w) => {
+    c.fillStyle = TRAJE.dudu.capinha; c.fillRect(0, 0, w, w);
+    c.strokeStyle = "#C9D2DC"; c.lineWidth = 4;
+    const raios = [[0.62, 0.3], [0.2, 0.1], [0.9, 0.6], [0.35, 0.85], [0.8, 0.05]];
+    for (const [x, y] of raios) { c.beginPath(); c.moveTo(w * 0.55, w * 0.4); c.lineTo(w * (0.55 + (x - 0.55) * 0.5), w * (0.4 + (y - 0.4) * 0.5) + 8); c.lineTo(w * x, w * y); c.stroke(); }
+  }),
+  vigia: () => tex("vigia", (c, w) => { c.fillStyle = "#1E2A44"; c.fillRect(0, 0, w, w); c.strokeStyle = TRAJE.pai.insignia; c.lineWidth = 14; c.strokeRect(8, 8, w - 16, w - 16); c.fillStyle = TRAJE.pai.insignia; c.font = "bold 72px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("VIGIA", w / 2, w / 2); }),
   uniforme: () => TECIDO.feltro(TRAJE.pai.uniforme),
   blusa: () => TECIDO.trico(TRAJE.mae.blusa),
   jeans: () => TECIDO.jeans(TRAJE.dudu.jeans),
@@ -90,8 +103,8 @@ type MP = { p?: V3; r?: V3; s?: V3; cor: string; map?: THREE.Texture; sem?: bool
 const Esf = ({ p, r, s, cor, map, sem, brilho, raioE = 1 }: MP & { raioE?: number }) => (
   <mesh position={p} rotation={r} scale={s} userData={{ sem }}><sphereGeometry args={[raioE, 24, 16]} /><Mat cor={cor} map={map} brilho={brilho} /></mesh>
 );
-const Tubo = ({ p, r, s, cor, map, sem, r1, r2, h, seg = 16 }: MP & { r1: number; r2?: number; h: number; seg?: number }) => (
-  <mesh position={p} rotation={r} scale={s} userData={{ sem }}><cylinderGeometry args={[r1, r2 ?? r1, h, seg]} /><Mat cor={cor} map={map} /></mesh>
+const Tubo = ({ p, r, s, cor, map, sem, brilho, r1, r2, h, seg = 16 }: MP & { r1: number; r2?: number; h: number; seg?: number }) => (
+  <mesh position={p} rotation={r} scale={s} userData={{ sem }}><cylinderGeometry args={[r1, r2 ?? r1, h, seg]} /><Mat cor={cor} map={map} brilho={brilho} /></mesh>
 );
 const Bloco = ({ p, r, s, cor, map, sem, d }: MP & { d: V3 }) => (
   <mesh position={p} rotation={r} scale={s} userData={{ sem }}><boxGeometry args={d} /><Mat cor={cor} map={map} /></mesh>
@@ -126,7 +139,10 @@ const Membro = ({ lado, k, ombro, braco, manga, mangaMap, punho, pele, maoCor, m
       <group position={[0, -a, 0]} rotation={[-0.18, 0, 0]}>
         <Esf s={[rb, rb, rb]} cor={curta ? pele : manga} map={curta ? undefined : mangaMap} />
         <Tubo p={[0, -b / 2, 0]} r1={rb * 0.95} r2={rb * 0.82} h={b} cor={curta ? pele : manga} map={curta ? undefined : mangaMap} />
-        {punho && <Tubo p={[0, -b + 0.02 * k, 0]} r1={rb * 0.95} h={0.05 * k} cor={punho} />}
+        {punho && <>
+          <Tubo p={[0, -b + 0.02 * k, 0]} r1={rb * 1.02} h={0.06 * k} cor={punho} map={T.puido()} />
+          {[...Array(9)].map((_, i) => { const a = (i / 9) * Math.PI * 2 + 0.3; return <Tubo key={i} p={[Math.cos(a) * rb * 0.98, -b - 0.012 * k - rnd(i) * 0.01 * k, Math.sin(a) * rb * 0.98]} r={[(rnd(i + 3) - 0.5) * 0.6, 0, (rnd(i + 4) - 0.5) * 0.6]} r1={0.0018} h={0.018 * k + rnd(i + 1) * 0.015 * k} cor="#D8D2B0" sem seg={4} />; })}
+        </>}
         <group position={[0, -b - 0.06 * k, 0]} scale={[lado, 1, 1]}>
           <Mao r={0.058 * k} cor={maoCor ?? pele} map={maoMap} />
           {objeto}
@@ -166,9 +182,18 @@ const Sapato = ({ k, cor, sola, orelhas }: { k: number; cor: string; sola?: stri
   </group>
 );
 
+/** Chinelo de couro: sola, tira e o pé aparecendo. */
+const Chinelo = ({ k, cor, pele }: { k: number; cor: string; pele: string }) => (
+  <group>
+    <Bloco p={[0, -0.018 * k, 0.03 * k]} d={[0.13 * k, 0.03 * k, 0.27 * k]} cor={cor} />
+    <Esf p={[0, 0.015 * k, 0.04 * k]} s={[0.058 * k, 0.035 * k, 0.12 * k]} cor={pele} />
+    <mesh position={[0, 0.02 * k, 0.05 * k]} rotation={[0, 0, 0]}><torusGeometry args={[0.06 * k, 0.014 * k, 6, 16, Math.PI]} /><Mat cor="#4A3020" /></mesh>
+  </group>
+);
+
 export type Olhos = "normal" | "vidrado" | "fechado" | "arregalado";
-const Olho = ({ x, rc, iris, olhos, brilhoIris, pele }: { x: number; rc: number; iris: string; olhos: Olhos; brilhoIris?: number; pele: string }) => {
-  const re = rc * 0.27 * (olhos === "arregalado" ? 1.15 : 1);
+const Olho = ({ x, rc, iris, olhos, brilhoIris, pele, tam = 1, cilios }: { x: number; rc: number; iris: string; olhos: Olhos; brilhoIris?: number; pele: string; tam?: number; cilios?: boolean }) => {
+  const re = rc * 0.27 * tam * (olhos === "arregalado" ? 1.15 : 1);
   const z = rc * 0.84;
   return (
     <group position={[x, rc * 0.08, z]} rotation={[0, x * 0.9 / rc * 0.35, 0]}>
@@ -178,6 +203,7 @@ const Olho = ({ x, rc, iris, olhos, brilhoIris, pele }: { x: number; rc: number;
         <Esf p={[0, -re * 0.05, re * 0.52]} s={[re * (olhos === "vidrado" ? 0.18 : 0.32), re * (olhos === "vidrado" ? 0.18 : 0.34), re * 0.1]} cor="#140C0A" sem />
         {olhos !== "vidrado" && <Esf p={[re * 0.2, re * 0.25, re * 0.6]} s={[re * 0.14, re * 0.14, re * 0.05]} cor="#FFFFFF" sem brilho={1} />}
       </>}
+      {cilios && olhos !== "fechado" && [0, 1, 2].map((i) => <Bloco key={i} p={[(x > 0 ? 1 : -1) * re * (0.6 + i * 0.18), re * (0.95 - i * 0.12), re * 0.3]} r={[0, 0, (x > 0 ? -1 : 1) * (0.6 + i * 0.35)]} d={[re * 0.32, re * 0.07, re * 0.05]} cor="#1B1214" sem />)}
       {/* pálpebra de cima (fechado = cobre tudo) */}
       <mesh position={[0, olhos === "fechado" ? 0 : re * 0.62, re * 0.05]} scale={[re * 1.06, olhos === "fechado" ? re * 1.12 : re * 0.5, re * 0.6]}>
         <sphereGeometry args={[1, 20, 12, 0, Math.PI * 2, 0, olhos === "fechado" ? Math.PI : Math.PI / 2]} />
@@ -193,6 +219,25 @@ export type Props = {
   cabeca?: V3; boca?: number; pb?: boolean; escala?: number; assento?: number; sorrisoReal?: number;
 };
 
+/** Formato do tronco de cada um (raio, altura acima do quadril, em k). */
+const PERFIS: Record<Tipo, Perfil> = {
+  dudu: [[0.15, -0.09], [0.18, 0], [0.175, 0.15], [0.185, 0.32], [0.2, 0.47], [0.19, 0.55], [0.13, 0.61], [0.07, 0.64]],
+  mae: [[0.17, -0.09], [0.21, 0], [0.175, 0.16], [0.165, 0.28], [0.2, 0.44], [0.185, 0.54], [0.12, 0.61], [0.065, 0.64]],
+  bia: [[0.17, -0.09], [0.2, 0], [0.215, 0.18], [0.205, 0.35], [0.19, 0.48], [0.13, 0.58], [0.07, 0.64]],
+  vo: PERFIL_BARRIGA,
+  pai: [[0.16, -0.09], [0.19, 0], [0.195, 0.16], [0.215, 0.33], [0.235, 0.47], [0.225, 0.55], [0.14, 0.61], [0.075, 0.64]],
+  tio: PERFIL_ADULTO,
+};
+/** Rosto de cada um: escala da cabeça [largura, altura, fundura], tamanho dos olhos e cílios. */
+const ROSTO: Record<Tipo, { s: V3; olho: number; cilios?: boolean; queixo?: number }> = {
+  dudu: { s: [1, 1.02, 0.96], olho: 1 },
+  mae: { s: [0.94, 1.06, 0.95], olho: 0.92, cilios: true },
+  bia: { s: [1.04, 0.98, 0.98], olho: 1.12, cilios: true },
+  vo: { s: [1.02, 1.0, 0.96], olho: 0.85 },
+  pai: { s: [1.06, 1.0, 0.98], olho: 0.82, queixo: 1 },
+  tio: { s: [1, 1.04, 0.96], olho: 1.05 },
+};
+
 export const Personagem = (props: Props) => {
   const { tipo, p = [0, 0, 0], ry = 0, pose = "em_pe", olhos = "normal", bracoE = [0, 0.1], bracoD = [0, 0.1], cabeca = [0, 0, 0], pb = false, escala = 1, assento = 0.45 } = props;
   const v = VISUAL[tipo];
@@ -203,7 +248,7 @@ export const Personagem = (props: Props) => {
   const k = (v.altura - 2 * rc) / 1.48;
   const perna = 0.78 * k;
   const yQ = pose === "em_pe" ? perna : pose === "sentado" ? assento : 0.1 * k;
-  const P: Perfil = tipo === "vo" || tipo === "pai" ? PERFIL_BARRIGA : PERFIL_ADULTO;
+  const P: Perfil = PERFIS[tipo];
   const ombroY = yQ + 0.52 * k;
   const ombroX = (raio(P, 0.52) + 0.03) * k;
   const yCab = yQ + 0.7 * k + rc;
@@ -223,30 +268,30 @@ export const Personagem = (props: Props) => {
     tipo === "dudu" ? <Sapato k={k} cor={TRAJE.dudu.tenis} sola={TRAJE.dudu.sola} /> :
     tipo === "mae" ? <Sapato k={k} cor={TRAJE.mae.chinelo} sola="#1B1214" /> :
     tipo === "bia" ? <Sapato k={k * 1.3} cor={TRAJE.bia.chinelo} orelhas={TRAJE.bia.chinelo} /> :
-    tipo === "vo" ? <Sapato k={k} cor={TRAJE.vo.chinelo} sola="#3A2418" /> :
+    tipo === "vo" ? <Chinelo k={k} cor={TRAJE.vo.chinelo} pele={v.pele} /> :
     tipo === "pai" ? <Sapato k={k} cor={TRAJE.pai.botina} sola="#1B1214" /> :
     <Sapato k={k} cor={TRAJE.tio.sapato} sola="#000" />;
 
   // objetos nas mãos
   const objD =
     tipo === "dudu" ? <group position={[0, -0.05 * k, 0.04 * k]} rotation={[-0.4, 0, 0]}>
-      <Bloco d={[0.075, 0.15, 0.012]} cor={TRAJE.dudu.capinha} />
+      <Bloco d={[0.075, 0.15, 0.012]} cor={TRAJE.dudu.capinha} map={T.capinha()} />
       <Bloco p={[0, 0, 0.007]} d={[0.066, 0.135, 0.002]} cor="#0B0F14" sem />
-      <Bloco p={[0.012, 0.03, 0.0085]} r={[0, 0, 0.7]} d={[0.002, 0.05, 0.001]} cor="#C9D2DC" sem />
+      {[[0.7, 0.05], [-0.4, 0.04], [2.2, 0.035]].map(([a, l], i) => <Bloco key={i} p={[0.014 + Math.cos(a + 1.57) * l / 2, 0.035 + Math.sin(a + 1.57) * l / 2, 0.0085]} r={[0, 0, a]} d={[0.0022, l, 0.001]} cor="#C9D2DC" sem />)}
     </group> :
     tipo === "tio" ? <group position={[0, -0.02 * k, 0.05 * k]} rotation={[0.9, 0, 0]}>
       <Tubo p={[0, 0.06, 0]} r1={0.022} r2={0.014} h={0.16} cor={TRAJE.tio.microfone} />
       <Esf p={[0, 0.16, 0]} s={[0.045, 0.05, 0.045]} cor={TRAJE.tio.microfone} />
       <Tubo p={[0, 0.16, 0]} r1={0.047} h={0.012} cor="#8A6A1E" />
-      <mesh position={[0, -0.12, 0]} userData={{ sem: true }}>
+      <mesh position={[0, -0.02, 0]} userData={{ sem: true }}>
         <tubeGeometry args={[new THREE.CatmullRomCurve3(Array.from({ length: 30 }, (_, i) => new THREE.Vector3(0.03 * Math.cos(i * 1.3), -i * 0.012, 0.03 * Math.sin(i * 1.3)))), 80, 0.005, 6]} />
         <Mat cor="#1B1214" />
       </mesh>
     </group> : null;
   const objE =
-    tipo === "dudu" ? <group position={[0, 0.07 * k, 0]}>{[...Array(10)].map((_, i) => {
-      const a = (i / 10) * Math.PI * 2, rr = 0.06 * k;
-      return <Esf key={i} p={[Math.cos(a) * rr, 0, Math.sin(a) * rr]} s={[0.011, 0.011, 0.011]} cor={["#FF5A5F", "#F5D76E", "#4FC3F7", "#8FD5C9", "#F49AC2"][i % 5]} sem />;
+    tipo === "dudu" ? <group position={[0, 0.06 * k, 0]} rotation={[0.2, 0, 0.15]}>{[...Array(12)].map((_, i) => {
+      const a = (i / 12) * Math.PI * 2, rr = 0.072 * k;
+      return <Esf key={i} p={[Math.cos(a) * rr, 0, Math.sin(a) * rr]} s={[0.0145, 0.0145, 0.0145]} cor={["#FF5A5F", "#F5D76E", "#4FC3F7", "#8FD5C9", "#F49AC2"][i % 5]} sem />;
     })}</group> :
     tipo === "bia" ? <group position={[0, -0.02, 0.05 * k]}>
       <Tubo r1={0.022} h={0.05} cor={TRAJE.bia.potinho} />
@@ -256,7 +301,8 @@ export const Personagem = (props: Props) => {
   const cab = (
     <group position={[0, yCab, 0]} rotation={cabeca}>
       {/* cabeça */}
-      <Esf s={[rc, rc * 1.02, rc * 0.96]} cor={v.pele} map={tipo === "tio" ? T.rachada() : undefined} />
+      <Esf s={[rc * ROSTO[tipo].s[0], rc * ROSTO[tipo].s[1], rc * ROSTO[tipo].s[2]]} cor={v.pele} map={tipo === "tio" ? T.rachada() : undefined} />
+      {ROSTO[tipo].queixo && <Esf p={[0, -rc * 0.5, rc * 0.25]} s={[rc * 0.78, rc * 0.45, rc * 0.68]} cor={v.pele} />}
       <Esf p={[rc * 0.98, 0, 0]} s={[rc * 0.17, rc * 0.24, rc * 0.1]} cor={v.pele} />
       <Esf p={[-rc * 0.98, 0, 0]} s={[rc * 0.17, rc * 0.24, rc * 0.1]} cor={v.pele} />
       <Esf p={[0, -rc * 0.18, rc * 0.95]} s={[rc * 0.13, rc * 0.11, rc * 0.1]} cor={v.pele} />
@@ -265,21 +311,21 @@ export const Personagem = (props: Props) => {
         <Esf p={[rc * 0.55, -rc * 0.3, rc * 0.74]} s={[rc * 0.15, rc * 0.08, rc * 0.04]} cor="#E07A6A" sem />
         <Esf p={[-rc * 0.55, -rc * 0.3, rc * 0.74]} s={[rc * 0.15, rc * 0.08, rc * 0.04]} cor="#E07A6A" sem />
       </>}
-      <Olho x={rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} brilhoIris={tipo === "tio" ? 0.7 : 0} pele={v.pele} />
-      <Olho x={-rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} brilhoIris={tipo === "tio" ? 0.7 : 0} pele={v.pele} />
+      <Olho x={rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} brilhoIris={tipo === "tio" ? 0.7 : 0} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
+      <Olho x={-rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} brilhoIris={tipo === "tio" ? 0.7 : 0} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
       {/* sobrancelhas */}
       {[1, -1].map((l) => <Bloco key={l} p={[l * rc * 0.36, rc * 0.44, rc * 0.88]} r={[0, 0, l * (tipo === "tio" ? 0.35 : 0.08)]} d={[rc * 0.36, rc * (tipo === "vo" || tipo === "pai" ? 0.1 : 0.07), rc * 0.06]} cor={tipo === "tio" ? "#1B1214" : tipo === "vo" ? "#E4E1DA" : v.cabelo} sem />)}
       {/* boca de verdade: lábio + interior que abre */}
-      <group position={[0, -rc * 0.45, rc * 0.86]}>
+      <group position={[0, -rc * (tipo === "tio" ? 0.36 : 0.45), rc * (tipo === "tio" ? 0.92 : 0.86)]}>
         <Esf s={[rc * 0.2, rc * (0.03 + 0.12 * boca), rc * 0.05]} cor="#3A0F12" sem />
         <Esf p={[0, rc * (0.035 + 0.12 * boca), 0.004]} s={[rc * 0.2, rc * 0.025, rc * 0.04]} cor={tipo === "tio" ? "#C9BFB2" : "#B65A4E"} sem />
         {tipo === "bia" && boca > 0.15 && [-1, 1].map((l) => <Bloco key={l} p={[l * rc * 0.07, rc * (0.02 + 0.08 * boca), rc * 0.035]} d={[rc * 0.09, rc * 0.05, 0.002]} cor="#FFFFFF" sem />)}
       </group>
       {/* sorriso pintado do Tio, de orelha a orelha, que não acompanha a boca */}
-      {tipo === "tio" && <mesh position={[0, -rc * 0.22, rc * 0.02]} rotation={[Math.PI / 2 + 0.3, 0, Math.PI / 2 - Math.PI * 0.36]} userData={{ sem: true }}>
-        <torusGeometry args={[rc * 0.975, rc * 0.075, 8, 48, Math.PI * 0.72]} />
+      {tipo === "tio" && <group scale={[1, 1, 0.97]}><mesh position={[0, -rc * 0.24, 0]} rotation={[Math.PI / 2 + 0.32, 0, Math.PI * 0.04]} scale={[1, 1, 0.5]} userData={{ sem: true }}>
+        <torusGeometry args={[rc * 0.985, rc * 0.07, 8, 56, Math.PI * 0.92]} />
         <Mat cor={TRAJE.tio.sorriso} />
-      </mesh>}
+      </mesh></group>}
       {/* cabelos */}
       {tipo === "dudu" && <>
         <Calota rc={rc} cor={v.cabelo} frente={0.42} />
@@ -287,8 +333,9 @@ export const Personagem = (props: Props) => {
       </>}
       {tipo === "mae" && <>
         <Calota rc={rc} cor={v.cabelo} frente={0.4} s={1.05} />
-        <Esf p={[0, rc * 0.75, -rc * 0.55]} s={[rc * 0.38, rc * 0.36, rc * 0.38]} cor={v.cabelo} />
-        <Tubo p={[0, rc * 0.78, -rc * 0.55]} r={[0, 0, 1.1]} r1={rc * 0.035} h={rc * 1.1} cor={TRAJE.mae.caneta} />
+        <Esf p={[0, rc * 1.02, -rc * 0.32]} s={[rc * 0.42, rc * 0.38, rc * 0.42]} cor={v.cabelo} />
+        <Tubo p={[0, rc * 1.08, -rc * 0.3]} r={[0, 0, 1.15]} r1={rc * 0.055} h={rc * 1.25} cor={TRAJE.mae.caneta} />
+        <mesh position={[rc * 0.6, rc * 1.35, -rc * 0.3]} rotation={[0, 0, 1.15 - Math.PI / 2]}><coneGeometry args={[rc * 0.055, rc * 0.14, 8]} /><Mat cor="#F0E6C8" /></mesh>
       </>}
       {tipo === "bia" && <>
         <Calota rc={rc} cor={v.cabelo} frente={0.42} />
@@ -298,12 +345,12 @@ export const Personagem = (props: Props) => {
         </group>)}
       </>}
       {tipo === "vo" && <>
-        <mesh position={[0, rc * 0.02, -rc * 0.1]} rotation={[Math.PI / 2 - 0.15, 0, 0]}><torusGeometry args={[rc * 0.93, rc * 0.17, 10, 30, Math.PI * 1.15]} /><Mat cor={v.cabelo} /></mesh>
+        <mesh position={[0, rc * 0.08, 0]} rotation={[Math.PI / 2 - 0.2, 0, Math.PI * 0.97]}><torusGeometry args={[rc * 0.94, rc * 0.16, 10, 30, Math.PI * 1.06]} /><Mat cor={v.cabelo} /></mesh>
         <Esf p={[0, -rc * 0.3, rc * 0.92]} s={[rc * 0.36, rc * 0.1, rc * 0.1]} cor={v.cabelo} />
         {/* óculos remendado */}
         {[1, -1].map((l) => <mesh key={l} position={[l * rc * 0.36, rc * 0.08, rc * 1.06]} userData={{ sem: true }}><torusGeometry args={[rc * 0.27, rc * 0.035, 8, 24]} /><Mat cor={TRAJE.vo.oculos} /></mesh>)}
         <Bloco p={[0, rc * 0.1, rc * 1.06]} d={[rc * 0.2, rc * 0.035, rc * 0.03]} cor={TRAJE.vo.oculos} sem />
-        <Bloco p={[0, rc * 0.1, rc * 1.08]} r={[0, 0, 0.3]} d={[rc * 0.1, rc * 0.14, rc * 0.02]} cor={TRAJE.vo.esparadrapo} />
+        {[0.7, -0.7].map((a) => <Bloco key={a} p={[0, rc * 0.1, rc * 1.1]} r={[0, 0, a]} d={[rc * 0.24, rc * 0.08, rc * 0.02]} cor={TRAJE.vo.esparadrapo} />)}
         {[1, -1].map((l) => <Bloco key={l} p={[l * rc * 0.68, rc * 0.1, rc * 0.4]} r={[0, l * 1.35, 0]} d={[rc * 1.1, rc * 0.035, rc * 0.03]} cor={TRAJE.vo.oculos} sem />)}
       </>}
       {tipo === "pai" && <>
@@ -336,9 +383,12 @@ export const Personagem = (props: Props) => {
       </>}
       {tipo === "mae" && <>
         {/* pano de prato no ombro esquerdo */}
-        <Bloco p={[0.12 * k, 0.6 * k, 0.02]} r={[0, 0, -0.2]} d={[0.12 * k, 0.02, 0.4 * k]} cor={TRAJE.mae.pano} map={T.pano()} />
-        <Bloco p={[0.16 * k, 0.42 * k, frente(0.42) + 0.006]} d={[0.11 * k, 0.26 * k, 0.012]} cor={TRAJE.mae.pano} map={T.pano()} />
-        <Bloco p={[0.16 * k, 0.45 * k, -frente(0.45) - 0.006]} d={[0.11 * k, 0.2 * k, 0.012]} cor={TRAJE.mae.pano} map={T.pano()} />
+        <mesh position={[0.1 * k, 0.535 * k, 0]} rotation={[Math.PI / 2, 0, Math.PI / 2]} scale={[1, 1, 1]}>
+          <cylinderGeometry args={[frente(0.55) * 0.82, frente(0.55) * 0.82, 0.09 * k, 20, 1, true, -0.35, Math.PI + 0.7]} />
+          <meshToonMaterial gradientMap={GRAD} map={T.pano()} side={THREE.DoubleSide} />
+        </mesh>
+        <Bloco p={[0.1 * k, 0.36 * k, frente(0.36) + 0.008]} r={[0.08, 0, 0.06]} d={[0.09 * k, 0.3 * k, 0.01]} cor={TRAJE.mae.pano} map={T.pano()} />
+        <Bloco p={[0.1 * k, 0.4 * k, -frente(0.4) - 0.008]} r={[-0.08, 0, -0.04]} d={[0.09 * k, 0.24 * k, 0.01]} cor={TRAJE.mae.pano} map={T.pano()} />
         <mesh position={[0, 0.6 * k, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.075 * k, 0.012 * k, 6, 20]} /><Mat cor="#8A3322" /></mesh>
       </>}
       {tipo === "bia" && <>
@@ -350,8 +400,8 @@ export const Personagem = (props: Props) => {
         <Bloco p={[0, 0.27 * k, frente(0.27)]} d={[0.012, 0.42 * k, 0.006]} cor={TRAJE.vo.xadrez2} />
         {/* bolso com a gaita */}
         <Bloco p={[0.1 * k, 0.4 * k, frente(0.4) + 0.006]} d={[0.11 * k, 0.1 * k, 0.012]} cor={TRAJE.vo.xadrez2} />
-        <Bloco p={[0.1 * k, 0.47 * k, frente(0.4) + 0.01]} d={[0.1 * k, 0.04 * k, 0.02]} cor={TRAJE.vo.gaita} />
-        {[0, 1, 2, 3, 4].map((i) => <Bloco key={i} p={[0.1 * k - 0.04 * k + i * 0.02 * k, 0.47 * k, frente(0.4) + 0.021]} d={[0.006, 0.012, 0.002]} cor="#2A2A2A" sem />)}
+        <Bloco p={[0.1 * k, 0.48 * k, frente(0.4) + 0.012]} r={[0, 0, 0.12]} d={[0.15 * k, 0.06 * k, 0.03]} cor={TRAJE.vo.gaita} />
+        {[0, 1, 2, 3, 4, 5].map((i) => <Bloco key={i} p={[0.1 * k - 0.055 * k + i * 0.022 * k, 0.48 * k + (i - 2.5) * 0.0026 * k, frente(0.4) + 0.028]} d={[0.009, 0.016, 0.002]} cor="#2A2A2A" sem />)}
         {/* cinto e fivela */}
         <Tubo p={[0, 0.0, 0]} r1={frente(0) + 0.006} h={0.05 * k} cor={TRAJE.vo.cinto} />
         <Bloco p={[0, 0, frente(0) + 0.008]} d={[0.05 * k, 0.04 * k, 0.01]} cor="#C9A14A" />
@@ -361,21 +411,25 @@ export const Personagem = (props: Props) => {
         {[0.46, 0.34, 0.22, 0.1].map((y) => <Esf key={y} p={[0, y * k, frente(y) + 0.003]} s={[0.012, 0.012, 0.005]} cor="#2B2E33" />)}
         {[1, -1].map((l) => <Bloco key={l} p={[l * 0.11 * k, 0.4 * k, frente(0.4) + 0.006]} d={[0.11 * k, 0.1 * k, 0.012]} cor="#5E6369" />)}
         {/* lanterna presa no peito */}
-        <group position={[-0.11 * k, 0.48 * k, frente(0.45) + 0.03]} rotation={[Math.PI / 2, 0, 0]}>
-          <Tubo r1={0.025} r2={0.02} h={0.1} cor={TRAJE.pai.lanterna} />
-          <Tubo p={[0, 0.051, 0]} r1={0.022} h={0.004} cor={TRAJE.pai.lente} sem />
+        <Bloco p={[0, 0.32 * k, frente(0.32) + 0.004]} r={[0, 0, -0.75]} d={[0.035 * k, 0.62 * k, 0.008]} cor="#2B2E33" />
+        <group position={[-0.11 * k, 0.46 * k, frente(0.46) + 0.045]} rotation={[Math.PI / 2, 0, 0]}>
+          <Tubo r1={0.04} r2={0.032} h={0.13} cor={TRAJE.pai.lanterna} />
+          <Tubo p={[0, 0.066, 0]} r1={0.043} h={0.01} cor="#55595F" />
+          <Tubo p={[0, 0.072, 0]} r1={0.034} h={0.004} cor={TRAJE.pai.lente} sem brilho={0.9} />
         </group>
-        <Bloco p={[0.1 * k, 0.52 * k, frente(0.5) + 0.008]} d={[0.07 * k, 0.04 * k, 0.006]} cor={TRAJE.pai.insignia} />
+        <Bloco p={[0.11 * k, 0.5 * k, frente(0.5) + 0.009]} d={[0.11 * k, 0.11 * k, 0.006]} cor="#1E2A44" map={T.vigia()} />
+        {[1, -1].map((l) => <Bloco key={"d" + l} p={[l * 0.17 * k, 0.56 * k, 0]} r={[0, 0, l * -0.25]} d={[0.12 * k, 0.018 * k, 0.12 * k]} cor="#55595F" />)}
+        {[1, -1].map((l) => <Bloco key={"g" + l} p={[l * 0.05 * k, 0.62 * k, 0.045 * k]} r={[0.5, 0, l * 0.5]} d={[0.07 * k, 0.05 * k, 0.012]} cor="#5E6369" />)}
         <Tubo p={[0, 0.0, 0]} r1={frente(0) + 0.006} h={0.05 * k} cor="#1B1214" />
         <mesh position={[0, 0.6 * k, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.075 * k, 0.02 * k, 6, 20]} /><Mat cor="#5E6369" /></mesh>
       </>}
       {tipo === "tio" && <>
         {/* camisa branca, lapelas, gravata-borboleta, flor e botões */}
         <Bloco p={[0, 0.44 * k, frente(0.44) - 0.01]} d={[0.1 * k, 0.26 * k, 0.03]} cor="#F4F1EA" />
-        {[1, -1].map((l) => <Bloco key={l} p={[l * 0.07 * k, 0.4 * k, frente(0.4) + 0.004]} r={[0, 0, l * 0.35]} d={[0.05 * k, 0.3 * k, 0.012]} cor="#43196B" />)}
+        {[1, -1].map((l) => <Bloco key={l} p={[l * 0.085 * k, 0.44 * k, frente(0.44) + 0.004]} r={[0, 0, l * -0.32]} d={[0.055 * k, 0.26 * k, 0.012]} cor="#43196B" />)}
         <group position={[0, 0.58 * k, frente(0.58) + 0.02]}>
-          {[1, -1].map((l) => <mesh key={l} position={[l * 0.04 * k, 0, 0]} rotation={[0, 0, l * -Math.PI / 2]}><coneGeometry args={[0.035 * k, 0.08 * k, 4]} /><Mat cor={TRAJE.tio.gravata} /></mesh>)}
-          <Esf s={[0.02 * k, 0.02 * k, 0.02 * k]} cor={TRAJE.tio.gravata} />
+          {[1, -1].map((l) => <mesh key={l} position={[l * 0.055 * k, 0, 0]} rotation={[0, 0, l * Math.PI / 2]} scale={[1, 1, 0.45]}><coneGeometry args={[0.055 * k, 0.1 * k, 4]} /><Mat cor={TRAJE.tio.gravata} /></mesh>)}
+          <Esf s={[0.026 * k, 0.026 * k, 0.02 * k]} cor="#D81B78" />
         </group>
         <group position={[0.14 * k, 0.48 * k, frente(0.48) + 0.012]}>
           {[0, 1, 2, 3, 4].map((i) => <Esf key={i} p={[Math.cos(i * 1.256) * 0.018 * k, Math.sin(i * 1.256) * 0.018 * k, 0]} s={[0.015 * k, 0.015 * k, 0.01 * k]} cor={TRAJE.tio.flor} />)}
