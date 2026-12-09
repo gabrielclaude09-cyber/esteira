@@ -31,6 +31,9 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o m
 - **Trajes detalhados:** costura, gola, botões, cinto e fivela, punho, barra, tecido em canvas (veludo, tricô, feltro, jeans, pelo), sapato com sola, **mãos com palma, quatro dedos de ponta redonda e polegar** (pedido do Gabriel, 08/12/2026: nunca a mão de bola). Rosto com íris, pupila, brilho, pálpebra, sobrancelha, orelha e boca com lábio.
 - **Cenário com textura e desgaste:** rodapé, batente, moldura de janela, cortina, tomada com fio, quadro torto, abajur, tapete. Parede e chão nunca de cor lisa.
 - **Placa em tudo:** cada porta e cada lugar com nome escrito. **Bagunça com sentido:** papéis espalhados, cadeira tombada, trilha que leva a algum lugar. Nada de cenário limpo e vazio.
+- **Céu nunca liso (pedido do Gabriel, 09/12/2026):** nuvens com borda iluminada, lua ou clarão, estrelas nos buracos, horizonte claro para as silhuetas. Use névoa (`fogExp2`) e névoa rasteira para dar profundidade no escuro: escuro não é vazio.
+- **O lugar conta a história com objetos:** se é o fundo do mar, tem barco encalhado, âncora, ossada, cracas, conchas, peixes mortos, marcas da maré. Se é festa, tem faixa, lanternas, mesas postas, coreto, janelas acesas. Pense em 8 a 10 objetos típicos por lugar.
+- **O monstro tem que dar medo de propósito (pedido do Gabriel, 09/12/2026):** proporções erradas (pescoço comprido, braços longos, cabeça caída de lado), rosto sem algo (nariz, sobrancelha), boca aberta escura, olhos que viram buracos pretos, tiques bruscos. Gente "normal" de cor estranha não assusta.
 - **Um mundo conectado por série,** num só sistema de coordenadas, com o mapa desenhado antes (medida de cada cômodo, porta, TV, onde o POV senta) e a convenção anotada (ex.: yaw positivo = esquerda; 0 = olhando para −z).
 
 ## Fichas (A7)

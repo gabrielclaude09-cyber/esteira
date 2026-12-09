@@ -28,6 +28,12 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 4 (câ
 - Lente olho-de-peixe com vinheta e leve aberração cromática nas bordas; desfoque de movimento nas viradas.
 - Renderize só o lugar onde a câmera está (`onde`); o que se vê pela porta entra como cenário falso dentro do lugar atual.
 
+## Lição do ep02 de As Duas Cidades (Gabriel reprovou o render, 09/12/2026)
+- **Nada de "cortes do nada":** não escureça a tela para pular um trecho (dez degraus, um andar, a chegada). Mostre o caminho: uma subida ou corrida acelerada à vista, de frente para onde ele vai. Quem precisa mudar de lugar sem ser visto (o vilão) muda enquanto a câmera olha para o outro lado.
+- **Ao chegar num lugar novo, mostre o lugar antes do rosto:** um plano aberto de 2–3 s (a cabeça varre devagar da esquerda para a direita) e só depois o personagem, a 2,5–3 m. Nada de rosto colado na lente.
+- **Figurantes parados ficam parados:** braço balançando à toa parece defeito. Se mexer, que seja de propósito (um tique seco, uma virada de cabeça).
+- Mudança de luz ou névoa entre lugares vai aos poucos (misture as duas pelo caminho), nunca de um quadro para o outro.
+
 ## Mãos e corpo do POV
 - Um `group` com a mesma posição e rotação da câmera (`rotation={[pitch, yaw, 0, "YXZ"]}`); as mãos ficam à frente em −z: manga na cor fixa, pulseira, objeto na mão.
 - As mãos fazem as ações: empurram a porta, pegam o objeto, se erguem no susto. Olhar para baixo mostra o colo, a roupa e os pés.
