@@ -93,7 +93,7 @@ Comenta aqui 👇
 
 ---
 
-**Viradas:** 2 s debaixo da cama · 5 s os ajudantes ignoram a vó · 9 s o soluço da Nina · 22 s o rosto de botão no vão · 28 s "Cidinha, vem dar uma volta" · 37 s "diz não, só uma vez" · 44 s a vó vai com ele · 47 s o pai chama do telhado · 53 s a lata de 1979 · 58 s o Noel na foto, igualzinho · 61 s "pode levar o Beto" · 67 s "eu nunca voltei" · 73 s o tio era ele · 80 s o soluço alto · 82 s ele entra no quarto · 89 s "me diz que não".
+**Viradas:** 0,2 s debaixo da cama · 4,4 s os ajudantes ignoram a vó · 9,4 s o soluço da Nina · 13,8 s a vó manda tapar a boca · 23,6 s o rosto de botão no vão · 28 s "Cidinha, vem dar uma volta" · 37,2 s "diz não, só uma vez" · 43,6 s a vó vai com ele · 47 s o pai chama do telhado · 53,3 s a lata de 1979 · 57,8 s o Noel na foto, igualzinho · 61,1 s "você entregou o tio?" · 66,7 s "eu nunca voltei" · 72,6 s o tio era ele · 80 s o soluço alto · 81,8 s ele entra no quarto · 89,4 s "me diz que não".
 
 **Contagem:** a hora no celular, dita em voz alta (41 minutos → 38 minutos), 23:24 na tela e no cartão (36 minutos). Contagem nova: o soluço da Nina (cada "hic" chama os guizos).
 

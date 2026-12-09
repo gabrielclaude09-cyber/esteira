@@ -19,14 +19,18 @@ for l in (SERIE / f"docs/02-roteiro-ep{ep}.md").read_text().splitlines():
     texto = m[4].strip()
     tags = "".join(t for chave, t in DIRECAO if chave in texto)
     texto = tags + re.sub(r"\([^)]*\)\s*", "", texto).strip()
-    f = {"id": id_, "personagem": p, "voice_id": VOZES[p], "texto": texto,
+    # ep03: o "tio" no telefone vira a voz do Noel no meio da fala
+    voz = VOZES["noel"] if "quente demais" in m[4] else VOZES[p]
+    if voz != VOZES[p]: tags = "[phone]"
+    texto = tags + re.sub(r"\([^)]*\)\s*", "", m[4].strip()).strip()
+    f = {"id": id_, "personagem": p, "voice_id": voz, "texto": texto,
          "prev_ini": float(m[2].replace(",", ".")), "prev_fim": float(m[3].replace(",", "."))}
     if (p, texto) in vistos:  # mesmo texto e voz: reaproveita o arquivo, não paga de novo
         f["igual_a"] = vistos[(p, texto)]
     else:
         vistos[(p, texto)] = id_
     falas.append(f)
-assert len(falas) == 34, len(falas)
+assert len(falas) == {"02": 34, "03": 33}.get(ep, len(falas)), len(falas)
 assert not any("(" in f["texto"] for f in falas)
 out = SERIE / f"public/voz/ep{ep}/falas.json"
 out.parent.mkdir(parents=True, exist_ok=True)
