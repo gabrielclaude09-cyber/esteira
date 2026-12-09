@@ -29,17 +29,17 @@ export const ALVOS: Record<string, V3> = {
   corredor_fim: [0, 1.3, -1.75], porta_vo: [0, 1.15, -1.75], ajudante_sala: [-0.8, 0.9, -7.2], banheiro: [0.6, 1.0, -5.5],
 };
 
-const M = ({ cor, map, lado, brilho }: { cor: string; map?: THREE.Texture; lado?: THREE.Side; brilho?: number }) =>
+export const M = ({ cor, map, lado, brilho }: { cor: string; map?: THREE.Texture; lado?: THREE.Side; brilho?: number }) =>
   <meshToonMaterial gradientMap={GRAD} color={map ? "#ffffff" : cor} map={map} side={lado} emissive={cor} emissiveIntensity={brilho ?? 0} />;
 const Plano = ({ p, r, w, h, cor, map }: { p: V3; r?: V3; w: number; h: number; cor: string; map?: THREE.Texture }) => (
   <mesh position={p} rotation={r} receiveShadow><planeGeometry args={[w, h]} /><M cor={cor} map={map} /></mesh>
 );
-const Brilho = ({ p, r, s, cor, opac = 1 }: { p: V3; r?: V3; s: V3; cor: string; opac?: number }) => (
+export const Brilho = ({ p, r, s, cor, opac = 1 }: { p: V3; r?: V3; s: V3; cor: string; opac?: number }) => (
   <mesh position={p} rotation={r} scale={s} userData={{ sem: true, sombra: true }}><sphereGeometry args={[1, 14, 10]} /><meshBasicMaterial color={cor} transparent opacity={opac} toneMapped={false} /></mesh>
 );
 
 // ---------- texturas ----------
-const T = {
+export const T = {
   papelVo: () => tex("papel-rosinhas", (c, w) => {
     c.fillStyle = "#D8C7A6"; c.fillRect(0, 0, w, w);
     for (let x = 0; x < w; x += 32) { c.fillStyle = "rgba(150,110,80,0.12)"; c.fillRect(x, 0, 10, w); }
@@ -191,7 +191,7 @@ const FolhaVeneziana = ({ w, h, cor = "#E3D9C2", n, ang = 0.95 }: { w: number; h
   );
 };
 
-const Quadrinho = ({ p, r, w, h, desenho, chave, oval }: { p: V3; r?: V3; w: number; h: number; desenho: (c: CanvasRenderingContext2D) => void; chave: string; oval?: boolean }) => {
+export const Quadrinho = ({ p, r, w, h, desenho, chave, oval }: { p: V3; r?: V3; w: number; h: number; desenho: (c: CanvasRenderingContext2D) => void; chave: string; oval?: boolean }) => {
   const tx = useCanvas(256, Math.round((256 * h) / w), desenho, chave);
   return (
     <group position={p} rotation={r}>
@@ -205,7 +205,7 @@ const Quadrinho = ({ p, r, w, h, desenho, chave, oval }: { p: V3; r?: V3; w: num
     </group>
   );
 };
-const foto = (fundo: string, pessoas: string[]) => (c: CanvasRenderingContext2D) => {
+export const foto = (fundo: string, pessoas: string[]) => (c: CanvasRenderingContext2D) => {
   const W = c.canvas.width, H = c.canvas.height;
   c.fillStyle = fundo; c.fillRect(0, 0, W, H);
   pessoas.forEach((cor, i) => { const x = ((i + 1) * W) / (pessoas.length + 1); c.fillStyle = "#E3B98E"; c.beginPath(); c.arc(x, H * 0.42, W * 0.08, 0, Math.PI * 2); c.fill(); c.fillStyle = cor; c.fillRect(x - W * 0.1, H * 0.52, W * 0.2, H * 0.48); });
@@ -223,10 +223,11 @@ export type EstadoVo = {
   /** veneziana da janela 0..1 */ janela?: number;
   /** poeira caindo do forro (segundos desde os passos; undefined = sem poeira) */ poeira?: number;
   /** o que fica sobre o criado-mudo (o celular do plano 20) */ criado?: React.ReactNode;
+  /** Parte 3: some a cama baixa da Parte 2; entra a CamaAlta de QuartoVo3.tsx (com o vão embaixo). A Parte 2 não muda. */ parte3?: boolean;
 };
 
 export const QuartoVo = (e: EstadoVo) => {
-  const { t = 0, aberta = 0, giro = 0, treme = 0, fita = 0, fitaTreme = 0, vao = 0, botas = 0, cadeira = 0, gaveta = 0, carta = true, janela = 0, poeira } = e;
+  const { t = 0, aberta = 0, giro = 0, treme = 0, fita = 0, fitaTreme = 0, vao = 0, botas = 0, cadeira = 0, gaveta = 0, carta = true, janela = 0, poeira, parte3 } = e;
   const papel = T.papelVo(), taco = T.taco(), madeira = T.madeira();
   const luzVao = useCanvas(256, 128, (c) => { // a luz gelada que entra por baixo da porta, sumindo para dentro
     const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgba(207,233,255,0.95)"); g.addColorStop(1, "rgba(207,233,255,0)");
@@ -270,7 +271,7 @@ export const QuartoVo = (e: EstadoVo) => {
       </group>
 
       {/* DIREITA: cama de casal com colcha de crochê até quase o chão (escuro embaixo) */}
-      <group>
+      {!parte3 && <group>
         <Caixa p={[2.26, 0.65, 0]} s={[0.06, 1.3, 1.5]} cor="#4A2E1C" />
         <mesh position={[2.26, 1.3, 0]} rotation={[0, Math.PI / 2, 0]}><circleGeometry args={[0.75, 32, 0, Math.PI]} /><M cor="#4A2E1C" map={madeira} lado={THREE.DoubleSide} /></mesh>
         <Quadro p={[2.225, 0.95, 0]} r={[0, -Math.PI / 2, 0]} w={1.3} h={0.6} tx={madeira} />
@@ -288,7 +289,7 @@ export const QuartoVo = (e: EstadoVo) => {
           <Caixa p={[0, 0, 0]} s={[0.05, 0.32, 0.02]} cor="#3A2418" /><Caixa p={[0, 0.06, 0]} s={[0.2, 0.05, 0.02]} cor="#3A2418" />
         </group>
         {[...Array(14)].map((_, i) => { const a = (i / 13) * Math.PI; return <Bola key={i} p={[2.2, 1.25 - Math.sin(a) * 0.18, -0.45 + (i / 13) * 0.22]} r={0.012} cor="#8E2A33" />; })}
-      </group>
+      </group>}
 
       {/* DIREITA, junto da cabeceira: criado-mudo com paninho e vela */}
       <group position={[2.0, 0, -1.12]}>

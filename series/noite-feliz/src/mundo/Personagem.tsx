@@ -136,7 +136,7 @@ const Perna = ({ lado, k, yQ, pose, calca, calcaMap, sapato, pele, curta }: {
   lado: 1 | -1; k: number; yQ: number; pose: Pose; calca: string; calcaMap?: THREE.Texture; sapato: React.ReactNode; pele: string; curta?: boolean;
 }) => {
   const coxa = 0.38 * k, canela = 0.36 * k, rp = 0.078 * k;
-  const ang = pose === "em_pe" ? [0, 0] : pose === "sentado" ? [-Math.PI / 2, Math.PI / 2] : [-Math.PI / 2, 0];
+  const ang = pose === "em_pe" ? [0, 0] : pose === "sentado" ? [-Math.PI / 2, Math.PI / 2] : pose === "ajoelhado" ? [0, Math.PI / 2] : [-Math.PI / 2, 0];
   return (
     <group position={[lado * 0.095 * k, yQ, 0]} rotation={[ang[0], 0, pose === "chao" ? lado * 0.18 : 0]}>
       <Tubo p={[0, -coxa / 2, 0]} r1={rp} r2={rp * 0.85} h={coxa} cor={calca} map={calcaMap} />
@@ -211,7 +211,7 @@ const OlhoBotao = ({ x, rc }: { x: number; rc: number }) => (
   </group>
 );
 
-export type Pose = "em_pe" | "sentado" | "chao";
+export type Pose = "em_pe" | "sentado" | "chao" | "ajoelhado";
 export type Props = {
   tipo: Tipo; p?: V3; ry?: number; pose?: Pose; olhos?: Olhos; bracoE?: Braco; bracoD?: Braco;
   cabeca?: V3; boca?: number; escala?: number; assento?: number; curva?: number;
@@ -249,7 +249,7 @@ export const Personagem = (props: Props) => {
   const rc = v.rc;
   const k = (v.altura - 2 * rc) / 1.48;
   const perna = 0.78 * k;
-  const yQ = pose === "em_pe" ? perna : pose === "sentado" ? assento : 0.1 * k;
+  const yQ = pose === "em_pe" ? perna : pose === "sentado" ? assento : pose === "ajoelhado" ? 0.45 * k : 0.1 * k;
   const P: Perfil = PERFIS[tipo];
   const ombroY = 0.52 * k;
   const ombroX = (raio(P, 0.52) + 0.03) * k;
