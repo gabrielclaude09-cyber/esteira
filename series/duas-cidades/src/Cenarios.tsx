@@ -4,7 +4,7 @@ import { useThree } from "@react-three/fiber";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { ALVOS, AguaSubindo, ESCADA_X, Escada, LuzBaixo, LuzCima, PracaBaixo, Portao, Topo, Y_TOPO, Z_PORTAO, olhoNoDegrau, yDegrau, zDegrau } from "./mundo/Cidades";
+import { ALVOS, AguaSubindo, Ceu, Nevoa, ESCADA_X, Escada, LuzBaixo, LuzCima, PracaBaixo, Portao, Topo, Y_TOPO, Z_PORTAO, olhoNoDegrau, yDegrau, zDegrau } from "./mundo/Cidades";
 import { Sombras } from "./mundo/acabamento";
 import { Personagem, Tipo } from "./mundo/Personagem";
 
@@ -53,6 +53,8 @@ const CENAS: Cena[] = [
     <Personagem tipo="molhado" p={[0.55, 0, -1.9]} ry={-0.6} bracoE={[0.9, 0.2]} />
     <Fileiras /></> },
   { nome: "praça: as fileiras viram para você", onde: "baixo", pos: OLHO_PRACA, alvo: [1, 1.3, 7], lanterna: true, elenco: <Fileiras olhar={[0, 1.6, 0]} /> },
+  { nome: "praça: o fundo do mar (barco, baleia, farol)", onde: "baixo", pos: OLHO_PRACA, alvo: [-1.5, 2.2, 12], lanterna: true, elenco: <Fileiras olhar={[0, 1.6, 0]} linhas={2} /> },
+  { nome: "praça: âncora, peixes e estrelas na lama", onde: "baixo", pos: OLHO_PRACA, alvo: [2.2, 0.2, 3.4], lanterna: true },
   { nome: "praça: a boca da escadaria", onde: "baixo", pos: OLHO_PRACA, alvo: ALVOS.escada_pe, lanterna: true, n: [0, 30], elenco: <Personagem tipo="bento" p={[-1.7, 0, -1.5]} ry={Math.PI + 0.6} /> },
   { nome: "pé da escada: 300 DEGRAUS e o topo", onde: "escada", pos: [ESCADA_X + 0.3, 1.6, -1.2], alvo: ALVOS.topo_longe, n: [0, 60], lanterna: true },
   { nome: "pé da escada: a placa", onde: "escada", pos: [ESCADA_X + 0.6, 1.6, -1.4], alvo: ALVOS.placa_300, n: [0, 30], lanterna: true },
@@ -60,9 +62,13 @@ const CENAS: Cena[] = [
     <Personagem tipo="bento" p={[ESCADA_X + 1.0, yDegrau(4), zDegrau(4)]} ry={0.2} />
     {[0, 1, 2, 3, 4].map((i) => <Personagem key={i} tipo={i % 2 ? "molhada" : "molhado"} p={[ESCADA_X - 1.2 + i * 0.6, 0, -2.6 + (i % 2) * 0.6]} ry={Math.PI} cabeca={[-0.3, 0, 0]} />)}</> },
   { nome: "degrau 41: Molhados dez degraus mais perto", onde: "escada", pos: olhoNoDegrau(41), alvo: [ESCADA_X, yDegrau(31) + 0.6, zDegrau(31)], n: [15, 60], lanterna: true, elenco: <NaEscada n={31} /> },
+  { nome: "subida: ÁGUA ATÉ AQUI na parede", onde: "escada", pos: olhoNoDegrau(64), alvo: [ESCADA_X + 1.5, yDegrau(70) + 1.3, zDegrau(70)], n: [40, 110], lanterna: true },
   { nome: "patamar DEGRAU 200", onde: "escada", pos: olhoNoDegrau(201), alvo: [ESCADA_X + 1.5, yDegrau(200) + 1.5, zDegrau(200) - 1.1], n: [175, 225], lanterna: true, elenco:
     <Personagem tipo="bento" p={[ESCADA_X + 1.1, yDegrau(200), zDegrau(200) - 1.6]} ry={-0.9} olhos="arregalado" /> },
   { nome: "patamar: a escada no breu", onde: "escada", pos: olhoNoDegrau(201), alvo: [ESCADA_X, yDegrau(185), zDegrau(185)], n: [160, 225], lanterna: true },
+  { nome: "Cidade de Cima: plano aberto da festa", onde: "topo", pos: [ESCADA_X + 0.1, Y_TOPO + 1.7, zDegrau(297)], alvo: [ESCADA_X - 0.3, Y_TOPO + 3.2, Z_PORTAO - 10], n: [285, 300], lanterna: false, elenco: <>
+    <Personagem tipo="prefeito" p={[ESCADA_X + 0.2, Y_TOPO, Z_PORTAO - 2.6]} ry={0} bracoD={[0.5, -0.1]} />
+    {(["moradora", "morador", "moradora", "morador", "moradora", "morador", "moradora"] as Tipo[]).map((t, i) => <Personagem key={i} tipo={t} p={[ESCADA_X - 4.2 + i * 1.4, Y_TOPO, Z_PORTAO - 3.4 - (i % 3) * 0.9]} ry={0} />)}</> },
   { nome: "topo: o portão e o Prefeito", onde: "topo", pos: olhoNoDegrau(299), alvo: [ESCADA_X, Y_TOPO + 1.3, Z_PORTAO], n: [285, 300], lanterna: true, elenco: <>
     <Personagem tipo="prefeito" p={[ESCADA_X + 0.2, Y_TOPO, Z_PORTAO - 0.55]} ry={0} bracoD={[0.9, -0.1]} />
     {(["moradora", "morador", "moradora", "morador", "moradora"] as Tipo[]).map((t, i) => <Personagem key={i} tipo={t} p={[ESCADA_X - 2.4 + i * 1.2, Y_TOPO, Z_PORTAO - 2.2 - (i % 2) * 0.5]} ry={0} />)}</> },
@@ -77,10 +83,11 @@ export const Cenarios = () => {
         <Cam pos={c.pos} alvo={c.alvo} />
         <Sombras />
         {c.onde === "topo" ? <LuzCima /> : <LuzBaixo />}
+        <Ceu topo={c.pos[1] > 25} /><Nevoa cima={c.onde === "topo"} />
         {c.lanterna && <Lanterna pos={c.pos} alvo={c.alvo} />}
         {c.onde === "baixo" && <PracaBaixo />}
         {c.n && <Escada n0={c.n[0]} n1={c.n[1]} />}
-        {c.onde !== "baixo" && <PracaBaixo />}
+        {c.onde === "escada" && <PracaBaixo />}
         {c.onde !== "baixo" && <><Topo /><Portao /></>}
         {c.agua !== undefined && <AguaSubindo nivel={c.agua} t={f} />}
         {c.elenco}

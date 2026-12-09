@@ -15,8 +15,8 @@ export const VISUAL: Record<Tipo, { altura: number; rc: number; pele: string; ir
   mae: { altura: 1.64, rc: 0.164, pele: "#9C6648", iris: "#3A2416", cabelo: "#22160F" },
   bento: { altura: 1.15, rc: 0.17, pele: "#A86F4C", iris: "#4A2E1E", cabelo: "#1C1410" },
   prefeito: { altura: 1.8, rc: 0.178, pele: "#E2B596", iris: "#6E8FA8", cabelo: "#C9C4BA" },
-  molhado: { altura: 1.74, rc: 0.176, pele: "#AEBAB0", iris: "#2A3330", cabelo: "#1A221F" },
-  molhada: { altura: 1.62, rc: 0.165, pele: "#B4C0B6", iris: "#2A3330", cabelo: "#161D1A" },
+  molhado: { altura: 1.74, rc: 0.176, pele: "#A3B3AE", iris: "#2A3330", cabelo: "#1A221F" },
+  molhada: { altura: 1.62, rc: 0.165, pele: "#A9B8B2", iris: "#2A3330", cabelo: "#161D1A" },
   morador: { altura: 1.72, rc: 0.172, pele: "#D9A47E", iris: "#4A3A2A", cabelo: "#5A3A22" },
   moradora: { altura: 1.6, rc: 0.162, pele: "#C99272", iris: "#3A2416", cabelo: "#2A1D15" },
 };
@@ -110,14 +110,14 @@ const Calota = ({ rc, cor, y = 0.1, frente = 0.45, nuca = 0.75, s = 1.06 }: { rc
 
 // ---------- partes ----------
 /** Mão de desenho: palma, quatro dedos com a ponta redonda e o polegar (nunca a mão de bola). Os dedos descem (−y); `fecha` 0..1 dobra os dedos. */
-const Mao = ({ r, cor, map, fecha = 0.25 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number }) => (
+const Mao = ({ r, cor, map, fecha = 0.25, longo = 1 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number; longo?: number }) => (
   <group>
     <Esf p={[0, -r * 0.35, 0]} s={[r * 0.95, r * 0.95, r * 0.48]} cor={cor} map={map} />
     {[-1.5, -0.5, 0.5, 1.5].map((i) => {
-      const h = r * (0.95 - Math.abs(i) * 0.12);
-      return <group key={i} position={[i * r * 0.43, -r * 1.05, 0]} rotation={[fecha * 1.3, 0, -i * 0.07]}>
-        <Tubo p={[0, -h / 2, 0]} r1={r * 0.21} r2={r * 0.19} h={h} cor={cor} map={map} />
-        <Esf p={[0, -h, 0]} s={[r * 0.19, r * 0.19, r * 0.19]} cor={cor} map={map} />
+      const h = r * (0.95 - Math.abs(i) * 0.12) * longo;
+      return <group key={i} position={[i * r * 0.43, -r * 1.05, 0]} rotation={[fecha * 1.3, 0, -i * 0.07 * longo]}>
+        <Tubo p={[0, -h / 2, 0]} r1={r * 0.21 / Math.sqrt(longo)} r2={r * 0.17 / Math.sqrt(longo)} h={h} cor={cor} map={map} />
+        <Esf p={[0, -h, 0]} s={[r * 0.17, r * 0.19, r * 0.17]} cor={longo > 1 ? "#2A3330" : cor} map={longo > 1 ? undefined : map} />
       </group>;
     })}
     <group position={[r * 0.8, -r * 0.25, r * 0.12]} rotation={[0.3, 0, 0.75]}>
@@ -128,10 +128,10 @@ const Mao = ({ r, cor, map, fecha = 0.25 }: { r: number; cor: string; map?: THRE
 );
 
 type Braco = [number, number]; // [frente, abertura] em radianos
-const Membro = ({ lado, k, ombro, braco, manga, mangaMap, punho, punhoMap, pele, maoCor, maoMap, curta, objeto }: {
-  lado: 1 | -1; k: number; ombro: V3; braco: Braco; manga: string; mangaMap?: THREE.Texture; punho?: string; punhoMap?: THREE.Texture; pele: string; maoCor?: string; maoMap?: THREE.Texture; curta?: boolean; objeto?: React.ReactNode;
+const Membro = ({ lado, k, ombro, braco, manga, mangaMap, punho, punhoMap, pele, maoCor, maoMap, curta, objeto, alonga = 1 }: {
+  alonga?: number; lado: 1 | -1; k: number; ombro: V3; braco: Braco; manga: string; mangaMap?: THREE.Texture; punho?: string; punhoMap?: THREE.Texture; pele: string; maoCor?: string; maoMap?: THREE.Texture; curta?: boolean; objeto?: React.ReactNode;
 }) => {
-  const a = 0.3 * k, b = 0.28 * k, rb = 0.062 * k;
+  const a = 0.3 * k * alonga, b = 0.28 * k * alonga, rb = 0.062 * k / Math.sqrt(alonga);
   return (
     <group position={ombro} rotation={[-braco[0], 0, lado * braco[1]]}>
       <Esf s={[rb * 1.25, rb * 1.25, rb * 1.25]} cor={manga} map={mangaMap} />
@@ -142,7 +142,7 @@ const Membro = ({ lado, k, ombro, braco, manga, mangaMap, punho, punhoMap, pele,
         <Tubo p={[0, -b / 2, 0]} r1={rb * 0.95} r2={rb * 0.82} h={b} cor={curta ? pele : manga} map={curta ? undefined : mangaMap} />
         {punho && <Tubo p={[0, -b + 0.02 * k, 0]} r1={rb * 1.1} h={0.07 * k} cor={punho} map={punhoMap} />}
         <group position={[0, -b - 0.06 * k, 0]} scale={[lado, 1, 1]}>
-          <Mao r={0.058 * k} cor={maoCor ?? pele} map={maoMap} />
+          <Mao r={0.058 * k} cor={maoCor ?? pele} map={maoMap} longo={alonga > 1 ? 1.6 : 1} />
           {objeto}
         </group>
       </group>
@@ -183,24 +183,25 @@ const Chinelo = ({ k, cor, pele, tira }: { k: number; cor: string; pele: string;
   </group>
 );
 
-export type Olhos = "normal" | "vidrado" | "fechado" | "arregalado" | "espiando";
-const Olho = ({ x, rc, iris, olhos, pele, tam = 1, cilios }: { x: number; rc: number; iris: string; olhos: Olhos; pele: string; tam?: number; cilios?: boolean }) => {
-  const re = rc * 0.27 * tam * (olhos === "arregalado" ? 1.15 : 1);
+export type Olhos = "normal" | "vidrado" | "fechado" | "arregalado" | "espiando" | "vazio"; // vazio: olho todo preto com um pontinho (Molhados abrindo os olhos)
+const Olho = ({ x, rc, iris, olhos, pele, tam = 1, cilios, fundo = 0.86 }: { x: number; rc: number; iris: string; olhos: Olhos; pele: string; tam?: number; cilios?: boolean; fundo?: number }) => {
+  const re = rc * 0.27 * tam * (olhos === "arregalado" ? 1.15 : olhos === "vazio" ? 1.2 : 1);
   const a = Math.asin(x / rc) * 0.95; // gira o olho junto com a superfície da cabeça
   const palp = olhos === "espiando" ? 0.85 : olhos === "fechado" ? 1 : 0;
   return (
-    <group position={[Math.sin(a) * rc * 0.86, rc * 0.08, Math.cos(a) * rc * 0.86]} rotation={[0, a, 0]}>
-      <Esf s={[re, re * 1.1, re * 0.55]} cor="#FAF7F0" sem />
-      {olhos !== "fechado" && <>
+    <group position={[Math.sin(a) * rc * fundo, rc * 0.08, Math.cos(a) * rc * fundo]} rotation={[0, a, 0]}>
+      <Esf s={[re, re * 1.1, re * 0.55]} cor={olhos === "vazio" ? "#030404" : "#FAF7F0"} sem />
+      {olhos === "vazio" && <Esf p={[re * 0.1, re * 0.05, re * 0.55]} s={[re * 0.09, re * 0.09, re * 0.04]} cor="#E9F2EE" sem />}
+      {olhos !== "fechado" && olhos !== "vazio" && <>
         <Esf p={[0, -re * 0.05, re * 0.42]} s={[re * 0.62, re * 0.66, re * 0.2]} cor={iris} sem />
         <Esf p={[0, -re * 0.05, re * 0.52]} s={[re * (olhos === "vidrado" ? 0.18 : 0.32), re * (olhos === "vidrado" ? 0.18 : 0.34), re * 0.1]} cor="#140C0A" sem />
         {olhos !== "vidrado" && <Esf p={[re * 0.2, re * 0.25, re * 0.6]} s={[re * 0.14, re * 0.14, re * 0.05]} cor="#FFFFFF" sem brilho={1} />}
       </>}
       {cilios && olhos !== "fechado" && [0, 1, 2].map((i) => <Bloco key={i} p={[(x > 0 ? 1 : -1) * re * (0.6 + i * 0.18), re * (0.95 - i * 0.12), re * 0.3]} r={[0, 0, (x > 0 ? -1 : 1) * (0.6 + i * 0.35)]} d={[re * 0.32, re * 0.07, re * 0.05]} cor="#1B1214" sem />)}
-      <mesh position={[0, palp ? re * (0.62 - 0.62 * palp) : re * 0.62, re * 0.05]} scale={[re * 1.06, palp ? re * (0.5 + 0.62 * palp) : re * 0.5, re * 0.6]}>
+      {olhos !== "vazio" && <mesh position={[0, palp ? re * (0.62 - 0.62 * palp) : re * 0.62, re * 0.05]} scale={[re * 1.06, palp ? re * (0.5 + 0.62 * palp) : re * 0.5, re * 0.6]}>
         <sphereGeometry args={[1, 20, 12, 0, Math.PI * 2, 0, palp === 1 ? Math.PI : Math.PI / 2 + palp * 0.9]} />
         <Mat cor={pele} />
-      </mesh>
+      </mesh>}
       {olhos === "fechado" && <>{/* olho fechado: linha escura curvada para baixo, com cílios */}
         <mesh position={[0, re * 0.05, re * 0.62]} rotation={[0, 0, Math.PI]} userData={{ sem: true }}><torusGeometry args={[re * 0.7, re * 0.09, 6, 16, Math.PI]} /><Mat cor="#1B1214" /></mesh>
         {[-0.5, 0, 0.5].map((i) => <Bloco key={i} p={[i * re * 0.9, -re * 0.62, re * 0.58]} r={[0, 0, i * 0.6]} d={[re * 0.07, re * 0.25, re * 0.04]} cor="#1B1214" sem />)}
@@ -268,15 +269,20 @@ const ROSTO: Record<Tipo, { s: V3; olho: number; cilios?: boolean; sob: [number,
   mae: { s: [0.94, 1.06, 0.95], olho: 0.95, cilios: true, sob: [0.47, 0.045, 0.32, 0.14] },
   bento: { s: [1.06, 1.0, 1.0], olho: 1.25, sob: [0.52, 0.04, 0.26, -0.05] },
   prefeito: { s: [1.02, 1.04, 0.98], olho: 0.85, sob: [0.46, 0.06, 0.34, 0.08] },
-  molhado: { s: [0.96, 1.08, 0.94], olho: 0.78, sob: [0.44, 0.04, 0.32, 0] },
+  molhado: { s: [0.86, 1.22, 0.92], olho: 0.82, sob: [0.44, 0.04, 0.32, 0] },
   morador: { s: [1.04, 1.0, 0.98], olho: 0.9, sob: [0.48, 0.06, 0.34, 0.1] },
   moradora: { s: [0.95, 1.04, 0.95], olho: 0.95, cilios: true, sob: [0.5, 0.04, 0.3, 0.1] },
-  molhada: { s: [0.92, 1.08, 0.94], olho: 0.8, cilios: true, sob: [0.46, 0.035, 0.3, 0] },
+  molhada: { s: [0.84, 1.2, 0.92], olho: 0.84, cilios: true, sob: [0.46, 0.035, 0.3, 0] },
 };
 
 export const Personagem = (props: Props) => {
-  const { tipo, p = [0, 0, 0], ry = 0, pose = "em_pe", bracoE = [0, 0.1], bracoD = [0, 0.1], cabeca = [0, 0, 0], escala = 1, assento = 0.45, curva = 0 } = props;
+  const { tipo, p = [0, 0, 0], ry = 0, pose = "em_pe", bracoE = [0, 0.1], bracoD = [0, 0.1], escala = 1, assento = 0.45 } = props;
   const mol = MOLHADO(tipo);
+  // Molhados: corpo curvado, pescoço comprido e cabeça caída de lado (cada um para um lado, pela posição)
+  const torto = mol ? (rnd(Math.round(p[0] * 7 + p[2] * 13) + 3) > 0.5 ? 1 : -1) * (0.32 + 0.2 * rnd(Math.round(p[0] * 5 - p[2] * 3) + 9)) : 0;
+  const cb = props.cabeca ?? [0, 0, 0];
+  const cabeca: V3 = mol ? [cb[0] + 0.12, cb[1], cb[2] + torto] : cb;
+  const curva = props.curva ?? (mol ? 0.16 : 0);
   const olhos: Olhos = props.olhos ?? (mol ? "fechado" : "normal"); // os Molhados andam de olhos fechados
   const v = VISUAL[tipo];
   const ref = useRef<THREE.Group>(null);
@@ -289,7 +295,8 @@ export const Personagem = (props: Props) => {
   const P: Perfil = PERFIS[tipo];
   const ombroY = 0.52 * k;
   const ombroX = (raio(P, 0.52) + 0.03) * k;
-  const yCab = 0.7 * k + rc;
+  const pesc = mol ? 0.16 * k : 0; // pescoço a mais dos Molhados
+  const yCab = 0.7 * k + rc + pesc;
   const frente = (y: number) => raio(P, y) * k; // raio do tronco na altura y (em k, acima do quadril)
   const peleMap = T.pele(tipo);
 
@@ -323,16 +330,21 @@ export const Personagem = (props: Props) => {
       <Esf s={[rc * ROSTO[tipo].s[0], rc * ROSTO[tipo].s[1], rc * ROSTO[tipo].s[2]]} cor={v.pele} map={peleMap} />
       {/* orelhas e nariz */}
       {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.98, 0, 0]} s={[rc * 0.17, rc * 0.24, rc * 0.1]} cor={v.pele} map={peleMap} />)}
-      <Esf p={[0, -rc * 0.16, rc * 0.95]} s={tipo === "prefeito" ? [rc * 0.14, rc * 0.13, rc * 0.12] : [rc * 0.13, rc * 0.11, rc * 0.1]} cor={v.pele} map={peleMap} />
+      {mol ? [1, -1].map((l) => <Esf key={"n" + l} p={[l * rc * 0.06, -rc * 0.2, rc * 0.86]} s={[rc * 0.035, rc * 0.05, rc * 0.03]} cor="#0D1412" sem />) /* sem nariz: só dois furos */
+      : <Esf p={[0, -rc * 0.16, rc * 0.95]} s={tipo === "prefeito" ? [rc * 0.14, rc * 0.13, rc * 0.12] : [rc * 0.13, rc * 0.11, rc * 0.1]} cor={v.pele} map={peleMap} />}
       {/* bochechas: coradas nos vivos; nos Molhados, olheiras escuras */}
       {[1, -1].map((l) => mol
-        ? <Esf key={l} p={[l * rc * 0.36, -rc * 0.08, rc * 0.84]} s={[rc * 0.2, rc * 0.07, rc * 0.04]} cor="#6F7E74" sem />
+        ? <group key={l}>
+          <Esf p={[l * rc * 0.3, rc * 0.04, rc * 0.74]} s={[rc * 0.27, rc * 0.25, rc * 0.1]} cor="#56645E" sem />
+          {/* lágrimas de água preta escorrendo até o queixo */}
+          {[0, 1].map((j) => <Esf key={j} p={[l * rc * (0.27 + j * 0.13), -rc * (0.36 + j * 0.1), rc * (0.84 - j * 0.08)]} r={[0.25, 0, 0]} s={[rc * 0.03, rc * (0.3 - j * 0.08), rc * 0.03]} cor="#0D1412" sem />)}
+        </group>
         : <Esf key={l} p={[l * rc * 0.55, -rc * 0.22, rc * 0.74]} s={SORRI(tipo) ? [rc * 0.17, rc * 0.1, rc * 0.05] : [rc * 0.15, rc * 0.08, rc * 0.04]} cor={SORRI(tipo) ? "#E88A7E" : "#C46A55"} sem />)}
       {/* olhos */}
-      <Olho x={rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
-      <Olho x={-rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
+      <Olho x={rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={mol ? "#56645E" : v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} fundo={mol ? 0.83 : 0.86} />
+      <Olho x={-rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={mol ? "#56645E" : v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} fundo={mol ? 0.83 : 0.86} />
       {/* sobrancelhas */}
-      {[1, -1].map((l) => { const [sy, se, sl, sg] = ROSTO[tipo].sob, a = Math.asin(0.36) * 0.95;
+      {!mol && [1, -1].map((l) => { const [sy, se, sl, sg] = ROSTO[tipo].sob, a = Math.asin(0.36) * 0.95;
         return <Bloco key={"s" + l} p={[l * Math.sin(a) * rc * 0.9, rc * sy, Math.cos(a) * rc * 0.9]} r={[0, l * a, l * sg]} d={[rc * sl, rc * se, rc * 0.08]} cor={tipo === "prefeito" ? "#A8A296" : v.cabelo} sem />; })}
       {/* boca: o Prefeito sorri sempre (arco largo com dentes); os Molhados ficam de boca entreaberta */}
       {SORRI(tipo) ? (
@@ -342,9 +354,11 @@ export const Personagem = (props: Props) => {
           {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.26, rc * 0.02, 0]} s={[rc * 0.035, rc * 0.035, rc * 0.02]} cor="#B65A4E" sem />)}
         </group>
       ) : (
-        <group position={[0, -rc * 0.45, rc * 0.86]}>
-          <Esf s={[rc * (mol ? 0.14 : 0.2), rc * ((mol ? 0.06 : 0.03) + 0.12 * boca), rc * 0.05]} cor={mol ? "#141A17" : "#3A0F12"} sem />
-          <Esf p={[0, rc * ((mol ? 0.065 : 0.035) + 0.12 * boca), 0.004]} s={[rc * (mol ? 0.15 : 0.2), rc * 0.022, rc * 0.04]} cor={mol ? "#7D8C84" : tipo === "mae" ? "#8E3A34" : "#9A5040"} sem />
+        <group position={[0, -rc * (mol ? 0.62 : 0.45), rc * (mol ? 0.74 : 0.86)]} rotation={[mol ? 0.35 : 0, 0, mol ? 0.12 : 0]}>
+          {mol && <><Esf p={[0, -rc * 0.05, 0]} s={[rc * 0.17, rc * (0.3 + 0.1 * boca), rc * 0.08]} cor="#030505" sem />
+            <Esf p={[rc * 0.04, -rc * 0.32, rc * 0.03]} s={[rc * 0.025, rc * 0.18, rc * 0.02]} cor="#1E2A26" sem /></>}
+          {!mol && <Esf s={[rc * 0.2, rc * (0.03 + 0.12 * boca), rc * 0.05]} cor="#3A0F12" sem />}
+          <Esf p={[0, rc * ((mol ? 0.19 : 0.035) + 0.12 * boca), 0.004]} s={[rc * (mol ? 0.13 : 0.2), rc * 0.022, rc * 0.04]} cor={mol ? "#5E6C66" : tipo === "mae" ? "#8E3A34" : "#9A5040"} sem />
         </group>
       )}
       {/* cabelos e chapéus */}
@@ -392,13 +406,13 @@ export const Personagem = (props: Props) => {
         <Esf p={[rc * 0.75, rc * 0.55, rc * 0.4]} s={[rc * 0.16, rc * 0.16, rc * 0.1]} cor={TRAJE.prefeito.flor} sem />
       </>}
       {mol && <>
-        {/* cabelo escuro colado de molhado e algas penduradas */}
-        <Calota rc={rc} cor={v.cabelo} frente={0.44} s={1.05} />
+        {/* cabelo escuro colado de molhado e algas penduradas (esticado com a cabeça comprida) */}
+        <group scale={[0.92, ROSTO[tipo].s[1], 1]}><Calota rc={rc} cor={v.cabelo} frente={0.44} s={1.05} /></group>
         {tipo === "molhada" && <>
           {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.8, -rc * 0.55, -rc * 0.25]} s={[rc * 0.3, rc * 0.95, rc * 0.34]} cor={v.cabelo} />)}
           <Esf p={[0, -rc * 0.5, -rc * 0.7]} s={[rc * 0.85, rc * 1.05, rc * 0.4]} cor={v.cabelo} />
         </>}
-        {tipo === "molhado" && <group position={[0, rc * 0.78, -rc * 0.02]} rotation={[-0.12, 0, 0.06]}>
+        {tipo === "molhado" && <group position={[0, rc * 1.0, -rc * 0.02]} rotation={[-0.12, 0, 0.06]}>
           {/* chapéu-coco antigo, amassado */}
           <mesh scale={[rc * 0.9, rc * 0.62, rc * 0.92]}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><Mat cor={TRAJE.molhado.chapeu} /></mesh>
           <Tubo p={[0, 0.005, 0]} r1={rc * 1.25} h={rc * 0.05} cor={TRAJE.molhado.chapeu} seg={24} />
@@ -491,10 +505,10 @@ export const Personagem = (props: Props) => {
       {/* tronco, braços e cabeça; `curva` inclina o corpo para a frente */}
       <group position={[0, yQ, 0]} rotation={[curva, 0, 0]}>
         <mesh geometry={torno(P, k)}><Mat cor={roupa.tronco} map={roupa.map} /></mesh>
-        <Tubo p={[0, 0.66 * k, 0]} r1={0.06 * k} h={0.12 * k} cor={v.pele} map={peleMap} />
+        <Tubo p={[0, 0.66 * k + pesc / 2, 0]} r1={(mol ? 0.042 : 0.06) * k} r2={(mol ? 0.05 : 0.06) * k} h={0.12 * k + pesc} cor={v.pele} map={peleMap} />
         {detalhes}
-        <Membro lado={1} k={k} ombro={[ombroX, ombroY, 0]} braco={bracoE} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} curta={roupa.curta} />
-        <Membro lado={-1} k={k} ombro={[-ombroX, ombroY, 0]} braco={bracoD} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} curta={roupa.curta} objeto={props.maoD} />
+        <Membro lado={1} k={k} ombro={[ombroX, ombroY, 0]} braco={bracoE} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} curta={roupa.curta} alonga={mol ? 1.45 : 1} />
+        <Membro lado={-1} k={k} ombro={[-ombroX, ombroY, 0]} braco={bracoD} manga={roupa.manga} mangaMap={roupa.mangaMap} punho={roupa.punho} punhoMap={roupa.punhoMap} pele={v.pele} maoCor={luva} maoMap={peleMap} curta={roupa.curta} objeto={props.maoD} alonga={mol ? 1.45 : 1} />
         {cab}
       </group>
     </group>

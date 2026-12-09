@@ -5,7 +5,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import React from "react";
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
-import { Personagem, Tipo, VISUAL, alturaDe } from "./mundo/Personagem";
+import { Olhos, Personagem, Tipo, VISUAL, alturaDe } from "./mundo/Personagem";
 import { GRAD } from "./mundo/pecas";
 
 const fontFamily = "Nunito";
@@ -21,8 +21,8 @@ export const ELENCO: { tipo: Tipo; nome: string; legenda: string; quem: string; 
   { tipo: "mae", nome: "MÃE · SÔNIA", legenda: "#FFC857", quem: "Firme, protetora, esconde o medo.", cores: [["casaco", "#2B3A67"], ["gola", "#1F2B4E"], ["botões", "#C9B48A"], ["calça", "#25262C"], ["bota", "#3A2518"]] },
   { tipo: "bento", nome: "BENTO", legenda: "#9BE38A", quem: "7 anos, curioso, fala com quem não devia. A capa amarela lê no escuro.", cores: [["capa", "#F2C230"], ["faixa", "#E9E4D4"], ["calça", "#3E5A86"], ["galocha", "#A8402E"]] },
   { tipo: "prefeito", nome: "PREFEITO OTÁVIO", legenda: "#D7A6FF", quem: "O anfitrião da Cidade de Cima. Sorri sempre.", cores: [["terno", "#CDBB97"], ["gravata", "#6B2A3A"], ["flor", "#E8556B"], ["luvas", "#FAF8F2"], ["cabelo", "#C9C4BA"]] },
-  { tipo: "molhado", nome: "MOLHADO", legenda: "#8FE3C8", quem: "Antigo morador da Cidade de Baixo. Olhos fechados, algas, só anda quando você não olha.", cores: [["sobretudo", "#3A4743"], ["pele", "#AEBAB0"], ["alga", "#1B2A22"], ["lodo", "#3B4638"], ["água", "#8FE3C8"]] },
-  { tipo: "molhada", nome: "MOLHADA", legenda: "#8FE3C8", quem: "Antiga moradora. Vestido de época encharcado, cabelo colado e algas.", cores: [["vestido", "#3E484C"], ["xale", "#4C5551"], ["pele", "#B4C0B6"], ["alga", "#1B2A22"], ["água", "#8FE3C8"]] },
+  { tipo: "molhado", nome: "MOLHADO", legenda: "#8FE3C8", quem: "Antigo morador da Cidade de Baixo. Pescoço comprido, cabeça caída, boca aberta, braços longos. Olhos fechados; só anda quando você não olha.", cores: [["sobretudo", "#3A4743"], ["pele", "#A3B3AE"], ["alga", "#1B2A22"], ["lodo", "#3B4638"], ["água", "#8FE3C8"]] },
+  { tipo: "molhada", nome: "MOLHADA", legenda: "#8FE3C8", quem: "Antiga moradora. Vestido de época encharcado, pescoço comprido, cabeça caída e lágrimas de água preta.", cores: [["vestido", "#3E484C"], ["xale", "#4C5551"], ["pele", "#A9B8B2"], ["alga", "#1B2A22"], ["água", "#8FE3C8"]] },
 ];
 
 /** Estúdio neutro: chão que recebe sombra, luz principal, preenchimento e contorno (as mesmas regras da cena). */
@@ -43,7 +43,7 @@ const Estudio = ({ alvo, dist, alturaCam }: { alvo: number; dist: number; altura
   );
 };
 
-const Vista = ({ tipo, ry, rosto, w, h }: { tipo: Tipo; ry: number; rosto?: boolean; w: number; h: number }) => {
+const Vista = ({ tipo, ry, rosto, w, h, olhos }: { tipo: Tipo; ry: number; rosto?: boolean; w: number; h: number; olhos?: Olhos }) => {
   const A = alturaDe(tipo) + (TOPO[tipo] ?? 0.04);
   const v = VISUAL[tipo];
   const cabeca = v.altura - v.rc;
@@ -54,7 +54,7 @@ const Vista = ({ tipo, ry, rosto, w, h }: { tipo: Tipo; ry: number; rosto?: bool
   return (
     <ThreeCanvas width={w} height={h} shadows flat style={{ background: "linear-gradient(#3B3F52,#1E2130)" }} camera={{ fov, near: 0.05, far: 50 }}>
       <Estudio alvo={alvo} dist={dist} alturaCam={alvo + (rosto ? 0.02 : 0.15)} />
-      <Personagem tipo={tipo} p={[0, 0, 0]} ry={ry} bracoE={[0, 0.12]} bracoD={[0, 0.12]} />
+      <Personagem tipo={tipo} p={[0, 0, 0]} ry={ry} bracoE={[0, 0.12]} bracoD={[0, 0.12]} olhos={olhos} />
     </ThreeCanvas>
   );
 };
@@ -78,8 +78,8 @@ const Ficha = ({ i }: { i: number }) => {
         <div>
           <Vista tipo={e.tipo} ry={0} rosto w={500} h={385} />
           <div style={{ height: 30 }} />
-          <Vista tipo={e.tipo} ry={0.7} rosto w={500} h={385} />
-          <div style={rotulo}>ROSTO · FRENTE E 3/4</div>
+          <Vista tipo={e.tipo} ry={0.7} rosto w={500} h={385} olhos={e.tipo === "molhado" || e.tipo === "molhada" ? "vazio" : undefined} />
+          <div style={rotulo}>{e.tipo === "molhado" || e.tipo === "molhada" ? "ROSTO · FECHADO E ABRINDO OS OLHOS" : "ROSTO · FRENTE E 3/4"}</div>
         </div>
       </div>
       <div style={{ position: "absolute", left: 34, bottom: 22, display: "flex", gap: 22 }}>
