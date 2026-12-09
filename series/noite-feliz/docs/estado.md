@@ -26,4 +26,9 @@ Regra da casa (08/12/2026): série sem número fixo de episódios; continua enqu
 | Episódio | Audiência | Opção vencedora | Data |
 |---|---|---|---|
 | Parte 1 | (perguntar ao Gabriel) | 🔴 CORRER PRO QUARTO DA VÓ | 2026-12-08 |
-| Parte 2 | (publicar e perguntar) | (enquete) | 2026-12-08 |
+| Parte 2 | foco total do Gabriel na série (09/12); Show de Calouros encerrada por fraca | 🔵 ESCONDER DEBAIXO DA CAMA DA VÓ | 2026-12-09 |
+
+## Parte 3 (ep03)
+| Etapa | Situação | Data | Observação |
+|---|---|---|---|
+| A2 Roteiro | aprovado pelo revisor-roteiro (2ª rodada); aguardando Gabriel | 2026-12-09 | "Debaixo da cama": 33 falas, ~170 palavras, ~102 s. Cópia: /mnt/project-files/noite-feliz/roteiro-ep03.md. Falas em public/voz/ep03/falas.json (tio-02 "Ho… ho…" com a voz do Noel no telefone). |
