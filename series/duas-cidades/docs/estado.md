@@ -1,0 +1,23 @@
+# As Duas Cidades
+| Etapa | Episódio | Situação | Data | Observação |
+|---|---|---|---|---|
+| A1 Bíblia | — | entregue pelo Gabriel; completada e aprovada pelo revisor-roteiro | 2026-12-08 | ep01 feito fora da esteira (PC do Gabriel) |
+| A7 Fichas | — | aprovado (revisor-quadros, 3 rodadas) | 2026-12-08 | 6 fichas + escala em qa/fichas (Davi, Mãe, Bento, Prefeito, Molhado, Molhada) |
+| A2 Roteiro | ep02 | APROVADO pelo Gabriel | 2026-12-08 | "Os 300 degraus", 35 falas, ~98 s |
+| A3 Decupagem | ep02 | aprovado (revisor-decupagem, 2 rodadas) | 2026-12-08 | 30 planos |
+| A4 Vozes (casting) | — | teste aprovado pelo Gabriel | 2026-12-08 | Davi Fenrir, Mãe Kore, Bento Leda, Prefeito Algieba, Molhados Enceladus (Gemini) |
+| A5 Narração | ep02 | aprovada (Gabriel liberou aprovar automático, 08/12) | 2026-12-08 | 35 falas no Gemini, total 98,4 s; src/tempos.json montado |
+| A6 Som | ep02 | aprovado automático (Gabriel liberou, 08/12) | 2026-12-08 | mix.wav -18 LUFS, pico -1,9 dBFS; voz ≥7 dB acima do fundo; impacto = estalo de água (plano 14) |
+| A8 Prévia | ep02 | aprovada automático (Gabriel liberou, 08/12) | 2026-12-08 | out/previa-ep02.mp4 (quadros 0–719) |
+| A10 Thumbnail | ep02 | feita | 2026-12-08 | Frame limpo (composição Ep02Limpo, quadro 1956: o Prefeito sorrindo atrás do portão, plano 25) + `scripts/thumbnail.py`. "PARTE 2" / "AS DUAS CIDADES" / "300 DEGRAUS" / "SEM" / "PISCAR". out/thumb-ep02.jpg |
+| A9 Editor | ep02 | revisão final feita (revisor-quadros, 2 rodadas) | 2026-12-08 | (era) PRONTO PARA RENDERIZAR no PC: ramo claude/project-thread-38xrw2, composição Ep02, skill render-pc |
+| A9 Ajuste | ep02 | em ajuste | 2026-12-09 | Gabriel reprovou o render do PC: ambiente pobre, céu cinza, cortes na subida, zoom no rosto lá em cima, Molhados sem medo. Feito: Molhados novos, céu/névoa/fundo do mar, festa em cima, subidas aceleradas à vista (sem escurecer), plano aberto da Cidade de Cima, Prefeito a ~3 m. Fichas e lugares mandados em /mnt/project-files/duas-cidades/ajuste-ep02/. Gabriel aprovou fichas e lugares (09/12 00h55) e dispensou a prévia. Revisão final automática (revisor-quadros) feita e corrigida (virada final pela esquerda, legenda fora dos rostos, mar azul-escuro). Thumbnail refeita (quadro limpo 82,3 s). PRONTO PARA RENDERIZAR no PC: ramo claude/project-thread-38xrw2, composição Ep02, skill render-pc. |
+
+## Desempenho
+| Episódio | Views | Opção vencedora | Data |
+|---|---|---|---|
+| ep01 | boas (abaixo da Noite Feliz) | 🔴 CORRER PRA ESCADARIA | 2026-12-08 |
+
+Render final: no PC do Gabriel, skill render-pc (decisão de 08/12).
+
+Regra de vida da série: ep01 foi bom → série segue. Gabriel quer pelo menos ~4 episódios a mais (08/12).

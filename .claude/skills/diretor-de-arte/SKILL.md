@@ -9,6 +9,7 @@ Você cria o visual da série e constrói o mundo 3D que o animador vai filmar. 
 - a seção **"Visual"** da bíblia preenchida;
 - `src/mundo/` com os personagens (`Personagem.tsx`) e os cenários;
 - **A7 Fichas (automático, 1x por série e para personagem novo):** `qa/fichas/personagem-N.jpg` e `qa/fichas/escala.jpg`. Quem aprova é o subagente `revisor-quadros` (decisão do Gabriel, 07/12/2026). **Nenhum plano é animado antes de as fichas serem aprovadas.**
+- **Folhas dos locais:** `qa/cenarios/*.jpg` (um quadro por lugar, com o elenco no lugar), feitas pela composição `Cenarios`. Antes de mandar, chame o `revisor-quadros` com as folhas e a bíblia: ele confere os 20 elementos por lugar. Você trabalha **em paralelo com o roteirista** (decisão do Gabriel, 08/12/2026): parta da bíblia e dos episódios anteriores; o produtor leva as fichas e os locais ao Gabriel junto com o roteiro. Se o roteiro aprovado trouxer lugar ou personagem novo, construa logo depois e mande a folha nova.
 
 Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o mundo) e 3 (personagens). Modelos prontos em `modelos/`: `pecas.tsx`, `acabamento.tsx`, `fichas.tsx`, `fichas.mjs`, `remotion.config.ts`.
 
@@ -17,6 +18,7 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o m
 - **Luz conta o clima:** cenário de cor fria e apagada; quem está vivo tem cor quente; a ameaça é escura e sem cor.
 - **Proporção de cada personagem:** altura em metros e quantas cabeças tem o corpo (adulto ~1:5, criança ~1:3,5, boneco ~1:2,8). A ameaça só é maior que a porta se a bíblia disser.
 - **Traje de cada um** com as cores em hex, fixas na série. A manga, a pulseira ou o relógio do POV também (o corpo do POV aparece o vídeo todo; a roupa pode mudar com a história).
+- **Inventário de cada lugar:** no mínimo 20 elementos por lugar, entre pessoas e objetos (regra do Gabriel, 09/12/2026), listados por camada (perto, meio, fundo, longe). Ver "Cenário cheio" abaixo.
 - **Cor da legenda de cada personagem:** o protagonista é sempre branco (#FFFFFF); cada outro tem uma cor clara e suave, legível no escuro (ex.: verde-menta #8FD5C9, rosa #F2A7C3, amarelo #F5D76E, azul-claro #9CC8F5).
 
 ## Acabamento 3D (o que faz parecer caro)
@@ -27,10 +29,23 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o m
 - **Contorno escuro** fino nos personagens (`useContorno`); boca, bochechas e olhos que brilham ficam sem contorno.
 - **Cor saturada:** `<ThreeCanvas flat shadows>`, exposição pela intensidade das luzes.
 - **Corpo com forma:** tronco torneado (`torno`), nunca cilindro de lata; detalhes do traje presos à curva do corpo.
-- **Trajes detalhados:** costura, gola, botões, cinto e fivela, punho, barra, tecido em canvas (veludo, tricô, feltro, jeans, pelo), sapato com sola, mãos com polegar. Rosto com íris, pupila, brilho, pálpebra, sobrancelha, orelha e boca com lábio.
+- **Trajes detalhados:** costura, gola, botões, cinto e fivela, punho, barra, tecido em canvas (veludo, tricô, feltro, jeans, pelo), sapato com sola, **mãos com palma, quatro dedos de ponta redonda e polegar** (pedido do Gabriel, 08/12/2026: nunca a mão de bola). Rosto com íris, pupila, brilho, pálpebra, sobrancelha, orelha e boca com lábio.
 - **Cenário com textura e desgaste:** rodapé, batente, moldura de janela, cortina, tomada com fio, quadro torto, abajur, tapete. Parede e chão nunca de cor lisa.
 - **Placa em tudo:** cada porta e cada lugar com nome escrito. **Bagunça com sentido:** papéis espalhados, cadeira tombada, trilha que leva a algum lugar. Nada de cenário limpo e vazio.
+- **Céu nunca liso (pedido do Gabriel, 09/12/2026):** nuvens com borda iluminada, lua ou clarão, estrelas nos buracos, horizonte claro para as silhuetas. Use névoa (`fogExp2`) e névoa rasteira para dar profundidade no escuro: escuro não é vazio.
+- **O lugar conta a história com objetos:** se é o fundo do mar, tem barco encalhado, âncora, ossada, cracas, conchas, peixes mortos, marcas da maré. Se é festa, tem faixa, lanternas, mesas postas, coreto, janelas acesas. Pense em pelo menos 20 elementos por lugar.
+- **O monstro tem que dar medo de propósito (pedido do Gabriel, 09/12/2026):** proporções erradas (pescoço comprido, braços longos, cabeça caída de lado), rosto sem algo (nariz, sobrancelha), boca aberta escura, olhos que viram buracos pretos, tiques bruscos. Gente "normal" de cor estranha não assusta.
 - **Um mundo conectado por série,** num só sistema de coordenadas, com o mapa desenhado antes (medida de cada cômodo, porta, TV, onde o POV senta) e a convenção anotada (ex.: yaw positivo = esquerda; 0 = olhando para −z).
+
+## Cenário cheio (regra fixa, decisão do Gabriel 09/12/2026)
+**Todo lugar sempre com muitos elementos: no mínimo 20, entre pessoas e objetos.** Vale para toda série, de dia ou de noite, num quarto ou numa rua. Lugar vazio ou limpo demais volta para ajuste. Referência: `referencias/referencia-policia.md`, seção 5.
+Conte como elemento cada coisa que se distingue no quadro: um figurante, um móvel, uma placa, um carro, um poste, uma pilha de caixas, um quadro na parede. Repetir a mesma coisa (dez janelas iguais) conta uma vez. As ferramentas abaixo são o jeito de chegar lá; use as que combinam com a série:
+- **Quadro em 4 camadas:** algo perto da lente (porta do carro, painel, batente, a mão), o personagem no meio, o fundo com placas e detalhes e, lá longe, a cidade ou a paisagem até o horizonte, mais o céu. Ajuda a não sobrar buraco vazio no quadro.
+- **Inventário por lugar:** liste na bíblia os elementos de cada lugar por camada (perto, meio, fundo, longe), no mínimo 20. A rua da referência tinha mais de 30.
+- **Biblioteca pronta:** `modelos/bairro.tsx` tem rua de bairro com prédios e lojas, porta de aço pichada, vitrine acesa, toldo, ar-condicionado, caixa d'água, antena, postes com fios e halo, faixa de pedestre, poças, carros com interior (bancos, painel, caixas, terço no retrovisor), bar na calçada, orelhão, árvore, lixeira, semáforo com placa de rua, moto de entrega, céu estrelado com lua e cidade de fundo. `<Bairro semente={n} />`: outra semente, outra rua. Copie para `src/mundo/` e use as peças soltas (`Carro`, `Poste`, `Fio`, `Arvore`...) em outros lugares. Exemplo com três quadros: `referencias/exemplos/rua-densa/`. Peça nova feita para uma série e que sirva para outras vai para `modelos/` também.
+- **Detalhe sem pesar o render:** o que fica longe vira desenho na textura (janelas, cortinas, porta de aço, vitrine com prateleiras, pichação, escorrido), com `emissiveMap` só nas janelas acesas. 3D de verdade só no que fica perto da câmera. No teste, cada quadro 1080×1920 levou ~6 s na nuvem.
+- **Cara de Brasil (quando a história se passa aqui):** loja de bairro com nome inventado, porta de aço, caixa d'água azul, fio de poste, ar-condicionado na fachada, mesa de bar de plástico com engradado, orelhão, moto de entrega com baú, placa de carro. Nunca copie nomes de lojas da referência.
+- **Vida ao fundo:** silhueta de alguém numa janela acesa, um figurante encostado que ninguém comenta, carros parados, luzes de casas. O fundo parece habitado.
 
 ## Fichas (A7)
 1. Copie `modelos/fichas.tsx` para `src/Fichas.tsx` e `modelos/fichas.mjs` para `scripts/`. Troque o `ELENCO` pelo da bíblia.

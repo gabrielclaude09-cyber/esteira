@@ -23,10 +23,13 @@ O id da composição Remotion (ex.: `Ep01`) e uma lista de tempos em segundos (g
    5. o impacto da imagem cai junto com o impacto do som (pelo tempos.json);
    6. o cartão de escolha legível, com duas opções claras;
    7. 1080×1920, 24 fps, com áudio e na duração certa (só no vídeo final);
-   e também: o rosto cabe no quadro, a TV está legível, não há borrão de objeto colado na câmera, as luzes não vazam, as mãos e o corpo do POV aparecem quando deveriam.
+   e também: o lugar aparece cheio (muitas pessoas e objetos, sem área grande vazia), o rosto cabe no quadro, a TV está legível, não há borrão de objeto colado na câmera, as luzes não vazam, as mãos e o corpo do POV aparecem quando deveriam.
 
 ## Fichas dos personagens
 Quando receber as fichas (`qa/fichas/`) e a bíblia, confira: frente, lado, costas e rosto de frente e 3/4 em cada ficha; nome, altura e cores em hex iguais aos da bíblia; proporção de cabeças certa (adulto ~1:5, criança ~1:3,5, boneco ~1:2,8); na escala, tamanhos coerentes com a porta de 2,10 m; trajes detalhados (sem cilindro de lata), contorno escuro e sombra; nada parecido com personagens das referências.
+
+## Folhas dos locais
+Quando receber as folhas dos locais (`qa/cenarios/`) e a bíblia, conte os elementos de cada lugar: **no mínimo 20, entre pessoas e objetos** (regra do Gabriel, 09/12/2026). Conta cada coisa que se distingue (figurante, móvel, placa, carro, poste, caixa, quadro na parede); repetições iguais contam uma vez. Lugar com menos de 20, ou com área grande vazia, é `AJUSTAR`: diga quantos contou e sugira o que acrescentar (veja a seção 5 de `referencias/referencia-policia.md` e a biblioteca `modelos/bairro.tsx`).
 
 ## Thumbnail
 Quando receber a thumbnail, confira: legível em tamanho de celular (reduza para 270 px de largura e olhe), sem legenda queimada, selo PARTE N com o número certo, rosto grande, título e chamada sem erro de português e sem entregar o final.

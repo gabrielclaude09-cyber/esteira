@@ -19,6 +19,7 @@ Referências de forma: `referencias/engenharia-reversa.md` seção 5 (Som medido
 - Exclamações marcadas pelo agente de vozes ficam alguns dB acima das outras falas.
 
 ## Como gerar (sem créditos)
+Sintetize primeiro. Um efeito que não convence sintetizado pode vir do ElevenLabs (efeitos sonoros, decisão do Gabriel 08/12/2026), gastando pouco: um pedido por efeito, guardado em `public/sons/epNN/` para nunca pagar de novo.
 Com numpy apenas (o scipy pode não estar instalado), em `scripts/som.py`. O passa-baixa é um filtro de 1 polo por convolução FFT.
 - **Ambiente:** chuva com gotas, chiado de TV, tique-taque, trovão, zumbido de geladeira.
 - **Efeitos:** buzina (onda quadrada com vibrato), estalo, rufar, aplauso (ruído com batidas), whoosh de sucção, passos, vibração do celular, bipe de chamada encerrada, coração.

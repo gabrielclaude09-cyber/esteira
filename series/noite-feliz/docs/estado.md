@@ -1,0 +1,29 @@
+# Noite Feliz
+
+A Parte 1 foi feita no PC do Gabriel, fora da esteira (vozes Gemini, 41 falas, 114,5 s). Na nuvem só existem a bíblia e o roteiro dela (enviados pelo Gabriel em 08/12/2026). Opção vencedora da Parte 1: 🔴 CORRER PRO QUARTO DA VÓ.
+
+Decisão do Gabriel (08/12/2026): a Parte 2 **não segue o modelo de animação da Parte 1**: anima no estilo 3D da esteira (como Show de Calouros). Personagens e cenário 3D feitos na nuvem (A7).
+
+| Etapa | Episódio | Situação | Data | Observação |
+|---|---|---|---|---|
+| A1 Bíblia | — | aprovado | 2026-12-08 | Escrita e enviada pelo Gabriel. Vozes do Gemini já escolhidas na bíblia (casting feito). |
+| A2 Roteiro | ep02 | **aprovado pelo Gabriel** | 2026-12-08 | 34 falas, ~163 palavras, ~105 s previstos. APROVADO pelo revisor-roteiro (2ª rodada). Cópia: /mnt/project-files/noite-feliz/roteiro-ep02.md |
+| A3 Decupagem | ep02 | aprovado | 2026-12-08 | 29 planos; aprovada pelo revisor-decupagem (2ª rodada). Sem corte até o cartão. |
+| A4 Casting de vozes | — | feito | 2026-12-08 | Vozes prontas do Gemini da bíblia (as mesmas da Parte 1), sem Voice design: scripts/falas.py → public/voz/ep02/falas.json. |
+| A5 Narração | ep02 | **aprovada pelo Gabriel** | 2026-12-08 | 34 falas no Gemini (gemini/bruto/*.wav; scripts/vozes_gemini.py todas, nunca gera de novo o que existe) → normalizar_vozes.sh (atempo 1,2, -16 LUFS) → montar_tempos.py: 99,4 s. Léo calado 6,3 s só na tela preta do sino (exceção da bíblia). Efeitos de telhado e telefone ficam para o som. Para ouvir: /mnt/project-files/noite-feliz/narracao-ep02.mp3 |
+| A6 Som | ep02 | **aprovado pelo Gabriel** | 2026-12-08 | `scripts/som.py 02` → `public/sons/ep02/mix.wav` (sintetizado, sem créditos; usa os sons genéricos do som.py do Show de Calouros). -18,1 LUFS, pico -2,3 dBFS; SINO (0:37) é o maior pico; voz 7,1 dB acima do fundo no pior trecho, 16,5 dB na mediana. Voz do pai/tio no telefone com passa-banda; pai e mãe no telhado abafados. "Noite Feliz" cantarolada (domínio público). Cópia: /mnt/project-files/noite-feliz/som-ep02-mix.mp3 |
+| A7 Visual (personagens e cenário) | ep02 | **aprovado pelo Gabriel** | 2026-12-08 | `src/mundo/Personagem.tsx` (7 personagens) e `src/mundo/Casa.tsx` (quarto de hóspedes com armário de veneziana, corredor, quarto da vó; ALVOS da decupagem). Fichas: `node scripts/fichas.mjs` → qa/fichas (revisor-quadros 1ª rodada: 14 ajustes, corrigidos). Cenário: `node scripts/cenarios.mjs` → qa/cenarios. Gabriel pediu para ver antes da prévia: /mnt/project-files/noite-feliz/fichas/ e cenario/. Alturas sem gorro/chifres. |
+| A8 Prévia | ep02 | **aprovada pelo Gabriel** (animação) | 2026-12-08 | Planos 01–09 (0–30 s) em `src/cenas/ep02.tsx` + `src/Episodio.tsx` (composição Ep02). revisor-quadros 1ª rodada: 9 ajustes, corrigidos. `npx remotion render Ep02 out/previa-ep02.mp4 --frames=0-719`. Celular: /mnt/project-files/noite-feliz/previa-ep02-celular.mp4. Do plano 10 em diante a câmera ainda está parada (animar depois da aprovação). |
+| A9 Vídeo final | ep02 | **aprovado pelo Gabriel** | 2026-12-08 | Planos 10–28 animados; legendas (etiqueta + fala na cor), selo PARTE 2, olhos fechados (plano 13 preto, fresta no 14), pulso, glitch, cartão congelado no plano 29. revisor-quadros 1ª rodada: 3 ajustes, corrigidos. `npx remotion render Ep02 out/ep02.mp4`. Celular: /mnt/project-files/noite-feliz/ep02-celular.mp4 |
+| A10 Thumbnail | ep02 | feita (revisor) | 2026-12-08 | Frame limpo (composição Ep02Limpo, quadro 65: o Noel do plano 01) + `scripts/thumbnail.py` (cópia do modelo com recorte, clareamento e brilho nos olhos). "PARTE 2 / NOITE FELIZ / NINGUÉM SAI ATÉ A MEIA-NOITE". out/thumb-ep02.jpg |
+
+## Pendente antes da animação
+- Referência de vídeo: o Gabriel não conseguiu mandar (08/12); fica para os próximos vídeos. Pedido dele que vale já: sem cortes, cenário completo de qualidade, falas coerentes.
+- 08/12 (prévia): Gabriel aprovou a animação, mas o R do Léo saiu caipira ("puxado"). BASE["leo"] em scripts/vozes_gemini.py agora pede sotaque paulistano neutro. 10 falas do Léo com R refeitas em public/voz/ep02/gemini/refeito/ (comando `refazer`); Gabriel aprovou as falas refeitas; trocadas no bruto/ (antigas em gemini/antigo/), tempos (100,9 s) e som refeitos.
+
+## Desempenho
+Regra da casa (08/12/2026): série sem número fixo de episódios; continua enquanto tiver audiência, acaba se cair 2 eps seguidos.
+| Episódio | Audiência | Opção vencedora | Data |
+|---|---|---|---|
+| Parte 1 | (perguntar ao Gabriel) | 🔴 CORRER PRO QUARTO DA VÓ | 2026-12-08 |
+| Parte 2 | (publicar e perguntar) | (enquete) | 2026-12-08 |

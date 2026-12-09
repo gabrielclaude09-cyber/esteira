@@ -28,9 +28,30 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 4 (câ
 - Lente olho-de-peixe com vinheta e leve aberração cromática nas bordas; desfoque de movimento nas viradas.
 - Renderize só o lugar onde a câmera está (`onde`); o que se vê pela porta entra como cenário falso dentro do lugar atual.
 
+## Lição do ep02 de As Duas Cidades (Gabriel reprovou o render, 09/12/2026)
+- **Nada de "cortes do nada":** não escureça a tela para pular um trecho (dez degraus, um andar, a chegada). Mostre o caminho: uma subida ou corrida acelerada à vista, de frente para onde ele vai. Quem precisa mudar de lugar sem ser visto (o vilão) muda enquanto a câmera olha para o outro lado.
+- **Ao chegar num lugar novo, mostre o lugar antes do rosto:** um plano aberto de 2–3 s (a cabeça varre devagar da esquerda para a direita) e só depois o personagem, a 2,5–3 m. Nada de rosto colado na lente.
+- **Figurantes parados ficam parados:** braço balançando à toa parece defeito. Se mexer, que seja de propósito (um tique seco, uma virada de cabeça).
+- Mudança de luz ou névoa entre lugares vai aos poucos (misture as duas pelo caminho), nunca de um quadro para o outro.
+
+## Ângulos e enquadramentos extras (opção, decisão do Gabriel 09/12/2026)
+Use quando a cena pedir; não são obrigatórios em todo episódio. Já a densidade do lugar é obrigatória: no mínimo 20 elementos (pessoas ou objetos) por lugar, como constrói o diretor de arte. Se o enquadramento esconder quase tudo, ajuste a câmera para o lugar aparecer cheio.
+- **Debruçar e olhar de cima para dentro:** pela janela de um carro, por cima de um balcão, para dentro de uma caixa ou de um buraco. A câmera chega perto do vão, desce ~30° e a lanterna na mão (`spotLight` preso ao grupo da câmera) varre o que tem dentro. Confira se o teto ou a borda não tampam a lente (exemplo em `referencias/exemplos/rua-densa/`, quadro 2).
+- **Olhar para cima:** no chão da rua, a cabeça sobe e mostra fachadas, fios, poste com halo e céu. Bom para mostrar o tamanho do lugar.
+- **Dentro de veículo:** as duas mãos no volante, painel com dados do mundo (relógio, temperatura, rádio), teto curvo pela lente, a rua passando pelo para-brisa.
+- **Quadro em camadas (sempre que der):** posicione a câmera para ter algo perto da lente (porta, painel, batente), o personagem no meio e o fundo até o horizonte (ver diretor-de-arte, "Cenário cheio").
+
 ## Mãos e corpo do POV
 - Um `group` com a mesma posição e rotação da câmera (`rotation={[pitch, yaw, 0, "YXZ"]}`); as mãos ficam à frente em −z: manga na cor fixa, pulseira, objeto na mão.
 - As mãos fazem as ações: empurram a porta, pegam o objeto, se erguem no susto. Olhar para baixo mostra o colo, a roupa e os pés.
+- **Cuidado com as mãos (pedido do Gabriel, 08/12/2026, depois da prévia do ep01 de Show de Calouros):**
+  - Mão sempre com **palma, quatro dedos com ponta redonda e polegar**; nunca uma bola só. Use a `Mao` do `Personagem.tsx` (personagens) e o `BracoPOV` (POV), que já fazem isso.
+  - **Ombro do POV fora do quadro** (coordenadas de câmera: x ±0,3, y −0,48, z −0,1). Ombro perto da lente vira um cone gigante de manga.
+  - **Mão a 0,35–0,45 m da lente e com y entre −0,1 e −0,3.** Abaixo de −0,31 ela sai do quadro e só aparece o punho.
+  - **Diga para onde os dedos apontam** (`dedos` no `BracoPOV`): para cima no susto e na frente do rosto, para baixo nos joelhos, para a frente ao segurar. Se não, a mão continua a linha do braço e some atrás do punho.
+  - A pulseira fica no punho, não solta na frente da mão. O objeto na mão (pote, celular, controle) não cobre o rosto de quem fala.
+  - **Confira toda pose de mão num quadro de teste** antes de renderizar: as duas mãos, os dedos e o objeto.
+- **Câmera perto de porta:** confira se a folha aberta não fica na frente da lente (no ep01, o quadro inteiro ficou marrom). Abra a porta contra a parede (`porta` da `Sala`) quando a câmera passa por ela.
 
 ## Personagens em cena
 - **A boca vem das palavras:** `boca(personagem, t)` usa os tempos de cada palavra do `tempos.json`, abre e fecha em sílabas (~7 por segundo) e fecha no fim de cada palavra. **Só quem fala mexe a boca.**
