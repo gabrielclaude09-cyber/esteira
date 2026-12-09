@@ -132,16 +132,16 @@ export const camera = (t: number) => {
 
 // ---------- objetos de mão ----------
 /** Celular: a tela mostra enorme a hora (23:12), quem liga (PAI, TIO BETO) ou "Chamada encerrada". `sinal` pisca a barra de sinal. */
-const Celular = ({ grande, pequeno = "qua, 24 dez", botoes, sinal, acesa = 1 }: { grande: string; pequeno?: string; botoes?: boolean; sinal?: number; acesa?: number }) => {
+export const Celular = ({ grande, pequeno = "qua, 24 dez", botoes, sinal, acesa = 1, fontePequeno = 24 }: { grande: string; pequeno?: string; botoes?: boolean; sinal?: number; acesa?: number; fontePequeno?: number }) => {
   const tela = useCanvas(256, 512, (c) => {
     const g = c.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, "#1B2A4A"); g.addColorStop(1, "#0A0F1E"); c.fillStyle = g; c.fillRect(0, 0, 256, 512);
     c.fillStyle = "#FFFFFF"; c.textAlign = "center";
     c.font = `bold ${Math.min(92, Math.floor(230 / (grande.length * 0.62)))}px sans-serif`; c.fillText(grande, 128, 200);
-    c.font = "bold 24px sans-serif"; c.fillStyle = "#CFE9FF"; c.fillText(pequeno, 128, 250);
+    c.font = `bold ${fontePequeno}px sans-serif`; c.fillStyle = "#CFE9FF"; c.fillText(pequeno, 128, 250 + (fontePequeno - 24) * 1.6);
     if (botoes) for (const [x, cor] of [[64, "#D93A3A"], [192, "#3A8AFF"]] as const) { c.fillStyle = cor; c.beginPath(); c.arc(x, 420, 34, 0, Math.PI * 2); c.fill(); }
     if (sinal !== undefined) for (let i = 0; i < 4; i++) { c.fillStyle = i < sinal ? "#FFFFFF" : "rgba(255,255,255,0.2)"; c.fillRect(196 + i * 12, 40 - i * 7, 8, 10 + i * 7); }
     c.fillStyle = "rgba(255,255,255,0.5)"; c.fillRect(98, 480, 60, 6);
-  }, `cel-${grande}-${pequeno}-${botoes}-${sinal}`);
+  }, `cel-${grande}-${pequeno}-${botoes}-${sinal}-${fontePequeno}`);
   return (
     <group position={[0, 0.06, 0.03]} rotation={[-0.15, 0, 0]}>
       <Caixa p={[0, 0, 0]} s={[0.078, 0.158, 0.012]} cor={"#1F2A36"} />

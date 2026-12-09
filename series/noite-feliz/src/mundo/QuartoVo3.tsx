@@ -1,7 +1,8 @@
 // Parte 3 (Noite Feliz): o quarto da vó cheio e a visão de DEBAIXO DA CAMA. Mesmo sistema de coordenadas de Casa.tsx.
 // Use junto com <QuartoVo parte3 />: a cama baixa da Parte 2 sai e entra a CamaAlta (mesma pegada: x 0,46…2,3 · z −0,72…0,72),
 // com o colchão mais alto (base em 0,44 m) para caber o Léo e a Nina deitados embaixo.
-// Debaixo da cama: o Léo deitado de barriga, a cabeça perto da barra do lado da porta (−z). Olho em OLHO_CAMA, olhando para −z.
+// Debaixo da cama: o Léo deitado de barriga, mais para o fundo da cama (a barra do lado da porta, −z, fica a ~1,2 m da lente). Olho em OLHO_CAMA, olhando para −z.
+// Geografia (decupagem ep03): à esquerda do Léo, ao alcance da mão (~0,6 m), a tralha (caixas, lata, mala); à direita, a Nina deitada, rosto a ~1,0 m.
 // A barra da colcha de crochê (com furinhos) vai de 0,685 m até 0,14 m: o vão de 14 cm mostra o chão do quarto até a porta.
 import React from "react";
 import * as THREE from "three";
@@ -11,7 +12,7 @@ import { Brilho, M, Quadrinho, T } from "./Casa";
 
 type V3 = [number, number, number];
 
-export const OLHO_CAMA: V3 = [1.12, 0.125, -0.12];
+export const OLHO_CAMA: V3 = [1.12, 0.125, 0.48];
 const BASE = 0.44; // base do colchão
 const TOPO = 0.685; // topo da colcha
 const BARRA = 0.14; // barra da colcha (o vão embaixo)
@@ -122,17 +123,12 @@ export const Lata = ({ p, ry = 0, aberta = 0, dentro = true }: { p: V3; ry?: num
     </group>
   );
 };
-/** Dentro da lata: material de costura velho, a foto de 1979 e o bilhete dobrado (letra da vó). */
+/** Dentro da lata: forro de papel, a foto de 1979 e o bilhete dobrado (letra da vó). */
 const ConteudoLata = ({ h, r }: { h: number; r: number }) => {
   const bilhete = useCanvas(512, 360, desenhaBilhete, "bilhete-1979");
   return (
     <group position={[0, h * 0.75, 0]}>
-      {[[-0.05, 0.04, "#8E2A33"], [0.06, 0.05, "#2E5A8A"], [-0.07, -0.05, "#E8E2D2"]].map(([x, z, cor], i) => (
-        <group key={i} position={[x as number, 0.005, z as number]} rotation={[Math.PI / 2, 0, i]}>
-          <Cil p={[0, 0, 0]} r1={0.013} h={0.03} cor={cor as string} /><Cil p={[0, 0.017, 0]} r1={0.017} h={0.004} cor="#C9B48A" /><Cil p={[0, -0.017, 0]} r1={0.017} h={0.004} cor="#C9B48A" />
-        </group>
-      ))}
-      {[...Array(7)].map((_, i) => <Cil key={i} p={[(rnd(i) - 0.5) * r * 1.4, 0.008, (rnd(i + 4) - 0.5) * r * 1.4]} r1={0.008} h={0.003} cor={i % 3 ? "#141012" : "#C9A14A"} />)}
+      <Cil p={[0, 0.002, 0]} r1={r * 0.97} h={0.004} cor="#C9B48A" />
       <Quadro p={[0.01, 0.012, 0.0]} r={[-Math.PI / 2, 0, 0.3]} w={0.11} h={0.075} tx={bilhete} />
     </group>
   );
@@ -191,15 +187,34 @@ export function desenhaFoto1979(c: CanvasRenderingContext2D) {
   c.fillStyle = "#4A2E1E"; c.beginPath(); c.arc(bx, by - 14, 50, Math.PI, 0); c.fill();
   c.fillStyle = "#2A1D15"; c.beginPath(); c.arc(bx - 16, by + 2, 6, 0, Math.PI * 2); c.arc(bx + 16, by + 2, 6, 0, Math.PI * 2); c.fill();
   c.strokeStyle = "#8A3A3A"; c.lineWidth = 4; c.beginPath(); c.arc(bx, by + 18, 13, 0.2, Math.PI - 0.2); c.stroke();
-  // cor de foto velha: amarelado, cantos queimados, vinco
+  // cor de foto velha: amarelado e cantos queimados
   c.fillStyle = "rgba(200,150,70,0.22)"; c.fillRect(x0, y0, w, h);
   const v = c.createRadialGradient(W / 2, H / 2, h * 0.3, W / 2, H / 2, w * 0.7); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(60,30,10,0.55)"); c.fillStyle = v; c.fillRect(x0, y0, w, h);
-  c.strokeStyle = "rgba(255,250,235,0.5)"; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 + w * 0.15, y0); c.lineTo(x0 + w * 0.25, y0 + h); c.stroke();
   pontilhado(c, W, 1500, "rgba(60,40,20,0.12)", 2);
   // os olhos dele brilham por cima do amarelado
   for (const l of [-1, 1]) { c.fillStyle = "rgba(225,242,255,0.95)"; c.beginPath(); c.arc(nx + l * 28, ny - 8, 7, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = "#EDE6D3"; c.fillRect(0, y0 + h, W, H - y0 - h); // a borda de baixo limpa, só a legenda
   c.fillStyle = "#2A2A4A"; c.font = "italic 30px 'Comic Sans MS', cursive"; c.fillText("Natal 1979 — Cida e Betinho", x0 + 10, H - 22);
 }
+/** O bilhete da vó em close (insert do Ato 7): letra grande e inclinada, de ler em 1 s. */
+function desenhaBilheteGrande(c: CanvasRenderingContext2D) {
+  const W = 1024, H = 720;
+  c.fillStyle = "#EADFC0"; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "rgba(110,130,175,0.35)"; c.lineWidth = 3; for (let y = 150; y < H; y += 118) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  c.fillStyle = "rgba(120,90,40,0.18)"; c.fillRect(W / 2 - 4, 0, 8, H); // dobra
+  for (let i = 0; i < 10; i++) { c.fillStyle = `rgba(150,105,45,${0.06 + rnd(i) * 0.08})`; c.beginPath(); c.arc(rnd(i + 3) * W, rnd(i + 9) * H, 30 + rnd(i + 5) * 60, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = "#16205A"; c.textBaseline = "alphabetic";
+  const linhas: [string, number, number][] = [["Querido Papai Noel,", 50, 128], ["pode levar o Beto.", 90, 246], ["Mas devolve no", 50, 364], ["ano que vem.", 90, 482], ["— Cida, 1979", 470, 640]];
+  linhas.forEach(([l, x, y], i) => { c.save(); c.translate(x, y); c.rotate(-0.025 + (i % 2) * 0.015); c.font = `italic bold ${i === 4 ? 78 : 92}px 'FreeSerif', 'DejaVu Serif', serif`; c.fillText(l, 0, 0); c.restore(); });
+}
+export const BilheteGrande = ({ p, r, w = 0.17 }: { p: V3; r?: V3; w?: number }) => {
+  const tx = useCanvas(1024, 720, desenhaBilheteGrande, "bilhete-1979-grande");
+  return <mesh position={p} rotation={r}><planeGeometry args={[w, (w * 720) / 1024]} /><meshBasicMaterial map={tx} color="#E8E2D6" toneMapped={false} side={THREE.DoubleSide} /></mesh>;
+};
+/** Faixa de luz gelada (#CFE9FF) no chão, entrando pelo vão da colcha. */
+export const FaixaFria = ({ p, ry = 0, s = [0.6, 0.8], opac = 0.5 }: { p: V3; ry?: number; s?: [number, number]; opac?: number }) => (
+  <mesh position={p} rotation={[-Math.PI / 2, 0, ry]} userData={{ sem: true, sombra: true }}><planeGeometry args={s} /><meshBasicMaterial map={X.luar()} transparent opacity={opac} depthWrite={false} toneMapped={false} /></mesh>
+);
 export const Foto1979 = ({ p, r, w = 0.15 }: { p: V3; r?: V3; w?: number }) => {
   const tx = useCanvas(768, 560, desenhaFoto1979, "foto-1979");
   return <Quadro p={p} r={r} w={w} h={(w * 560) / 768} tx={tx} />;
@@ -234,7 +249,7 @@ export const CamaAlta = ({ levanta }: { levanta?: [number, number] }) => {
       <Caixa p={[0.49, 0.4, 0]} s={[0.04, 0.1, 1.4]} cor="#3A2418" />
       {[...Array(10)].map((_, i) => <Caixa key={"r" + i} p={[0.6 + i * 0.17, BASE - 0.015, 0]} r={[0, 0, (rnd(i) - 0.5) * 0.04]} s={[0.075, 0.02, 1.38]} cor={i === 6 ? "#4A2E1C" : "#6A4A2C"} />)}
       <Quadro p={[1.35, BASE - 0.002, 0]} r={[Math.PI / 2, 0, 0]} w={1.8} h={1.38} tx={X.colchao()} />
-      {[[0.93, 0.3], [1.28, -0.35], [1.6, 0.1], [1.94, -0.2]].map(([x, z], i) => <Mola key={i} p={[x, BASE - 0.002, z]} caida={i === 1 ? 0.09 : 0.03} />)}
+      {[[0.855, 0.3], [1.195, -0.35], [1.535, 0.1], [1.875, -0.2]].map(([x, z], i) => <Mola key={i} p={[x, BASE - 0.002, z]} caida={i === 1 ? 0.09 : 0.03} />)}
       {/* teia no canto do pé com a travessa */}
       <mesh position={[0.52, BASE - 0.13, -0.67]} rotation={[0, 0, Math.PI]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.24, 0.24]} /><meshBasicMaterial map={X.teia()} transparent depthWrite={false} side={THREE.DoubleSide} /></mesh>
       <mesh position={[2.18, BASE - 0.12, 0.66]} rotation={[0, Math.PI / 2, Math.PI]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.2, 0.2]} /><meshBasicMaterial map={X.teia()} transparent depthWrite={false} side={THREE.DoubleSide} /></mesh>
@@ -258,45 +273,53 @@ export const CamaAlta = ({ levanta }: { levanta?: [number, number] }) => {
     </group>
   );
 };
-/** Mola de colchão escapando pelo estrado (espiral de anéis). */
-const Mola = ({ p, caida }: { p: V3; caida: number }) => (
-  <group position={p}>
-    {[...Array(6)].map((_, i) => <mesh key={i} position={[Math.sin(i) * 0.004, -i * (caida / 5), 0]} rotation={[Math.PI / 2 + 0.15, 0, 0]}><torusGeometry args={[0.028 - i * 0.002, 0.0025, 5, 16]} /><M cor="#8A8A8E" /></mesh>)}
-  </group>
-);
+/** Mola de colchão escapando entre as ripas: espiral de arame escuro presa no fundo do colchão (placa de fixação em cima). */
+const Mola = ({ p, caida }: { p: V3; caida: number }) => {
+  const geo = React.useMemo(() => {
+    const pts = [...Array(61)].map((_, i) => { const u = i / 60, a = u * Math.PI * 10, r = 0.026 - u * 0.007; return new THREE.Vector3(Math.cos(a) * r, -u * caida, Math.sin(a) * r); });
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.0022, 5);
+  }, [caida]);
+  return (
+    <group position={p}>
+      <Caixa p={[0, -0.002, 0]} s={[0.06, 0.004, 0.06]} cor="#3A3A40" />
+      <mesh geometry={geo}><M cor="#4E4E56" /></mesh>
+    </group>
+  );
+};
 
 // ---------- o que mora debaixo da cama ----------
-/** Mala, caixas de sapato, sacola de presentes, novelo, meia, penico, chinelo, sapato, bolas de poeira, névoa rasteira e a faixa de luar. */
+/** Mala, caixas de sapato, sacola de presentes, novelo, meia, penico, chinelo, sapato, guarda-chuva, jornal, pião, bolas de poeira, névoa rasteira e a faixa de luar.
+ *  A tralha fica à ESQUERDA do Léo, perto do pé da cama, ao alcance da mão: a mala (mais à frente), a lata e as caixas (mais atrás). */
 export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean }) => {
   const nevoa = X.nevoa(), luar = X.luar();
   return (
     <group>
-      {/* mala velha de couro com cinta e fecho, deitada do lado da janela */}
-      <group position={[0.98, 0, 0.36]} rotation={[0, 1.35, 0]}>
+      {/* mala velha de couro com cinta e fecho, à esquerda do Léo, deitada ao comprido (paralela a ele), a mais perto da porta */}
+      <group position={[0.66, 0, -0.15]} rotation={[0, 0.06, 0]}>
         <Caixa p={[0, 0.08, 0]} s={[0.32, 0.16, 0.55]} cor="#6A3E22" />
         <Caixa p={[0, 0.162, 0]} s={[0.33, 0.006, 0.56]} cor="#4A2A18" />
         {[-0.15, 0.15].map((z) => <Caixa key={z} p={[0, 0.08, z]} s={[0.335, 0.165, 0.03]} cor="#3A2214" />)}
         <Caixa p={[-0.165, 0.1, 0]} s={[0.01, 0.03, 0.08]} cor="#C9A14A" />
         <Caixa p={[-0.17, 0.12, 0]} s={[0.02, 0.012, 0.12]} cor="#2A1A10" />
       </group>
-      {/* caixas de sapato (uma com a tampa torta) */}
-      <group position={[0.72, 0, -0.42]} rotation={[0, -0.3, 0]}>
+      {/* caixas de sapato (uma com a tampa torta), à esquerda do Léo, encostadas na barra da janela */}
+      <group position={[0.62, 0, 0.55]} rotation={[0, 1.37, 0]}>
         <Caixa p={[0, 0.055, 0]} s={[0.32, 0.11, 0.19]} cor="#C9B48A" />
         <Caixa p={[0.02, 0.118, 0.01]} r={[0, 0.12, 0.05]} s={[0.33, 0.02, 0.2]} cor="#B8322B" />
         <Caixa p={[-0.02, 0.17, 0]} r={[0, 0.2, 0]} s={[0.3, 0.09, 0.18]} cor="#E8E2D2" />
         <Caixa p={[-0.02, 0.218, 0]} r={[0, 0.2, 0]} s={[0.31, 0.012, 0.19]} cor="#3E5A86" />
       </group>
       {/* sacola de presentes vermelha com laço dourado e papel de seda */}
-      <group position={[0.66, 0, 0.45]} rotation={[0, 0.5, 0.08]}>
+      <group position={[1.62, 0, -0.42]} rotation={[0, 0.5, 0.08]}>
         <Caixa p={[0, 0.11, 0]} s={[0.2, 0.22, 0.09]} cor="#C8302C" />
         {[-1, 1].map((l) => <mesh key={l} position={[l * 0.05, 0.24, 0]}><torusGeometry args={[0.035, 0.004, 6, 14, Math.PI]} /><M cor="#D8A531" /></mesh>)}
         <Bola p={[0, 0.235, 0]} r={0.06} s={[1.4, 0.6, 0.7]} cor="#F2E8CF" />
         <Caixa p={[0, 0.12, 0.047]} s={[0.022, 0.2, 0.004]} cor="#D8A531" />
       </group>
       {/* novelo de lã com o fio solto */}
-      <Bola p={[1.3, 0.045, -0.62]} r={0.045} cor="#D9A441" />
-      {[...Array(6)].map((_, i) => <mesh key={i} position={[1.3, 0.045, -0.62]} rotation={[i * 0.5, i * 1.1, 0]}><torusGeometry args={[0.046, 0.003, 4, 20]} /><M cor="#B8862E" /></mesh>)}
-      <mesh position={[1.22, 0.003, -0.5]} rotation={[-Math.PI / 2, 0, 0.7]}><torusGeometry args={[0.09, 0.0025, 4, 20, 2.2]} /><M cor="#D9A441" /></mesh>
+      <Bola p={[0.98, 0.045, -0.5]} r={0.045} cor="#D9A441" />
+      {[...Array(6)].map((_, i) => <mesh key={i} position={[0.98, 0.045, -0.5]} rotation={[i * 0.5, i * 1.1, 0]}><torusGeometry args={[0.046, 0.003, 4, 20]} /><M cor="#B8862E" /></mesh>)}
+      <mesh position={[0.9, 0.003, -0.38]} rotation={[-Math.PI / 2, 0, 0.7]}><torusGeometry args={[0.09, 0.0025, 4, 20, 2.2]} /><M cor="#D9A441" /></mesh>
       {/* meia perdida (listrada) */}
       <group position={[1.05, 0.012, 0.05]} rotation={[0, 0.9, 0]}>
         <Caixa p={[0, 0, 0]} s={[0.05, 0.02, 0.16]} cor="#E8E2D2" />
@@ -304,37 +327,53 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Caixa p={[0, 0, 0.09]} r={[0, 0.6, 0]} s={[0.05, 0.02, 0.07]} cor="#B8322B" />
       </group>
       {/* penico esmaltado branco com borda azul */}
-      <group position={[0.62, 0, -0.05]}>
+      <group position={[1.85, 0, -0.45]}>
         <Cil p={[0, 0.07, 0]} r1={0.11} r2={0.09} h={0.14} cor="#EDEAE3" />
         <mesh position={[0, 0.14, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.112, 0.01, 6, 24]} /><M cor="#2E4E8A" /></mesh>
         <mesh position={[0.12, 0.085, 0]} rotation={[0, 0, 0]}><torusGeometry args={[0.035, 0.008, 6, 14, Math.PI]} /><M cor="#EDEAE3" /></mesh>
         <Bola p={[-0.05, 0.11, 0.08]} r={0.012} cor="#3A3A3A" />
       </group>
       {/* chinelo virado e um pé de sapato social velho */}
-      <group position={[1.4, 0.012, -0.1]} rotation={[0, -0.8, 0]}>
+      <group position={[0.9, 0.012, -0.22]} rotation={[0, -0.8, 0]}>
         <Caixa p={[0, 0, 0]} s={[0.1, 0.02, 0.25]} cor="#7A4E2D" />
         <mesh position={[0, 0.01, 0.04]}><torusGeometry args={[0.05, 0.012, 6, 14, Math.PI]} /><M cor="#5A3A24" /></mesh>
       </group>
-      <group position={[1.35, 0, 0.3]} rotation={[0, 2.4, 0]}>
+      <group position={[0.92, 0, 0.06]} rotation={[0, 2.4, 0]}>
         <Bola p={[0, 0.04, 0.03]} r={0.05} s={[0.9, 0.8, 2.2]} cor="#2A1A14" />
         <Caixa p={[0, 0.008, 0.03]} s={[0.09, 0.016, 0.24]} cor="#141012" />
         <Caixa p={[0, 0.03, -0.09]} s={[0.07, 0.05, 0.04]} cor="#141012" />
       </group>
-      {/* a lata de biscoito (fechada, entre as mãos do Léo) */}
-      {lata && <Lata p={[0.97, 0, -0.45]} ry={0.4} />}
-      {/* bolas de poeira e fiapos no taco */}
-      {[...Array(14)].map((_, i) => <Bola key={"p" + i} p={[0.55 + rnd(i) * 1.6, 0.01, -0.68 + rnd(i + 20) * 1.3]} r={0.008 + rnd(i + 3) * 0.012} s={[1.3, 0.4, 1]} cor="#9A948A" />)}
-      {/* faixa de luar gelado entrando pelo vão do lado da porta + névoa rasteira */}
+      {/* guarda-chuva preto fechado, jornal velho dobrado e um pião de madeira */}
+      <group position={[1.6, 0.02, 0.05]} rotation={[Math.PI / 2, 0, 0.12]}>
+        <Cil p={[0, 0, 0]} r1={0.022} r2={0.008} h={0.7} cor="#16161C" />
+        <Cil p={[0, 0.4, 0]} r1={0.006} h={0.1} cor="#9A9AA0" />
+        <mesh position={[0.03, -0.37, 0]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.03, 0.008, 6, 14, Math.PI]} /><M cor="#4A2E1C" /></mesh>
+      </group>
+      <group position={[1.32, 0.003, 0.22]} rotation={[0, 0.35, 0]}>
+        <Caixa p={[0, 0, 0]} s={[0.28, 0.005, 0.2]} cor="#D8CFB4" />
+        {[-0.06, 0, 0.06].map((z) => <Caixa key={z} p={[0.02, 0.003, z]} s={[0.2, 0.002, 0.012]} cor="#5A5448" />)}
+        <Caixa p={[-0.08, 0.003, -0.03]} s={[0.07, 0.002, 0.09]} cor="#7A7266" />
+      </group>
+      <group position={[1.42, 0.028, -0.18]} rotation={[0.2, 0, 1.25]}>
+        <Cil p={[0, 0, 0]} r1={0.035} r2={0.004} h={0.055} cor="#B8322B" />
+        <Cil p={[0, 0.034, 0]} r1={0.006} h={0.018} cor="#E8D9B0" />
+        <mesh position={[0, 0.01, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.026, 0.004, 5, 16]} /><M cor="#D9A441" /></mesh>
+      </group>
+      {/* a lata de biscoito (fechada), encostada entre as caixas e a mala */}
+      {lata && <Lata p={[0.66, 0, 0.24]} ry={0.4} />}
+      {/* bolas de poeira e fiapos no taco (rente ao chão) */}
+      {[...Array(14)].map((_, i) => <Bola key={"p" + i} p={[1.0 + rnd(i) * 1.1, 0.004, -0.66 + rnd(i + 20) * 1.0]} r={0.006 + rnd(i + 3) * 0.008} s={[1.3, 0.35, 1]} cor="#7A746A" />)}
+      {/* faixa de luar gelado entrando pelo vão do lado da porta + névoa rasteira (só debaixo da cama) */}
       <mesh position={[1.05, 0.004, -0.42]} rotation={[-Math.PI / 2, 0, 0.12]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.55, 0.6]} /><meshBasicMaterial map={luar} transparent opacity={0.22} depthWrite={false} toneMapped={false} /></mesh>
-      {[0, 1, 2].map((i) => <mesh key={"n" + i} position={[0.2 + i * 0.7, 0.025 + i * 0.012, -1.35 + Math.sin(t * 0.3 + i) * 0.05]} rotation={[-Math.PI / 2, 0, i]} userData={{ sem: true, sombra: true }}><planeGeometry args={[2.0, 1.1]} /><meshBasicMaterial map={nevoa} transparent opacity={0.3} depthWrite={false} /></mesh>)}
+      {[0, 1].map((i) => <mesh key={"n" + i} position={[1.0 + i * 0.7, 0.02 + i * 0.01, -0.2 + i * 0.3 + Math.sin(t * 0.3 + i) * 0.03]} rotation={[-Math.PI / 2, 0, i]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.9, 0.8]} /><meshBasicMaterial map={nevoa} transparent opacity={0.18} depthWrite={false} /></mesh>)}
       {/* poeira no ar, acesa pelo luar */}
-      {[...Array(30)].map((_, i) => <Brilho key={"a" + i} p={[0.7 + rnd(i + 40) * 0.9, 0.03 + ((rnd(i + 41) * 0.3 + t * 0.01 * (1 + rnd(i))) % 0.3), -0.95 + rnd(i + 42) * 0.45]} s={[0.0012, 0.0012, 0.0012]} cor="#DDEBFA" opac={0.6} />)}
+      {[...Array(30)].map((_, i) => <Brilho key={"a" + i} p={[0.9 + rnd(i + 40) * 0.7, 0.03 + ((rnd(i + 41) * 0.3 + t * 0.01 * (1 + rnd(i))) % 0.3), -1.0 + rnd(i + 42) * 0.25]} s={[0.0012, 0.0012, 0.0012]} cor="#DDEBFA" opac={0.6} />)}
     </group>
   );
 };
 export const LuzDebaixo = () => (<>
   {/* claridade fria que escapa pelo vão e um resto quente da vela pelos furinhos do crochê (nada verde) */}
-  <pointLight position={[1.0, 0.06, -1.65]} intensity={0.5} color="#AFC8EA" decay={2} distance={2.4} />
+  <pointLight position={[1.0, 0.06, -1.65]} intensity={0.3} color="#CFE9FF" decay={2} distance={2.4} />
   <pointLight position={[1.9, 0.25, -1.0]} intensity={0.2} color="#FFB060" decay={2} distance={1.6} />
 </>);
 
@@ -363,7 +402,48 @@ const radioFrente = (c: CanvasRenderingContext2D) => {
   c.fillStyle = "#E8DCB0"; c.fillRect(156, 20, 88, 50); c.fillStyle = "#3A2418"; c.font = "11px sans-serif"; c.fillText("55  70  90  120  160", 158, 50); c.fillStyle = "#B8322B"; c.fillRect(196, 26, 3, 38);
 };
 
-export const ExtrasVo = ({ t = 0 }: { t?: number }) => {
+/** A fita vermelha caída no chão, perto da porta (grande, para ler no celular): laço e duas pontas compridas. */
+const FitaChao = () => (
+  <group position={[0.3, 0.006, -1.4]} rotation={[0, 0.5, 0]}>
+    {[1, -1].map((l) => <mesh key={l} position={[l * 0.06, 0.01, 0]} rotation={[-Math.PI / 2, 0, l * 0.35]} scale={[1.5, 0.85, 1]}><torusGeometry args={[0.04, 0.011, 6, 18]} /><M cor="#C8302C" /></mesh>)}
+    <Caixa p={[0, 0.012, 0]} s={[0.04, 0.02, 0.035]} cor="#B8202A" />
+    {[[1, 0.42, 0.25], [-1, 0.34, -0.35]].map(([l, comp, giro]) => <group key={l} position={[0, 0.003, 0.01]} rotation={[0, giro, 0]}>
+      <Caixa p={[l * 0.02, 0, comp / 2]} r={[0, l * 0.12, 0]} s={[0.045, 0.004, comp]} cor="#C8302C" />
+      <Caixa p={[l * 0.06, 0, comp + 0.03]} r={[0, l * 0.5, 0]} s={[0.045, 0.004, 0.08]} cor="#B8202A" />
+    </group>)}
+  </group>
+);
+const SagradoCoracao = (c: CanvasRenderingContext2D) => {
+  c.fillStyle = "#6A3A2A"; c.fillRect(0, 0, 256, 295); c.fillStyle = "#E8C98A"; c.fillRect(14, 14, 228, 267);
+  const g = c.createRadialGradient(128, 150, 10, 128, 150, 130); g.addColorStop(0, "#F2E2B0"); g.addColorStop(1, "#B88A50"); c.fillStyle = g; c.fillRect(20, 20, 216, 255);
+  c.fillStyle = "#8E2A33"; c.beginPath(); c.moveTo(128, 120); c.lineTo(60, 275); c.lineTo(196, 275); c.fill();
+  c.fillStyle = "#D9A47E"; c.beginPath(); c.arc(128, 95, 34, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#4A2E1E"; c.beginPath(); c.arc(128, 86, 36, Math.PI, 0); c.fill(); c.fillRect(92, 86, 14, 50); c.fillRect(150, 86, 14, 50);
+  c.strokeStyle = "#F2D27A"; c.lineWidth = 5; c.beginPath(); c.arc(128, 90, 50, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = "#D8202A"; c.beginPath(); c.arc(120, 190, 12, 0, Math.PI * 2); c.arc(136, 190, 12, 0, Math.PI * 2); c.fill(); c.beginPath(); c.moveTo(108, 195); c.lineTo(128, 220); c.lineTo(148, 195); c.fill();
+  c.fillStyle = "#F2C45A"; c.fillRect(124, 160, 8, 18);
+};
+const fotoAntiga = (c: CanvasRenderingContext2D) => {
+  c.fillStyle = "#3A2418"; c.fillRect(0, 0, 256, 330); c.fillStyle = "#C9B896"; c.beginPath(); c.ellipse(128, 165, 108, 150, 0, 0, Math.PI * 2); c.fill();
+  for (const [x, cor] of [[95, "#2A2A2A"], [160, "#4A3A3A"]] as const) { c.fillStyle = cor; c.beginPath(); c.ellipse(x, 250, 42, 80, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#B8A080"; c.beginPath(); c.arc(x, 145, 26, 0, Math.PI * 2); c.fill(); c.fillStyle = "#2A1D15"; c.beginPath(); c.arc(x, 135, 27, Math.PI, 0); c.fill(); c.fillStyle = cor; }
+  c.fillStyle = "rgba(120,80,30,0.25)"; c.fillRect(0, 0, 256, 330);
+};
+const prato = (i: number) => (c: CanvasRenderingContext2D) => {
+  c.fillStyle = "#F2EEE4"; c.fillRect(0, 0, 256, 256); c.strokeStyle = "#2E4E8A"; c.lineWidth = 14; c.beginPath(); c.arc(128, 128, 112, 0, Math.PI * 2); c.stroke();
+  c.lineWidth = 4; c.beginPath(); c.arc(128, 128, 88, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = "#2E4E8A"; for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; c.beginPath(); c.ellipse(128 + Math.cos(a) * 45, 128 + Math.sin(a) * 45, 18, 9, a, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = i ? "#B8322B" : "#D9A441"; c.beginPath(); c.arc(128, 128, 22, 0, Math.PI * 2); c.fill();
+};
+const relogio = (c: CanvasRenderingContext2D) => {
+  c.fillStyle = "#4A2E1C"; c.fillRect(0, 0, 256, 256); c.fillStyle = "#EFE6D2"; c.beginPath(); c.arc(128, 128, 104, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#2A1D15"; c.font = "bold 26px serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  for (let h = 1; h <= 12; h++) { const a = (h / 12) * Math.PI * 2 - Math.PI / 2; c.fillText(String(h), 128 + Math.cos(a) * 82, 128 + Math.sin(a) * 82); }
+  c.strokeStyle = "#141012"; c.lineCap = "round"; // parado em 11h20
+  c.lineWidth = 8; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos((11.33 / 12) * Math.PI * 2 - Math.PI / 2) * 50, 128 + Math.sin((11.33 / 12) * Math.PI * 2 - Math.PI / 2) * 50); c.stroke();
+  c.lineWidth = 5; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos((20 / 60) * Math.PI * 2 - Math.PI / 2) * 76, 128 + Math.sin((20 / 60) * Math.PI * 2 - Math.PI / 2) * 76); c.stroke();
+};
+
+export const ExtrasVo = ({ t = 0, fita = 0 }: { t?: number; fita?: number }) => {
   const radio = useCanvas(256, 160, radioFrente, "radio-frente");
   return (
     <group>
@@ -378,8 +458,14 @@ export const ExtrasVo = ({ t = 0 }: { t?: number }) => {
         <Cil p={[0, 0.45, 0]} r1={0.012} h={0.9} cor="#3A2418" />
         <mesh position={[0.05, 0.9, 0]}><torusGeometry args={[0.05, 0.013, 6, 14, Math.PI]} /><M cor="#3A2418" /></mesh>
       </group>
-      {/* quadro de santo em cima do criado-mudo */}
-      <Quadrinho p={[2.29, 1.45, -1.12]} r={[0, -Math.PI / 2, 0]} w={0.26} h={0.35} chave="santo" desenho={Santo} />
+      {/* quadro de santo no alto, em cima do criado-mudo */}
+      <Quadrinho p={[2.29, 1.9, -1.15]} r={[0, -Math.PI / 2, 0]} w={0.32} h={0.43} chave="santo" desenho={Santo} />
+      {/* parede alta da porta: Sagrado Coração em cima da porta, foto oval dos pais da vó, dois pratos de parede e o relógio parado */}
+      <Quadrinho p={[0, 2.45, -1.74]} w={0.26} h={0.3} chave="sagrado-coracao" desenho={SagradoCoracao} />
+      <Quadrinho p={[-1.5, 2.12, -1.74]} w={0.28} h={0.36} chave="pais-da-vo" desenho={fotoAntiga} oval />
+      {[0.68, 1.3].map((x, i) => <Quadrinho key={"pr" + i} p={[x, 2.18, -1.74]} w={0.24} h={0.24} chave={"prato-" + i} desenho={prato(i)} oval />)}
+      <Quadrinho p={[1.85, 1.98, -1.74]} w={0.26} h={0.26} chave="relogio" desenho={relogio} oval />
+      {fita >= 1 && <FitaChao />}
       {/* cabideiro de pé com o casaco de lã e o lenço, entre a porta e o criado-mudo */}
       <group position={[1.05, 0, -1.5]}>
         <Cil p={[0, 0.85, 0]} r1={0.022} h={1.7} cor="#3A2418" />
@@ -398,8 +484,8 @@ export const ExtrasVo = ({ t = 0 }: { t?: number }) => {
         <Caixa p={[0, 0, 0]} s={[0.09, 0.02, 0.24]} cor="#7A4E2D" />
         <mesh position={[0, 0.01, 0.04]}><torusGeometry args={[0.045, 0.012, 6, 14, Math.PI]} /><M cor="#5A3A24" /></mesh>
       </group>)}
-      {/* máquina de costura de pedal (mesa, pedal de ferro, cabeçote preto) no canto da janela */}
-      <group position={[1.95, 0, 1.55]} rotation={[0, -Math.PI / 2, 0]}>
+      {/* máquina de costura de pedal (mesa, pedal de ferro, cabeçote preto) na parede da janela, entre o guarda-roupa e a janela */}
+      <group position={[-0.85, 0, 2.03]} rotation={[0, Math.PI, 0]}>
         <Caixa p={[0, 0.76, 0]} s={[0.9, 0.04, 0.45]} cor="#5A3A24" />
         <Caixa p={[0.3, 0.6, 0]} s={[0.25, 0.28, 0.42]} cor="#4A2E1C" />
         {[-1, 1].map((l) => <group key={l} position={[l * 0.38, 0, 0]}>
@@ -418,28 +504,28 @@ export const ExtrasVo = ({ t = 0 }: { t?: number }) => {
           <Caixa p={[-0.25, 0.03, 0.12]} r={[0, 0.3, 0]} s={[0.22, 0.004, 0.14]} cor="#B65A4E" />
         </group>
       </group>
-      {/* cesto de vime com novelos e agulhas de tricô */}
-      <group position={[1.25, 0, 1.95]}>
+      {/* cesto de vime com novelos e agulhas de tricô, embaixo da janela */}
+      <group position={[-0.2, 0, 1.98]}>
         <Cil p={[0, 0.13, 0]} r1={0.2} r2={0.16} h={0.26} cor="#B08A5A" />
         {[0.05, 0.12, 0.19].map((y) => <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.165 + y * 0.15, 0.008, 4, 24]} /><M cor="#8A6A44" /></mesh>)}
         {[[-0.07, 0.04, "#B65A4E"], [0.07, 0.02, "#D9A441"], [0, -0.08, "#5E7A9A"], [0.02, 0.09, "#EFE6D2"]].map(([x, z, cor], i) => <Bola key={i} p={[x as number, 0.27, z as number]} r={0.07} cor={cor as string} />)}
         {[-1, 1].map((l) => <Cil key={l} p={[l * 0.03, 0.38, 0]} r={[0, 0, l * 0.4]} r1={0.005} h={0.32} cor="#C9C9CF" />)}
       </group>
       {/* rádio antigo de madeira e santinhos numa prateleira em cima da máquina */}
-      <Caixa p={[2.2, 1.45, 1.5]} s={[0.2, 0.03, 0.7]} cor="#4A2E1C" />
-      <group position={[2.2, 1.465, 1.35]} rotation={[0, -Math.PI / 2, 0]}>
+      <Caixa p={[-0.85, 1.45, 2.2]} s={[0.7, 0.03, 0.2]} cor="#4A2E1C" />
+      <group position={[-1.0, 1.465, 2.2]} rotation={[0, Math.PI, 0]}>
         <Caixa p={[0, 0.1, 0]} s={[0.32, 0.2, 0.13]} cor="#6A3E22" />
         <Quadro p={[0, 0.1, 0.066]} w={0.31} h={0.19} tx={radio} />
         {[-0.08, 0.1].map((x) => <Cil key={x} p={[x + 0.02, 0.04, 0.07]} r={[Math.PI / 2, 0, 0]} r1={0.018} h={0.02} cor="#C9A14A" />)}
         <Cil p={[0.12, 0.3, -0.02]} r={[0, 0, -0.5]} r1={0.003} h={0.25} cor="#9A9AA0" />
       </group>
-      {[0, 1, 2].map((i) => <Caixa key={"s" + i} p={[2.26, 1.53, 1.62 + i * 0.08]} r={[0.1 * (i - 1), 0, 0]} s={[0.005, 0.11, 0.07]} cor={["#E8D9B0", "#C9D9E8", "#F2D0D0"][i]} />)}
+      {[0, 1, 2].map((i) => <Caixa key={"s" + i} p={[-0.72 + i * 0.08, 1.525, 2.26]} r={[0, 0, 0.1 * (i - 1)]} s={[0.07, 0.11, 0.005]} cor={["#E8D9B0", "#C9D9E8", "#F2D0D0"][i]} />)}
       {/* calendário de dezembro de 1979, desbotado, na parede da máquina */}
-      <Quadrinho p={[2.29, 1.85, 1.25]} r={[0, -Math.PI / 2, 0]} w={0.24} h={0.34} chave="calendario-1979" desenho={Calendario1979} />
+      <Quadrinho p={[-0.55, 1.9, 2.29]} r={[0, Math.PI, 0]} w={0.24} h={0.34} chave="calendario-1979" desenho={Calendario1979} />
       {/* santinhos presos na moldura do espelho da cômoda */}
       {[0, 1, 2].map((i) => <Caixa key={"e" + i} p={[-1.83, 1.25 + i * 0.22, -0.25 + (i - 1) * 0.3]} r={[0.15 * (i - 1), 0, 0]} s={[0.005, 0.1, 0.065]} cor={["#F2E2B0", "#D0E0F2", "#F2D0E0"][i]} />)}
-      {/* ventilador de pé desligado, virado para a cama */}
-      <group position={[-0.9, 0, 2.0]} rotation={[0, 2.6, 0]}>
+      {/* ventilador de pé desligado, no canto da janela com a cabeceira, virado para a cama */}
+      <group position={[1.9, 0, 1.9]} rotation={[0, -2.6, 0]}>
         <Cil p={[0, 0.02, 0]} r1={0.16} h={0.04} cor="#D8D2C2" />
         <Cil p={[0, 0.6, 0]} r1={0.018} h={1.15} cor="#BDB7A8" />
         <group position={[0, 1.2, 0.05]} rotation={[-0.15, 0, 0]}>

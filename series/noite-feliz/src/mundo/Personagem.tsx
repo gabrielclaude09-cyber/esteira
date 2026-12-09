@@ -92,7 +92,7 @@ const Calota = ({ rc, cor, y = 0.1, frente = 0.45, nuca = 0.75, s = 1.06 }: { rc
 
 // ---------- partes ----------
 /** Mão de desenho: palma, quatro dedos com a ponta redonda e o polegar (nunca a mão de bola). Os dedos descem (−y); `fecha` 0..1 dobra os dedos. */
-const Mao = ({ r, cor, map, fecha = 0.25 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number }) => (
+export const Mao = ({ r, cor, map, fecha = 0.25 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number }) => (
   <group>
     <Esf p={[0, -r * 0.35, 0]} s={[r * 0.95, r * 0.95, r * 0.48]} cor={cor} map={map} />
     {[-1.5, -0.5, 0.5, 1.5].map((i) => {
@@ -195,11 +195,11 @@ const Olho = ({ x, rc, iris, olhos, pele, tam = 1, cilios }: { x: number; rc: nu
   );
 };
 /** Olho do Noel: pequeno, fundo, só dois pontinhos gelados que brilham (bíblia). */
-const OlhoNoel = ({ x, rc }: { x: number; rc: number }) => (
+const OlhoNoel = ({ x, rc, halo = 1 }: { x: number; rc: number; halo?: number }) => (
   <group position={[x, rc * 0.1, rc * 0.9]} rotation={[0, Math.asin(x / rc) * 0.9, 0]}>
     <Esf s={[rc * 0.15, rc * 0.1, rc * 0.06]} cor="#2A0C10" sem />
     <Esf p={[0, 0, rc * 0.055]} s={[rc * 0.085, rc * 0.075, rc * 0.03]} cor={VISUAL.noel.iris} sem brilho={1.6} />
-    <mesh position={[0, 0, rc * 0.07]} userData={{ sem: true }}><circleGeometry args={[rc * 0.16, 20]} /><meshBasicMaterial color={VISUAL.noel.iris} transparent opacity={0.28} depthWrite={false} /></mesh>
+    <mesh position={[0, 0, rc * 0.07]} userData={{ sem: true }}><circleGeometry args={[rc * 0.16 * Math.sqrt(halo), 20]} /><meshBasicMaterial color={VISUAL.noel.iris} transparent opacity={Math.min(0.28 * halo, 0.8)} depthWrite={false} /></mesh>
   </group>
 );
 /** Olho de botão do ajudante: disco escuro com quatro furos e linha cruzada. */
@@ -216,6 +216,7 @@ export type Props = {
   tipo: Tipo; p?: V3; ry?: number; pose?: Pose; olhos?: Olhos; bracoE?: Braco; bracoD?: Braco;
   cabeca?: V3; boca?: number; escala?: number; assento?: number; curva?: number;
   /** objeto na mão direita no lugar do de sempre */ maoD?: React.ReactNode;
+  /** Noel: brilho gelado em volta dos olhos (1 = o da ficha) */ halo?: number;
 };
 
 /** Formato do tronco de cada um (raio, altura acima do quadril, em k). */
@@ -301,7 +302,7 @@ export const Personagem = (props: Props) => {
       {/* bochechas (coradas demais no Noel) */}
       {tipo !== "ajudante" && [1, -1].map((l) => <Esf key={l} p={[l * rc * 0.55, -rc * 0.22, rc * 0.74]} s={tipo === "noel" ? [rc * 0.24, rc * 0.17, rc * 0.12] : [rc * 0.15, rc * 0.08, rc * 0.04]} cor={tipo === "noel" ? TRAJE.noel.bochecha : "#E07A6A"} sem />)}
       {/* olhos */}
-      {tipo === "noel" ? <><OlhoNoel x={rc * 0.33} rc={rc} /><OlhoNoel x={-rc * 0.33} rc={rc} /></> :
+      {tipo === "noel" ? <><OlhoNoel x={rc * 0.33} rc={rc} halo={props.halo} /><OlhoNoel x={-rc * 0.33} rc={rc} halo={props.halo} /></> :
         tipo === "ajudante" ? <><OlhoBotao x={rc * 0.36} rc={rc} /><OlhoBotao x={-rc * 0.36} rc={rc} /></> : <>
           <Olho x={rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
           <Olho x={-rc * 0.36} rc={rc} iris={v.iris} olhos={olhos} pele={v.pele} tam={ROSTO[tipo].olho} cilios={ROSTO[tipo].cilios} />
