@@ -1,0 +1,67 @@
+# NOITE FELIZ: bíblia da série
+
+**Formato:** POV em 3D cartoon low-poly (você é o Léo), vertical 1080×1920, 24 fps, 90 a 115 s por episódio, **episódios conforme a audiência** (regra da casa, 08/12/2026), cada um terminando num cartão de escolha.
+**Gênero:** terror de verdade, sem violência explícita. Ninguém se machuca na tela: quem é achado some e reaparece só como voz no telhado. O medo vem do escuro, do som que chega perto e de uma figura de Natal que deveria ser inofensiva.
+**Canal:** moysespov (segunda série). O nome do canal nunca aparece na história.
+
+## A premissa
+Noite de Natal na casa da Vó Cida, com calor de dezembro, pisca-pisca, ceia farta e família feliz. O tio Beto, que ia se fantasiar de Papai Noel, manda mensagem: *"Fiquei preso na estrada, não vou conseguir ir."* No mesmo minuto, batem na porta: **"Ho, ho, ho!"**
+O Papai Noel que entra é perfeito: sabe o nome de todos, sabe os segredos de cada um e faz todo mundo rir. Então ele propõe uma brincadeira de esconde-esconde que vai até a meia-noite. **Quem ele achar acordado vai passear no trenó dele.**
+Foi a cartinha da Nina que o chamou. E a vó já brincou disso antes, em 1979.
+
+## Regras do mundo
+1. **A brincadeira** começa quando ele termina de contar até cem e só acaba quando o relógio cuco bate meia-noite.
+2. **Os ajudantes escutam.** Eles têm olhos de botão e não enxergam. Acham você pelo barulho: passos, objetos, gritos, celular vibrando. **Guizos tilintando = um ajudante perto. Fique em silêncio.**
+3. **O Papai Noel enxerga.** Ele só vê quem está de olhos abertos. **O sino grande tocou = feche os olhos e finja que dorme.** Um "ho, ho, ho" baixinho = ele está no mesmo cômodo.
+4. **Quem é achado vai "passear no trenó":** some sem deixar nada e depois aparece como voz no telhado, feliz demais, chamando os outros para "subir também".
+5. **Ele nunca entra no quarto da vó.** A porta tem uma fita vermelha amarrada na maçaneta. Ninguém sabe por quê.
+6. **Ele não pode mentir e não aceita "não".** Se alguém disser "não" a ele, perde a vez.
+
+**Perguntas em aberto:** o que a vó fez em 1979? Quem ele levou daquela vez? O que a Nina escreveu na carta? Onde está o tio Beto de verdade?
+
+## Paleta
+| Papel | Cor | Onde |
+|---|---|---|
+| Natal (o calor) | dourado `#F2B84B`, vermelho natalino `#C8302C`, verde-pinheiro `#1F5E3B`, madeira `#7A4E2D`, parede creme `#F1E3C6` | casa, mesa, árvore, enfeites |
+| Pisca-pisca | vermelho, verde, azul e amarelo saturados | árvore, janela, beiral; vão se apagando ao longo da série |
+| Escuro da brincadeira | azul-noite `#0C1222`, sombra `#1A1F2E` | a casa com a luz cortada |
+| **A ameaça** | **branco-azulado gelado `#CFE9FF`** | os olhos dele (dois pontinhos que brilham), a luz da lua pelas frestas, o brilho do sino; invade o quadro ao longo da série |
+
+## Elenco (cor de roupa fixa, voz fixa e cor de legenda fixa)
+| Personagem | Quem é | Visual | Voz (Gemini) | Legenda |
+|---|---|---|---|---|
+| **LÉO (você)** | 16 anos, medroso e piadista de nervoso, fala o tempo todo (quase sempre sussurrando, porque os ajudantes escutam) | **moletom vermelho com estampa de rena `#B8322B`**, bermuda jeans, chinelo; pele morena-clara `#C99272` | **Puck** (rapaz, rápido, exclamações altas) | branco, *itálico* |
+| **MÃE (Sandra)** | prática, ri de tudo, a primeira que não acredita | blusa verde-garrafa `#2F6B4F`, brinco de bolinha de Natal | **Despina** | verde-claro `#8FE0A8` |
+| **PAI (Marcos)** | o palhaço da família, adora o Papai Noel | camisa estampada de rena `#3A6FB0`, gorro de Natal torto | **Sadachbia** (animado) | laranja `#FFB347` |
+| **NINA** | 7 anos, irmã do Léo, encantada com ele; foi ela quem escreveu a carta | vestido branco `#F4F1EA`, **tiara de chifre de rena** | **Leda** (estilo criança) | rosa `#FF9CC8` |
+| **VÓ CIDA** | a dona da casa, sabe de alguma coisa e não conta | xale dourado `#D9A441`, óculos, cabelo branco em coque | **Gacrux** (senhora, firme) | dourado `#FFD866` |
+| **PAPAI NOEL** | a ameaça; sempre gentil, nunca tira a barba | veludo vermelho-vinho escuro demais `#7E1620`, barba branca enorme que **não se mexe quando ele ri**, bochechas coradas demais, olhos pequenos que brilham `#CFE9FF`, luvas brancas, sino de bronze; é **mais alto que a porta** e se abaixa para passar | **Algenib** (grave, quente demais; sussurra) | branco-gelo `#CFE9FF` |
+| **AJUDANTES** (coro, sem falas) | do tamanho de uma criança | roupa de feltro verde, gorro com guizo, rosto de boneco de pano com **olhos de botão** e sorriso costurado | só risadinhas e guizos (efeito) | (sem fala) |
+| **TIO BETO** (só pelo telefone) | o tio que ia fazer o Papai Noel | aparece só na tela do celular | **Iapetus** + efeito de telefone | azul-acinzentado `#A9B8D9` |
+
+## Geografia: a casa da vó (térrea, fixa)
+- **Sala** (centro): a **árvore de Natal** no canto esquerdo, com a **carta da Nina pendurada** num galho, e o presépio na estante. O sofá fica de frente para a TV, a **porta da frente ao fundo** e a janela grande com pisca-pisca à direita.
+- **Sala de jantar** (emendada à sala, à direita): a **mesa da ceia** com 5 lugares e o **relógio cuco** na parede.
+- **Corredor** (ao fundo, à esquerda): o banheiro, o **quarto da vó** (porta com fita vermelha) e o **quarto de hóspedes**, com o **armário de portas de veneziana** (o esconderijo).
+- **Cozinha** (ao lado da sala de jantar): a porta dos fundos dá para o **quintal**.
+- **Quintal:** varal, pé de manga e a **escada de pedreiro encostada no telhado**.
+- **Telhado:** onde ficam os que foram achados (só se ouve, até a Parte 3).
+
+## Objetos-chave (aparecem antes de serem usados)
+Celular do Léo (mensagem do tio, lanterna e hora) · relógio cuco · o **sino** do Papai Noel · a **carta da Nina** na árvore · a fita vermelha no quarto da vó · a escada do quintal · a foto de família de 1979 na estante.
+
+## Como o terror funciona na câmera
+- **Olhos fechados = tela preta.** Quando o sino toca, o Léo fecha os olhos e a imagem some. Ficam só os passos, o sino, a respiração e o "ho, ho, ho" sussurrado perto do seu rosto. Para espiar, a imagem volta **por uma fresta** entre os cílios, com uma faixa fina no meio da tela e borda escura tremendo.
+- **Frestas do armário:** a casa vista em fatias pela veneziana.
+- **Guizos:** o som vem de um lado, e a cabeça vira devagar para lá.
+- **Sem corte e sem zoom:** dentro do mesmo lugar, a cabeça vira, abaixa e espia.
+- **O som:** ventilador e grilos de verão no começo, "Noite Feliz" cantarolada por ele (só a melodia, sem letra), o cuco, os guizos e ~1 s de silêncio total antes de cada susto grande.
+- **O Léo fala o tempo todo,** quase sempre sussurrando. As exclamações altas são poucas e custam caro, porque atraem os ajudantes.
+
+## Problemas já usados
+| Parte | Problema central |
+|---|---|
+| 1 — "A visita" | o Papai Noel perfeito chega e propõe o esconde-esconde até a meia-noite; esconder no armário |
+| 2 — "O quarto da vó" | trancados com a vó, que sabe de algo; o pai é levado pro telhado; o tio Beto (que escreveu ao Noel em 1979) liga e diz para não confiar nela; a fita da porta cai |
+
+**Ideias de problemas futuros:** quem está no telefone de verdade; o que a vó fez com o Beto em 1979; os ajudantes que só escutam (silêncio como arma); o telhado e quem já foi levado chamando de lá.

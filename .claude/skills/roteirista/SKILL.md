@@ -44,6 +44,7 @@ A referência usou outros nomes de atos (Confirmação, A regra, A proteção, A
 - Se um objeto vai ser usado, ele aparece antes. O objeto da contagem aparece, é contado em voz alta e volta a ser contado quando diminui.
 
 **Falas**
+- **Orçamento de tempo (lição do ep01 de Show de Calouros, pedido do Gabriel 08/12/2026):** no máximo **35 falas e ~170 palavras faladas** por episódio. Na voz do Gemini, já acelerada, cada fala ocupa ~2,7 s reais (com o respiro entre falas) e sai ~2 palavras por segundo: 66 falas deram ~3 min, quando a casa pede 90 a 115 s. Calcule a duração prevista como falas × 2,7 s + 5 s do cartão; se passar de 110 s, corte falas antes de mostrar o roteiro.
 - Curtas, até 8 palavras, no máximo duas por plano. Pingue-pongue: pergunta curta, resposta curta, informação nova. Reticências e frases interrompidas valem.
 - **O protagonista fala bastante** (decisão do Gabriel, 06/12/2026): reage, pergunta e pensa alto o vídeo inteiro, nunca mais de ~5 s calado. Ele repete a frase quando está em choque.
 - Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]` e saem mais altas; marque-as para o agente de vozes.
@@ -56,6 +57,12 @@ A referência usou outros nomes de atos (Confirmação, A regra, A proteção, A
 - Embaixo, em amarelo, o que está em jogo ("Quatro balas.") e "Comenta aqui 👇".
 
 **Continuação (episódio 2 em diante):** a história retoma exatamente onde a escolha parou, pela opção mais comentada (pergunte ao Gabriel qual foi, se ele não disser). Reaproveite elenco e cenários.
+
+**Série sem fim marcado (decisão do Gabriel, 08/12/2026):** a série dura enquanto tiver audiência (regra em `produtor/SKILL.md`, "Vida da série"). Por isso:
+- **Cada episódio traz um problema novo**, diferente dos anteriores: uma regra nova do vilão, um lugar novo, uma ameaça nova, um aliado que vira suspeito, um objeto de contagem novo. Nunca repita a mesma situação com outra roupa.
+- Guarde na bíblia a seção **"Problemas já usados"** (episódio e o problema em uma linha) e consulte antes de escrever. Tenha ali também 3 ou 4 **ideias de problemas futuros**, para a série poder seguir.
+- Todo episódio fecha uma pergunta pequena e abre outra maior. Mantenha o mistério principal aberto, mas de um jeito que dê para fechar num único episódio de desfecho, se o Gabriel encerrar a série.
+- A bíblia não promete número de episódios: escreva "episódios conforme a audiência".
 
 ## Formato do roteiro
 ```

@@ -26,7 +26,13 @@ Antes de tudo, leia `regras-da-casa.md` (nesta pasta). Ela vale para todos os ag
 
 O Gabriel aprova só o essencial (decisão dele, 07/12/2026): **roteiro, narração, som, animação e vídeo final**. O resto, e tudo o que não aparece na tabela (o `tempos.json`, scripts, códigos), é automático: o agente confere com o subagente revisor e segue sem parar. Mesmo assim, as entregas automáticas que ele pode querer ver (fichas, thumbnail) são copiadas para `/mnt/project-files/<serie>/`.
 
-Depois de A3, a esteira corre em duas trilhas que não dependem uma da outra: **áudio** (A4 → A5 → A6) e **imagem** (A7 → animação). O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, então a prévia A8 só sai depois de A5. O editor (A9) começa quando A6 e A8 estão aprovados.
+**Duas trilhas ao mesmo tempo, desde o começo (decisão do Gabriel, 08/12/2026):** assim que a bíblia existe, abra dois agentes em paralelo (subagentes, um para cada trilha), sem esperar um pelo outro:
+- **História e áudio:** `roteirista` (A2) → depois do roteiro aprovado, `diretor-de-cena` (A3) e `vozes` (A4 → A5) → `sonoplasta` (A6).
+- **Imagem:** `diretor-de-arte` faz as fichas do elenco (A7) e o mundo 3D com as folhas dos locais (`qa/cenarios/`), partindo só da bíblia e dos episódios anteriores.
+
+Leve ao Gabriel o **roteiro junto com as fichas e as folhas dos locais**, numa mensagem só: ele aprova os dois de uma vez e você segue. A qualidade não muda, porque o visual depende da bíblia, não do roteiro. Só um cuidado: se o roteiro aprovado trouxer um lugar, objeto ou personagem que a bíblia não tinha, o `diretor-de-arte` constrói essa parte logo depois da aprovação e mostra a folha nova ao Gabriel junto com a narração. Numa série nova, a bíblia (A1) vem antes das duas trilhas.
+
+O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, então a prévia A8 só sai depois de A5. O editor (A9) começa quando A6 e A8 estão aprovados.
 
 ## Como conduzir cada etapa
 1. Confira em `docs/estado.md` da série onde a esteira parou. Se o arquivo não existir, crie-o.
@@ -51,6 +57,17 @@ Uma etapa aprovada só muda se o Gabriel pedir. Se um ajuste numa etapa posterio
 
 ## Analisar uma referência nova
 Quando o Gabriel mandar um vídeo de referência, guarde-o em `referencias/videos/` e faça a engenharia reversa no método de `referencias/engenharia-reversa.md` (seção 8 e o cabeçalho "Como foi analisado"): folhas de contato de 0,5 s, detecção de cortes e viradas, medidas de som a cada 0,5 s e transcrição com o Whisper como apoio (confie nas legendas dos quadros para texto e tempo). Salve a análise em `referencias/<nome>.md` só com a forma: nunca história, nomes ou falas. Mostre ao Gabriel o que muda nas regras antes de mudar qualquer skill.
+
+## Vida da série: quantos episódios (decisão do Gabriel, 08/12/2026)
+O Gabriel sempre cria séries novas, e a série **não tem número fixo de episódios**: quem decide é a audiência.
+- **Série fraca** desde o começo: fazemos 2 a 3 episódios. Se algum deles performar, ela continua.
+- **Série que performa no ep01 ou ep02:** continua enquanto a audiência se mantiver.
+- **Fim:** se a audiência cair **2 episódios seguidos**, a série acaba.
+- Antes de começar o próximo episódio de uma série (do ep02 em diante), pergunte ao Gabriel como foram as visualizações dos últimos e qual opção do cartão venceu, se ele não disser. Anote no `docs/estado.md`, na seção "Desempenho" (episódio, views ou "bom/fraco", data), e diga a ele em que ponto a regra coloca a série (continua, último ep da fase fraca, ou acabar).
+- Quem decide continuar ou encerrar é o Gabriel. Se a regra apontar para o fim, pergunte se ele quer um episódio de desfecho ou só parar.
+
+## Render final no PC do Gabriel (decisão dele, 08/12/2026)
+O render final roda no PC dele, com a placa de vídeo e na qualidade máxima, pela skill `render-pc`. Na nuvem, o editor vai até a revisão de quadros (`revisor-quadros` APROVADO) e a thumbnail; aí salve tudo (commit e push) e mande ao Gabriel: "Pronto para renderizar: <série>, epNN, ramo <ramo>". Ele roda a sessão de render no PC e confere o vídeo (A9). Só renderize na nuvem se ele pedir.
 
 ## Fora da esteira (por enquanto)
 O agendamento dos posts não está coberto. Quando o vídeo final for aprovado e a thumbnail estiver pronta, entregue o vídeo e a thumbnail ao Gabriel e encerre o episódio.

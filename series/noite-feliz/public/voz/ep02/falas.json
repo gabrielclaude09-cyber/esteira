@@ -1,0 +1,274 @@
+[
+ {
+  "id": "leo-01",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[shouts] CORRE, NINA!",
+  "prev_ini": 0.2,
+  "prev_fim": 1.6
+ },
+ {
+  "id": "noel-01",
+  "personagem": "noel",
+  "voice_id": "Algenib",
+  "texto": "[laughs] Ho, ho… agora é pega-pega?",
+  "prev_ini": 1.9,
+  "prev_fim": 4.3
+ },
+ {
+  "id": "leo-02",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Guizo dos dois lados!",
+  "prev_ini": 4.6,
+  "prev_fim": 6.7
+ },
+ {
+  "id": "vo-01",
+  "personagem": "vo",
+  "voice_id": "Gacrux",
+  "texto": "[whispers] Pra dentro! Rápido!",
+  "prev_ini": 7.0,
+  "prev_fim": 8.8
+ },
+ {
+  "id": "noel-02",
+  "personagem": "noel",
+  "voice_id": "Algenib",
+  "texto": "[whispers] Cidinha… quanto tempo.",
+  "prev_ini": 9.1,
+  "prev_fim": 10.8
+ },
+ {
+  "id": "leo-03",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Ele te chamou de… Cidinha?",
+  "prev_ini": 11.1,
+  "prev_fim": 13.5
+ },
+ {
+  "id": "vo-02",
+  "personagem": "vo",
+  "voice_id": "Gacrux",
+  "texto": "[whispers] Até meia-noite ninguém sai. Promete.",
+  "prev_ini": 13.8,
+  "prev_fim": 16.2
+ },
+ {
+  "id": "leo-04",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Quarenta e oito minutos… tá. Prometo.",
+  "prev_ini": 16.5,
+  "prev_fim": 19.3
+ },
+ {
+  "id": "nina-01",
+  "personagem": "nina",
+  "voice_id": "Leda",
+  "texto": "[crying] Eu só pedi a família junta…",
+  "prev_ini": 19.6,
+  "prev_fim": 22.3
+ },
+ {
+  "id": "leo-05",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[scared][whispers] Nina… o que você escreveu?!",
+  "prev_ini": 22.6,
+  "prev_fim": 25.0
+ },
+ {
+  "id": "noel-03",
+  "personagem": "noel",
+  "voice_id": "Algenib",
+  "texto": "[whispers] Juntinha. Lá no telhado. Pra sempre.",
+  "prev_ini": 25.3,
+  "prev_fim": 28.0
+ },
+ {
+  "id": "leo-06",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Pai?! Cadê você?",
+  "prev_ini": 29.1,
+  "prev_fim": 30.9
+ },
+ {
+  "id": "pai-01",
+  "personagem": "pai",
+  "voice_id": "Sadachbia",
+  "texto": "[whispers][laughs] Debaixo da mesa. Tem guizo aqui.",
+  "prev_ini": 31.2,
+  "prev_fim": 33.9
+ },
+ {
+  "id": "leo-07",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] O sino! Fecha o olho, pai!",
+  "prev_ini": 35.4,
+  "prev_fim": 38.1
+ },
+ {
+  "id": "pai-02",
+  "personagem": "pai",
+  "voice_id": "Sadachbia",
+  "texto": "[excited][laughs] Oi, Papai Noel! Que barba bonita!",
+  "prev_ini": 39.9,
+  "prev_fim": 42.6
+ },
+ {
+  "id": "leo-08",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Pai? Pai, responde…",
+  "prev_ini": 44.1,
+  "prev_fim": 45.9
+ },
+ {
+  "id": "pai-03",
+  "personagem": "pai",
+  "voice_id": "Sadachbia",
+  "texto": "[eerie][excited] Léo! Sobe! Tá tão lindo!",
+  "prev_ini": 46.2,
+  "prev_fim": 48.6
+ },
+ {
+  "id": "leo-09",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[crying][whispers] Os dois… no telhado.",
+  "prev_ini": 48.9,
+  "prev_fim": 51.0
+ },
+ {
+  "id": "leo-10",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][laughs] Quarenta e cinco minutos… feliz Natal, hein?",
+  "prev_ini": 52.8,
+  "prev_fim": 55.8
+ },
+ {
+  "id": "leo-11",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Vó… o tio Beto escreveu pra ele?",
+  "prev_ini": 56.9,
+  "prev_fim": 59.9
+ },
+ {
+  "id": "vo-03",
+  "personagem": "vo",
+  "voice_id": "Gacrux",
+  "texto": "[whispers] Guarda isso, Léo. Agora.",
+  "prev_ini": 60.2,
+  "prev_fim": 62.3
+ },
+ {
+  "id": "leo-12",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Tio! Tô no quarto da vó!",
+  "prev_ini": 63.4,
+  "prev_fim": 66.1
+ },
+ {
+  "id": "tio-01",
+  "personagem": "tio",
+  "voice_id": "Iapetus",
+  "texto": "[phone][shouts] Sai daí! Não confia na vó!",
+  "prev_ini": 66.4,
+  "prev_fim": 69.2
+ },
+ {
+  "id": "leo-13",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Quê?! Por quê?!",
+  "prev_ini": 69.5,
+  "prev_fim": 71.2
+ },
+ {
+  "id": "tio-02",
+  "personagem": "tio",
+  "voice_id": "Iapetus",
+  "texto": "[phone][scared] Em setenta e nove, ela me entreg—",
+  "prev_ini": 71.5,
+  "prev_fim": 74.6
+ },
+ {
+  "id": "leo-14",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[scared][whispers] A maçaneta… tá girando.",
+  "prev_ini": 75.9,
+  "prev_fim": 77.9
+ },
+ {
+  "id": "noel-04",
+  "personagem": "noel",
+  "voice_id": "Algenib",
+  "texto": "[whispers] Eu não entro, Cidinha. Mas eles entram.",
+  "prev_ini": 78.2,
+  "prev_fim": 81.3
+ },
+ {
+  "id": "leo-15",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[shouts] Segura a porta, vó!",
+  "prev_ini": 81.6,
+  "prev_fim": 83.7
+ },
+ {
+  "id": "leo-16",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[scared][whispers] A fita caiu…",
+  "prev_ini": 85.2,
+  "prev_fim": 86.9
+ },
+ {
+  "id": "nina-02",
+  "personagem": "nina",
+  "voice_id": "Leda",
+  "texto": "[excited][whispers] A escada! Pela janela!",
+  "prev_ini": 87.2,
+  "prev_fim": 89.3
+ },
+ {
+  "id": "leo-17",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Nina, não! Volta aqui!",
+  "prev_ini": 89.6,
+  "prev_fim": 91.7
+ },
+ {
+  "id": "vo-04",
+  "personagem": "vo",
+  "voice_id": "Gacrux",
+  "texto": "[whispers] Debaixo da cama, já!",
+  "prev_ini": 92.0,
+  "prev_fim": 94.1
+ },
+ {
+  "id": "mae-01",
+  "personagem": "mae",
+  "voice_id": "Despina",
+  "texto": "[eerie][excited] Nina! Mamãe tá aqui!",
+  "prev_ini": 94.4,
+  "prev_fim": 96.4
+ },
+ {
+  "id": "leo-18",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Debaixo da cama… ou pela janela?",
+  "prev_ini": 96.7,
+  "prev_fim": 99.5
+ }
+]

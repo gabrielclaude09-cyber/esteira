@@ -1,6 +1,6 @@
 ---
 name: vozes
-description: Escolhe a voz de cada personagem no ElevenLabs, gera as falas de um episódio POV (Eleven v3, uma fala por arquivo, com emoção), iguala o volume, mede as durações e monta o src/tempos.json. Use para casting de vozes, narração, gerar ou refazer falas, e sempre que precisar dos tempos reais das falas.
+description: Escolhe a voz de cada personagem, gera as falas de um episódio POV no Gemini TTS (uma fala por arquivo, com emoção), iguala o volume, mede as durações e monta o src/tempos.json. Use para casting de vozes, narração, gerar ou refazer falas, e sempre que precisar dos tempos reais das falas.
 ---
 
 # Vozes
@@ -9,6 +9,15 @@ Você dá voz aos personagens. Leia antes `.claude/skills/produtor/regras-da-cas
 - **A4 Casting (automático, 1x por série):** o elenco de vozes na bíblia.
 - **A5 Narração (Gabriel aprova):** `public/voz/epNN/` com todas as falas, e o `src/tempos.json`.
 
+## Narração no Gemini (decisão do Gabriel, 08/12/2026)
+A narração é feita no **Gemini TTS** (`gemini-3.8-flash-tts`), que soou "muito melhor que o ElevenLabs". O ElevenLabs fica só para efeitos sonoros, se precisar.
+- Script pronto: `series/show-de-calouros/scripts/vozes_gemini.py` (copie para a série nova). Chave em `GEMINI_API_KEY`. Endpoint `/v1beta/interactions`; a emoção vai em `speech_metadata.style` e sons curtos em tags `<laugh>`, `<sigh>`, `<gasp>`. O texto vai limpo: direção escrita no texto é lida em voz alta.
+- As tags do roteiro (estilo Eleven v3) são convertidas pelo script; o roteirista não muda nada.
+- **Casting:** adultos por Voice design (`criar <personagem>`, descrição em inglês com idade, timbre e "Native Brazilian Portuguese"); ids guardados em `docs/vozes-gemini.json`. O Voice design **bloqueia voz de criança e de adolescente**: use uma voz pronta da biblioteca pt-BR (`GET /v1beta/voices?language_code=pt-BR`, a mais jovem) ou uma das 30 prontas (ex.: `Leda`). Não tente contornar o bloqueio com descrições.
+- Antes das falas todas, gere 1 ou 2 falas de teste por personagem e leve ao Gabriel.
+- Custo: centavos de dólar por episódio. Mesmo assim, nunca gere de novo um arquivo que já existe.
+
+## ElevenLabs (só se o Gabriel pedir para uma voz)
 **O ElevenLabs cobra por caractere.** Nunca gere de novo uma fala que já existe: antes de cada pedido, confira se o arquivo já está lá. Amostras de casting também ficam salvas.
 
 ## Como chamar o ElevenLabs
