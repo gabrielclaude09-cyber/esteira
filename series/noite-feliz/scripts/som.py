@@ -62,6 +62,23 @@ def passos_telhado(d, passo=0.55): return batidas(d, np.arange(0.05, d, passo), 
 def chinelos(d): return batidas(d, np.arange(0.05, d, 0.28), lambda: bp(ruido(0.05), 800, 3000) * decai(0.05, 0.01))
 
 
+# ---------- sons da Parte 3 (debaixo da cama) ----------
+def hic():  # soluço de criança: golpe de glote curto com um "i" agudo
+    t = tt(0.16); f = 520 + 380 * np.exp(-t / 0.03)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * decai(0.16, 0.04) + 0.6 * bp(ruido(0.16), 400, 2600) * decai(0.16, 0.015)
+    return lp(x, 3000)
+def rangido(d=0.8):  # madeira do estrado: rangido grave com atrito
+    t = tt(d); f = 140 + 60 * np.sin(2 * np.pi * 1.3 * t)
+    return lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.5 + 0.5 * rng.random(len(t))), 900) * env(len(t), 0.08, 0.2)
+def tombo(): return B.pancada()[:int(0.4 * SR)] * decai(0.4, 0.06) + 0.5 * lp(ruido(0.4), 400) * decai(0.4, 0.05)
+def passinhos(d): return batidas(d, np.arange(0.05, d, 0.22), lambda: lp(ruido(0.06), 700) * decai(0.06, 0.015))
+def lata(): return batidas(0.5, [0, 0.12], lambda: np.sin(2 * np.pi * 2300 * tt(0.15)) * decai(0.15, 0.03)
+                                           + np.pad(B.clique(5000) * 2, (0, int(0.15 * SR) - len(B.clique(5000)))))
+def fungada(): t = tt(0.5); return bp(ruido(0.5), 1500, 5000) * np.sin(np.pi * t / 0.5) ** 2
+def sininho(): return sino()[:int(1.5 * SR)] * decai(1.5, 0.5)
+def raspar(d=1.2): return lp(arrastar(d), 2500)
+
+
 def risadinha():  # "hi-hi" agudo e abafado de boneco de pano
     t = tt(0.6); x = np.sin(2 * np.pi * (900 + 80 * np.sin(2 * np.pi * 7 * t)) * t) * (np.sin(2 * np.pi * 6 * t) > 0.2)
     return lp(x + 0.3 * bp(ruido(0.6), 1000, 3000), 1800) * env(len(t), 0.02, 0.2)
@@ -104,6 +121,13 @@ def ler_decupagem():
 
 # (padrão, nome, contínuo?) - o texto achado é "consumido" para não casar de novo
 CATALOGO = [
+    (r"porta estoura", "batida_porta", False), (r"tombo no taco", "tombo", False), (r"passinhos de feltro", "passinhos", True),
+    (r"guizos indo embora|guizos se afastando", "guizos_longe", True), (r"estrado rangendo", "rangido", False),
+    (r'"hic!" baixinho', "hic", False), (r"hic \(", "hic_alto", False), (r"porta encostando|porta fechando", "batida_porta_leve", False),
+    (r"porta rangendo", "macaneta", False), (r"passos sobre as telhas", "telhado", False), (r"passos pesados", "passos_sala", True),
+    (r"metal arrastando", "arrastar", False), (r"clique da lanterna", "clique", False), (r"tampa de lata", "lata", False),
+    (r"fungada", "fungada", False), (r"sino tilintando", "sininho", False), (r"crochê raspando", "raspar", False),
+    (r"colcha caindo", "colcha", False), (r"chiado;|^chiado$", "chiado_tel", True),
     (r"pancada da veneziana", "veneziana", False), (r"veneziana batendo", "veneziana", False),
     (r"guizos acelerando", "guizos_rapido", True), (r"guizos pelo telefone", "guizos_tel", True),
     (r"guizos somem|guizos voltando", "guizos_longe", True), (r"guizos longe", "guizos_longe", True),
@@ -162,7 +186,7 @@ def montar():
     for p in planos:
         a, b = i(p["rini"]), i(p["rfim"])
         if p["lugar"].startswith("—") or p["lugar"] == "cartão": continue
-        g_gr[a:b] = 10 ** (-44 / 20) / db_lin(gr); g_ve[a:b] = (10 ** (-50 / 20) / db_lin(ve)) if "vó" in p["lugar"] else 0
+        g_gr[a:b] = 10 ** (-44 / 20) / db_lin(gr); g_ve[a:b] = (10 ** (-50 / 20) / db_lin(ve)) if ("vó" in p["lugar"] or "cama" in p["lugar"]) else 0
     fundo = gr * np.convolve(g_gr, k50, "same") + ve * np.convolve(g_ve, k50, "same")
 
     # trilha: drone grave que cresce até o último plano antes do cartão; some de olhos fechados e no cartão
@@ -179,9 +203,10 @@ def montar():
 
     # efeitos (nível de pico em dBFS antes da mixagem)
     NIVEL = dict(veneziana=-12, guizos=-20, guizos_rapido=-17, guizos_tel=-30, guizos_longe=-28, chinelos=-26, batida_porta=-10,
-                 tremer=-20, vela=-40, arrastar=-22, hoho_longe=-24, vibracao_abafada=-28, vibracao=-16, passos_tel=-30,
+                 tremer=-20, vela=-40, arrastar=-22, hoho_longe=-24, vibracao_abafada=-28, vibracao=-19, passos_tel=-30,
                  tique_tel=-32, hoho_tel=-28, bipe=-24, telhado=-16, telhado_longe=-24, respiracao=-30, cantarolar=-27,
-                 grilos_alto=-34, gaveta=-26, papel=-31, chiado_tel=-30, macaneta=-20, risadinha=-22, pancada=-4, cantarolar_grave=-18)
+                 grilos_alto=-34, gaveta=-26, tombo=-12, passinhos=-26, rangido=-22, hic=-20, hic_alto=-8,
+                 batida_porta_leve=-20, passos_sala=-16, clique=-26, lata=-20, fungada=-30, sininho=-24, raspar=-28, colcha=-26, papel=-31, chiado_tel=-30, macaneta=-20, risadinha=-22, pancada=-4, cantarolar_grave=-18)
     efeitos, impacto = np.zeros(N), np.zeros(N)
     ev, sobra = eventos(planos)
     hoho = trecho_voz("voz/ep02/noel-01.mp3", 0, 1.3)
@@ -201,7 +226,10 @@ def montar():
              "telhado_longe": lambda: passos_telhado(d, 0.7) * np.linspace(1, 0.1, int(d * SR)), "respiracao": lambda: respiracao(d),
              "cantarolar": lambda: cantarolar(d), "grilos_alto": lambda: grilos(d), "gaveta": lambda: B.porta()[:int(0.6 * SR)],
              "papel": lambda: B.plastico(0.4), "chiado_tel": lambda: B.chiado_tel(d), "macaneta": lambda: B.porta()[:int(0.9 * SR)],
-             "risadinha": risadinha, "pancada": B.pancada, "cantarolar_grave": lambda: cantarolar(d, -1, 0.42)}[nome]
+             "risadinha": risadinha, "pancada": B.pancada, "cantarolar_grave": lambda: cantarolar(d, -1, 0.42),
+             "tombo": tombo, "passinhos": lambda: passinhos(d), "rangido": rangido, "hic": hic, "hic_alto": hic,
+             "batida_porta_leve": lambda: batida_porta() * 0.4, "passos_sala": lambda: B.passos(d), "clique": lambda: B.clique(2500),
+             "lata": lata, "fungada": fungada, "sininho": sininho, "raspar": raspar, "colcha": lambda: B.whoosh(0.5)}[nome]
         s = g()
         if not len(s): continue
         alvo = impacto if "mais alto" in e["item"] else efeitos
@@ -215,9 +243,11 @@ def montar():
     voz = np.zeros(N)
     for f in tem["falas"]:
         x = B.carregar(f["arquivo"]); tg = tags[f["id"]]
-        if "[phone]" in tg or f["id"] in ("pai-01", "pai-02"): x = pico(telefone(x), -3)
+        if "[phone]" in tg or (EP == "02" and f["id"] in ("pai-01", "pai-02")): x = pico(telefone(x), -3)
         elif "[eerie]" in tg: x = pico(telhado(x), -4)
         if "[shouts]" in tg: x *= 10 ** (2 / 20)
+        lv = 10 ** (-6 / 20)  # limitador suave da voz: o grito nunca passa o impacto principal
+        if np.max(np.abs(x)) > lv: x = np.tanh(x / lv) * lv
         a = i(f["ini"]); k = min(len(x), N - a); voz[a:a + k] += x[:k]
 
     # ducking: o fundo (ambiente + trilha + efeitos) abaixa 8 dB sob a voz, rampa de 80 ms; o impacto não abaixa
