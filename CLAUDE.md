@@ -37,7 +37,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - Para conferir o PC: `powershell -ExecutionPolicy Bypass -File scripts\verificar-pc.ps1`.
 
 ## Onde cada série está (08/12/2026)
-- **Noite Feliz** (`series/noite-feliz`): Parte 2 (ep02) pronta e APROVADA pelo Gabriel (08/12). Parte 1 foi feita fora da esteira. Próximo: a Parte 3, depois da enquete.
-- **Show de Calouros** (`series/show-de-calouros`): ep01 pausado a pedido do Gabriel, com prévia aprovada. Retoma pelos planos 09–18 (ver `docs/estado.md`).
+- **Noite Feliz** (`series/noite-feliz`): Parte 3 (ep03, "Debaixo da cama") PRONTA PARA RENDERIZAR no PC (composição `Ep03`), no ramo `claude/project-thread-26aeiy` (09/12). Parte 2 aprovada (08/12); a composição Ep02 saiu do Root (volta pelo git).
+- **Show de Calouros** (`series/show-de-calouros`): ENCERRADA (09/12, série fraca; o Gabriel não quer gastar mais com ela).
 - **As Duas Cidades** (`series/duas-cidades`): ep02 "Os 300 degraus" PRONTO PARA RENDERIZAR no PC (composição `Ep02`), no ramo `claude/project-thread-38xrw2`. O ep01 foi feito fora da esteira.
 - Ramo com tudo: `claude/project-thread-kwvobf` (inclui o 38xrw2 inteiro, o nk2qy0, o ep02 de As Duas Cidades, as trilhas em paralelo e a caixa de ferramentas de cenário cheio de 09/12).
