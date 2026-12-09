@@ -16,7 +16,7 @@ Escreva em `docs/01-biblia.md`:
 - **Gênero:** terror ou suspense que dá frio na barriga, sem violência explícita.
 - **Elenco:** 3 a 4 personagens. Para cada um: nome, quem é em uma linha, bordões e manias, como fala e o **tom de voz** com as tags do Eleven v3 que ele usa (ex.: `[whispers]`, `[shouts]`). A escolha da voz no ElevenLabs fica com o agente `vozes`.
 - **O vilão:** a aparência, o "mundo" dele (o lugar, as regras, os sons) e a **atuação**: como se move, bordões, mudanças bruscas de tom, como interage com o espaço.
-- **Cenário:** descrito objeto por objeto, com as placas de cada lugar (ESCADA B, FARMÁCIA, SAÍDA ↓) e a geografia fixa (quem fica onde, de que lado estão a porta e a janela).
+- **Cenário:** cada lugar com **no mínimo 20 elementos, entre pessoas e objetos** (regra do Gabriel, 09/12/2026), descrito objeto por objeto, com as placas de cada lugar (ESCADA B, FARMÁCIA, SAÍDA ↓) e a geografia fixa (quem fica onde, de que lado estão a porta e a janela).
 - **O objeto que vira contagem:** balas, bateria, horas.
 - Deixe a seção **"Visual"** com os títulos em branco (paleta, altura e proporção de cada personagem, trajes em hex, cores da legenda): o `diretor-de-arte` preenche.
 - Exemplo completo de bíblia caprichada: `referencias/referencia-hospital.md`.

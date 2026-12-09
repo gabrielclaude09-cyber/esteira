@@ -3,7 +3,7 @@
 > Estudo da **forma**. A história, os nomes (Lima, Teixeira, Dona Zilda), as falas, a Padaria Aurora e a abordagem
 > pertencem à referência e **nunca** devem ser copiados.
 
-> **Decisão do Gabriel (09/12/2026):** a seção 3 NÃO foi aplicada nas skills. A seção 5 (cenários) foi aplicada como **opção** (diretor-de-arte "Cenário cheio" e animador "Ângulos extras"), menos a ideia de "noite sempre iluminada".
+> **Decisão do Gabriel (09/12/2026):** a seção 3 NÃO foi aplicada nas skills. A seção 5 (cenários) foi aplicada: cenário sempre cheio, **no mínimo 20 elementos por lugar** (pessoas ou objetos), conferido pelo revisor-quadros; os ângulos extras do animador são opção. A ideia de "noite sempre iluminada" ficou de fora.
 
 **Arquivo:** `referencias/videos/policia-ep01.mp4` (enviado pelo Gabriel em 09/12/2026).
 **Técnico:** 720×1280 (9:16), 30 fps, 74,5 s.

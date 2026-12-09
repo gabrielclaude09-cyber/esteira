@@ -35,11 +35,11 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 4 (câ
 - Mudança de luz ou névoa entre lugares vai aos poucos (misture as duas pelo caminho), nunca de um quadro para o outro.
 
 ## Ângulos e enquadramentos extras (opção, decisão do Gabriel 09/12/2026)
-Use quando a cena pedir; não são obrigatórios em todo episódio.
+Use quando a cena pedir; não são obrigatórios em todo episódio. Já a densidade do lugar é obrigatória: no mínimo 20 elementos (pessoas ou objetos) por lugar, como constrói o diretor de arte. Se o enquadramento esconder quase tudo, ajuste a câmera para o lugar aparecer cheio.
 - **Debruçar e olhar de cima para dentro:** pela janela de um carro, por cima de um balcão, para dentro de uma caixa ou de um buraco. A câmera chega perto do vão, desce ~30° e a lanterna na mão (`spotLight` preso ao grupo da câmera) varre o que tem dentro. Confira se o teto ou a borda não tampam a lente (exemplo em `referencias/exemplos/rua-densa/`, quadro 2).
 - **Olhar para cima:** no chão da rua, a cabeça sobe e mostra fachadas, fios, poste com halo e céu. Bom para mostrar o tamanho do lugar.
 - **Dentro de veículo:** as duas mãos no volante, painel com dados do mundo (relógio, temperatura, rádio), teto curvo pela lente, a rua passando pelo para-brisa.
-- **Quadro em camadas:** quando o lugar for cheio, posicione a câmera para ter algo perto da lente (porta, painel, batente), o personagem no meio e o fundo até o horizonte (ver diretor-de-arte, "Cenário cheio").
+- **Quadro em camadas (sempre que der):** posicione a câmera para ter algo perto da lente (porta, painel, batente), o personagem no meio e o fundo até o horizonte (ver diretor-de-arte, "Cenário cheio").
 
 ## Mãos e corpo do POV
 - Um `group` com a mesma posição e rotação da câmera (`rotation={[pitch, yaw, 0, "YXZ"]}`); as mãos ficam à frente em −z: manga na cor fixa, pulseira, objeto na mão.

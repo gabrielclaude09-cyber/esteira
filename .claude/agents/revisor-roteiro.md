@@ -12,7 +12,7 @@ O caminho da bíblia (`docs/01-biblia.md`) e, se houver, do roteiro (`docs/02-ro
 
 ## Como trabalhar
 1. Leia `.claude/skills/produtor/regras-da-casa.md` e `.claude/skills/roteirista/SKILL.md`: as regras estão lá.
-2. Na bíblia, confira: gênero sem violência explícita; 3 a 4 personagens com bordões, manias e tom de voz com tags do Eleven v3; vilão com aparência, mundo, regras, sons e atuação; cenário objeto por objeto com placas e geografia; objeto da contagem; seção Visual deixada para o diretor de arte.
+2. Na bíblia, confira: gênero sem violência explícita; 3 a 4 personagens com bordões, manias e tom de voz com tags do Eleven v3; vilão com aparência, mundo, regras, sons e atuação; cenário objeto por objeto com placas e geografia, e cada lugar com no mínimo 20 elementos (pessoas ou objetos); objeto da contagem; seção Visual deixada para o diretor de arte.
 3. No roteiro, confira e meça:
    - os 8 atos da tabela oficial nos tempos certos, e o cartão nos últimos ~4,7 s; duração prevista entre 90 e 115 s; no máximo 35 falas e ~170 palavras faladas (falas × 2,7 s + 5 s do cartão ≤ 110 s; a voz real fala mais devagar que o roteiro prevê);
    - abertura viva (conversa banal com piadas internas) e o impossível até ~25 s;
