@@ -31,4 +31,6 @@ Regra da casa (08/12/2026): série sem número fixo de episódios; continua enqu
 ## Parte 3 (ep03)
 | Etapa | Situação | Data | Observação |
 |---|---|---|---|
-| A2 Roteiro | aprovado pelo revisor-roteiro (2ª rodada); aguardando Gabriel | 2026-12-09 | "Debaixo da cama": 33 falas, ~170 palavras, ~102 s. Cópia: /mnt/project-files/noite-feliz/roteiro-ep03.md. Falas em public/voz/ep03/falas.json (tio-02 "Ho… ho…" com a voz do Noel no telefone). |
+| A2 Roteiro | **aprovado pelo Gabriel** | 2026-12-09 | "Debaixo da cama": 33 falas, ~170 palavras, ~102 s. Cópia: /mnt/project-files/noite-feliz/roteiro-ep03.md. Falas em public/voz/ep03/falas.json (tio-02 "Ho… ho…" com a voz do Noel no telefone). |
+| A3 Decupagem | aprovado (revisor-decupagem, 2ª rodada) | 2026-12-09 | 23 planos, olho deitado em OLHO_CAMA; "a um palmo" encenado na barra da colcha a ~1,2 m; lata/mala/caixas à esquerda (alvo `tralha`). |
+| A5 Narração | aguardando Gabriel | 2026-12-09 | 33 falas no Gemini (gemini/bruto) → normalizar (atempo 1,2) → montar_tempos: 101,4 s. tio-02 "Ho… ho…" com a voz do Noel. src/tempos.json agora é do ep03 (o do ep02 fica no git). Ouvir: /mnt/project-files/noite-feliz/narracao-ep03.mp3 |

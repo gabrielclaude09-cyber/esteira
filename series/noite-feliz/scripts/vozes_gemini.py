@@ -80,4 +80,6 @@ if __name__ == "__main__":
     elif cmd == "todas":
         for f in falas():
             if "igual_a" in f: continue
-            if falar(f["texto"], f["voice_id"], SERIE / f"public/voz/ep{EP}/gemini/bruto/{f['id']}.wav", f["personagem"]): print("ok", f["id"], flush=True)
+            if falar(f["texto"], f["voice_id"], SERIE / f"public/voz/ep{EP}/gemini/bruto/{f['id']}.wav",
+                     "noel" if f["voice_id"] == "Algenib" else f["personagem"]):  # ep03: o "tio" vira o Noel
+                print("ok", f["id"], flush=True)
