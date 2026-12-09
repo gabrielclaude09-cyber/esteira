@@ -28,7 +28,7 @@ const caminho = (pts: V3[], x: number): V3 => { // posição ao longo de uma lin
 // ---------- câmera ----------
 /** Direções da cabeça (graus): [yaw, pitch]. yaw 0 = para a porta (−z); positivo = para a esquerda; pitch positivo = para cima. */
 const DIR: Record<string, [number, number]> = {
-  janela: [-172, -22], vao: [0, -10], porta: [26, -7], nina: [-82, 8], tralha: [78, -12], estrado: [0, 30],
+  janela: [-172, -22], vao: [0, -2], porta: [26, -2], nina: [-82, 8], tralha: [78, -12], estrado: [0, 30],
   maos: [-64, -12], lata: [13, -29], foto_chao: [-34, -13], celular: [14, -16], luva: [-18, 13], vo: [-14, 4],
 };
 type Passo = { t: number; pos?: V3; dir: string | [number, number]; dur?: number; roll?: number };
@@ -40,21 +40,21 @@ const PASSOS: Passo[] = [
   { t: 0.8, pos: [0.75, 0.42, 1.45], dir: [95, -40], dur: 0.4, roll: 12 }, // despenca e cambaleia
   { t: 1.2, pos: [1.12, 0.12, 1.32], dir: [0, -10], dur: 0.4 }, // de barriga no taco, de frente para a cama
   { t: 1.6, pos: OLHO, dir: "vao", dur: 1.0 }, // desliza para debaixo da cama
-  { t: 6.2, dir: [-12, -10], dur: 0.3, roll: -5 }, // 02 inclina seguindo os pés
+  { t: 6.2, dir: [-12, -3], dur: 0.3, roll: -5 }, // 02 inclina seguindo os pés
   { t: 8.6, dir: "nina", dur: 0.4 }, // 03
   { t: 12.4, dir: "tralha", dur: 0.4 },
   { t: 13.2, dir: "nina", dur: 0.4 },
-  { t: 13.6, dir: "estrado", dur: 0.3 }, // 04
+  { t: 13.6, dir: [-28, 10], dur: 0.3 }, // 04 o estrado cede; à direita: criado-mudo, bengala, os pés da vó
   { t: 18.8, pos: APOIADO, dir: "maos", dur: 0.3 }, // 05
-  { t: 22.2, pos: OLHO, dir: [8, -10], dur: 0.4 }, // 06 o ajudante ajoelhado, um pouco à esquerda
-  { t: 26.2, dir: [-6, -8], dur: 0.3 },
+  { t: 22.2, pos: OLHO, dir: [8, -4], dur: 0.4 }, // 06 o ajudante ajoelhado, um pouco à esquerda
+  { t: 26.2, dir: [-6, -3], dur: 0.3 },
   { t: 28.0, dir: "porta", dur: 0.3 }, // 07
-  { t: 32.6, dir: "estrado", dur: 0.3 }, // 08
+  { t: 32.6, dir: [28, 10], dur: 0.3 }, // 08 à esquerda: a porta com as botas na soleira, a cadeira, os sapatos do vô
   { t: 37.0, dir: "vo", dur: 0.4 }, // 09
   { t: 40.4, pos: [1.12, 0.11, -0.34], dir: [-14, 0], dur: 0.3, roll: 9 },
   { t: 43.4, pos: OLHO, dir: "vao", dur: 0.3 }, // 10
   { t: 44.3, dir: "porta", dur: 0.9 },
-  { t: 46.6, dir: "estrado", dur: 0.4 }, // 11
+  { t: 46.6, dir: [-4, 14], dur: 0.4 }, // 11 no meio: a poeira caindo das ripas
   { t: 49.4, pos: APOIADO, dir: "celular", dur: 0.3 }, // 12 o celular
   { t: 52.8, pos: OLHO, dir: "tralha", dur: 0.4 }, // 13
   { t: 54.6, pos: APOIADO, dir: "lata", dur: 0.4 }, // a lata vem para a frente
@@ -69,8 +69,8 @@ const PASSOS: Passo[] = [
   { t: 74.6, pos: APOIADO, dir: "celular", dur: 0.3 }, // 18 "chamada encerrada"
   { t: 75.4, pos: OLHO, dir: "nina", dur: 0.4 },
   { t: 81.2, dir: "vao", dur: 0.3 }, // 19
-  { t: 81.6, dir: [24, -7], dur: 0.6 }, // a porta abrindo
-  { t: 83.2, dir: [-4, -10], dur: 1.6 }, // acompanha as botas até a barra
+  { t: 81.6, dir: [24, -2], dur: 0.6 }, // a porta abrindo
+  { t: 83.2, dir: [-4, -2], dur: 1.6 }, // acompanha as botas até a barra
   { t: 86.0, dir: "nina", dur: 0.3 }, // 20
   { t: 89.2, dir: "luva", dur: 0.3 }, // 21
   { t: 92.2, dir: "nina", dur: 0.3 },
@@ -231,12 +231,12 @@ const Ajudantes = ({ t }: { t: number }) => {
       if (e.ry === undefined) e.ry = virar(f, [1.12, 0, 0.3]) + (i - 1) * 0.5;
       if (i === 2 && t > m(22.2)) { // 06: ajoelha na barra e encosta o rosto de pano no chão
         const k = entre(t, m(22.4), m(23.2)) * (1 - entre(t, m(26.0), m(26.6)));
-        e = { p: lerp3(f, [0.95, 0, -1.42], entre(t, m(22.2), m(22.6))), ry: 0.25 };
+        e = { p: lerp3(f, [0.95, 0, -1.66], entre(t, m(22.2), m(22.6))), ry: 0.25 };
         extra = k > 0.05 ? { pose: "ajoelhado", curva: 1.5 * k, cabeca: [-1.35 * k, 0, 0.55 * k + 0.08 * Math.sin(t * 1.3) * k], bracoE: [2.1 * k, 0.35], bracoD: [2.1 * k, 0.35] } : {};
       }
     } else if (t < m(27.4) + i * 0.3) { // saem para a porta
       const a = m(26.2) + i * 0.3;
-      e = anda(t, a, a + 1.0, [i === 2 ? [0.95, 0, -1.42] : f, [0.3, 0, -1.6], PORTA_FORA]);
+      e = anda(t, a, a + 1.0, [i === 2 ? [0.95, 0, -1.66] : f, [0.3, 0, -1.6], PORTA_FORA]);
     } else if (t > m(43.0) && t < m(45.4)) { // 10: em volta da vó, saindo junto
       const a = m(43.6) + i * 0.15;
       e = anda(t, a, a + 1.6, [[lerp(0.6, 1.7, i / 2), 0, -1.15 - 0.15 * (i % 2)], [0.25, 0, -1.65], PORTA_FORA]);
@@ -250,7 +250,7 @@ const Ajudantes = ({ t }: { t: number }) => {
 /** A vó de ponta-cabeça debaixo da barra levantada: ombros, xale e a mão segurando a barra (não uma cabeça solta). */
 const VoPontaCabeca = ({ t, k }: { t: number; k: number }) => (
   <group>
-    <group position={[1.32, lerp(0.8, 0.17, k), -1.05]} rotation={[-0.25, 0, 0]}>
+    <group position={[1.32, lerp(0.8, 0.2, k), -1.3]} rotation={[-0.25, 0, 0]}>
       <group rotation={[0, 0, Math.PI - 1.0]}>
         <Personagem tipo="vo" p={[0, -1.395, 0]} olhos="normal" cabeca={[-0.35, 0, 0]} boca={boca("vo", t)} bracoE={[0.5, 0.25]} bracoD={[0.15, 0.1]} />
       </group>
@@ -263,14 +263,14 @@ const VoPontaCabeca = ({ t, k }: { t: number; k: number }) => (
   </group>
 );
 const Vo = ({ t }: { t: number }) => {
-  if (t < m(13.8)) return <Ator tipo="vo" t={t} p={[1.1, 0, -1.0]} ry={0.05 + 0.08 * Math.sin(t * 0.7)} olhos="normal" />; // 02–03: parada; os ajudantes passam por ela
+  if (t < m(13.8)) return <Ator tipo="vo" t={t} p={[1.5, 0, -1.58]} ry={0.05 + 0.08 * Math.sin(t * 0.7)} olhos="normal" />; // 02–03: parada; os ajudantes passam por ela
   if (t < m(32.8)) { // 04–08: sentada na beira da cama (o estrado cede); os pés no chão, na frente do vão
     const s = entre(t, m(13.6), m(14.0));
-    return <Ator tipo="vo" t={t} p={[lerp(1.1, 1.62, s), 0, lerp(-1.0, -0.64, s)]} ry={Math.PI} pose={s > 0.5 ? "sentado" : "em_pe"} assento={0.69} />;
+    return <Ator tipo="vo" t={t} p={[lerp(1.5, 1.62, s), 0, lerp(-1.58, -0.64, s)]} ry={Math.PI} pose={s > 0.5 ? "sentado" : "em_pe"} assento={0.69} />;
   }
   if (t < m(37.0)) return <Ator tipo="vo" t={t} p={[1.7, 0, -1.05]} ry={Math.PI} />; // levantou
   if (t < m(43.2)) return <VoPontaCabeca t={t} k={entre(t, m(37.0), m(37.6)) * (1 - entre(t, m(42.8), m(43.2)))} />; // 09
-  if (t < m(45.4)) { const e = anda(t, m(43.6), m(45.3), [[1.3, 0, -1.05], [0.6, 0, -1.4], [0.1, 0, -1.9], PORTA_FORA]); return <Ator tipo="vo" t={t} p={e.p} ry={e.ry ?? Math.PI} anda={e.anda} />; } // 10
+  if (t < m(45.4)) { const e = anda(t, m(43.6), m(45.3), [[1.4, 0, -1.55], [0.6, 0, -1.65], [0.1, 0, -1.9], PORTA_FORA]); return <Ator tipo="vo" t={t} p={e.p} ry={e.ry ?? Math.PI} anda={e.anda} />; } // 10
   return null;
 };
 
@@ -303,7 +303,7 @@ const Noel = ({ t }: { t: number }) => {
     return <Personagem tipo="noel" p={[0.28, 0, -1.83]} ry={0} curva={0.35} cabeca={[0.4, 0, 0]} bracoD={[0.2, 0.1]} bracoE={[0.2, 0.1]} boca={boca("noel", t)} />;
   if (t < m(81.6)) return null;
   // 19: entra devagar, curvado sob o batente; para com as botas na barra da colcha (~1,2 m da lente)
-  const e = anda(t, m(82.2), m(85.6), [[0.05, 0, -2.6], [0.1, 0, -1.6], [0.7, 0, -1.2], [1.2, 0, -1.08]]);
+  const e = anda(t, m(82.2), m(85.6), [[0.05, 0, -2.6], [0.1, 0, -1.6], [0.7, 0, -1.4], [1.15, 0, -1.38]]);
   const sob = 1 - Math.min(1, Math.abs(e.p[2] + 1.75) / 0.5);
   const a = barra(t), mao = bordaBarra(a);
   return <>
@@ -311,7 +311,7 @@ const Noel = ({ t }: { t: number }) => {
     {t > m(89.3) && <>
       {/* a luva segura a barra e levanta; o sino na outra mão, logo atrás */}
       <BracoNoel p={[mao[0], mao[1] - 0.04, mao[2] + 0.02]} r={[-1.15 + a * 0.6, 0, 0.05]} fecha={0.55} />
-      <BracoNoel p={[1.62, lerp(0.75, 0.42, entre(t, m(89.4), m(90.4))), -1.12]} r={[-0.25, 0, 0.35]} fecha={0.85} sino t={t} />
+      <BracoNoel p={[1.55, lerp(0.75, 0.42, entre(t, m(89.4), m(90.4))), -1.25]} r={[-0.25, 0, 0.35]} fecha={0.85} sino t={t} />
     </>}
   </>;
 };
@@ -354,13 +354,12 @@ export const Mundo = ({ t }: { t: number }) => {
       <pointLight position={[1.6, 0.18, -0.23]} intensity={0.14} color="#FFD9A0" decay={2} distance={1.2} />
       {/* preenchimento quente da vela pelos furinhos: clareia as ripas e o chão debaixo da cama (celular) */}
       <pointLight position={[1.12, 0.3, -0.5]} intensity={0.12} color="#FFC890" decay={2} distance={0.8} />
-      <pointLight position={[1.2, 0.25, -1.3]} intensity={0.18} color="#FFB870" decay={2} distance={1.6} />
-      {t > m(36.8) && t < m(43.4) && <pointLight position={[1.5, 0.3, -1.1]} intensity={0.9} color="#FFB060" decay={2} distance={1.4} />}
+      {t > m(36.8) && t < m(43.4) && <pointLight position={[1.5, 0.3, -1.1]} intensity={0.5} color="#FFB060" decay={2} distance={1.4} />}
       {f > 0 && <>
         <Luz pos={[0.15, 0.5, -2.6]} alvo={[1.1, 0.0, -0.6]} intensidade={2.4 * f} cor={FRIA} angulo={0.55} />
         <Luz pos={[0.9, 0.35, -1.9]} alvo={[1.15, 0.05, -0.9]} intensidade={1.6 * f} cor={FRIA} angulo={0.5} />
         {t > m(27.8) && t < m(45.4) && <pointLight position={[0.42, 0.12, -1.5]} intensity={0.7 * f} color={FRIA} decay={2} distance={0.7} />}
-        {t > m(81.0) && <pointLight position={[1.15, 0.12, -0.78]} intensity={0.9 * f * (1 - 0.5 * entre(t, m(89.2), m(89.6)))} color={FRIA} decay={2} distance={0.9} />}
+        {t > m(81.0) && <pointLight position={[1.12, 0.14, -1.0]} intensity={0.9 * f * (1 - 0.5 * entre(t, m(89.2), m(89.6)))} color={FRIA} decay={2} distance={0.9} />}
         <FaixaFria p={[0.7, 0.006, -1.1]} ry={-0.45} s={[0.7, 1.4]} opac={0.45 * Math.min(f, 1.3)} />
         <ClaraoFrio p={[0.2, 0.15, -2.05]} w={1.2} h={0.6} opac={0.7 * Math.min(f, 1.2)} />
       </>}

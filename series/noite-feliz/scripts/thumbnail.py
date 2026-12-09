@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 frame, fonte, saida, SELO, TITULO, LINHA1, LINHA2, DESTAQUE = sys.argv[1:9]
 SELO_VELHO = None  # quadro limpo (composição Ep03Limpo)
 # ep03: o ajudante com o rosto de pano no vão (plano 06, quadro 590); CY0 negativo desce o rosto para baixo do título (a faixa de cima fica escura). ep02 era: 90, 120, 1.2, brilho 1.75, olhos do Noel.
-CX0, CY0, Z = 100, -250, 1.1
+CX0, CY0, Z = 98, -133, 1.1
 W, H = 1080, 1920
 im = Image.open(frame).convert("RGB").resize((W, H))
 from PIL import ImageEnhance

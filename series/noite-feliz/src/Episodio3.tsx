@@ -123,15 +123,15 @@ export const Episodio3 = ({ limpo = false }: { limpo?: boolean }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("sons/ep03/mix.wav")} />
-      <AbsoluteFill style={{ filter: [borrao > 0.3 ? `blur(${borrao.toFixed(1)}px)` : "", `brightness(${(1.15 * (noCartao ? 1 - 0.6 * entre(real, CARTAO, CARTAO + 0.3) : 1)).toFixed(3)})`, gl ? "saturate(1.3) contrast(1.25)" : ""].join(" ").trim() || undefined, transform: gl ? `translateX(${((frame * 37) % 7) * 6 - 18}px) scale(1.04)` : noCartao ? "scale(1.04)" : undefined }}>
+      <AbsoluteFill style={{ filter: [borrao > 0.3 ? `blur(${borrao.toFixed(1)}px)` : "", `brightness(${(1.0 * (noCartao ? 1 - 0.6 * entre(real, CARTAO, CARTAO + 0.3) : 1)).toFixed(3)})`, gl ? "saturate(1.3) contrast(1.25)" : ""].join(" ").trim() || undefined, transform: gl ? `translateX(${((frame * 37) % 7) * 6 - 18}px) scale(1.04)` : noCartao ? "scale(1.04)" : undefined }}>
         <ThreeCanvas width={1080} height={1920} dpr={MAXIMA ? 2 : 1} gl={{ antialias: true }} shadows flat camera={{ fov: 72, near: 0.02, far: 60 }}>
           <Camera t={t} />
           <Sombras />
           <Mundo t={t} />
         </ThreeCanvas>
       </AbsoluteFill>
-      {/* lente: vinheta escura nas bordas, mais fechada no pulso do coração */}
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) ${58 - 14 * p}%, rgba(0,0,0,${0.55 + 0.3 * p}) 100%)` }} />
+      {/* lente: vinheta azul-noite nas bordas (cantos frios; o quente fica só na ação), mais fechada no pulso do coração */}
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(10,18,40,0) ${56 - 14 * p}%, rgba(10,18,40,${0.6 + 0.3 * p}) 100%)` }} />
       {gl && <Glitch frame={frame} />}
       {!noCartao && !limpo && <Selo />}
       {!limpo && <Legenda t={real} />}

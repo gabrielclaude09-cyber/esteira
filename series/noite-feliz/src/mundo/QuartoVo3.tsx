@@ -366,7 +366,7 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
       <group position={[0.82, 0, 0.3]} rotation={[0, 0.3, 0]}>
         {["#5A2E2A", "#2E4A6A", "#6A5A2A", "#3A2A4A"].map((c, i) => <Caixa key={i} p={[0, 0.018 + i * 0.033, 0]} r={[0, i * 0.15, 0]} s={[0.17, 0.03, 0.23]} cor={c} />)}
       </group>
-      <group position={[1.36, 0, -0.52]} rotation={[0, -0.5, 0]}>
+      <group position={[1.6, 0, -0.66]} rotation={[0, -0.9, 0]}>
         <Caixa p={[0, 0.04, 0]} s={[0.16, 0.05, 0.08]} cor="#B8322B" /><Caixa p={[0.01, 0.075, 0]} s={[0.08, 0.03, 0.07]} cor="#C9D9E8" />
         {[-0.05, 0.05].map((x) => <Cil key={x} p={[x, 0.018, 0.045]} r={[Math.PI / 2, 0, 0]} r1={0.018} h={0.01} cor="#1A1A1E" />)}
         {[-0.05, 0.05].map((x) => <Cil key={"b" + x} p={[x, 0.018, -0.045]} r={[Math.PI / 2, 0, 0]} r1={0.018} h={0.01} cor="#1A1A1E" />)}
@@ -394,7 +394,7 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
 };
 export const LuzDebaixo = () => (<>
   {/* claridade fria que escapa pelo vão e um resto quente da vela pelos furinhos do crochê (nada verde) */}
-  <pointLight position={[1.0, 0.06, -1.65]} intensity={0.3} color="#CFE9FF" decay={2} distance={2.4} />
+  <pointLight position={[1.0, 0.06, -1.65]} intensity={0.16} color="#CFE9FF" decay={2} distance={2.4} />
   <pointLight position={[1.9, 0.25, -1.0]} intensity={0.2} color="#FFB060" decay={2} distance={1.6} />
 </>);
 
@@ -483,6 +483,25 @@ export const ExtrasVo = ({ t = 0, fita = 0 }: { t?: number; fita?: number }) => 
       <Caixa p={[1.4, 0.24, -1.735]} s={[0.08, 0.11, 0.01]} cor="#EDEAE3" />
       <Caixa p={[1.4, 0.13, -1.72]} s={[0.008, 0.2, 0.008]} cor="#1E1E22" />
       <Caixa p={[1.62, 0.006, -1.6]} r={[0, 0.6, 0]} s={[0.55, 0.008, 0.008]} cor="#1E1E22" />
+      {/* rente à parede da porta (o que se vê pelo vão de 35 cm): cesto de roupa, presente, vaso de comigo-ninguém-pode, revistas, vassoura, moringa, pantufas, santinho e pano no prego */}
+      <Cil p={[2.1, 0.16, -1.55]} r1={0.14} r2={0.12} h={0.32} cor="#A9845A" /><Bola p={[2.1, 0.31, -1.55]} r={0.12} s={[1, 0.35, 1]} cor="#E8DCC8" />
+      <group position={[1.82, 0, -1.62]} rotation={[0, 0.3, 0]}>
+        <Caixa p={[0, 0.065, 0]} s={[0.13, 0.13, 0.13]} cor="#B8322B" /><Caixa p={[0, 0.065, 0]} s={[0.025, 0.132, 0.132]} cor="#D8A531" /><Caixa p={[0, 0.065, 0]} s={[0.132, 0.132, 0.025]} cor="#D8A531" />
+      </group>
+      <group position={[0.98, 0, -1.6]}>
+        <Cil p={[0, 0.09, 0]} r1={0.09} r2={0.07} h={0.18} cor="#A0522D" />
+        {[...Array(6)].map((_, i) => { const a = (i / 6) * Math.PI * 2; return <group key={i} position={[Math.cos(a) * 0.06, 0.3 + rnd(i + 60) * 0.1, Math.sin(a) * 0.06]} rotation={[Math.sin(a) * 0.4, -a, -Math.cos(a) * 0.4]}><Bola p={[0, 0, 0]} r={0.05} s={[0.6, 2.4, 0.25]} cor={i % 2 ? "#3E6A3A" : "#5E8A4A"} /></group>; })}
+      </group>
+      <group position={[1.22, 0, -1.6]} rotation={[0, 0.2, 0]}>
+        {["#C9B48A", "#5E7A9A", "#B65A4E"].map((c, i) => <Caixa key={i} p={[0.01 * i, 0.008 + i * 0.016, 0]} r={[0, i * 0.25, 0]} s={[0.2, 0.014, 0.27]} cor={c} />)}
+      </group>
+      <group position={[0.62, 0, -1.68]} rotation={[0.18, 0, -0.08]}>
+        <Cil p={[0, 0.65, 0]} r1={0.012} h={1.1} cor="#8A6A3A" /><Caixa p={[0, 0.08, 0]} s={[0.22, 0.16, 0.05]} cor="#C9A46A" />
+      </group>
+      <Bola p={[2.12, 0.07, -0.82]} r={0.07} s={[1, 1.1, 1]} cor="#9A5A3A" /><Cil p={[2.12, 0.16, -0.82]} r1={0.025} h={0.06} cor="#8A4A2A" />
+      {[-1, 1].map((l) => <Bola key={"pa" + l} p={[1.8 + l * 0.05, 0.022, -0.84]} r={0.05} s={[0.75, 0.45, 1.7]} cor="#C98A9A" />)}
+      <Quadrinho p={[1.15, 0.62, -1.735]} w={0.16} h={0.21} chave="santo" desenho={Santo} />
+      <Caixa p={[0.78, 0.52, -1.735]} s={[0.14, 0.2, 0.006]} cor="#EFE6D2" /><Caixa p={[0.78, 0.47, -1.731]} s={[0.14, 0.02, 0.004]} cor="#B8322B" />
       {/* criado-mudo: terço, caixa de remédios com cartela e a bengala encostada */}
       <group position={[2.0, 0.64, -1.12]}>
         {[...Array(12)].map((_, i) => { const a = (i / 12) * Math.PI * 2; return <Bola key={i} p={[-0.12 + Math.cos(a) * 0.04, 0.008, 0.09 + Math.sin(a) * 0.03]} r={0.008} cor="#5A3A6A" />; })}
