@@ -83,7 +83,7 @@ export const Cenarios = () => {
         <Cam pos={c.pos} alvo={c.alvo} />
         <Sombras />
         {c.onde === "topo" ? <LuzCima /> : <LuzBaixo />}
-        <Ceu topo={c.pos[1] > 25} /><Nevoa cima={c.onde === "topo"} />
+        <Ceu y={c.pos[1] - 1.6} /><Nevoa k={c.onde === "topo" ? 1 : 0} />
         {c.lanterna && <Lanterna pos={c.pos} alvo={c.alvo} />}
         {c.onde === "baixo" && <PracaBaixo />}
         {c.n && <Escada n0={c.n[0]} n1={c.n[1]} />}

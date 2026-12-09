@@ -110,7 +110,8 @@ export const Placa = ({ p, r, texto, w = 1.1, h = 0.42, fundo = "#3A3528", cor =
 
 /** Céu da madrugada: nuvens pesadas com borda iluminada, a lua atrás delas (para o lado do mar, +z),
  *  estrelas nos buracos, um clarão de relâmpago longe sobre o penhasco (−z) e a linha prateada do mar recuado no horizonte. */
-export const Ceu = ({ topo = false }: { topo?: boolean }) => {
+/** `y`: altura do centro do céu; passe a altura do chão onde a câmera está, para o horizonte ficar sempre no olho. */
+export const Ceu = ({ y = 0 }: { y?: number }) => {
   const tx = useCanvas(1024, 512, (c) => {
     const W = 1024, H = 512, MX = 0.3 * W, MY = 0.33 * H; // lua: u = 0,3 (pouco à direita do +z), 30° acima do horizonte
     const g = c.createLinearGradient(0, 0, 0, H);
@@ -140,11 +141,12 @@ export const Ceu = ({ topo = false }: { topo?: boolean }) => {
     c.fillStyle = "rgba(170,205,200,0.55)"; c.fillRect(0, 0.497 * H, W, 2); // o mar, recuado quilômetros, no horizonte
     halo(MX, 0.5 * H, 90, "rgba(190,220,215,0.35)"); // reflexo da lua no mar lá longe
   }, "ceu-nuvens-lua-v4");
-  return <mesh position={[0, topo ? 40 : 0, 0]} userData={{ sem: true }}><sphereGeometry args={[140, 48, 24]} /><meshBasicMaterial map={tx} side={THREE.BackSide} toneMapped={false} depthWrite={false} fog={false} /></mesh>;
+  return <mesh position={[0, y, 0]} userData={{ sem: true }}><sphereGeometry args={[140, 48, 24]} /><meshBasicMaterial map={tx} side={THREE.BackSide} toneMapped={false} depthWrite={false} fog={false} /></mesh>;
 };
 
 /** Névoa da cena: densa e fria embaixo, leve e morna em cima. */
-export const Nevoa = ({ cima = false }: { cima?: boolean }) => <fogExp2 attach="fog" args={[cima ? "#2E2A34" : "#0F181B", cima ? 0.008 : 0.028]} />;
+/** `k` 0 = embaixo, 1 = em cima (passa aos poucos na subida). */
+export const Nevoa = ({ k = 0 }: { k?: number }) => <fogExp2 attach="fog" args={[new THREE.Color("#0F181B").lerp(new THREE.Color("#2E2A34"), k), 0.028 + (0.008 - 0.028) * k]} />;
 /** Névoa rasteira: lençóis claros e transparentes perto do chão. */
 const Rasteira = ({ p, w }: { p: V3; w: number }) => {
   const tx = useCanvas(128, 128, (c) => { const h = c.createRadialGradient(64, 64, 0, 64, 64, 64); h.addColorStop(0, "rgba(255,255,255,1)"); h.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = h; c.fillRect(0, 0, 128, 128); }, "nevoa-rasteira");
@@ -382,8 +384,8 @@ export const Escada = ({ n0, n1 }: { n0: number; n1: number }) => {
 /** O mar voltando: água verde-água escura subindo a escada até `nivel` (y). */
 export const AguaSubindo = ({ nivel, t }: { nivel: number; t: number }) => (
   <group>
-    <mesh position={[ESCADA_X, nivel, zDegrau(Math.max(1, nivel / DEGRAU.h)) + 6]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[14, 12]} /><meshToonMaterial gradientMap={GRAD} color="#0A1F1B" transparent opacity={0.95} />
+    <mesh position={[ESCADA_X, nivel, zDegrau(Math.max(1, nivel / DEGRAU.h)) + 150]} rotation={[-Math.PI / 2, 0, 0]}>{/* o mar voltou: cobre tudo lá embaixo */}
+      <planeGeometry args={[300, 300]} /><meshToonMaterial gradientMap={GRAD} color="#0A1F1B" transparent opacity={0.95} />
     </mesh>
     {[...Array(10)].map((_, i) => <mesh key={i} position={[ESCADA_X - 0.8 + i * 0.18, nivel + 0.01, zDegrau(Math.max(1, nivel / DEGRAU.h)) + 0.3 + 0.05 * Math.sin(t * 3 + i)]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[0.16, 0.05]} /><meshBasicMaterial color="#8FE3C8" transparent opacity={0.5} toneMapped={false} />
@@ -520,19 +522,19 @@ export const Topo = () => {
 
 // ---------- luzes ----------
 /** Embaixo: quase breu. Céu nublado frio e fraco; a luz de verdade é a lanterna do celular (na cena, presa à câmera). */
-export const LuzBaixo = () => (
+export const LuzBaixo = ({ k = 1 }: { k?: number }) => (
   <>
-    <hemisphereLight args={["#3A4A50", "#050807", 0.45]} />
-    <directionalLight position={[10, 20, 30]} intensity={0.25} color="#6A7E86" />
-    <directionalLight position={[-6, 6, -20]} intensity={0.2} color="#8FA0A8" />
+    <hemisphereLight args={["#3A4A50", "#050807", 0.45 * k]} />
+    <directionalLight position={[10, 20, 30]} intensity={0.25 * k} color="#6A7E86" />
+    <directionalLight position={[-6, 6, -20]} intensity={0.2 * k} color="#8FA0A8" />
   </>
 );
 /** Em cima: luz quente dos lampiões e um resto de fim de tarde. */
-export const LuzCima = () => (
+export const LuzCima = ({ k = 1 }: { k?: number }) => (
   <>
-    <hemisphereLight args={["#FFE2B8", "#3A2A20", 0.45]} />
-    <Luz pos={[ESCADA_X - 2, Y_TOPO + 6, Z_PORTAO - 4]} alvo={[ESCADA_X, Y_TOPO + 1, Z_PORTAO + 0.5]} intensidade={2.0} cor="#FFD9A0" angulo={0.9} />
-    <directionalLight position={[ESCADA_X + 3, Y_TOPO + 4, Z_PORTAO + 6]} intensity={0.35} color="#9FB4C8" />
-    <directionalLight position={[ESCADA_X, Y_TOPO + 3, Z_PORTAO - 8]} intensity={0.9} color="#FFE8CC" />
+    <hemisphereLight args={["#FFE2B8", "#3A2A20", 0.45 * k]} />
+    <Luz pos={[ESCADA_X - 2, Y_TOPO + 6, Z_PORTAO - 4]} alvo={[ESCADA_X, Y_TOPO + 1, Z_PORTAO + 0.5]} intensidade={2.0 * k} cor="#FFD9A0" angulo={0.9} />
+    <directionalLight position={[ESCADA_X + 3, Y_TOPO + 4, Z_PORTAO + 6]} intensity={0.35 * k} color="#9FB4C8" />
+    <directionalLight position={[ESCADA_X, Y_TOPO + 3, Z_PORTAO - 8]} intensity={0.9 * k} color="#FFE8CC" />
   </>
 );

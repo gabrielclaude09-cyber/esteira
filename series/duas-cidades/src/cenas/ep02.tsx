@@ -1,10 +1,10 @@
 // Ep02 "Os 300 degraus" – marcação de cena: câmera (passos da decupagem), mãos do POV e estado de cada personagem.
 // Tempos da decupagem em tempo de ROTEIRO, passados por m() = mapear(); planos por plano(n). Sem corte até o cartão:
-// a câmera corre da praça ao pé da escada e sobe de costas; os escurecimentos (0,3 s) escondem os saltos de degrau.
-// A escada só é montada em volta da câmera. Planos 01–29; o cartão (30) e as legendas são do editor (src/Episodio.tsx).
+// a câmera corre da praça ao pé da escada e sobe de costas. Os saltos de degrau são SUBIDAS ACELERADAS à vista (pedido do
+// Gabriel, 09/12: nada de escurecer e pular); os Molhados só mudam de lugar enquanto ele olha para cima. A escada só é montada em volta da câmera. Planos 01–29; o cartão (30) e as legendas são do editor (src/Episodio.tsx).
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { AguaSubindo, ESCADA_X, Escada, LuzBaixo, LuzCima, PracaBaixo, Portao, Topo, Y_TOPO, Z_PORTAO, yDegrau, zDegrau } from "../mundo/Cidades";
+import { AguaSubindo, Ceu, ESCADA_X, Escada, LuzBaixo, LuzCima, Nevoa, PracaBaixo, Portao, Topo, Y_TOPO, Z_PORTAO, yDegrau, zDegrau } from "../mundo/Cidades";
 import { Caixa } from "../mundo/pecas";
 import { BracoPOV, Personagem, Tipo } from "../mundo/Personagem";
 import { boca, entre, lerp, mapear as m, plano } from "../tempo";
@@ -18,11 +18,18 @@ const noDegrau = (n: number, x: number, alt = 0): V3 => [x, yDegrau(Math.max(0, 
 
 // ---------- marcos (tempo real) ----------
 const VIRA_ESCADA = m(29.2); // 11: vira de costas para a subida
-const ESC = [m(33.8), m(54.5), m(79.7)]; // escurecimentos: 3 → 40, 91 → patamar 200, patamar → topo
-const SALTO_90 = plano(16).ini; // 41 → 90, enquanto olha a Mãe (a escada é igual)
-export const escurecimentos = ESC;
+/** Subidas aceleradas (tempo real): [início, fim, degrau de partida, degrau de chegada]. */
+const S1 = [37.2, 38.55, 6, 40], S2 = [43.4, 44.95, 41, 90], S3 = [54.1, 55.5, 91, 200], S4 = [76.3, 79.3, 201, 296];
+const SUBIDAS = [S1, S2, S3, S4];
+const NO_PATAMAR = S3[1]; // chega ao patamar e anda até o meio dele
+const SAI_PATAMAR = [75.7, S4[0]]; // anda do patamar até o degrau 201
+const CHEGA = S4[1]; // no 296, a Cidade de Cima aparece inteira por cima do portão
+const ULTIMOS = [81.2, 81.8]; // dois degraus até o 298, perto da grade
+export const escurecimentos: number[] = [];
 export type Onde = "praca" | "escada" | "patamar" | "topo";
-export const ondeEm = (t: number): Onde => (t < VIRA_ESCADA ? "praca" : t < ESC[1] ? "escada" : t < ESC[2] ? "patamar" : "topo");
+export const ondeEm = (t: number): Onde => (t < VIRA_ESCADA ? "praca" : t < NO_PATAMAR ? "escada" : t < SAI_PATAMAR[0] ? "patamar" : t < CHEGA ? "escada" : "topo");
+/** 0..1: o quanto o Davi está numa subida acelerada (para o balanço da corrida). */
+const subindo = (t: number) => Math.max(0, ...SUBIDAS.map(([a, b]) => Math.min(1, (t - a) * 4, (b - t) * 4)));
 
 // ---------- o Davi: corpo ----------
 const X_DAVI = ESCADA_X - 0.1, X_BENTO = ESCADA_X + 1.25, X_MAE = ESCADA_X - 1.3;
@@ -35,11 +42,17 @@ const PRACA: [number, V3][] = [
 const CORRIDA = { ini: m(2.1), fim: m(12.6) };
 const degraus = (base: number, vezes: number[], t: number) => base + vezes.reduce((s, v) => s + entre(t, v, v + 0.35), 0);
 /** Degrau (contínuo) em que o Davi está; um passo a cada palavra da contagem. */
+const rampa = ([a, b, n0, n1]: number[], t: number) => lerp(n0, n1, entre(t, a, b));
 export const nDavi = (t: number) => {
-  if (t < ESC[0]) return degraus(0, [32.6, 33.0, 34.35, 35.1, 35.9, 36.7, 37.4], t); // "Um… dois… três…" (falas reais)
-  if (t < SALTO_90) return degraus(40, [38.98], t); // "…quarenta e um"
-  if (t < ESC[1]) return degraus(90, [46.5], t); // "…noventa e um"
-  return t < ESC[2] ? 200 : 298;
+  if (t < S1[0]) return degraus(0, [32.6, 33.0, 34.35, 35.1, 35.9, 36.7], t); // "Um… dois… três…" (falas reais)
+  if (t < S1[1]) return rampa(S1, t); // corre de frente escada acima
+  if (t < S2[0]) return degraus(40, [38.98], t); // "…quarenta e um"
+  if (t < S2[1]) return rampa(S2, t); // sobe olhando a Mãe
+  if (t < S3[0]) return degraus(90, [46.5], t); // "…noventa e um"
+  if (t < S3[1]) return rampa(S3, t); // corre até o patamar
+  if (t < S4[0]) return 200;
+  if (t < S4[1]) return rampa(S4, t); // puxa o Bento até lá em cima
+  return t < ULTIMOS[0] ? 296 : 296 + 2 * entre(t, ULTIMOS[0], ULTIMOS[1]);
 };
 const PATAMAR: V3 = [X_DAVI, yDegrau(200) + 1.6, zDegrau(200) - 0.6];
 const posBase = (t: number): V3 => {
@@ -50,32 +63,32 @@ const posBase = (t: number): V3 => {
     const [a, pa] = PRACA[i], [b, pb] = PRACA[i + 1];
     return lerp3(pa, pb, (t - m(a)) / (m(b) - m(a)));
   }
-  if (t < ESC[1]) return noDegrau(nDavi(t), X_DAVI, 1.6);
-  if (t < ESC[2]) {
+  if (t < NO_PATAMAR) return noDegrau(nDavi(t), X_DAVI, 1.6);
+  if (t < SAI_PATAMAR[1]) {
     const inclina = entre(t, m(61.5), m(62.1)) * (1 - entre(t, m(64.3), m(64.8))); // 20: se inclina para o Bento
-    const sobe = entre(t, m(77.2), m(79.6)); // 24: começa a subir puxando o Bento
-    return somar(PATAMAR, [0.3 * inclina, -0.18 * inclina, -1.2 * sobe]);
+    const chega = lerp3(noDegrau(200, X_DAVI, 1.6), PATAMAR, entre(t, NO_PATAMAR, NO_PATAMAR + 0.4));
+    return lerp3(somar(chega, [0.3 * inclina, -0.18 * inclina, 0]), noDegrau(201, X_DAVI, 1.6), entre(t, SAI_PATAMAR[0], SAI_PATAMAR[1]));
   }
-  return noDegrau(298, X_DAVI, 1.6);
+  return noDegrau(nDavi(t), X_DAVI, 1.6);
 };
 
 // ---------- o elenco: posições ----------
 /** Bento: na mão do Molhado (01), puxado e correndo na frente (02–05), à esquerda no pé (06), do lado da parede na subida. */
 export const posBento = (t: number): V3 => {
   if (t < CORRIDA.ini) return lerp3([-0.25, 0, -1.45], [-0.5, 0, -0.95], entre(t, m(1.0), m(1.4)));
-  if (t >= plano(7).ini + 0.4) return t < VIRA_ESCADA ? lerp3([-4.9, 0, -1.4], noDegrau(0, X_BENTO), entre(t, m(26.9), m(29.0))) : t < ESC[1] ? noDegrau(nDavi(t), X_BENTO) : posBentoAlto(t);
+  if (t >= plano(7).ini + 0.4) return t < VIRA_ESCADA ? lerp3([-4.9, 0, -1.4], noDegrau(0, X_BENTO), entre(t, m(26.9), m(29.0))) : t < NO_PATAMAR ? noDegrau(nDavi(t), X_BENTO) : posBentoAlto(t);
   {
     const d = posBase(t), f = [-0.949, -0.316]; // direção da corrida até o pé da escada
     const corre: V3 = [d[0] + f[0] * 1.3 + f[1] * 0.45, 0, d[2] + f[1] * 1.3 - f[0] * 0.45]; // à frente e à esquerda
     return lerp3([-0.5, 0, -0.95], corre, entre(t, CORRIDA.ini, CORRIDA.ini + 0.5));
   }
 };
+const BENTO_PATAMAR: V3 = [X_BENTO - 0.15, yDegrau(200), zDegrau(200) - 0.2]; // fora da linha entre o Davi e a placa
 const posBentoAlto = (t: number): V3 => {
-  if (t < ESC[2]) {
-    const sobe = entre(t, m(77.2), m(79.6));
-    return [X_BENTO - 0.15, yDegrau(200), zDegrau(200) - 0.2 - 1.6 * sobe]; // fora da linha entre o Davi e a placa
-  }
-  return noDegrau(298, X_DAVI - 1.2); // no topo, de frente para o portão, ele fica à esquerda (lado do corrimão)
+  if (t < SAI_PATAMAR[0]) return lerp3(noDegrau(200, X_BENTO), BENTO_PATAMAR, entre(t, NO_PATAMAR, NO_PATAMAR + 0.4));
+  if (t < S4[0]) return lerp3(BENTO_PATAMAR, noDegrau(201.5, X_DAVI - 1.0), entre(t, SAI_PATAMAR[0], SAI_PATAMAR[1]));
+  // puxado pela capa, meio degrau à frente, do lado do corrimão; no topo fica à esquerda do Davi, de frente para o portão
+  return noDegrau(Math.min(298, nDavi(t) + 0.5), X_DAVI - 1.0 - 0.2 * entre(t, ULTIMOS[0], ULTIMOS[1]));
 };
 /** Mãe: aparece no pé da escada (06), anda com eles até o 1º degrau, sobe um degrau abaixo do Davi, some em 45,4. */
 const MAE_PE: V3 = [-6.8, 0, -3.0];
@@ -89,13 +102,13 @@ const POCA: V3 = noDegrau(89, X_MAE, 0.012); // onde a Mãe estava quando sumiu 
 
 /** Os Molhados na escada: degrau da primeira fileira (sempre a mesma pose; só mudam de lugar fora do quadro). */
 const nMolhados = (t: number) => {
-  if (t < ESC[0]) return -8; // param no pé da escada
+  if (t < S1[1]) return -8; // param no pé da escada (mudam no fim da subida, enquanto ele ainda olha para cima)
   if (t < m(37.0)) return 20; // ~20 degraus abaixo
-  if (t < SALTO_90) return 31; // 14: dez degraus mais perto (mudam enquanto ele olha para cima)
-  if (t < m(51.6)) return 80;
-  if (t < ESC[1]) return 81; // 18: um degrau mais perto
-  if (t < ESC[2]) return 165; // patamar: lá embaixo, no breu
-  return 293; // topo: logo atrás, ~1,3 m
+  if (t < S2[1]) return 31; // 14: dez degraus mais perto (mudam enquanto ele olha para cima)
+  if (t < m(51.6)) return 80; // 16: subiram junto, enquanto ele olhava a Mãe
+  if (t < S3[1]) return 81; // 18: um degrau mais perto
+  if (t < CHEGA + 0.3) return 165; // patamar: lá embaixo, no breu
+  return 293; // topo: logo atrás, ~1,3 m (aparecem quando ele vira para trás)
 };
 
 // ---------- câmera ----------
@@ -108,13 +121,14 @@ const dir = (yaw: number, pitch: number): Alvo => (_t, p) => {
 const rostoBento: Alvo = (t) => somar(posBento(t), [0, 0.95, 0]);
 const maoBento: Alvo = (t) => somar(posBento(t), [0.1, 0.5, 0.05]);
 const rostoMae: Alvo = (t) => somar(posMae(t) ?? noDegrau(89, X_MAE), [0, 1.5, 0]);
-const PREFEITO: V3 = [ESCADA_X + 0.2, Y_TOPO, Z_PORTAO - 0.55];
+const PREFEITO: V3 = [ESCADA_X + 0.2, Y_TOPO, Z_PORTAO - 1.5]; // atrás do portão, a ~3 m: nada de rosto colado na lente
 const A = {
   mao_bento: [0.15, 0.7, -1.3] as V3, escada_pe: [-6, 1.2, -4] as V3, fileiras: [0.5, 1.2, 6.5] as V3,
   placa_300: [ESCADA_X + 1.0, 1.0, -2.6] as V3, topo_longe: [ESCADA_X, 22, -48] as V3, escada_sobe: [ESCADA_X, 2.6, -8] as V3,
   degraus_baixo: dir(180, -26), degraus_cima: dir(0, 25), escada_breu: dir(180, -30), poca: POCA,
   placa_200: [ESCADA_X + 1.5, yDegrau(200) + 1.5, zDegrau(200) - 1.1] as V3,
   portao: [ESCADA_X, Y_TOPO + 1.3, Z_PORTAO] as V3, prefeito: somar(PREFEITO, [0, 1.62, 0]),
+  sobe_frente: dir(0, 8), cidade_esq: [ESCADA_X - 4.5, Y_TOPO + 3.4, Z_PORTAO - 9] as V3, cidade_dir: [ESCADA_X + 4.5, Y_TOPO + 3.4, Z_PORTAO - 9] as V3,
 };
 type Passo = { t: number; alvo: Alvo; dur?: number; real?: boolean };
 const PASSOS: Passo[] = [
@@ -130,6 +144,8 @@ const PASSOS: Passo[] = [
   { t: 25.0, alvo: A.fileiras, dur: 0.4 }, // os Molhados parados a ~8 m
   { t: 26.4, alvo: rostoMae, dur: 0.4 }, // volta para a Mãe
   { t: 29.2, alvo: A.degraus_baixo, dur: 0.45 }, // 11 de costas para a subida
+  { t: 36.95, alvo: A.sobe_frente, dur: 0.3, real: true }, // vira de frente e corre escada acima
+  { t: 38.5, alvo: A.degraus_baixo, dur: 0.4, real: true }, // 12 de costas de novo: os Molhados ~20 degraus abaixo
   { t: 36.2, alvo: A.degraus_cima, dur: 0.4 }, // 13 escorrega: olha para cima
   { t: 38.3, alvo: A.degraus_baixo, dur: 0.3 }, // 14
   { t: 40.4, alvo: rostoMae, dur: 0.3 }, // 15
@@ -139,21 +155,23 @@ const PASSOS: Passo[] = [
   { t: 49.0, alvo: dir(195, -30), dur: 0.8 }, // a lanterna procura escada abaixo
   { t: 51.2, alvo: rostoBento, dur: 0.4 }, // 18
   { t: 52.6, alvo: A.degraus_baixo, dur: 0.4 },
-  { t: 54.5, alvo: A.placa_200 }, // 19 (escurecimento)
-  { t: 55.6, alvo: A.degraus_baixo, dur: 0.4 },
+  { t: 53.8, alvo: A.sobe_frente, dur: 0.3, real: true }, // vira e corre até o patamar
+  { t: 55.45, alvo: A.placa_200, dur: 0.45, real: true }, // 19 a placa DEGRAU 200
+  { t: 56.6, alvo: A.degraus_baixo, dur: 0.45, real: true },
   { t: 58.0, alvo: rostoBento, dur: 0.4 }, // 20
   { t: 64.3, alvo: A.escada_breu, dur: 0.4 }, // 21
   { t: 69.6, alvo: rostoBento, dur: 0.4 }, // 22
   { t: 74.1, alvo: A.escada_breu, dur: 0.4 }, // 23
-  { t: 76.8, alvo: A.degraus_cima, dur: 0.4 }, // 24
-  { t: 79.7, alvo: A.portao }, // 25 (escurecimento)
-  { t: 82.6, alvo: A.prefeito, dur: 0.4 }, // 26
+  { t: 76.8, alvo: A.sobe_frente, dur: 0.4 }, // 24 puxa o Bento escada acima, correndo
+  { t: 79.0, alvo: A.cidade_esq, dur: 0.6, real: true }, // 25 chega: a Cidade de Cima inteira, da esquerda…
+  { t: 79.9, alvo: A.cidade_dir, dur: 1.5, real: true }, // …para a direita, devagar (faixa, lanternas, chafariz, moradores)
+  { t: 82.6, alvo: A.prefeito, dur: 0.5 }, // 26
   { t: 85.1, alvo: rostoBento, dur: 0.3 }, // 27
   { t: 85.5, alvo: A.prefeito, dur: 0.3 },
   { t: 90.2, alvo: dir(180, -24), dur: 0.4 }, // 29 para trás e para baixo
   { t: 93.0, alvo: rostoBento, dur: 0.3 },
 ];
-const CHEIOS = PASSOS.map((p) => ({ ...p, t: m(p.t), dur: p.dur ?? (ESC.some((e) => Math.abs(e - m(p.t)) < 0.01) ? 0.001 : 0.35) }));
+const CHEIOS = PASSOS.map((p) => ({ ...p, t: p.real ? p.t : m(p.t), dur: p.dur ?? 0.35 })).sort((a, b) => a.t - b.t);
 const ponto = (a: Alvo, t: number, pos: V3) => (typeof a === "function" ? a(t, pos) : a);
 const angulos = (pos: V3, alvo: V3) => {
   const dx = alvo[0] - pos[0], dy = alvo[1] - pos[1], dz = alvo[2] - pos[2];
@@ -175,7 +193,7 @@ export const camera = (t: number) => {
   dy = (((dy + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; // caminho mais curto
   let yaw = y0 + dy * x, pitch = lerp(q0, q1, x), roll = 0;
   // respiração (ofegante na corrida e na subida)
-  const ofego = t < m(13.7) || (t > VIRA_ESCADA && t < ESC[1]) ? 1 : 0.4;
+  const ofego = t < m(13.7) || (t > VIRA_ESCADA && t < NO_PATAMAR) || t > S4[0] ? 1 : 0.4;
   pitch += 0.01 * Math.sin(t * 2 * Math.PI * (0.3 + 0.5 * ofego));
   pos[1] += 0.008 * Math.sin(t * 2 * Math.PI * (0.3 + 0.5 * ofego));
   // corrida: balanço
@@ -184,11 +202,15 @@ export const camera = (t: number) => {
   roll += c * 0.025 * Math.sin(t * Math.PI * 2.8);
   yaw += c * 0.015 * Math.sin(t * Math.PI * 2.8);
   // tranco de cada degrau (um afundar curto no meio do passo)
-  const n = nDavi(t), meio = n % 1;
-  if (t >= VIRA_ESCADA && t < ESC[1] && meio > 0.01) pos[1] -= 0.05 * Math.sin(Math.PI * meio);
+  const n = nDavi(t), meio = n % 1, sb = subindo(t);
+  if (t >= VIRA_ESCADA && meio > 0.01 && sb === 0) pos[1] -= 0.05 * Math.sin(Math.PI * meio);
+  // subida acelerada: balanço de corrida (3 passadas por segundo)
+  pos[1] -= sb * 0.06 * Math.abs(Math.sin(t * Math.PI * 3));
+  roll += sb * 0.03 * Math.sin(t * Math.PI * 3);
+  pitch -= sb * 0.03 * Math.abs(Math.sin(t * Math.PI * 3));
   // 01 puxão; 04 recua e cambaleia; 13 escorrega; 14 cambaleia; 19 o ombro bate na parede
   const choque = (t0: number, forca: number, d = 0.9) => (t >= m(t0) ? forca * Math.exp(-(t - m(t0)) * 5) * Math.sin((t - m(t0)) * 18) * (t - m(t0) < d ? 1 : 0) : 0);
-  roll += choque(1.0, 0.04) + choque(6.8, 0.05, 1.6) + choque(36.1, 0.12) + choque(38.3, 0.07, 1.2) - choque(54.6, 0.06);
+  roll += choque(1.0, 0.04) + choque(6.8, 0.05, 1.6) + choque(36.1, 0.12) + choque(38.3, 0.07, 1.2);
   pos[1] -= Math.max(0, choque(36.1, 0.12)) * 1.2;
   // medo: tremor nos trechos de tensão
   const medo = PULSO.some(([a0, b0]) => em(t, a0, b0)) ? 1 : 0.3;
@@ -236,7 +258,7 @@ export const MaosPOV = ({ t }: { t: number }) => {
     esq = <BracoPOV lado={1} mao={[lerp(-0.3, -0.22, x), lerp(-0.35, -0.08, x), -0.38]} dedos={[0.5, 0.8, -0.3]} fecha={0} />;
   } else if (em(t, 51.4, 52.6)) // 18: segura a mão do Bento
     esq = <BracoPOV lado={1} mao={[-0.17, -0.27, -0.45]} dedos={[0.3, -0.4, -1]} fecha={0.6} />;
-  else if (em(t, 77.0, 79.7)) // 24: puxa a capa escada acima
+  else if (t >= m(77.0) && t < CHEGA) // 24: puxa a capa escada acima, até lá em cima
     esq = <BracoPOV lado={1} mao={[-0.2, -0.3 + 0.01 * Math.sin(t * 9), -0.4]} dedos={[0.2, -0.3, -1]} fecha={0.85} />;
   else if (em(t, 82.8, 90.2)) { // 26–28: agarra a grade do portão; sacode em 28
     const s = em(t, 88.3, 90.2) ? 0.02 * Math.sin(t * 38) : 0;
@@ -278,12 +300,13 @@ const estadoBento = (t: number): Estado => {
     : { p, ry: virar(p, PE) + 0.1, anda: 1.4, olhos: "arregalado", bracoE: [0.2, 0.1] };
   if (t < plano(7).ini + 0.4) return { p, ry: virar(p, cam), olhos: "arregalado", bracoE: [0.3, 0.1], cabeca: [0, 0, em(t, 13.7, 15.8) ? 0.3 : 0] }; // 06 aperta a orelha
   if (t < VIRA_ESCADA) return { p, ry: Math.PI, anda: em(t, 26.9, 29.0) ? 1 : 0, olhos: "arregalado" };
-  if (t < ESC[1]) return { p, ry: em(t, 51.2, 52.8) ? virar(p, cam) : 0, olhos: "arregalado", bracoD: [0.4, 0.2] }; // de olho nos Molhados; 18 olha o Davi
-  if (t < ESC[2]) { // patamar: tremendo; 20 ergue os olhos; 22 balança a cabeça com os dedos na boca
+  if (t < NO_PATAMAR) return { p, ry: em(t, 51.2, 52.8) ? virar(p, cam) : subindo(t) > 0 ? Math.PI : 0, olhos: "arregalado", bracoD: [0.4, 0.2], anda: subindo(t) * 1.4 }; // de olho nos Molhados; 18 olha o Davi; corre junto
+  if (t < S4[0]) { // patamar: tremendo; 20 ergue os olhos; 22 balança a cabeça com os dedos na boca
     const treme = 0.04 * Math.sin(t * 23), nao = em(t, 69.6, 74.1) ? 0.35 * Math.sin((t - m(69.6)) * 3.2) : 0;
     const ergue = em(t, 60.4, 64.3) ? -0.25 : 0.2;
     return { p, ry: virar(p, cam) + treme * 0.5, olhos: "arregalado", cabeca: [ergue, nao, treme], bracoD: em(t, 69.6, 74.1) ? [2.2, -0.35] : [0.5, 0.25], anda: em(t, 77.2, 79.6) ? 1 : 0 };
   }
+  if (t < CHEGA) return { p, ry: Math.PI, olhos: "arregalado", anda: 1.4, bracoD: [0.5, 0.2] }; // subindo puxado pela capa
   return { p, ry: em(t, 89.8, 93.6) ? virar(p, cam) : Math.PI, olhos: "arregalado", cabeca: [em(t, 89.8, 93.6) ? 0.15 : 0, 0, 0], bracoD: [0.5, 0.2] }; // 29 chorando para a lente
 };
 
@@ -299,7 +322,7 @@ const Fileiras = ({ t }: { t: number }) => {
   const vira = entre(t, m(4.7), m(5.1)), cam = posBase(t), b = boca("molhados", t);
   return <>{[...Array(30)].map((_, i) => {
     const l = Math.floor(i / 6), c = i % 6, p: V3 = [-3 + c * 1.2 + (l % 2) * 0.4, 0, 4.5 + l * 1.3];
-    return <Personagem key={i} tipo={(i * 7) % 3 === 0 ? "molhada" : "molhado"} p={p} ry={lerp(0, virar(p, cam), vira)} boca={b} bracoD={[0.05, 0.06]} bracoE={[0.05, 0.06]} />;
+    return <Personagem key={i} tipo={(i * 7) % 3 === 0 ? "molhada" : "molhado"} p={p} ry={lerp(0, virar(p, cam), vira)} boca={b} cabeca={tique(t, i)} bracoD={[0.05, 0.06]} bracoE={[0.05, 0.06]} />;
   })}</>;
 };
 /** O Molhado que segurava a mão do Bento (01): solta em 1,2 e fica parado olhando. */
@@ -308,10 +331,14 @@ const MolhadoDaMao = ({ t }: { t: number }) => {
   return <Personagem tipo="molhado" p={p} ry={lerp(-0.6, virar(p, posBase(t)), entre(t, m(4.7), m(5.1)))} bracoE={[lerp(0.9, 0.05, solta), lerp(0.2, 0.06, solta)]} bracoD={[0.05, 0.06]} boca={boca("molhados", t)} />;
 };
 /** Seis Molhados na escada, virados para cima, a primeira fileira no degrau n. */
-const NaEscada = ({ n }: { n: number }) => (
+/** Tique de Molhado: de vez em quando a cabeça dá um tranco seco de lado e volta (nunca todos juntos). */
+const tique = (t: number, i: number): V3 => { const f = (t * 0.45 + i * 0.37) % 1; return [0, 0, f < 0.07 ? 0.35 * Math.sin(f * 90) : 0]; };
+/** 14 e 29: os Molhados abrem os olhos, todo pretos. */
+const olhosMolhados = (t: number) => (em(t, 38.3, 40.4) || t >= m(90.2) ? "vazio" : undefined);
+const NaEscada = ({ n, t }: { n: number; t: number }) => (
   <>{[...Array(6)].map((_, i) => {
-    const deg = n - Math.floor(i / 3) * 3, x = ESCADA_X - 0.9 + (i % 3) * 0.9;
-    return <Personagem key={i} tipo={i % 3 === 1 ? "molhada" : "molhado"} p={noDegrau(deg, x + 0.15 * Math.floor(i / 3))} ry={Math.PI} cabeca={[-0.25, 0, 0]} bracoD={[0.05, 0.06]} bracoE={[0.05, 0.06]} />;
+    const deg = n - Math.floor(i / 3) * 3, x = ESCADA_X - 0.9 + (i % 3) * 0.9, q = tique(t, i);
+    return <Personagem key={i} tipo={i % 3 === 1 ? "molhada" : "molhado"} p={noDegrau(deg, x + 0.15 * Math.floor(i / 3))} ry={Math.PI} cabeca={[-0.25, 0, q[2]]} olhos={olhosMolhados(t)} bracoD={[0.05, 0.06]} bracoE={[0.05, 0.06]} />;
   })}</>
 );
 const Poca = () => (
@@ -321,29 +348,31 @@ const Poca = () => (
   </group>
 );
 
-const MORADORES: [Tipo, V3][] = (["moradora", "morador", "moradora", "morador", "moradora"] as Tipo[]).map((tp, i) => [tp, [ESCADA_X - 2.4 + i * 1.2, Y_TOPO, Z_PORTAO - 2.2 - (i % 2) * 0.5]]);
+const MORADORES: [Tipo, V3][] = (["moradora", "morador", "moradora", "morador", "moradora", "morador", "moradora", "morador"] as Tipo[]).map((tp, i) => [tp, [ESCADA_X - 4.3 + i * 1.25, Y_TOPO, Z_PORTAO - 3.0 - (i % 3) * 0.8]]);
 
 // ---------- o mundo ----------
 export const Mundo = ({ t }: { t: number }) => {
   const c = camera(t), onde = c.onde, n = Math.floor(nDavi(t));
-  const janela: [number, number] = onde === "praca" ? [0, 60] : onde === "topo" ? [255, 300] : onde === "patamar" ? [160, 215] : [Math.max(0, n - 34), Math.min(300, n + 14)];
+  const janela: [number, number] = onde === "praca" ? [0, 60] : onde === "topo" ? [255, 300] : onde === "patamar" ? [160, 215] : [Math.max(0, n - 34), Math.min(300, n + (subindo(t) > 0 ? 45 : 14))];
+  const k = entre(n, 250, 290); // a luz e a névoa de cima vão chegando nos últimos degraus
   const cam = c.pos, nl = nMolhados(t);
   const lanterna = 1 - 0.15 * (PULSO.some(([a, b]) => em(t, a, b)) ? Math.abs(Math.sin(t * 9)) : 0);
   return (
     <>
-      {onde === "topo" ? <LuzCima /> : <LuzBaixo />}
-      <Lanterna pos={cam} alvo={frente(c)} forca={lanterna} />
-      {onde !== "topo" && <PracaBaixo />}
+      {k < 1 && <LuzBaixo k={1 - k} />}{k > 0 && <LuzCima k={k} />}
+      <Ceu y={cam[1] - 1.6} /><Nevoa k={k} />
+      <Lanterna pos={cam} alvo={frente(c)} forca={lanterna * (1 - 0.6 * k)} />
+      {n < 280 && <PracaBaixo />}
       <Escada n0={janela[0]} n1={janela[1]} />
       <Topo /><Portao />
       {onde === "praca" && <><Fileiras t={t} /><MolhadoDaMao t={t} /></>}
-      {t >= VIRA_ESCADA && <NaEscada n={nl} />}
+      {t >= VIRA_ESCADA && <NaEscada n={nl} t={t} />}
       {em(t, 74.6, 75.6) && <Personagem tipo="molhado" p={noDegrau(186, ESCADA_X + 0.2)} ry={Math.PI} cabeca={[-0.3, 0, 0]} />}
-      {t >= SUMIU && t < ESC[1] && <Poca />}
-      {onde === "topo" && <>
-        <AguaSubindo nivel={lerp(yDegrau(282), yDegrau(289), entre(t, m(90.2), m(93.6)))} t={t} />
-        <Personagem tipo="prefeito" p={PREFEITO} ry={em(t, 85.1, 85.6) ? virar(PREFEITO, posBento(t)) : virar(PREFEITO, cam)} bracoD={[0.9, -0.1]} bracoE={[0.9, 0.1]} boca={boca("prefeito", t)} />
-        {MORADORES.map(([tp, p], i) => <Personagem key={i} tipo={tp} p={p} ry={virar(p, cam)} bracoD={[0.1 + 0.05 * Math.sin(t * 2 + i), 0.1]} />)}
+      {t >= SUMIU && t < NO_PATAMAR && <Poca />}
+      {onde === "topo" && <AguaSubindo nivel={lerp(yDegrau(282), yDegrau(289), entre(t, m(90.2), m(93.6)))} t={t} />}
+      {t >= SAI_PATAMAR[0] && <>
+        <Personagem tipo="prefeito" p={PREFEITO} ry={em(t, 85.1, 85.6) ? virar(PREFEITO, posBento(t)) : virar(PREFEITO, cam)} bracoD={[0.35, -0.05]} bracoE={[0.35, 0.05]} boca={boca("prefeito", t)} />
+        {MORADORES.map(([tp, p], i) => <Personagem key={i} tipo={tp} p={p} ry={virar(p, cam)} bracoD={[0.08, 0.1]} bracoE={[0.08, 0.1]} />)}
       </>}
       {(onde === "praca" && em(t, 15.8, 21.2)) && <mesh position={[ESCADA_X + 0.6, Y_TOPO + 1.7, Z_PORTAO - 0.3]}><sphereGeometry args={[0.12, 10, 8]} /><meshBasicMaterial color="#FFE2A0" toneMapped={false} /></mesh>}
       {onde === "praca" && <Personagem tipo="prefeito" p={PREFEITO} ry={0} bracoD={[1.6, 0.1]} />}
