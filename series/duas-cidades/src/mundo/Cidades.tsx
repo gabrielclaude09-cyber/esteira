@@ -385,7 +385,7 @@ export const Escada = ({ n0, n1 }: { n0: number; n1: number }) => {
 export const AguaSubindo = ({ nivel, t }: { nivel: number; t: number }) => (
   <group>
     <mesh position={[ESCADA_X, nivel, zDegrau(Math.max(1, nivel / DEGRAU.h)) + 150]} rotation={[-Math.PI / 2, 0, 0]}>{/* o mar voltou: cobre tudo lá embaixo */}
-      <planeGeometry args={[300, 300]} /><meshToonMaterial gradientMap={GRAD} color="#0A1F1B" transparent opacity={0.95} />
+      <planeGeometry args={[300, 300]} /><meshToonMaterial gradientMap={GRAD} color="#0A1620" transparent opacity={0.95} />
     </mesh>
     {[...Array(10)].map((_, i) => <mesh key={i} position={[ESCADA_X - 0.8 + i * 0.18, nivel + 0.01, zDegrau(Math.max(1, nivel / DEGRAU.h)) + 0.3 + 0.05 * Math.sin(t * 3 + i)]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[0.16, 0.05]} /><meshBasicMaterial color="#8FE3C8" transparent opacity={0.5} toneMapped={false} />

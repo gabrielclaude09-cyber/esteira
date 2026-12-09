@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 frame, fonte, saida, SELO, TITULO, LINHA1, LINHA2, DESTAQUE = sys.argv[1:9]
 SELO_VELHO = None  # quadro limpo (composição Ep02Limpo)
-CX0, CY0, Z = 140, 149, 1.4  # o Prefeito sorrindo atrás do portão (plano 25, 81,5 s)
+CX0, CY0, Z = 140, 149, 1.4  # o Prefeito sorrindo atrás do portão (plano 26, 82,3 s, depois do ajuste de 09/12)
 W, H = 1080, 1920
 im = Image.open(frame).convert("RGB").resize((W, H))
 from PIL import ImageEnhance

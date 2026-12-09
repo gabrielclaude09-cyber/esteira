@@ -168,8 +168,8 @@ const PASSOS: Passo[] = [
   { t: 82.6, alvo: A.prefeito, dur: 0.5 }, // 26
   { t: 85.1, alvo: rostoBento, dur: 0.3 }, // 27
   { t: 85.5, alvo: A.prefeito, dur: 0.3 },
-  { t: 90.2, alvo: dir(180, -24), dur: 0.4 }, // 29 para trás e para baixo
-  { t: 93.0, alvo: rostoBento, dur: 0.3 },
+  { t: 90.2, alvo: dir(170, -42), dur: 0.6 }, // 29 para trás e para baixo, virando pela esquerda (lado aberto, passa pelo Bento)
+  { t: 93.0, alvo: (t) => somar(posBento(t), [0, 0.55, 0]), dur: 0.3 }, // mira no peito: o rosto fica acima da legenda
 ];
 const CHEIOS = PASSOS.map((p) => ({ ...p, t: p.real ? p.t : m(p.t), dur: p.dur ?? 0.35 })).sort((a, b) => a.t - b.t);
 const ponto = (a: Alvo, t: number, pos: V3) => (typeof a === "function" ? a(t, pos) : a);
@@ -353,7 +353,7 @@ const MORADORES: [Tipo, V3][] = (["moradora", "morador", "moradora", "morador", 
 // ---------- o mundo ----------
 export const Mundo = ({ t }: { t: number }) => {
   const c = camera(t), onde = c.onde, n = Math.floor(nDavi(t));
-  const janela: [number, number] = onde === "praca" ? [0, 60] : onde === "topo" ? [255, 300] : onde === "patamar" ? [160, 215] : [Math.max(0, n - 34), Math.min(300, n + (subindo(t) > 0 ? 45 : 14))];
+  const janela: [number, number] = onde === "praca" ? [0, 60] : onde === "topo" ? [255, 300] : onde === "patamar" ? [160, 215] : [Math.max(0, n - 34), Math.min(300, n + 45)];
   const k = entre(n, 250, 290); // a luz e a névoa de cima vão chegando nos últimos degraus
   const cam = c.pos, nl = nMolhados(t);
   const lanterna = 1 - 0.15 * (PULSO.some(([a, b]) => em(t, a, b)) ? Math.abs(Math.sin(t * 9)) : 0);
