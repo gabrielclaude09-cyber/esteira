@@ -1,9 +1,10 @@
 // Parte 3 (Noite Feliz): o quarto da vó cheio e a visão de DEBAIXO DA CAMA. Mesmo sistema de coordenadas de Casa.tsx.
 // Use junto com <QuartoVo parte3 />: a cama baixa da Parte 2 sai e entra a CamaAlta (mesma pegada: x 0,46…2,3 · z −0,72…0,72),
 // com o colchão mais alto (base em 0,44 m) para caber o Léo e a Nina deitados embaixo.
-// Debaixo da cama: o Léo deitado de barriga, mais para o fundo da cama (a barra do lado da porta, −z, fica a ~1,2 m da lente). Olho em OLHO_CAMA, olhando para −z.
+// Debaixo da cama: o Léo deitado de barriga, perto da barra do lado da porta (−z), a ~0,4 m da lente. Olho em OLHO_CAMA, olhando para −z.
 // Geografia (decupagem ep03): à esquerda do Léo, ao alcance da mão (~0,6 m), a tralha (caixas, lata, mala); à direita, a Nina deitada, rosto a ~1,0 m.
-// A barra da colcha de crochê (com furinhos) vai de 0,685 m até 0,14 m: o vão de 14 cm mostra o chão do quarto até a porta.
+// A barra da colcha de crochê (com furinhos) vai de 0,685 m até 0,35 m: o vão de 35 cm mostra o quarto até a porta (decisão do produtor, 09/12:
+// com 14 cm o estrado tomava o quadro e a ação virava uma faixa fina).
 import React from "react";
 import * as THREE from "three";
 import { Bola, Caixa, Cil, GRAD, Quadro, rnd, useCanvas } from "./pecas";
@@ -12,10 +13,10 @@ import { Brilho, M, Quadrinho, T } from "./Casa";
 
 type V3 = [number, number, number];
 
-export const OLHO_CAMA: V3 = [1.12, 0.125, 0.48];
+export const OLHO_CAMA: V3 = [1.12, 0.125, -0.3];
 const BASE = 0.44; // base do colchão
 const TOPO = 0.685; // topo da colcha
-const BARRA = 0.14; // barra da colcha (o vão embaixo)
+const BARRA = 0.35; // barra da colcha (o vão embaixo)
 const ALT_BARRA = TOPO - BARRA;
 const XS: [number, number] = [0.45, 2.22]; // a barra lateral vai do pé (x 0,45) até a cabeceira
 const ZS = 0.715; // lados da cama em z = ±ZS
@@ -261,7 +262,7 @@ export const CamaAlta = ({ levanta, desce = 0 }: { levanta?: [number, number]; /
       <Quadro p={[1.32, TOPO + 0.006, 0]} r={[-Math.PI / 2, 0, 0]} w={1.66} h={1.42} tx={T.colcha()} />
       {[-0.34, 0.34].map((z) => <Bola key={z} p={[2.0, TOPO + 0.1, z]} r={0.3} cor="#F4F1EA" s={[0.5, 0.3, 0.95]} />)}
       <Caixa p={[1.95, TOPO + 0.04, 0]} s={[0.12, 0.06, 1.4]} cor="#C9B48A" />
-      {/* a barra de crochê com furinhos, pendurada nos três lados até 14 cm do chão */}
+      {/* a barra de crochê com furinhos, pendurada nos três lados até 35 cm do chão */}
       {[0, 1, 2].map((i) => { const ang = levanta && levanta[0] === i ? levanta[1] : 0.02 * Math.sin(i * 3);
         return <group key={"bz" + i} position={[XS[0] + seg * (i + 0.5), TOPO, -ZS]} rotation={[ang, 0, 0]}><Painel w={seg} tx={barra} depth={depth} /></group>; })}
       {[0, 1, 2].map((i) => <group key={"bp" + i} position={[XS[0] + seg * (i + 0.5), TOPO, ZS]} rotation={[-0.02 * Math.sin(i), 0, 0]}><Painel w={seg} tx={barra} depth={depth} /></group>)}
@@ -297,7 +298,7 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
   return (
     <group>
       {/* mala velha de couro com cinta e fecho, à esquerda do Léo, deitada ao comprido (paralela a ele), a mais perto da porta */}
-      <group position={[0.64, 0, 0.04]} rotation={[0, 0.06, 0]}>
+      <group position={[0.64, 0, -0.33]} rotation={[0, 0.06, 0]}>
         <Caixa p={[0, 0.08, 0]} s={[0.32, 0.16, 0.55]} cor="#6A3E22" />
         <Caixa p={[0, 0.162, 0]} s={[0.33, 0.006, 0.56]} cor="#4A2A18" />
         {[-0.15, 0.15].map((z) => <Caixa key={z} p={[0, 0.08, z]} s={[0.335, 0.165, 0.03]} cor="#3A2214" />)}
@@ -305,23 +306,23 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Caixa p={[-0.17, 0.12, 0]} s={[0.02, 0.012, 0.12]} cor="#2A1A10" />
       </group>
       {/* caixas de sapato (uma com a tampa torta), à esquerda do Léo, encostadas na barra da janela */}
-      <group position={[0.55, 0, 0.5]} rotation={[0, 1.37, 0]}>
+      <group position={[0.58, 0, 0.2]} rotation={[0, 1.37, 0]}>
         <Caixa p={[0, 0.055, 0]} s={[0.32, 0.11, 0.19]} cor="#C9B48A" />
         <Caixa p={[0.02, 0.118, 0.01]} r={[0, 0.12, 0.05]} s={[0.33, 0.02, 0.2]} cor="#B8322B" />
         <Caixa p={[-0.02, 0.17, 0]} r={[0, 0.2, 0]} s={[0.3, 0.09, 0.18]} cor="#E8E2D2" />
         <Caixa p={[-0.02, 0.218, 0]} r={[0, 0.2, 0]} s={[0.31, 0.012, 0.19]} cor="#3E5A86" />
       </group>
       {/* sacola de presentes vermelha com laço dourado e papel de seda */}
-      <group position={[1.62, 0, -0.42]} rotation={[0, 0.5, 0.08]}>
+      <group position={[1.98, 0, -0.6]} rotation={[0, 0.5, 0.08]}>
         <Caixa p={[0, 0.11, 0]} s={[0.2, 0.22, 0.09]} cor="#C8302C" />
         {[-1, 1].map((l) => <mesh key={l} position={[l * 0.05, 0.24, 0]}><torusGeometry args={[0.035, 0.004, 6, 14, Math.PI]} /><M cor="#D8A531" /></mesh>)}
         <Bola p={[0, 0.235, 0]} r={0.06} s={[1.4, 0.6, 0.7]} cor="#F2E8CF" />
         <Caixa p={[0, 0.12, 0.047]} s={[0.022, 0.2, 0.004]} cor="#D8A531" />
       </group>
       {/* novelo de lã com o fio solto */}
-      <Bola p={[0.98, 0.045, -0.5]} r={0.045} cor="#D9A441" />
-      {[...Array(6)].map((_, i) => <mesh key={i} position={[0.98, 0.045, -0.5]} rotation={[i * 0.5, i * 1.1, 0]}><torusGeometry args={[0.046, 0.003, 4, 20]} /><M cor="#B8862E" /></mesh>)}
-      <mesh position={[0.9, 0.003, -0.38]} rotation={[-Math.PI / 2, 0, 0.7]}><torusGeometry args={[0.09, 0.0025, 4, 20, 2.2]} /><M cor="#D9A441" /></mesh>
+      <Bola p={[0.9, 0.045, -0.62]} r={0.045} cor="#D9A441" />
+      {[...Array(6)].map((_, i) => <mesh key={i} position={[0.9, 0.045, -0.62]} rotation={[i * 0.5, i * 1.1, 0]}><torusGeometry args={[0.046, 0.003, 4, 20]} /><M cor="#B8862E" /></mesh>)}
+      <mesh position={[0.84, 0.003, -0.48]} rotation={[-Math.PI / 2, 0, 0.7]}><torusGeometry args={[0.09, 0.0025, 4, 20, 2.2]} /><M cor="#D9A441" /></mesh>
       {/* meia perdida (listrada) */}
       <group position={[1.05, 0.012, 0.05]} rotation={[0, 0.9, 0]}>
         <Caixa p={[0, 0, 0]} s={[0.05, 0.02, 0.16]} cor="#E8E2D2" />
@@ -329,7 +330,7 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Caixa p={[0, 0, 0.09]} r={[0, 0.6, 0]} s={[0.05, 0.02, 0.07]} cor="#B8322B" />
       </group>
       {/* penico esmaltado branco com borda azul */}
-      <group position={[1.85, 0, -0.45]}>
+      <group position={[1.62, 0, -0.64]}>
         <Cil p={[0, 0.07, 0]} r1={0.11} r2={0.09} h={0.14} cor="#EDEAE3" />
         <mesh position={[0, 0.14, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.112, 0.01, 6, 24]} /><M cor="#2E4E8A" /></mesh>
         <mesh position={[0.12, 0.085, 0]} rotation={[0, 0, 0]}><torusGeometry args={[0.035, 0.008, 6, 14, Math.PI]} /><M cor="#EDEAE3" /></mesh>
@@ -361,10 +362,28 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Cil p={[0, 0.034, 0]} r1={0.006} h={0.018} cor="#E8D9B0" />
         <mesh position={[0, 0.01, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.026, 0.004, 5, 16]} /><M cor="#D9A441" /></mesh>
       </group>
+      {/* embaixo da cama, na frente: livros velhos, carrinho de lata, bola de Natal caída, caixa de Natal e um par de sapatos de adulto */}
+      <group position={[0.82, 0, 0.3]} rotation={[0, 0.3, 0]}>
+        {["#5A2E2A", "#2E4A6A", "#6A5A2A", "#3A2A4A"].map((c, i) => <Caixa key={i} p={[0, 0.018 + i * 0.033, 0]} r={[0, i * 0.15, 0]} s={[0.17, 0.03, 0.23]} cor={c} />)}
+      </group>
+      <group position={[1.36, 0, -0.52]} rotation={[0, -0.5, 0]}>
+        <Caixa p={[0, 0.04, 0]} s={[0.16, 0.05, 0.08]} cor="#B8322B" /><Caixa p={[0.01, 0.075, 0]} s={[0.08, 0.03, 0.07]} cor="#C9D9E8" />
+        {[-0.05, 0.05].map((x) => <Cil key={x} p={[x, 0.018, 0.045]} r={[Math.PI / 2, 0, 0]} r1={0.018} h={0.01} cor="#1A1A1E" />)}
+        {[-0.05, 0.05].map((x) => <Cil key={"b" + x} p={[x, 0.018, -0.045]} r={[Math.PI / 2, 0, 0]} r1={0.018} h={0.01} cor="#1A1A1E" />)}
+      </group>
+      <Bola p={[0.84, 0.04, -0.66]} r={0.04} cor="#C8302C" />
+      <Cil p={[0.84, 0.085, -0.66]} r1={0.008} h={0.014} cor="#C9A14A" />
+      <group position={[0.66, 0, 0.55]} rotation={[0, 0.2, 0]}>
+        <Caixa p={[0, 0.09, 0]} s={[0.3, 0.18, 0.3]} cor="#1F5E3B" />
+        <Caixa p={[0, 0.09, 0]} s={[0.04, 0.185, 0.305]} cor="#D8A531" /><Caixa p={[0, 0.09, 0]} s={[0.305, 0.185, 0.04]} cor="#D8A531" />
+      </group>
+      {[-1, 1].map((l) => <group key={"sa" + l} position={[0.95 + l * 0.06, 0, 0.25]} rotation={[0, 0.3, 0]}>
+        <Bola p={[0, 0.04, 0.02]} r={0.05} s={[0.85, 0.8, 2.1]} cor="#2A1A14" /><Caixa p={[0, 0.008, 0.02]} s={[0.09, 0.016, 0.24]} cor="#141012" />
+      </group>)}
       {/* a lata de biscoito (fechada), em cima da mala, encostada nas caixas */}
-      {lata && <Lata p={[0.66, 0.165, -0.02]} ry={0.4} />}
+      {lata && <Lata p={[0.66, 0.165, -0.38]} ry={0.4} />}
       {/* bolas de poeira e fiapos no taco (rente ao chão) */}
-      {[...Array(14)].map((_, i) => <Bola key={"p" + i} p={[1.0 + rnd(i) * 1.1, 0.004, -0.66 + rnd(i + 20) * 1.0]} r={0.006 + rnd(i + 3) * 0.008} s={[1.3, 0.35, 1]} cor="#7A746A" />)}
+      {[...Array(14)].map((_, i) => <Bola key={"p" + i} p={[1.0 + rnd(i) * 1.1, 0.004, -0.66 + rnd(i + 20) * 0.3]} r={0.006 + rnd(i + 3) * 0.008} s={[1.3, 0.35, 1]} cor="#7A746A" />)}
       {/* faixa de luar gelado entrando pelo vão do lado da porta + névoa rasteira (só debaixo da cama) */}
       <mesh position={[1.05, 0.004, -0.42]} rotation={[-Math.PI / 2, 0, 0.12]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.55, 0.6]} /><meshBasicMaterial map={luar} transparent opacity={0.22} depthWrite={false} toneMapped={false} /></mesh>
       {[0, 1].map((i) => <mesh key={"n" + i} position={[1.0 + i * 0.7, 0.02 + i * 0.01, -0.2 + i * 0.3 + Math.sin(t * 0.3 + i) * 0.03]} rotation={[-Math.PI / 2, 0, i]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.9, 0.8]} /><meshBasicMaterial map={nevoa} transparent opacity={0.18} depthWrite={false} /></mesh>)}
@@ -449,6 +468,21 @@ export const ExtrasVo = ({ t = 0, fita = 0 }: { t?: number; fita?: number }) => 
   const radio = useCanvas(256, 160, radioFrente, "radio-frente");
   return (
     <group>
+      {/* chão do quarto entre a cama e a porta, nos lados (o meio fica livre para os pés): livros, sapatos do vô, bola de Natal, caixa de costura, tomada com fio */}
+      <group position={[0.35, 0, -1.0]} rotation={[0, 0.5, 0]}>
+        {["#6A2E2A", "#2E4A6A", "#8A6A3A"].map((c, i) => <Caixa key={i} p={[0, 0.025 + i * 0.045, 0]} r={[0, i * 0.2, 0]} s={[0.2, 0.04, 0.27]} cor={c} />)}
+      </group>
+      {[-1, 1].map((l) => <group key={"sv" + l} position={[0.62 + l * 0.07, 0, -1.02]} rotation={[0, -0.25, 0]}>
+        <Bola p={[0, 0.045, 0.02]} r={0.055} s={[0.9, 0.85, 2.2]} cor="#1E1612" /><Caixa p={[0, 0.01, 0.02]} s={[0.1, 0.02, 0.27]} cor="#0E0B0A" />
+      </group>)}
+      <Bola p={[0.88, 0.045, -0.92]} r={0.045} cor="#C9A14A" /><Cil p={[0.88, 0.095, -0.92]} r1={0.009} h={0.015} cor="#9A9AA0" />
+      <group position={[1.62, 0, -0.95]} rotation={[0, -0.3, 0]}>
+        <Caixa p={[0, 0.06, 0]} s={[0.26, 0.12, 0.18]} cor="#B65A4E" /><Caixa p={[0, 0.125, 0]} s={[0.27, 0.012, 0.19]} cor="#8E3A30" />
+        {[[-0.07, "#D9A441"], [0.0, "#EFE6D2"], [0.07, "#5E7A9A"]].map(([x, c], i) => <Bola key={i} p={[x as number, 0.15, 0.02]} r={0.028} cor={c as string} />)}
+      </group>
+      <Caixa p={[1.4, 0.24, -1.735]} s={[0.08, 0.11, 0.01]} cor="#EDEAE3" />
+      <Caixa p={[1.4, 0.13, -1.72]} s={[0.008, 0.2, 0.008]} cor="#1E1E22" />
+      <Caixa p={[1.62, 0.006, -1.6]} r={[0, 0.6, 0]} s={[0.55, 0.008, 0.008]} cor="#1E1E22" />
       {/* criado-mudo: terço, caixa de remédios com cartela e a bengala encostada */}
       <group position={[2.0, 0.64, -1.12]}>
         {[...Array(12)].map((_, i) => { const a = (i / 12) * Math.PI * 2; return <Bola key={i} p={[-0.12 + Math.cos(a) * 0.04, 0.008, 0.09 + Math.sin(a) * 0.03]} r={0.008} cor="#5A3A6A" />; })}

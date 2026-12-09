@@ -2,7 +2,7 @@
 
 Lente grande-angular. O plano 01 começa na altura do olho do Léo em pé (1,65 m); em 0,8 s a câmera despenca e desliza para debaixo da cama: daí até o cartão, o olho fica **deitado de barriga no taco**, em `OLHO_CAMA` (1,12; 0,125; 0,48), olhando para a porta (−z), embaixo do estrado. Respiração leve sempre ligada, curta e presa (ele está segurando o ar). Sem zoom, sem corte até o cartão (102,0 s): a cabeça vira, sobe ao estrado, desce às mãos e espia pelo vão.
 Tempos estimados a partir do roteiro aprovado (33 falas); o agente `vozes` grava os reais no `src/tempos.json`.
-**Distâncias:** o "a um palmo" do roteiro (ajudante, botas, luva, rosto da vó) é encenado **na barra da colcha, a ~1,2 m da lente** (o Léo deita mais para o fundo da cama): é o mais perto que a lente aguenta sem borrão, e lido deitado no chão parece colado. A Nina deita ao lado, à direita, com o rosto a ~1,0 m (no limite: rosto inteiro em quadro); a mão direita do Léo alcança a boca dela com o braço esticado, entrando pela borda direita.
+**Distâncias:** o "a um palmo" do roteiro (ajudante, botas, luva, rosto da vó) é encenado **na barra da colcha, a ~0,4–0,6 m da lente** (rodada 2 dos quadros: vão de 35 cm e olho mais perto da barra, para o quarto ocupar ~60% do quadro; antes o Léo deitava mais para o fundo da cama): é o mais perto que a lente aguenta sem borrão, e lido deitado no chão parece colado. A Nina deita ao lado, à direita, com o rosto a ~1,0 m (no limite: rosto inteiro em quadro); a mão direita do Léo alcança a boca dela com o braço esticado, entrando pela borda direita.
 Quem fala com o Léo olha para a lente. Pulso visual (~0,4 s) nos trechos 0–4, 22–28, 80–97 s; glitch e pixelização em 84–86 s e 94–97 s.
 Etiqueta "PARTE 3" no topo do quadro do plano 01 ao 22; some no cartão (23).
 **Mãos:** a direita é a do lado da Nina (puxa, tapa a boca, se estende para ela); a esquerda segura o celular (hora, lanterna, ligação) e pega a lata.
@@ -39,7 +39,7 @@ Mundo: `src/mundo/QuartoVo3.tsx` (cama alta com estrado, barra de crochê com v�
 O Léo deita debaixo da cama de casal, de barriga, em `OLHO_CAMA`, com o rosto para a porta (−z, 0°, como na Parte 2), a Nina à sua direita.
 - `janela`: a janela de veneziana para o quintal (só no plano 01, em pé), com a escada lá fora.
 - `chao`: o taco entre a cama e a janela (passagem do plano 01).
-- `vao_colcha`: em frente (0°), o vão de 14 cm entre a barra de crochê (a ~1,2 m) e o chão, olhando para o meio do quarto.
+- `vao_colcha`: em frente (0°), o vão de 35 cm entre a barra de crochê (a ~0,4 m) e o chão, olhando para o meio do quarto.
 - `porta`: a porta do quarto (com a fita caída no chão), vista pelo vão, à frente, no fundo, na mesma direção de `vao_colcha` (a cabeça só sobe um pouco e foca nela).
 - `nina`: à direita, deitada, o rosto a ~1,0 m.
 - `tralha`: à esquerda, ao alcance da mão (~0,6 m): a mala de couro, as caixas de sapato e a lata de biscoito.

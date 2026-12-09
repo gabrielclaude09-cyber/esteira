@@ -33,12 +33,16 @@ const Legenda = ({ t }: { t: number }) => {
   const l = t < CARTAO ? T.legendas.find((x) => x.ini <= t && t < x.fim) : undefined;
   if (!l) return null;
   const [nome, cor] = NOMES[l.personagem];
-  const tam = Math.min(46, 918 / (l.texto.length * 0.6));
+  const texto = l.texto.charAt(0).toUpperCase() + l.texto.slice(1); // caixa padronizada: todo bloco começa com maiúscula
+  const tam = Math.min(46, 918 / (texto.length * 0.6));
+  // fora da faixa da ação: nos planos de estrado/vão sobe para as ripas; nos insertos e no rosto da vó desce para o chão
+  const pl = T.planos.find((x) => x.ini <= t && t < x.fim)?.plano ?? "";
+  const top = ["04", "08", "11", "20", "21"].includes(pl) ? "27%" : ["09", "13", "14", "15"].includes(pl) ? "83%" : "66%";
   return (
-    <div style={{ position: "absolute", top: "66%", left: 0, right: 0, display: "flex", justifyContent: "center", fontFamily: FONTE }}>
+    <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center", fontFamily: FONTE }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10 }}>
         <div style={{ background: cor, color: "#1E2A30", fontWeight: 900, fontSize: 26, letterSpacing: 3, padding: "4px 16px", borderRadius: 10 }}>{nome}</div>
-        <div style={{ color: cor, fontWeight: 900, fontSize: tam, fontStyle: l.personagem === "leo" ? "italic" : "normal", textShadow: "0 3px 10px rgba(0,0,0,0.7)", ...contorno(6) }}>{l.texto}</div>
+        <div style={{ color: cor, fontWeight: 900, fontSize: tam, fontStyle: l.personagem === "leo" ? "italic" : "normal", textShadow: "0 3px 10px rgba(0,0,0,0.7)", ...contorno(6) }}>{texto}</div>
       </div>
     </div>
   );
@@ -119,7 +123,7 @@ export const Episodio3 = ({ limpo = false }: { limpo?: boolean }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("sons/ep03/mix.wav")} />
-      <AbsoluteFill style={{ filter: [borrao > 0.3 ? `blur(${borrao.toFixed(1)}px)` : "", noCartao ? `brightness(${1 - 0.6 * entre(real, CARTAO, CARTAO + 0.3)})` : "", gl ? "saturate(1.3) contrast(1.25)" : ""].join(" ").trim() || undefined, transform: gl ? `translateX(${((frame * 37) % 7) * 6 - 18}px) scale(1.04)` : noCartao ? "scale(1.04)" : undefined }}>
+      <AbsoluteFill style={{ filter: [borrao > 0.3 ? `blur(${borrao.toFixed(1)}px)` : "", `brightness(${(1.15 * (noCartao ? 1 - 0.6 * entre(real, CARTAO, CARTAO + 0.3) : 1)).toFixed(3)})`, gl ? "saturate(1.3) contrast(1.25)" : ""].join(" ").trim() || undefined, transform: gl ? `translateX(${((frame * 37) % 7) * 6 - 18}px) scale(1.04)` : noCartao ? "scale(1.04)" : undefined }}>
         <ThreeCanvas width={1080} height={1920} dpr={MAXIMA ? 2 : 1} gl={{ antialias: true }} shadows flat camera={{ fov: 72, near: 0.02, far: 60 }}>
           <Camera t={t} />
           <Sombras />
