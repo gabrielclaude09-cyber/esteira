@@ -92,14 +92,14 @@ const Calota = ({ rc, cor, y = 0.1, frente = 0.45, nuca = 0.75, s = 1.06 }: { rc
 
 // ---------- partes ----------
 /** Mão de desenho: palma, quatro dedos com a ponta redonda e o polegar (nunca a mão de bola). Os dedos descem (−y); `fecha` 0..1 dobra os dedos. */
-export const Mao = ({ r, cor, map, fecha = 0.25 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number }) => (
+export const Mao = ({ r, cor, map, fecha = 0.25, fino = 1 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number; /** espessura dos dedos (1 = a de sempre) */ fino?: number }) => (
   <group>
     <Esf p={[0, -r * 0.35, 0]} s={[r * 0.95, r * 0.95, r * 0.48]} cor={cor} map={map} />
     {[-1.5, -0.5, 0.5, 1.5].map((i) => {
       const h = r * (0.95 - Math.abs(i) * 0.12);
       return <group key={i} position={[i * r * 0.43, -r * 1.05, 0]} rotation={[fecha * 1.3, 0, -i * 0.07]}>
-        <Tubo p={[0, -h / 2, 0]} r1={r * 0.21} r2={r * 0.19} h={h} cor={cor} map={map} />
-        <Esf p={[0, -h, 0]} s={[r * 0.19, r * 0.19, r * 0.19]} cor={cor} map={map} />
+        <Tubo p={[0, -h / 2, 0]} r1={r * 0.21 * fino} r2={r * 0.19 * fino} h={h} cor={cor} map={map} />
+        <Esf p={[0, -h, 0]} s={[r * 0.19 * fino, r * 0.19 * fino, r * 0.19 * fino]} cor={cor} map={map} />
       </group>;
     })}
     <group position={[r * 0.8, -r * 0.25, r * 0.12]} rotation={[0.3, 0, 0.75]}>
@@ -469,7 +469,7 @@ export const Personagem = (props: Props) => {
 
 /** Braço do Léo na câmera (POV), em coordenadas de câmera (−z à frente). A manga do moletom de rena sai do canto de baixo até `mao`.
  *  lado 1 = mão esquerda do Léo, que aparece à esquerda da tela. */
-export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, objeto, ombro: om }: { lado: 1 | -1; mao: V3; giro?: V3; dedos?: V3; fecha?: number; objeto?: React.ReactNode; /** deitado: ombro mais alto */ ombro?: V3 }) => {
+export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, objeto, ombro: om, pele = VISUAL.leo.pele, fino = 1 }: { lado: 1 | -1; mao: V3; giro?: V3; dedos?: V3; fecha?: number; objeto?: React.ReactNode; /** deitado: ombro mais alto */ ombro?: V3; /** Parte 3: mão mais clara e dedos mais finos no escuro */ pele?: string; fino?: number }) => {
   const ref = useRef<THREE.Group>(null);
   useContorno(ref);
   const k = (VISUAL.leo.altura - 2 * VISUAL.leo.rc) / 1.48, rb = 0.062 * k;
@@ -484,7 +484,7 @@ export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, obje
       <group position={mao} rotation={rot}><Tubo p={[0, 0.01, 0]} r1={rb * 1.05} h={0.07 * k} cor={TRAJE.leo.punho} map={T.punho()} /></group>
       <group position={mao} rotation={rotMao}>
         <group position={[0, 0.05 * k, 0]} rotation={giro} scale={[lado, 1, 1]}>
-          <group position={[0, 0.02, 0]} rotation={[Math.PI, 0, 0]}><Mao r={0.058 * k} cor={VISUAL.leo.pele} fecha={fecha} /></group>
+          <group position={[0, 0.02, 0]} rotation={[Math.PI, 0, 0]}><Mao r={0.058 * k} cor={pele} fecha={fecha} fino={fino} /></group>
           {objeto}
         </group>
       </group>

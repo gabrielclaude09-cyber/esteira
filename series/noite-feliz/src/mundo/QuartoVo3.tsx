@@ -228,7 +228,7 @@ const Painel = ({ w, tx, depth }: { w: number; tx: THREE.Texture; depth: THREE.M
   </mesh>
 );
 /** Cama de casal alta da vó. `levanta`: [qual pedaço da barra do lado da porta (0 pé · 1 meio · 2 cabeceira), ângulo em rad] (alguém levantou a colcha). */
-export const CamaAlta = ({ levanta }: { levanta?: [number, number] }) => {
+export const CamaAlta = ({ levanta, desce = 0 }: { levanta?: [number, number]; /** o estrado cede (m) quando alguém senta na cama */ desce?: number }) => {
   const barra = X.barra(), madeira = T.madeira();
   const depth = React.useMemo(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: barra, alphaTest: 0.5 }), [barra]);
   const seg = (XS[1] - XS[0]) / 3;
@@ -244,6 +244,7 @@ export const CamaAlta = ({ levanta }: { levanta?: [number, number] }) => {
         {[0.12, 0.3, 0.55].map((y) => <Bola key={y} p={[0.46, y, z]} r={0.05} s={[1, 0.6, 1]} cor="#4A2E1C" />)}
         <Bola p={[0.46, 0.84, z]} r={0.06} cor="#3A2418" />
       </group>)}
+      <group position={[0, -desce, 0]}>
       {/* estrado: travessas, ripas e o fundo do colchão listrado com molas aparecendo */}
       {[-0.7, 0.7].map((z) => <Caixa key={"t" + z} p={[1.35, 0.4, z]} s={[1.8, 0.1, 0.04]} cor="#3A2418" />)}
       <Caixa p={[0.49, 0.4, 0]} s={[0.04, 0.1, 1.4]} cor="#3A2418" />
@@ -253,6 +254,7 @@ export const CamaAlta = ({ levanta }: { levanta?: [number, number] }) => {
       {/* teia no canto do pé com a travessa */}
       <mesh position={[0.52, BASE - 0.13, -0.67]} rotation={[0, 0, Math.PI]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.24, 0.24]} /><meshBasicMaterial map={X.teia()} transparent depthWrite={false} side={THREE.DoubleSide} /></mesh>
       <mesh position={[2.18, BASE - 0.12, 0.66]} rotation={[0, Math.PI / 2, Math.PI]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.2, 0.2]} /><meshBasicMaterial map={X.teia()} transparent depthWrite={false} side={THREE.DoubleSide} /></mesh>
+      </group>
       {/* colchão, colcha por cima, travesseiros */}
       <Caixa p={[1.36, BASE + 0.12, 0]} s={[1.8, 0.24, 1.36]} cor="#EFE6D2" />
       <Caixa p={[1.34, TOPO - 0.005, 0]} s={[1.82, 0.02, 1.43]} cor="#EFE6D2" />
@@ -295,7 +297,7 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
   return (
     <group>
       {/* mala velha de couro com cinta e fecho, à esquerda do Léo, deitada ao comprido (paralela a ele), a mais perto da porta */}
-      <group position={[0.66, 0, -0.15]} rotation={[0, 0.06, 0]}>
+      <group position={[0.64, 0, 0.04]} rotation={[0, 0.06, 0]}>
         <Caixa p={[0, 0.08, 0]} s={[0.32, 0.16, 0.55]} cor="#6A3E22" />
         <Caixa p={[0, 0.162, 0]} s={[0.33, 0.006, 0.56]} cor="#4A2A18" />
         {[-0.15, 0.15].map((z) => <Caixa key={z} p={[0, 0.08, z]} s={[0.335, 0.165, 0.03]} cor="#3A2214" />)}
@@ -303,7 +305,7 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Caixa p={[-0.17, 0.12, 0]} s={[0.02, 0.012, 0.12]} cor="#2A1A10" />
       </group>
       {/* caixas de sapato (uma com a tampa torta), à esquerda do Léo, encostadas na barra da janela */}
-      <group position={[0.62, 0, 0.55]} rotation={[0, 1.37, 0]}>
+      <group position={[0.55, 0, 0.5]} rotation={[0, 1.37, 0]}>
         <Caixa p={[0, 0.055, 0]} s={[0.32, 0.11, 0.19]} cor="#C9B48A" />
         <Caixa p={[0.02, 0.118, 0.01]} r={[0, 0.12, 0.05]} s={[0.33, 0.02, 0.2]} cor="#B8322B" />
         <Caixa p={[-0.02, 0.17, 0]} r={[0, 0.2, 0]} s={[0.3, 0.09, 0.18]} cor="#E8E2D2" />
@@ -334,11 +336,11 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Bola p={[-0.05, 0.11, 0.08]} r={0.012} cor="#3A3A3A" />
       </group>
       {/* chinelo virado e um pé de sapato social velho */}
-      <group position={[0.9, 0.012, -0.22]} rotation={[0, -0.8, 0]}>
+      <group position={[1.45, 0.012, 0.3]} rotation={[0, -0.8, 0]}>
         <Caixa p={[0, 0, 0]} s={[0.1, 0.02, 0.25]} cor="#7A4E2D" />
         <mesh position={[0, 0.01, 0.04]}><torusGeometry args={[0.05, 0.012, 6, 14, Math.PI]} /><M cor="#5A3A24" /></mesh>
       </group>
-      <group position={[0.92, 0, 0.06]} rotation={[0, 2.4, 0]}>
+      <group position={[1.72, 0, 0.12]} rotation={[0, 2.4, 0]}>
         <Bola p={[0, 0.04, 0.03]} r={0.05} s={[0.9, 0.8, 2.2]} cor="#2A1A14" />
         <Caixa p={[0, 0.008, 0.03]} s={[0.09, 0.016, 0.24]} cor="#141012" />
         <Caixa p={[0, 0.03, -0.09]} s={[0.07, 0.05, 0.04]} cor="#141012" />
@@ -349,7 +351,7 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Cil p={[0, 0.4, 0]} r1={0.006} h={0.1} cor="#9A9AA0" />
         <mesh position={[0.03, -0.37, 0]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.03, 0.008, 6, 14, Math.PI]} /><M cor="#4A2E1C" /></mesh>
       </group>
-      <group position={[1.32, 0.003, 0.22]} rotation={[0, 0.35, 0]}>
+      <group position={[1.58, 0.003, -0.22]} rotation={[0, 0.35, 0]}>
         <Caixa p={[0, 0, 0]} s={[0.28, 0.005, 0.2]} cor="#D8CFB4" />
         {[-0.06, 0, 0.06].map((z) => <Caixa key={z} p={[0.02, 0.003, z]} s={[0.2, 0.002, 0.012]} cor="#5A5448" />)}
         <Caixa p={[-0.08, 0.003, -0.03]} s={[0.07, 0.002, 0.09]} cor="#7A7266" />
@@ -359,8 +361,8 @@ export const DebaixoCama = ({ t = 0, lata = true }: { t?: number; lata?: boolean
         <Cil p={[0, 0.034, 0]} r1={0.006} h={0.018} cor="#E8D9B0" />
         <mesh position={[0, 0.01, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.026, 0.004, 5, 16]} /><M cor="#D9A441" /></mesh>
       </group>
-      {/* a lata de biscoito (fechada), encostada entre as caixas e a mala */}
-      {lata && <Lata p={[0.66, 0, 0.24]} ry={0.4} />}
+      {/* a lata de biscoito (fechada), em cima da mala, encostada nas caixas */}
+      {lata && <Lata p={[0.66, 0.165, -0.02]} ry={0.4} />}
       {/* bolas de poeira e fiapos no taco (rente ao chão) */}
       {[...Array(14)].map((_, i) => <Bola key={"p" + i} p={[1.0 + rnd(i) * 1.1, 0.004, -0.66 + rnd(i + 20) * 1.0]} r={0.006 + rnd(i + 3) * 0.008} s={[1.3, 0.35, 1]} cor="#7A746A" />)}
       {/* faixa de luar gelado entrando pelo vão do lado da porta + névoa rasteira (só debaixo da cama) */}
@@ -541,6 +543,21 @@ export const ExtrasVo = ({ t = 0, fita = 0 }: { t?: number; fita?: number }) => 
         <Caixa p={[0, 1.2, -0.01]} s={[0.34, 0.04, 0.02]} cor="#B65A4E" />
       </group>)}
       <Cil p={[0.3, 2.22, 2.24]} r={[0, 0, Math.PI / 2]} r1={0.012} h={1.8} cor="#C9A14A" />
+      {/* parede entre a janela e o ventilador: foto de casamento da vó, prateleira com vaso de flor de plástico e Menino Jesus; baú de madeira e chinelão no chão */}
+      <Quadrinho p={[1.45, 1.75, 2.29]} r={[0, Math.PI, 0]} w={0.36} h={0.46} chave="casamento-vo" desenho={fotoAntiga} oval />
+      <Caixa p={[1.45, 1.3, 2.2]} s={[0.55, 0.03, 0.18]} cor="#4A2E1C" />
+      <Cil p={[1.28, 1.39, 2.2]} r1={0.05} r2={0.04} h={0.16} cor="#2E4E8A" />
+      {[0, 1, 2].map((i) => <Bola key={"fl" + i} p={[1.26 + i * 0.03, 1.52 + (i % 2) * 0.04, 2.2]} r={0.035} cor={["#C8302C", "#F2D27A", "#E8A0B0"][i]} />)}
+      <Caixa p={[1.62, 1.38, 2.21]} s={[0.12, 0.14, 0.04]} cor="#E8E2D2" />
+      <Bola p={[1.62, 1.39, 2.18]} r={0.03} cor="#D9A47E" />
+      <group position={[1.4, 0, 1.98]}>
+        <Caixa p={[0, 0.2, 0]} s={[0.7, 0.4, 0.38]} cor="#6A3E22" />
+        <Caixa p={[0, 0.41, 0]} s={[0.72, 0.03, 0.4]} cor="#4A2A18" />
+        {[-0.25, 0.25].map((x) => <Caixa key={x} p={[x, 0.2, -0.195]} s={[0.05, 0.4, 0.01]} cor="#C9A14A" />)}
+        <Caixa p={[0, 0.3, -0.195]} s={[0.06, 0.07, 0.01]} cor="#C9A14A" />
+        <Caixa p={[-0.1, 0.44, 0]} r={[0, 0.3, 0]} s={[0.36, 0.05, 0.28]} cor="#E9DDC4" />
+        <Bola p={[0.2, 0.47, 0.02]} r={0.06} cor="#B65A4E" />
+      </group>
       {/* teia no canto do forro */}
       <mesh position={[2.2, 2.6, -1.65]} rotation={[0, -Math.PI / 4, Math.PI]} userData={{ sem: true, sombra: true }}><planeGeometry args={[0.35, 0.35]} /><meshBasicMaterial map={X.teia()} transparent depthWrite={false} side={THREE.DoubleSide} /></mesh>
     </group>

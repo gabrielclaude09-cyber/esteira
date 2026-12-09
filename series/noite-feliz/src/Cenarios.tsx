@@ -111,7 +111,7 @@ const VoPontaCabeca = ({ p, incl = -0.3, cabeca = [-0.4, 0, 0] as V3 }: { p: V3;
   </group>
 );
 /** Brilho gelado do corredor atrás do Noel (a fresta da porta inundada de #CFE9FF). */
-const ClaraoFrio = ({ p, w, h, opac = 0.55 }: { p: V3; w: number; h: number; opac?: number }) => {
+export const ClaraoFrio = ({ p, w, h, opac = 0.55 }: { p: V3; w: number; h: number; opac?: number }) => {
   const tx = React.useMemo(() => { const c = document.createElement("canvas"); c.width = 128; c.height = 256; const g = c.getContext("2d")!;
     const r = g.createRadialGradient(64, 150, 5, 64, 150, 150); r.addColorStop(0, "rgba(207,233,255,1)"); r.addColorStop(1, "rgba(207,233,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 256);
     return new THREE.CanvasTexture(c); }, []);

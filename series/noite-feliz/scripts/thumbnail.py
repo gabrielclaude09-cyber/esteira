@@ -13,12 +13,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 frame, fonte, saida, SELO, TITULO, LINHA1, LINHA2, DESTAQUE = sys.argv[1:9]
-SELO_VELHO = None  # quadro limpo (composição Ep02Limpo)
-CX0, CY0, Z = 90, 120, 1.2  # rosto do Noel no plano 01 (2,7 s)
+SELO_VELHO = None  # quadro limpo (composição Ep03Limpo)
+# ep03: o ajudante com o rosto de pano no vão da colcha (plano 06, quadro 590). ep02 era: 90, 120, 1.2, brilho 1.75, olhos do Noel.
+CX0, CY0, Z = 300, 250, 1.55
 W, H = 1080, 1920
 im = Image.open(frame).convert("RGB").resize((W, H))
 from PIL import ImageEnhance
-im = ImageEnhance.Brightness(im).enhance(1.75)  # o plano 01 é escuro (luar): clareia antes da gradação
+im = ImageEnhance.Brightness(im).enhance(1.45)  # debaixo da cama é escuro: clareia antes da gradação
 # apaga o selo queimado no frame (preenche por difusão a partir das bordas)
 x0, y0, x1, y1 = SELO_VELHO or (0, 0, 0, 0)
 a = np.asarray(im).astype(np.float32)
@@ -67,7 +68,7 @@ def texto(img, cx, y, partes, tam, contorno=10, brilho=None):
 
 im = im.convert("RGBA")
 # brilho gelado nos olhos do Noel (#CFE9FF): no frame clareado eles perdem o brilho
-OLHOS = [(440, 864), (632, 864)]
+OLHOS = []  # ep02: [(440, 864), (632, 864)] (olhos do Noel)
 g = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
 for x, y in OLHOS: gd.ellipse((x - 34, y - 34, x + 34, y + 34), fill=(207, 233, 255, 255))
 im.alpha_composite(g.filter(ImageFilter.GaussianBlur(26)))
