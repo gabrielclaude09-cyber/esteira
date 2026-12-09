@@ -468,11 +468,11 @@ export const Personagem = (props: Props) => {
 
 /** Braço do Léo na câmera (POV), em coordenadas de câmera (−z à frente). A manga do moletom de rena sai do canto de baixo até `mao`.
  *  lado 1 = mão esquerda do Léo, que aparece à esquerda da tela. */
-export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, objeto }: { lado: 1 | -1; mao: V3; giro?: V3; dedos?: V3; fecha?: number; objeto?: React.ReactNode }) => {
+export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, objeto, ombro: om }: { lado: 1 | -1; mao: V3; giro?: V3; dedos?: V3; fecha?: number; objeto?: React.ReactNode; /** deitado: ombro mais alto */ ombro?: V3 }) => {
   const ref = useRef<THREE.Group>(null);
   useContorno(ref);
   const k = (VISUAL.leo.altura - 2 * VISUAL.leo.rc) / 1.48, rb = 0.062 * k;
-  const ombro = new THREE.Vector3(-lado * 0.3, -0.48, -0.1), m = new THREE.Vector3(...mao);
+  const ombro = new THREE.Vector3(...(om ?? [-lado * 0.3, -0.48, -0.1])), m = new THREE.Vector3(...mao);
   const dir = m.clone().sub(ombro), comp = dir.length();
   const ang = (d: THREE.Vector3) => { const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); return [e.x, e.y, e.z] as V3; };
   const rot = ang(dir), rotMao = dedos ? ang(new THREE.Vector3(...dedos)) : rot; // `dedos`: para onde os dedos apontam (coordenadas de câmera)
