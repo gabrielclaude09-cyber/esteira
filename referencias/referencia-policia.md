@@ -3,6 +3,8 @@
 > Estudo da **forma**. A história, os nomes (Lima, Teixeira, Dona Zilda), as falas, a Padaria Aurora e a abordagem
 > pertencem à referência e **nunca** devem ser copiados.
 
+> **Decisão do Gabriel (09/12/2026):** a seção 3 NÃO foi aplicada nas skills. A seção 5 (cenários) foi aplicada como **opção** (diretor-de-arte "Cenário cheio" e animador "Ângulos extras"), menos a ideia de "noite sempre iluminada".
+
 **Arquivo:** `referencias/videos/policia-ep01.mp4` (enviado pelo Gabriel em 09/12/2026).
 **Técnico:** 720×1280 (9:16), 30 fps, 74,5 s.
 **Como foi analisado:** só por quadros (1 por segundo, 6 por segundo na sirene) e pelo volume medido. O som não foi ouvido.
@@ -40,3 +42,11 @@ Você é um soldado na viatura, ao volante, perseguindo um carro que furou o sin
 - Cartão: aqui é tela preta lisa; o da casa (quadro congelado e escurecido, ícones, o que está em jogo, entrada em sequência) é mais rico.
 - Selo: "PARTE N" vermelho a história toda segura melhor que o título que some em 3 s.
 - Protagonista: aqui quase não fala; na casa ele reage o tempo todo (decisão do Gabriel, 06/12).
+
+## 5. Riqueza dos cenários (inventário pelos quadros)
+**O segredo:** cada objeto é simples (cor chapada, pouca geometria), mas há muitos e o quadro tem sempre 4 camadas: perto (porta, painel, mão), meio (personagem ou carro), fundo (fachadas com placa) e longe (prédios altos com janelas acesas até o horizonte), mais o céu.
+- **Rua:** fileira contínua de sobrados de cores diferentes, um por loja; cada loja com placa e nome; porta de aço de enrolar; vitrines; janelas dos andares acesas e apagadas ao acaso; postes com luminária acesa a cada trecho; meio-fio e calçada; faixa dupla amarela, faixas brancas, faixa de pedestre; semáforo; carros parados; prédios altos atrás em camadas; estrelas.
+- **Dentro da viatura:** volante, painel com telinhas (área, temperatura, relógio), bancos, teto curvo pela lente, a rua pelo para-brisa.
+- **Carro da vó, visto de fora e de cima:** placa, lanternas, portas e colunas, banco da frente e de trás, volante, caixas de papelão empilhadas, papel, o objeto rosa sob a lanterna.
+- **Vida ao fundo:** um homem espiando atrás do carro, gente dentro da viatura parada atrás, lojas acesas.
+- Teste feito no nosso 3D: `referencias/folhas/rua-densa-teste.jpg` (código em `modelos/bairro.tsx`).

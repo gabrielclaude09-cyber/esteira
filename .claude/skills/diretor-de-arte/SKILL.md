@@ -18,6 +18,7 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o m
 - **Luz conta o clima:** cenário de cor fria e apagada; quem está vivo tem cor quente; a ameaça é escura e sem cor.
 - **Proporção de cada personagem:** altura em metros e quantas cabeças tem o corpo (adulto ~1:5, criança ~1:3,5, boneco ~1:2,8). A ameaça só é maior que a porta se a bíblia disser.
 - **Traje de cada um** com as cores em hex, fixas na série. A manga, a pulseira ou o relógio do POV também (o corpo do POV aparece o vídeo todo; a roupa pode mudar com a história).
+- **Densidade de cada lugar:** enxuto (poucos objetos, o vazio faz parte do medo) ou cheio (ver "Cenário cheio" abaixo). Escolha pelo contexto da série e do lugar; não é regra fixa.
 - **Cor da legenda de cada personagem:** o protagonista é sempre branco (#FFFFFF); cada outro tem uma cor clara e suave, legível no escuro (ex.: verde-menta #8FD5C9, rosa #F2A7C3, amarelo #F5D76E, azul-claro #9CC8F5).
 
 ## Acabamento 3D (o que faz parecer caro)
@@ -35,6 +36,15 @@ Referência técnica: `referencias/3d-remotion.md`, seções 1 (projeto), 2 (o m
 - **O lugar conta a história com objetos:** se é o fundo do mar, tem barco encalhado, âncora, ossada, cracas, conchas, peixes mortos, marcas da maré. Se é festa, tem faixa, lanternas, mesas postas, coreto, janelas acesas. Pense em 8 a 10 objetos típicos por lugar.
 - **O monstro tem que dar medo de propósito (pedido do Gabriel, 09/12/2026):** proporções erradas (pescoço comprido, braços longos, cabeça caída de lado), rosto sem algo (nariz, sobrancelha), boca aberta escura, olhos que viram buracos pretos, tiques bruscos. Gente "normal" de cor estranha não assusta.
 - **Um mundo conectado por série,** num só sistema de coordenadas, com o mapa desenhado antes (medida de cada cômodo, porta, TV, onde o POV senta) e a convenção anotada (ex.: yaw positivo = esquerda; 0 = olhando para −z).
+
+## Cenário cheio: caixa de ferramentas (use quando a série e o lugar pedirem)
+Decisão do Gabriel (09/12/2026), a partir da referência 3 (`referencias/referencia-policia.md`, seção 5). **É opção, não obrigação:** varia de série para série e de lugar para lugar. Um quarto escuro de terror pode pedir pouco; uma rua, uma feira, uma festa ou uma cidade pedem muito.
+- **Quadro em 4 camadas:** algo perto da lente (porta do carro, painel, batente, a mão), o personagem no meio, o fundo com placas e detalhes e, lá longe, a cidade ou a paisagem até o horizonte, mais o céu. Ajuda a não sobrar buraco vazio no quadro.
+- **Inventário por lugar:** quando o lugar for cheio, liste na bíblia os elementos por camada (perto, meio, fundo, longe). A rua da referência tinha mais de 30 tipos de elemento. Use o número que o lugar pedir.
+- **Biblioteca pronta:** `modelos/bairro.tsx` tem rua de bairro com prédios e lojas, porta de aço pichada, vitrine acesa, toldo, ar-condicionado, caixa d'água, antena, postes com fios e halo, faixa de pedestre, poças, carros com interior (bancos, painel, caixas, terço no retrovisor), bar na calçada, orelhão, árvore, lixeira, semáforo com placa de rua, moto de entrega, céu estrelado com lua e cidade de fundo. `<Bairro semente={n} />`: outra semente, outra rua. Copie para `src/mundo/` e use as peças soltas (`Carro`, `Poste`, `Fio`, `Arvore`...) em outros lugares. Exemplo com três quadros: `referencias/exemplos/rua-densa/`. Peça nova feita para uma série e que sirva para outras vai para `modelos/` também.
+- **Detalhe sem pesar o render:** o que fica longe vira desenho na textura (janelas, cortinas, porta de aço, vitrine com prateleiras, pichação, escorrido), com `emissiveMap` só nas janelas acesas. 3D de verdade só no que fica perto da câmera. No teste, cada quadro 1080×1920 levou ~6 s na nuvem.
+- **Cara de Brasil (quando a história se passa aqui):** loja de bairro com nome inventado, porta de aço, caixa d'água azul, fio de poste, ar-condicionado na fachada, mesa de bar de plástico com engradado, orelhão, moto de entrega com baú, placa de carro. Nunca copie nomes de lojas da referência.
+- **Vida ao fundo:** silhueta de alguém numa janela acesa, um figurante encostado que ninguém comenta, carros parados, luzes de casas. O fundo parece habitado.
 
 ## Fichas (A7)
 1. Copie `modelos/fichas.tsx` para `src/Fichas.tsx` e `modelos/fichas.mjs` para `scripts/`. Troque o `ELENCO` pelo da bíblia.
