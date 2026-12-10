@@ -19,13 +19,17 @@ export const Y_VARANDA = 17;
 export const R_SALA = 2.3;
 export const R_VARANDA = 3.4;
 export const NIVEL_MAR = 1.3;
-export const CABO_A: V3 = [9, Y_TOPO + 3.4, Z_PORTAO + 4.2];
+/** Plataforma do bondinho no farol, 2,4 m abaixo da varanda (sobe-se por uma escada de ferro). */
+export const Y_PLATAFORMA = Y_VARANDA - 2.4;
+export const CABO_A: V3 = [9, Y_TOPO + 3.4, Z_PORTAO + 4.8];
 const dirFarol = (() => { const d = new THREE.Vector3(CABO_A[0] - FAROL[0], 0, CABO_A[2] - FAROL[2]).normalize(); return d; })();
-export const CABO_B: V3 = [FAROL[0] + dirFarol.x * (R_VARANDA - 0.4), Y_VARANDA + 3.0, FAROL[2] + dirFarol.z * (R_VARANDA - 0.4)];
-/** Centro do piso da cabine no ponto s (0 = mirante, 1 = varanda do farol); a cabine pende 2,6 m abaixo do cabo. */
+export const CABO_B: V3 = [FAROL[0] + dirFarol.x * (R_VARANDA + 1.1), Y_PLATAFORMA + 3.4, FAROL[2] + dirFarol.z * (R_VARANDA + 1.1)];
+/** Ângulo (yaw) que aponta do farol para o mirante: a porta da sala, a plataforma do bondinho e a luneta ficam desse lado. */
+export const A_MIRANTE = Math.atan2(dirFarol.x, dirFarol.z);
+/** Centro do piso da cabine no ponto s (0 = mirante, 1 = varanda do farol); a cabine pende 3,4 m abaixo do cabo (piso no nível do deque e da varanda). */
 export const posCabine = (s: number): V3 => {
   const p = new THREE.Vector3(...CABO_A).lerp(new THREE.Vector3(...CABO_B), s);
-  return [p.x, p.y - 2.6, p.z];
+  return [p.x, p.y - 3.4, p.z];
 };
 /** Para onde a cabine anda (yaw da frente, que aponta para o farol). */
 export const YAW_CABO = Math.atan2(CABO_B[0] - CABO_A[0], CABO_B[2] - CABO_A[2]);
@@ -243,21 +247,21 @@ export const Cabine = ({ p, ry, alavanca = 0 }: { p: V3; ry: number; alavanca?: 
     <Caixa p={[0, 2.15, 0]} s={[2.0, 0.1, 2.0]} cor="#6E3A2A" />
     {[[-0.95, -0.95], [0.95, -0.95], [-0.95, 0.95], [0.95, 0.95]].map(([x, z], i) => <Caixa key={i} p={[x, 1.1, z]} s={[0.1, 2.1, 0.1]} cor="#7A4A30" />)}
     {[[0, -0.95, 0], [0, 0.95, 0], [-0.95, 0, Math.PI / 2], [0.95, 0, Math.PI / 2]].map(([x, z, r], i) => <group key={"l" + i} position={[x, 0, z]} rotation={[0, r, 0]}>
-      <Caixa p={[0, 0.5, 0]} s={[1.9, 0.9, 0.05]} cor="#8A4E32" />
+      {i > 1 ? <Caixa p={[0, 0.5, 0]} s={[1.9, 0.9, 0.05]} cor="#8A4E32" /> : <>{[-0.75, 0.75].map((x) => <Caixa key={x} p={[x, 0.5, 0]} s={[0.4, 0.9, 0.05]} cor="#8A4E32" />)}</>}{/* frente e fundos: vão de porta no meio */}
       <mesh position={[0, 1.45, 0]}><planeGeometry args={[1.8, 0.95]} /><meshBasicMaterial color="#9FC4C8" transparent opacity={0.12} side={THREE.DoubleSide} depthWrite={false} /></mesh>
       <Caixa p={[0, 1.94, 0]} s={[1.9, 0.06, 0.06]} cor="#7A4A30" /><Caixa p={[0, 0.96, 0]} s={[1.9, 0.06, 0.06]} cor="#7A4A30" />
       {/* rachaduras no vidro */}
       <Caixa p={[0.3, 1.5, 0.01]} r={[0, 0, 0.7]} s={[0.5, 0.008, 0.004]} cor="#E8F0F0" /><Caixa p={[0.45, 1.55, 0.01]} r={[0, 0, -0.5]} s={[0.3, 0.008, 0.004]} cor="#E8F0F0" />
     </group>)}
-    <Caixa p={[0, 0.45, -0.7]} s={[1.6, 0.06, 0.4]} cor="#6B4A2E" />
-    <Placa p={[0, 0.75, -0.92]} texto="LOTAÇÃO 6 PESSOAS" w={0.7} h={0.14} fundo="#E8E0C8" cor="#2A1A10" fonte={48} />
+    <Caixa p={[-0.72, 0.45, 0]} s={[0.4, 0.06, 1.5]} cor="#6B4A2E" />
+    <Placa p={[-0.92, 0.75, 0]} r={[0, Math.PI / 2, 0]} texto="LOTAÇÃO 6 PESSOAS" w={0.7} h={0.14} fundo="#E8E0C8" cor="#2A1A10" fonte={48} />
     <group position={[0.6, 0.06, 0.5]} rotation={[-0.6 + 1.0 * alavanca, 0, 0]}><Cil p={[0, 0.5, 0]} r1={0.03} h={1.0} cor="#2A2A2E" seg={6} /><Bola p={[0, 1.0, 0]} r={0.06} cor="#8A1E1E" /></group>
     <Caixa p={[0.6, 0.12, 0.5]} s={[0.2, 0.12, 0.3]} cor="#2A2A2E" />
     <group position={[-0.8, 1.7, 0.8]}><Caixa p={[0, 0, 0]} s={[0.14, 0.2, 0.14]} cor="#6A5A3A" /><Caixa p={[0, 0.12, 0]} s={[0.18, 0.04, 0.18]} cor="#2A2A2E" /></group>
     {[...Array(5)].map((_, i) => <Alga key={i} p={[-0.6 + i * 0.3, 2.08, -0.3 + rnd(i) * 0.6]} comp={0.3 + rnd(i + 8) * 0.4} />)}
     <mesh position={[0.2, 0.065, 0.1]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.5, 16]} /><meshToonMaterial gradientMap={GRAD} color="#1E2E2A" /></mesh>
     {/* a pinça do cabo e a roldana em cima */}
-    <Caixa p={[0, 2.5, 0]} s={[0.08, 0.6, 0.08]} cor="#2A2A2E" /><Cil p={[0, 2.85, 0]} r={[0, 0, Math.PI / 2]} r1={0.15} h={0.08} cor="#3A3A3E" />
+    <Caixa p={[0, 2.8, 0]} s={[0.08, 1.2, 0.08]} cor="#2A2A2E" /><Cil p={[0, 3.4, 0]} r={[0, 0, Math.PI / 2]} r1={0.15} h={0.08} cor="#3A3A3E" />
   </group>
 );
 export const Mirante = ({ cabineEmCasa = true }: { cabineEmCasa?: boolean }) => {
@@ -266,8 +270,8 @@ export const Mirante = ({ cabineEmCasa = true }: { cabineEmCasa?: boolean }) => 
     <group>
       {/* deque de pedra e o guarda-corpo de ferro na borda */}
       <Bloco p={[7.5, y - 0.3, (z0 + z1) / 2]} s={[11, 0.6, z1 - z0]} cor="#C9B99A" map={T.cal()} />
-      <Caixa p={[7.5, y + 1.05, z1]} s={[11, 0.06, 0.06]} cor="#2A2F2C" /><Caixa p={[7.5, y + 0.55, z1]} s={[11, 0.04, 0.04]} cor="#2A2F2C" />
-      {[...Array(23)].map((_, i) => <Cil key={i} p={[2.1 + i * 0.5, y + 0.53, z1]} r1={0.02} h={1.05} cor="#2A2F2C" seg={5} />)}
+      {[[2, 7.9], [10.1, 13]].map(([a, b]) => <group key={a}><Caixa p={[(a + b) / 2, y + 1.05, z1]} s={[b - a, 0.06, 0.06]} cor="#2A2F2C" /><Caixa p={[(a + b) / 2, y + 0.55, z1]} s={[b - a, 0.04, 0.04]} cor="#2A2F2C" /></group>)}
+      {[...Array(23)].map((_, i) => 2.1 + i * 0.5).filter((x) => x < 7.9 || x > 10.1).map((x) => <Cil key={x} p={[x, y + 0.53, z1]} r1={0.02} h={1.05} cor="#2A2F2C" seg={5} />)}
       {[...Array(6)].map((_, i) => <Flor key={"fl" + i} p={[2.6 + i * 1.8, y + 1.12, z1]} cor={i % 2 ? "#E8556B" : "#F2A541"} />)}
       <Placa p={[2.6, y + 1.9, z1 - 0.1]} r={[0, Math.PI, 0]} texto={"MIRANTE\nBEM-VINDOS À CIDADE DE CIMA"} w={1.9} h={0.5} fundo="#F7F3EA" cor="#A8553A" fonte={50} />
       {[1.8, 3.4].map((x) => <Cil key={x} p={[x, y + 0.8, z1 - 0.12]} r1={0.04} h={1.6} cor="#6B4A2E" seg={6} />)}
@@ -332,6 +336,9 @@ export const Facho = ({ giro, forca = 1 }: { giro: number; forca?: number }) => 
     <spotLight position={[0, 0, 0.5]} intensity={40 * forca} color="#FFF4D0" angle={0.25} penumbra={0.4} decay={1} distance={160} target-position={[0, -3, 60]} />
   </group>
 );
+/** Ângulo da luneta na varanda, a partir do lado do mirante. */
+export const A_LUNETA = 0.55;
+const GRADE = [...Array(29)].map((_, i) => A_MIRANTE + 0.32 + (i / 28) * (2 * Math.PI - 0.64)); // postes da grade, menos no vão da plataforma
 export const FarolGrande = ({ acesa = 0, portaAberta = 1 }: { acesa?: number; portaAberta?: number }) => {
   const rocha = T.rocha(), sala = R_SALA, yv = Y_VARANDA;
   const listra = (i: number) => (i % 2 ? "#6E3A30" : "#B9B4A6");
@@ -343,8 +350,23 @@ export const FarolGrande = ({ acesa = 0, portaAberta = 1 }: { acesa?: number; po
       {[...Array(8)].map((_, i) => <Alga key={i} p={[Math.sin(i * 0.8) * 2.3, 3 + rnd(i) * 9, Math.cos(i * 0.8) * 2.3]} comp={1 + rnd(i + 2) * 1.6} s={1.4} />)}
       {/* varanda com grade */}
       <Cil p={[0, yv - 0.1, 0]} r1={R_VARANDA} h={0.2} cor="#3E4743" seg={28} />
-      {[...Array(28)].map((_, i) => { const a = (i / 28) * Math.PI * 2; return <Cil key={"g" + i} p={[Math.sin(a) * (R_VARANDA - 0.05), yv + 0.55, Math.cos(a) * (R_VARANDA - 0.05)]} r1={0.025} h={1.1} cor="#2A2F2C" seg={5} />; })}
-      {[0.6, 1.1].map((h) => <mesh key={h} position={[0, yv + h, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[R_VARANDA - 0.05, 0.03, 6, 40]} /><M cor="#2A2F2C" /></mesh>)}
+      {GRADE.map((a, i) => <Cil key={"g" + i} p={[Math.sin(a) * (R_VARANDA - 0.05), yv + 0.55, Math.cos(a) * (R_VARANDA - 0.05)]} r1={0.025} h={1.1} cor="#2A2F2C" seg={5} />)}
+      {GRADE.slice(1).map((b, i) => { const a = GRADE[i], r = R_VARANDA - 0.05, c = Math.cos((b - a) / 2) * r, l = 2 * Math.sin((b - a) / 2) * r, m = (a + b) / 2;
+        return [0.6, 1.1].map((h) => <Caixa key={i + "-" + h} p={[Math.sin(m) * c, yv + h, Math.cos(m) * c]} r={[0, m + Math.PI / 2, 0]} s={[0.05, 0.05, l]} cor="#2A2F2C" />); })}
+      {/* plataforma do bondinho, no vão da grade */}
+      <group rotation={[0, A_MIRANTE, 0]}>
+        <Caixa p={[0, Y_PLATAFORMA - 0.1, 2.9]} s={[1.6, 0.2, 2.4]} cor="#3E4743" />
+        {[-0.8, 0.8].map((x) => <group key={x}><Cil p={[x, Y_PLATAFORMA + 0.55, 3.0]} r1={0.03} h={1.1} cor="#2A2F2C" seg={5} /><Caixa p={[x, Y_PLATAFORMA + 1.1, 2.9]} s={[0.05, 0.05, 2.2]} cor="#2A2F2C" />
+          {[2.0, 3.9].map((z) => <Caixa key={z} p={[x * 0.9, Y_PLATAFORMA - 0.9, z]} r={[0, 0, 0]} s={[0.08, 1.6, 0.08]} cor="#2A2F2C" />)}</group>)}
+        {/* escada de ferro da plataforma até a varanda, no vão da grade */}
+        {[-0.3, 0.3].map((x) => <Caixa key={"e" + x} p={[x, (Y_PLATAFORMA + yv) / 2 + 0.5, R_VARANDA + 0.12]} s={[0.05, 3.4, 0.05]} cor="#2A2F2C" />)}
+        {[...Array(8)].map((_, i) => <Cil key={"d" + i} p={[0, Y_PLATAFORMA + 0.3 + i * 0.3, R_VARANDA + 0.12]} r={[0, 0, Math.PI / 2]} r1={0.02} h={0.6} cor="#3A3A3E" seg={5} />)}
+      </group>
+      {/* luneta na varanda, apontada para o mirante */}
+      <group position={[Math.sin(A_MIRANTE + A_LUNETA) * 3.0, yv, Math.cos(A_MIRANTE + A_LUNETA) * 3.0]} rotation={[0, A_MIRANTE, 0]}>
+        <Cil p={[0, 0.6, 0]} r1={0.05} r2={0.08} h={1.2} cor="#4E6A5A" seg={8} />
+        <Cil p={[0, 1.35, 0.1]} r={[Math.PI / 2 - 0.25, 0, 0]} r1={0.07} r2={0.1} h={0.8} cor="#B08A3A" seg={12} />
+      </group>
       {/* sala da lente: mureta, vidros em gomos, cúpula, cata-vento */}
       <mesh position={[0, yv + 0.45, 0]}><cylinderGeometry args={[sala, sala, 0.9, 16, 1, true]} /><M cor="#B9B4A6" lado={THREE.DoubleSide} /></mesh>
       {[...Array(16)].map((_, i) => { const a = (i / 16) * Math.PI * 2; return <Caixa key={"m" + i} p={[Math.sin(a) * sala, yv + 2.0, Math.cos(a) * sala]} r={[0, a, 0]} s={[0.07, 2.2, 0.07]} cor="#1E2422" />; })}

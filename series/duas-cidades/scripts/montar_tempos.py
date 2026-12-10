@@ -76,12 +76,13 @@ def planos_da_decupagem():
 
 def montar():
     falas = json.loads((VOZ / "falas.json").read_text())
+    pausas = json.loads((VOZ / "pausas.json").read_text()) if (VOZ / "pausas.json").exists() else {}  # tempo extra de ação antes da fala (s)
     seq, mapa, fim_prev, fim_prev_previsto = [], [(0.0, 0.0)], 0.0, 0.0
     for f in falas:
         arq = VOZ / f"{f.get('igual_a', f['id'])}.mp3"
         dur = duracao(arq)
         previsto = f["prev_ini"] - fim_prev_previsto
-        ini = f["prev_ini"] if not seq else fim_prev + (previsto if previsto >= MIN_PREVISTO else RESPIRO)
+        ini = f["prev_ini"] if not seq else fim_prev + (previsto if previsto >= MIN_PREVISTO else RESPIRO) + pausas.get(f["id"], 0)
         texto = re.sub(r"\[[^\]]*\]\s*", "", f["texto"]).strip()
         fala = {"id": f["id"], "personagem": f["personagem"], "arquivo": f"voz/ep{EP}/{arq.name}",
                 "texto": texto, "ini": round(ini, 3), "fim": round(ini + dur, 3)}

@@ -1,1225 +1,1225 @@
 {
  "fps": 24,
- "total_s": 98.449,
- "total_frames": 2363,
+ "total_s": 106.533,
+ "total_frames": 2557,
  "falas": [
   {
    "id": "davi-01",
    "personagem": "davi",
-   "arquivo": "voz/ep02/davi-01.mp3",
-   "texto": "SOLTA ELE!",
+   "arquivo": "voz/ep03/davi-01.mp3",
+   "texto": "Pula, Bento! PULA!",
    "ini": 0.2,
-   "fim": 1.167,
+   "fim": 1.637,
    "palavras": [
     {
-     "w": "SOLTA",
+     "w": "Pula,",
      "ini": 0.0,
-     "fim": 0.415
+     "fim": 0.454
     },
     {
-     "w": "ELE!",
-     "ini": 0.415,
-     "fim": 0.76
-    }
-   ]
-  },
-  {
-   "id": "davi-02",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-02.mp3",
-   "texto": "Pra escadaria! AGORA!",
-   "ini": 1.387,
-   "fim": 2.719,
-   "palavras": [
-    {
-     "w": "Pra",
-     "ini": 0.0,
-     "fim": 0.242
+     "w": "Bento!",
+     "ini": 0.454,
+     "fim": 0.983
     },
     {
-     "w": "escadaria!",
-     "ini": 0.242,
-     "fim": 0.908
-    },
-    {
-     "w": "AGORA!",
-     "ini": 0.908,
-     "fim": 1.332
-    }
-   ]
-  },
-  {
-   "id": "molhados-01",
-   "personagem": "molhados",
-   "arquivo": "voz/ep02/molhados-01.mp3",
-   "texto": "Não vai embora… a janta esfria…",
-   "ini": 2.939,
-   "fim": 7.98,
-   "palavras": [
-    {
-     "w": "Não",
-     "ini": 0.0,
-     "fim": 0.63
-    },
-    {
-     "w": "vai",
-     "ini": 0.63,
-     "fim": 1.26
-    },
-    {
-     "w": "embora…",
-     "ini": 1.26,
-     "fim": 2.521
-    },
-    {
-     "w": "a",
-     "ini": 2.521,
-     "fim": 2.836
-    },
-    {
-     "w": "janta",
-     "ini": 2.836,
-     "fim": 3.781
-    },
-    {
-     "w": "esfria…",
-     "ini": 3.781,
-     "fim": 5.042
-    }
-   ]
-  },
-  {
-   "id": "davi-03",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-03.mp3",
-   "texto": "Eles viraram. Todos eles viraram!",
-   "ini": 8.2,
-   "fim": 10.656,
-   "palavras": [
-    {
-     "w": "Eles",
-     "ini": 0.0,
-     "fim": 0.361
-    },
-    {
-     "w": "viraram.",
-     "ini": 0.361,
-     "fim": 1.011
-    },
-    {
-     "w": "Todos",
-     "ini": 1.011,
-     "fim": 1.444
-    },
-    {
-     "w": "eles",
-     "ini": 1.444,
-     "fim": 1.806
-    },
-    {
-     "w": "viraram!",
-     "ini": 1.806,
-     "fim": 2.456
-    }
-   ]
-  },
-  {
-   "id": "bento-01",
-   "personagem": "bento",
-   "arquivo": "voz/ep02/bento-01.mp3",
-   "texto": "Davi… minha mão não seca.",
-   "ini": 10.876,
-   "fim": 13.227,
-   "palavras": [
-    {
-     "w": "Davi…",
-     "ini": 0.0,
-     "fim": 0.46
-    },
-    {
-     "w": "minha",
-     "ini": 0.46,
-     "fim": 1.278
-    },
-    {
-     "w": "mão",
-     "ini": 1.278,
-     "fim": 1.584
-    },
-    {
-     "w": "não",
-     "ini": 1.584,
-     "fim": 1.891
-    },
-    {
-     "w": "seca.",
-     "ini": 1.891,
-     "fim": 2.351
-    }
-   ]
-  },
-  {
-   "id": "davi-04",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-04.mp3",
-   "texto": "Que isso no teu dedo?!",
-   "ini": 13.447,
-   "fim": 15.484,
-   "palavras": [
-    {
-     "w": "Que",
-     "ini": 0.0,
-     "fim": 0.354
-    },
-    {
-     "w": "isso",
-     "ini": 0.354,
-     "fim": 0.797
-    },
-    {
-     "w": "no",
-     "ini": 0.797,
-     "fim": 1.063
-    },
-    {
-     "w": "teu",
-     "ini": 1.063,
-     "fim": 1.417
-    },
-    {
-     "w": "dedo?!",
-     "ini": 1.417,
-     "fim": 2.038
-    }
-   ]
-  },
-  {
-   "id": "bento-02",
-   "personagem": "bento",
-   "arquivo": "voz/ep02/bento-02.mp3",
-   "texto": "Tô ouvindo o mar aqui dentro.",
-   "ini": 15.704,
-   "fim": 17.716,
-   "palavras": [
-    {
-     "w": "Tô",
-     "ini": 0.251,
-     "fim": 0.427
-    },
-    {
-     "w": "ouvindo",
-     "ini": 0.427,
-     "fim": 0.896
-    },
-    {
-     "w": "o",
-     "ini": 0.896,
-     "fim": 1.014
-    },
-    {
-     "w": "mar",
-     "ini": 1.014,
-     "fim": 1.248
-    },
-    {
-     "w": "aqui",
-     "ini": 1.248,
-     "fim": 1.542
-    },
-    {
-     "w": "dentro.",
-     "ini": 1.542,
-     "fim": 2.011
+     "w": "PULA!",
+     "ini": 0.983,
+     "fim": 1.437
     }
    ]
   },
   {
    "id": "prefeito-01",
    "personagem": "prefeito",
-   "arquivo": "voz/ep02/prefeito-01.mp3",
-   "texto": "Subam, meus queridos! Contem os degraus!",
-   "ini": 17.936,
-   "fim": 21.619,
+   "arquivo": "voz/ep03/prefeito-01.mp3",
+   "texto": "Molhado não entra, querido!",
+   "ini": 1.857,
+   "fim": 4.103,
    "palavras": [
     {
-     "w": "Subam,",
+     "w": "Molhado",
      "ini": 0.0,
-     "fim": 0.574
-    },
-    {
-     "w": "meus",
-     "ini": 0.574,
-     "fim": 0.985
-    },
-    {
-     "w": "queridos!",
-     "ini": 0.985,
-     "fim": 1.805
-    },
-    {
-     "w": "Contem",
-     "ini": 1.805,
-     "fim": 2.514
-    },
-    {
-     "w": "os",
-     "ini": 2.514,
-     "fim": 2.76
-    },
-    {
-     "w": "degraus!",
-     "ini": 2.76,
-     "fim": 3.499
-    }
-   ]
-  },
-  {
-   "id": "davi-05",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-05.mp3",
-   "texto": "Contar… pra quê?",
-   "ini": 21.839,
-   "fim": 23.067,
-   "palavras": [
-    {
-     "w": "Contar…",
-     "ini": 0.0,
-     "fim": 0.578
-    },
-    {
-     "w": "pra",
-     "ini": 0.578,
-     "fim": 0.867
-    },
-    {
-     "w": "quê?",
-     "ini": 0.867,
-     "fim": 1.228
-    }
-   ]
-  },
-  {
-   "id": "mae-01",
-   "personagem": "mae",
-   "arquivo": "voz/ep02/mae-01.mp3",
-   "texto": "Sobe de costas! Olha pra eles!",
-   "ini": 23.967,
-   "fim": 25.952,
-   "palavras": [
-    {
-     "w": "Sobe",
-     "ini": 0.0,
-     "fim": 0.299
-    },
-    {
-     "w": "de",
-     "ini": 0.299,
-     "fim": 0.479
-    },
-    {
-     "w": "costas!",
-     "ini": 0.479,
-     "fim": 0.958
-    },
-    {
-     "w": "Olha",
-     "ini": 0.958,
-     "fim": 1.386
-    },
-    {
-     "w": "pra",
-     "ini": 1.386,
-     "fim": 1.626
-    },
-    {
-     "w": "eles!",
-     "ini": 1.626,
-     "fim": 1.985
-    }
-   ]
-  },
-  {
-   "id": "davi-06",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-06.mp3",
-   "texto": "Trezentos degraus… DE COSTAS?!",
-   "ini": 26.172,
-   "fim": 29.124,
-   "palavras": [
-    {
-     "w": "Trezentos",
-     "ini": 0.0,
-     "fim": 0.865
-    },
-    {
-     "w": "degraus…",
-     "ini": 0.865,
-     "fim": 1.644
-    },
-    {
-     "w": "DE",
-     "ini": 1.644,
-     "fim": 1.904
-    },
-    {
-     "w": "COSTAS?!",
-     "ini": 1.904,
-     "fim": 2.683
-    }
-   ]
-  },
-  {
-   "id": "mae-02",
-   "personagem": "mae",
-   "arquivo": "voz/ep02/mae-02.mp3",
-   "texto": "Três segundos, filho. Nunca mais que três.",
-   "ini": 29.344,
-   "fim": 32.27,
-   "palavras": [
-    {
-     "w": "Três",
-     "ini": 0.0,
-     "fim": 0.34
-    },
-    {
-     "w": "segundos,",
-     "ini": 0.34,
-     "fim": 1.021
-    },
-    {
-     "w": "filho.",
-     "ini": 1.021,
-     "fim": 1.497
-    },
-    {
-     "w": "Nunca",
-     "ini": 1.497,
-     "fim": 1.905
-    },
-    {
-     "w": "mais",
-     "ini": 1.905,
-     "fim": 2.245
-    },
-    {
-     "w": "que",
-     "ini": 2.245,
-     "fim": 2.517
-    },
-    {
-     "w": "três.",
-     "ini": 2.517,
-     "fim": 2.926
-    }
-   ]
-  },
-  {
-   "id": "davi-07",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-07.mp3",
-   "texto": "Um… dois… três…",
-   "ini": 32.49,
-   "fim": 35.154,
-   "palavras": [
-    {
-     "w": "Um…",
-     "ini": 0.0,
-     "fim": 0.468
-    },
-    {
-     "w": "dois…",
-     "ini": 0.468,
-     "fim": 1.835
-    },
-    {
-     "w": "três…",
-     "ini": 1.835,
-     "fim": 2.664
-    }
-   ]
-  },
-  {
-   "id": "bento-03",
-   "personagem": "bento",
-   "arquivo": "voz/ep02/bento-03.mp3",
-   "texto": "Eles tão esperando a gente piscar.",
-   "ini": 35.374,
-   "fim": 37.699,
-   "palavras": [
-    {
-     "w": "Eles",
-     "ini": 0.0,
-     "fim": 0.302
-    },
-    {
-     "w": "tão",
-     "ini": 0.302,
-     "fim": 0.544
-    },
-    {
-     "w": "esperando",
-     "ini": 0.544,
-     "fim": 1.148
-    },
-    {
-     "w": "a",
-     "ini": 1.148,
-     "fim": 1.268
-    },
-    {
-     "w": "gente",
-     "ini": 1.268,
-     "fim": 1.631
-    },
-    {
-     "w": "piscar.",
-     "ini": 1.631,
-     "fim": 2.114
-    }
-   ]
-  },
-  {
-   "id": "davi-08",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-08.mp3",
-   "texto": "Quarenta… quarenta e um…",
-   "ini": 37.919,
-   "fim": 39.33,
-   "palavras": [
-    {
-     "w": "Quarenta…",
-     "ini": 0.0,
-     "fim": 0.384
-    },
-    {
-     "w": "quarenta",
-     "ini": 0.384,
-     "fim": 0.985
-    },
-    {
-     "w": "e",
-     "ini": 0.985,
-     "fim": 1.062
-    },
-    {
-     "w": "um…",
-     "ini": 1.062,
-     "fim": 1.215
-    }
-   ]
-  },
-  {
-   "id": "davi-09",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-09.mp3",
-   "texto": "EITA! Subiram dez!",
-   "ini": 41.53,
-   "fim": 42.914,
-   "palavras": [
-    {
-     "w": "EITA!",
-     "ini": 0.0,
-     "fim": 0.466
-    },
-    {
-     "w": "Subiram",
-     "ini": 0.466,
-     "fim": 0.921
-    },
-    {
-     "w": "dez!",
-     "ini": 0.921,
-     "fim": 1.205
-    }
-   ]
-  },
-  {
-   "id": "mae-03",
-   "personagem": "mae",
-   "arquivo": "voz/ep02/mae-03.mp3",
-   "texto": "Olha pra eles! Eu te guio!",
-   "ini": 43.134,
-   "fim": 44.963,
-   "palavras": [
-    {
-     "w": "Olha",
-     "ini": 0.0,
-     "fim": 0.339
-    },
-    {
-     "w": "pra",
-     "ini": 0.339,
-     "fim": 0.61
-    },
-    {
-     "w": "eles!",
-     "ini": 0.61,
-     "fim": 1.016
-    },
-    {
-     "w": "Eu",
-     "ini": 1.016,
-     "fim": 1.219
-    },
-    {
-     "w": "te",
-     "ini": 1.219,
-     "fim": 1.422
-    },
-    {
-     "w": "guio!",
-     "ini": 1.422,
-     "fim": 1.829
-    }
-   ]
-  },
-  {
-   "id": "davi-10",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-10.mp3",
-   "texto": "Noventa… noventa e um…",
-   "ini": 45.183,
-   "fim": 46.829,
-   "palavras": [
-    {
-     "w": "Noventa…",
-     "ini": 0.0,
-     "fim": 0.808
-    },
-    {
-     "w": "noventa",
-     "ini": 0.808,
-     "fim": 1.218
-    },
-    {
-     "w": "e",
-     "ini": 1.218,
-     "fim": 1.32
-    },
-    {
-     "w": "um…",
-     "ini": 1.32,
-     "fim": 1.646
-    }
-   ]
-  },
-  {
-   "id": "davi-11",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-11.mp3",
-   "texto": "Mãe? MÃE!",
-   "ini": 48.229,
-   "fim": 49.221,
-   "palavras": [
-    {
-     "w": "Mãe?",
-     "ini": 0.0,
-     "fim": 0.647
-    },
-    {
-     "w": "MÃE!",
-     "ini": 0.647,
-     "fim": 0.993
-    }
-   ]
-  },
-  {
-   "id": "mae-04",
-   "personagem": "mae",
-   "arquivo": "voz/ep02/mae-04.mp3",
-   "texto": "Sobe! Leva teu irmão!",
-   "ini": 49.441,
-   "fim": 51.453,
-   "palavras": [
-    {
-     "w": "Sobe!",
-     "ini": 0.0,
-     "fim": 0.44
-    },
-    {
-     "w": "Leva",
-     "ini": 0.44,
-     "fim": 1.077
-    },
-    {
-     "w": "teu",
-     "ini": 1.077,
-     "fim": 1.371
-    },
-    {
-     "w": "irmão!",
-     "ini": 1.371,
-     "fim": 2.011
-    }
-   ]
-  },
-  {
-   "id": "davi-12",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-12.mp3",
-   "texto": "Não, não, não… Bento, sobe comigo.",
-   "ini": 51.953,
-   "fim": 54.356,
-   "palavras": [
-    {
-     "w": "Não,",
-     "ini": 0.0,
-     "fim": 0.321
-    },
-    {
-     "w": "não,",
-     "ini": 0.321,
-     "fim": 0.643
-    },
-    {
-     "w": "não…",
-     "ini": 0.643,
-     "fim": 0.964
-    },
-    {
-     "w": "Bento,",
-     "ini": 0.964,
-     "fim": 1.414
-    },
-    {
-     "w": "sobe",
-     "ini": 1.414,
-     "fim": 1.889
-    },
-    {
-     "w": "comigo.",
-     "ini": 1.889,
-     "fim": 2.403
-    }
-   ]
-  },
-  {
-   "id": "davi-13",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-13.mp3",
-   "texto": "Duzentos. Faltam cem, Bento. Só cem.",
-   "ini": 55.656,
-   "fim": 57.85,
-   "palavras": [
-    {
-     "w": "Duzentos.",
-     "ini": 0.0,
-     "fim": 0.593
-    },
-    {
-     "w": "Faltam",
-     "ini": 0.593,
-     "fim": 1.008
-    },
-    {
-     "w": "cem,",
-     "ini": 1.008,
-     "fim": 1.305
-    },
-    {
-     "w": "Bento.",
-     "ini": 1.305,
-     "fim": 1.72
-    },
-    {
-     "w": "Só",
-     "ini": 1.72,
-     "fim": 1.898
-    },
-    {
-     "w": "cem.",
-     "ini": 1.898,
-     "fim": 2.194
-    }
-   ]
-  },
-  {
-   "id": "bento-04",
-   "personagem": "bento",
-   "arquivo": "voz/ep02/bento-04.mp3",
-   "texto": "Davi… o mar parou de respirar.",
-   "ini": 58.07,
-   "fim": 60.709,
-   "palavras": [
-    {
-     "w": "Davi…",
-     "ini": 0.139,
-     "fim": 0.53
-    },
-    {
-     "w": "o",
-     "ini": 0.53,
-     "fim": 0.984
-    },
-    {
-     "w": "mar",
-     "ini": 0.984,
-     "fim": 1.245
-    },
-    {
-     "w": "parou",
-     "ini": 1.245,
-     "fim": 1.636
-    },
-    {
-     "w": "de",
-     "ini": 1.636,
-     "fim": 1.831
-    },
-    {
-     "w": "respirar.",
-     "ini": 1.831,
-     "fim": 2.638
-    }
-   ]
-  },
-  {
-   "id": "davi-14",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-14.mp3",
-   "texto": "Isso é bom… né? Isso é bom?",
-   "ini": 62.009,
-   "fim": 64.124,
-   "palavras": [
-    {
-     "w": "Isso",
-     "ini": 0.0,
-     "fim": 0.231
-    },
-    {
-     "w": "é",
-     "ini": 0.231,
-     "fim": 0.611
-    },
-    {
-     "w": "bom…",
-     "ini": 0.611,
-     "fim": 0.842
-    },
-    {
-     "w": "né?",
-     "ini": 0.842,
-     "fim": 1.235
-    },
-    {
-     "w": "Isso",
-     "ini": 1.235,
-     "fim": 1.793
-    },
-    {
-     "w": "é",
-     "ini": 1.793,
-     "fim": 1.885
-    },
-    {
-     "w": "bom?",
-     "ini": 1.885,
-     "fim": 2.116
-    }
-   ]
-  },
-  {
-   "id": "mae-05",
-   "personagem": "mae",
-   "arquivo": "voz/ep02/mae-05.mp3",
-   "texto": "Davi… volta, filho. Aqui embaixo é seguro.",
-   "ini": 64.724,
-   "fim": 67.755,
-   "palavras": [
-    {
-     "w": "Davi…",
-     "ini": 0.0,
-     "fim": 0.678
-    },
-    {
-     "w": "volta,",
-     "ini": 0.678,
-     "fim": 1.093
-    },
-    {
-     "w": "filho.",
-     "ini": 1.093,
-     "fim": 1.507
-    },
-    {
-     "w": "Aqui",
-     "ini": 1.507,
-     "fim": 1.965
-    },
-    {
-     "w": "embaixo",
-     "ini": 1.965,
-     "fim": 2.438
-    },
-    {
-     "w": "é",
-     "ini": 2.438,
-     "fim": 2.557
-    },
-    {
-     "w": "seguro.",
-     "ini": 2.557,
-     "fim": 3.03
-    }
-   ]
-  },
-  {
-   "id": "davi-15",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-15.mp3",
-   "texto": "Mãe? Cê mandou subir!",
-   "ini": 67.975,
-   "fim": 69.542,
-   "palavras": [
-    {
-     "w": "Mãe?",
-     "ini": 0.0,
-     "fim": 0.356
-    },
-    {
-     "w": "Cê",
-     "ini": 0.356,
-     "fim": 0.57
-    },
-    {
-     "w": "mandou",
-     "ini": 0.57,
-     "fim": 1.069
-    },
-    {
-     "w": "subir!",
-     "ini": 1.069,
-     "fim": 1.567
-    }
-   ]
-  },
-  {
-   "id": "bento-05",
-   "personagem": "bento",
-   "arquivo": "voz/ep02/bento-05.mp3",
-   "texto": "Essa não é a voz dela…",
-   "ini": 69.762,
-   "fim": 71.329,
-   "palavras": [
-    {
-     "w": "Essa",
-     "ini": 0.0,
-     "fim": 0.341
+     "fim": 0.545
     },
     {
      "w": "não",
-     "ini": 0.341,
-     "fim": 0.613
+     "ini": 0.545,
+     "fim": 0.818
     },
     {
-     "w": "é",
-     "ini": 0.613,
-     "fim": 0.75
+     "w": "entra,",
+     "ini": 0.818,
+     "fim": 1.295
     },
     {
-     "w": "a",
-     "ini": 0.75,
-     "fim": 0.886
-    },
-    {
-     "w": "voz",
-     "ini": 0.886,
-     "fim": 1.158
-    },
-    {
-     "w": "dela…",
-     "ini": 1.158,
-     "fim": 1.567
+     "w": "querido!",
+     "ini": 1.295,
+     "fim": 1.908
     }
    ]
   },
   {
-   "id": "davi-16",
+   "id": "davi-02",
    "personagem": "davi",
-   "arquivo": "voz/ep02/davi-16.mp3",
-   "texto": "É sim… não é?",
-   "ini": 71.549,
-   "fim": 72.699,
+   "arquivo": "voz/ep03/davi-02.mp3",
+   "texto": "Todo mundo parou de bater palma.",
+   "ini": 4.703,
+   "fim": 6.166,
+   "palavras": [
+    {
+     "w": "Todo",
+     "ini": 0.174,
+     "fim": 0.37
+    },
+    {
+     "w": "mundo",
+     "ini": 0.37,
+     "fim": 0.604
+    },
+    {
+     "w": "parou",
+     "ini": 0.604,
+     "fim": 0.838
+    },
+    {
+     "w": "de",
+     "ini": 0.838,
+     "fim": 0.955
+    },
+    {
+     "w": "bater",
+     "ini": 0.955,
+     "fim": 1.19
+    },
+    {
+     "w": "palma.",
+     "ini": 1.19,
+     "fim": 1.463
+    }
+   ]
+  },
+  {
+   "id": "davi-03",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-03.mp3",
+   "texto": "Tão olhando pra capa dele.",
+   "ini": 6.386,
+   "fim": 7.509,
+   "palavras": [
+    {
+     "w": "Tão",
+     "ini": 0.0,
+     "fim": 0.166
+    },
+    {
+     "w": "olhando",
+     "ini": 0.166,
+     "fim": 0.499
+    },
+    {
+     "w": "pra",
+     "ini": 0.499,
+     "fim": 0.666
+    },
+    {
+     "w": "capa",
+     "ini": 0.666,
+     "fim": 0.874
+    },
+    {
+     "w": "dele.",
+     "ini": 0.874,
+     "fim": 1.123
+    }
+   ]
+  },
+  {
+   "id": "bento-01",
+   "personagem": "bento",
+   "arquivo": "voz/ep03/bento-01.mp3",
+   "texto": "Davi… as flores tão morrendo.",
+   "ini": 7.729,
+   "fim": 10.159,
+   "palavras": [
+    {
+     "w": "Davi…",
+     "ini": 0.0,
+     "fim": 0.413
+    },
+    {
+     "w": "as",
+     "ini": 0.413,
+     "fim": 0.619
+    },
+    {
+     "w": "flores",
+     "ini": 0.619,
+     "fim": 1.467
+    },
+    {
+     "w": "tão",
+     "ini": 1.467,
+     "fim": 1.742
+    },
+    {
+     "w": "morrendo.",
+     "ini": 1.742,
+     "fim": 2.429
+    }
+   ]
+  },
+  {
+   "id": "davi-04",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-04.mp3",
+   "texto": "É a tua água… o mar veio junto.",
+   "ini": 10.379,
+   "fim": 14.611,
    "palavras": [
     {
      "w": "É",
      "ini": 0.0,
-     "fim": 0.164
+     "fim": 0.264
     },
     {
-     "w": "sim…",
-     "ini": 0.164,
-     "fim": 0.575
+     "w": "a",
+     "ini": 0.264,
+     "fim": 0.529
     },
     {
-     "w": "não",
-     "ini": 0.575,
-     "fim": 0.903
+     "w": "tua",
+     "ini": 0.529,
+     "fim": 1.058
     },
     {
-     "w": "é?",
-     "ini": 0.903,
-     "fim": 1.149
-    }
-   ]
-  },
-  {
-   "id": "mae-06",
-   "personagem": "mae",
-   "arquivo": "voz/ep02/mae-06.mp3",
-   "texto": "A casa tá aberta. A mesa tá posta.",
-   "ini": 72.919,
-   "fim": 75.505,
-   "palavras": [
-    {
-     "w": "A",
-     "ini": 0.0,
-     "fim": 0.12
+     "w": "água…",
+     "ini": 1.058,
+     "fim": 1.851
     },
     {
-     "w": "casa",
-     "ini": 0.12,
-     "fim": 0.422
+     "w": "o",
+     "ini": 1.851,
+     "fim": 2.116
     },
     {
-     "w": "tá",
-     "ini": 0.422,
-     "fim": 0.602
+     "w": "mar",
+     "ini": 2.116,
+     "fim": 2.645
     },
     {
-     "w": "aberta.",
-     "ini": 0.602,
-     "fim": 1.084
+     "w": "veio",
+     "ini": 2.645,
+     "fim": 3.306
     },
     {
-     "w": "A",
-     "ini": 1.084,
-     "fim": 1.493
-    },
-    {
-     "w": "mesa",
-     "ini": 1.493,
-     "fim": 1.794
-    },
-    {
-     "w": "tá",
-     "ini": 1.794,
-     "fim": 1.975
-    },
-    {
-     "w": "posta.",
-     "ini": 1.975,
-     "fim": 2.396
-    }
-   ]
-  },
-  {
-   "id": "davi-17",
-   "personagem": "davi",
-   "arquivo": "voz/ep02/davi-17.mp3",
-   "texto": "Sobe, Bento! SOBE!",
-   "ini": 75.725,
-   "fim": 77.919,
-   "palavras": [
-    {
-     "w": "Sobe,",
-     "ini": 0.0,
-     "fim": 0.608
-    },
-    {
-     "w": "Bento!",
-     "ini": 0.608,
-     "fim": 1.317
-    },
-    {
-     "w": "SOBE!",
-     "ini": 1.317,
-     "fim": 1.926
+     "w": "junto.",
+     "ini": 3.306,
+     "fim": 4.232
     }
    ]
   },
   {
    "id": "prefeito-02",
    "personagem": "prefeito",
-   "arquivo": "voz/ep02/prefeito-02.mp3",
-   "texto": "Bem-vindo, Davi! Você pode entrar.",
-   "ini": 78.619,
-   "fim": 81.676,
+   "arquivo": "voz/ep03/prefeito-02.mp3",
+   "texto": "Devolvam o menino ao mar, queridos.",
+   "ini": 16.211,
+   "fim": 18.98,
    "palavras": [
     {
-     "w": "Bem-vindo,",
+     "w": "Devolvam",
      "ini": 0.0,
-     "fim": 0.901
+     "fim": 0.692
     },
     {
-     "w": "Davi!",
-     "ini": 0.901,
-     "fim": 1.393
+     "w": "o",
+     "ini": 0.692,
+     "fim": 0.846
     },
     {
-     "w": "Você",
-     "ini": 1.393,
-     "fim": 1.991
+     "w": "menino",
+     "ini": 0.846,
+     "fim": 1.384
     },
     {
-     "w": "pode",
-     "ini": 1.991,
-     "fim": 2.401
+     "w": "ao",
+     "ini": 1.384,
+     "fim": 1.615
     },
     {
-     "w": "entrar.",
-     "ini": 2.401,
-     "fim": 3.056
+     "w": "mar,",
+     "ini": 1.615,
+     "fim": 2.0
+    },
+    {
+     "w": "queridos.",
+     "ini": 2.0,
+     "fim": 2.769
     }
    ]
   },
   {
-   "id": "davi-18",
+   "id": "davi-05",
    "personagem": "davi",
-   "arquivo": "voz/ep02/davi-18.mp3",
-   "texto": "E o Bento? Abre pra ele!",
-   "ini": 81.896,
-   "fim": 83.567,
+   "arquivo": "voz/ep03/davi-05.mp3",
+   "texto": "Corre, Bento! Pra prefeitura!",
+   "ini": 19.2,
+   "fim": 20.741,
    "palavras": [
     {
-     "w": "E",
+     "w": "Corre,",
+     "ini": 0.162,
+     "fim": 0.483
+    },
+    {
+     "w": "Bento!",
+     "ini": 0.483,
+     "fim": 0.805
+    },
+    {
+     "w": "Pra",
+     "ini": 0.805,
+     "fim": 0.989
+    },
+    {
+     "w": "prefeitura!",
+     "ini": 0.989,
+     "fim": 1.541
+    }
+   ]
+  },
+  {
+   "id": "davi-06",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-06.mp3",
+   "texto": "Mil novecentos e vinte e seis!",
+   "ini": 22.641,
+   "fim": 24.992,
+   "palavras": [
+    {
+     "w": "Mil",
+     "ini": 0.271,
+     "fim": 0.539
+    },
+    {
+     "w": "novecentos",
+     "ini": 0.539,
+     "fim": 1.277
+    },
+    {
+     "w": "e",
+     "ini": 1.277,
+     "fim": 1.412
+    },
+    {
+     "w": "vinte",
+     "ini": 1.412,
+     "fim": 1.814
+    },
+    {
+     "w": "e",
+     "ini": 1.814,
+     "fim": 1.948
+    },
+    {
+     "w": "seis!",
+     "ini": 1.948,
+     "fim": 2.351
+    }
+   ]
+  },
+  {
+   "id": "davi-07",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-07.mp3",
+   "texto": "É ele em todos!",
+   "ini": 25.212,
+   "fim": 26.884,
+   "palavras": [
+    {
+     "w": "É",
+     "ini": 0.224,
+     "fim": 0.38
+    },
+    {
+     "w": "ele",
+     "ini": 0.38,
+     "fim": 0.691
+    },
+    {
+     "w": "em",
+     "ini": 0.691,
+     "fim": 0.924
+    },
+    {
+     "w": "todos!",
+     "ini": 0.924,
+     "fim": 1.469
+    }
+   ]
+  },
+  {
+   "id": "davi-08",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-08.mp3",
+   "texto": "Sônia, nove anos… fugiu pelo túnel.",
+   "ini": 27.484,
+   "fim": 30.122,
+   "palavras": [
+    {
+     "w": "Sônia,",
      "ini": 0.0,
-     "fim": 0.115
+     "fim": 0.513
+    },
+    {
+     "w": "nove",
+     "ini": 0.513,
+     "fim": 0.879
+    },
+    {
+     "w": "anos…",
+     "ini": 0.879,
+     "fim": 1.319
+    },
+    {
+     "w": "fugiu",
+     "ini": 1.319,
+     "fim": 1.759
+    },
+    {
+     "w": "pelo",
+     "ini": 1.759,
+     "fim": 2.125
+    },
+    {
+     "w": "túnel.",
+     "ini": 2.125,
+     "fim": 2.638
+    }
+   ]
+  },
+  {
+   "id": "bento-02",
+   "personagem": "bento",
+   "arquivo": "voz/ep03/bento-02.mp3",
+   "texto": "A mamãe já foi pagamento?",
+   "ini": 30.342,
+   "fim": 32.04,
+   "palavras": [
+    {
+     "w": "A",
+     "ini": 0.0,
+     "fim": 0.131
+    },
+    {
+     "w": "mamãe",
+     "ini": 0.131,
+     "fim": 0.522
+    },
+    {
+     "w": "já",
+     "ini": 0.522,
+     "fim": 0.718
+    },
+    {
+     "w": "foi",
+     "ini": 0.718,
+     "fim": 0.98
+    },
+    {
+     "w": "pagamento?",
+     "ini": 0.98,
+     "fim": 1.698
+    }
+   ]
+  },
+  {
+   "id": "davi-09",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-09.mp3",
+   "texto": "Foi… e o mar veio cobrar.",
+   "ini": 32.26,
+   "fim": 34.298,
+   "palavras": [
+    {
+     "w": "Foi…",
+     "ini": 0.0,
+     "fim": 0.392
+    },
+    {
+     "w": "e",
+     "ini": 0.392,
+     "fim": 0.549
     },
     {
      "w": "o",
-     "ini": 0.115,
-     "fim": 0.23
+     "ini": 0.549,
+     "fim": 0.705
     },
     {
-     "w": "Bento?",
-     "ini": 0.23,
-     "fim": 0.632
+     "w": "mar",
+     "ini": 0.705,
+     "fim": 1.019
     },
     {
-     "w": "Abre",
-     "ini": 0.632,
-     "fim": 0.919
+     "w": "veio",
+     "ini": 1.019,
+     "fim": 1.411
+    },
+    {
+     "w": "cobrar.",
+     "ini": 1.411,
+     "fim": 2.038
+    }
+   ]
+  },
+  {
+   "id": "bento-03",
+   "personagem": "bento",
+   "arquivo": "voz/ep03/bento-03.mp3",
+   "texto": "Davi! A manivela do farol!",
+   "ini": 34.898,
+   "fim": 37.301,
+   "palavras": [
+    {
+     "w": "Davi!",
+     "ini": 0.0,
+     "fim": 0.475
+    },
+    {
+     "w": "A",
+     "ini": 0.475,
+     "fim": 0.633
+    },
+    {
+     "w": "manivela",
+     "ini": 0.633,
+     "fim": 1.345
+    },
+    {
+     "w": "do",
+     "ini": 1.345,
+     "fim": 1.582
+    },
+    {
+     "w": "farol!",
+     "ini": 1.582,
+     "fim": 2.136
+    }
+   ]
+  },
+  {
+   "id": "davi-10",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-10.mp3",
+   "texto": "Dez voltas… e a gente sai!",
+   "ini": 37.521,
+   "fim": 39.48,
+   "palavras": [
+    {
+     "w": "Dez",
+     "ini": 0.0,
+     "fim": 0.29
+    },
+    {
+     "w": "voltas…",
+     "ini": 0.29,
+     "fim": 0.871
+    },
+    {
+     "w": "e",
+     "ini": 0.871,
+     "fim": 1.016
+    },
+    {
+     "w": "a",
+     "ini": 1.016,
+     "fim": 1.161
+    },
+    {
+     "w": "gente",
+     "ini": 1.161,
+     "fim": 1.596
+    },
+    {
+     "w": "sai!",
+     "ini": 1.596,
+     "fim": 1.959
+    }
+   ]
+  },
+  {
+   "id": "davi-11",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-11.mp3",
+   "texto": "Vem, Bento! Corre!",
+   "ini": 40.68,
+   "fim": 41.725,
+   "palavras": [
+    {
+     "w": "Vem,",
+     "ini": 0.0,
+     "fim": 0.227
+    },
+    {
+     "w": "Bento!",
+     "ini": 0.227,
+     "fim": 0.544
+    },
+    {
+     "w": "Corre!",
+     "ini": 0.544,
+     "fim": 0.862
+    }
+   ]
+  },
+  {
+   "id": "davi-12",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-12.mp3",
+   "texto": "O bondinho desce até o farol!",
+   "ini": 44.525,
+   "fim": 46.144,
+   "palavras": [
+    {
+     "w": "O",
+     "ini": 0.0,
+     "fim": 0.089
+    },
+    {
+     "w": "bondinho",
+     "ini": 0.089,
+     "fim": 0.489
+    },
+    {
+     "w": "desce",
+     "ini": 0.489,
+     "fim": 0.756
+    },
+    {
+     "w": "até",
+     "ini": 0.756,
+     "fim": 0.934
+    },
+    {
+     "w": "o",
+     "ini": 0.934,
+     "fim": 1.023
+    },
+    {
+     "w": "farol!",
+     "ini": 1.023,
+     "fim": 1.334
+    }
+   ]
+  },
+  {
+   "id": "bento-04",
+   "personagem": "bento",
+   "arquivo": "voz/ep03/bento-04.mp3",
+   "texto": "Tão olhando pra cima, Davi.",
+   "ini": 48.844,
+   "fim": 50.49,
+   "palavras": [
+    {
+     "w": "Tão",
+     "ini": 0.0,
+     "fim": 0.235
+    },
+    {
+     "w": "olhando",
+     "ini": 0.235,
+     "fim": 0.705
     },
     {
      "w": "pra",
-     "ini": 0.919,
-     "fim": 1.149
+     "ini": 0.705,
+     "fim": 0.94
     },
     {
-     "w": "ele!",
-     "ini": 1.149,
-     "fim": 1.437
+     "w": "cima,",
+     "ini": 0.94,
+     "fim": 1.293
+    },
+    {
+     "w": "Davi.",
+     "ini": 1.293,
+     "fim": 1.646
+    }
+   ]
+  },
+  {
+   "id": "davi-13",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-13.mp3",
+   "texto": "Cinco fileiras… quatro… não pisca!",
+   "ini": 50.71,
+   "fim": 53.035,
+   "palavras": [
+    {
+     "w": "Cinco",
+     "ini": 0.0,
+     "fim": 0.399
+    },
+    {
+     "w": "fileiras…",
+     "ini": 0.399,
+     "fim": 1.063
+    },
+    {
+     "w": "quatro…",
+     "ini": 1.063,
+     "fim": 1.594
+    },
+    {
+     "w": "não",
+     "ini": 1.594,
+     "fim": 1.86
+    },
+    {
+     "w": "pisca!",
+     "ini": 1.86,
+     "fim": 2.325
     }
    ]
   },
   {
    "id": "prefeito-03",
    "personagem": "prefeito",
-   "arquivo": "voz/ep02/prefeito-03.mp3",
-   "texto": "Molhado não sobe. Ele é o pagamento.",
-   "ini": 83.787,
-   "fim": 87.732,
+   "arquivo": "voz/ep03/prefeito-03.mp3",
+   "texto": "Ninguém que desceu voltou, querido!",
+   "ini": 53.635,
+   "fim": 56.326,
    "palavras": [
     {
-     "w": "Molhado",
+     "w": "Ninguém",
      "ini": 0.0,
-     "fim": 0.749
+     "fim": 0.598
     },
     {
-     "w": "não",
-     "ini": 0.749,
-     "fim": 1.273
+     "w": "que",
+     "ini": 0.598,
+     "fim": 0.897
     },
     {
-     "w": "sobe.",
-     "ini": 1.273,
-     "fim": 2.164
+     "w": "desceu",
+     "ini": 0.897,
+     "fim": 1.42
     },
     {
-     "w": "Ele",
-     "ini": 2.164,
-     "fim": 2.539
+     "w": "voltou,",
+     "ini": 1.42,
+     "fim": 2.018
     },
     {
-     "w": "é",
-     "ini": 2.539,
-     "fim": 2.727
+     "w": "querido!",
+     "ini": 2.018,
+     "fim": 2.691
+    }
+   ]
+  },
+  {
+   "id": "davi-14",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-14.mp3",
+   "texto": "Eu vou ser o primeiro!",
+   "ini": 56.546,
+   "fim": 57.434,
+   "palavras": [
+    {
+     "w": "Eu",
+     "ini": 0.0,
+     "fim": 0.116
+    },
+    {
+     "w": "vou",
+     "ini": 0.116,
+     "fim": 0.27
+    },
+    {
+     "w": "ser",
+     "ini": 0.27,
+     "fim": 0.425
     },
     {
      "w": "o",
-     "ini": 2.727,
-     "fim": 2.914
+     "ini": 0.425,
+     "fim": 0.502
     },
     {
-     "w": "pagamento.",
-     "ini": 2.914,
-     "fim": 3.944
+     "w": "primeiro!",
+     "ini": 0.502,
+     "fim": 0.888
+    }
+   ]
+  },
+  {
+   "id": "davi-15",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-15.mp3",
+   "texto": "Três fileiras… tão chegando.",
+   "ini": 57.934,
+   "fim": 60.546,
+   "palavras": [
+    {
+     "w": "Três",
+     "ini": 0.0,
+     "fim": 0.415
+    },
+    {
+     "w": "fileiras…",
+     "ini": 0.415,
+     "fim": 1.245
+    },
+    {
+     "w": "tão",
+     "ini": 1.245,
+     "fim": 1.782
+    },
+    {
+     "w": "chegando.",
+     "ini": 1.782,
+     "fim": 2.612
+    }
+   ]
+  },
+  {
+   "id": "bento-05",
+   "personagem": "bento",
+   "arquivo": "voz/ep03/bento-05.mp3",
+   "texto": "Não sinto meus dedos, Davi.",
+   "ini": 63.446,
+   "fim": 65.405,
+   "palavras": [
+    {
+     "w": "Não",
+     "ini": 0.0,
+     "fim": 0.28
+    },
+    {
+     "w": "sinto",
+     "ini": 0.28,
+     "fim": 0.7
+    },
+    {
+     "w": "meus",
+     "ini": 0.7,
+     "fim": 1.05
+    },
+    {
+     "w": "dedos,",
+     "ini": 1.05,
+     "fim": 1.539
+    },
+    {
+     "w": "Davi.",
+     "ini": 1.539,
+     "fim": 1.959
+    }
+   ]
+  },
+  {
+   "id": "davi-16",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-16.mp3",
+   "texto": "Aguenta. Só mais uma escada.",
+   "ini": 65.625,
+   "fim": 67.428,
+   "palavras": [
+    {
+     "w": "Aguenta.",
+     "ini": 0.0,
+     "fim": 0.508
+    },
+    {
+     "w": "Só",
+     "ini": 0.508,
+     "fim": 0.677
+    },
+    {
+     "w": "mais",
+     "ini": 0.677,
+     "fim": 1.125
+    },
+    {
+     "w": "uma",
+     "ini": 1.125,
+     "fim": 1.351
+    },
+    {
+     "w": "escada.",
+     "ini": 1.351,
+     "fim": 1.802
+    }
+   ]
+  },
+  {
+   "id": "mae-01",
+   "personagem": "mae",
+   "arquivo": "voz/ep03/mae-01.mp3",
+   "texto": "Davi! Cê achou a manivela!",
+   "ini": 69.328,
+   "fim": 71.026,
+   "palavras": [
+    {
+     "w": "Davi!",
+     "ini": 0.0,
+     "fim": 0.305
+    },
+    {
+     "w": "Cê",
+     "ini": 0.305,
+     "fim": 0.783
+    },
+    {
+     "w": "achou",
+     "ini": 0.783,
+     "fim": 1.088
+    },
+    {
+     "w": "a",
+     "ini": 1.088,
+     "fim": 1.19
+    },
+    {
+     "w": "manivela!",
+     "ini": 1.19,
+     "fim": 1.698
+    }
+   ]
+  },
+  {
+   "id": "davi-17",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-17.mp3",
+   "texto": "Mãe! Cê sabia de tudo!",
+   "ini": 71.246,
+   "fim": 73.231,
+   "palavras": [
+    {
+     "w": "Mãe!",
+     "ini": 0.0,
+     "fim": 0.432
+    },
+    {
+     "w": "Cê",
+     "ini": 0.432,
+     "fim": 0.691
+    },
+    {
+     "w": "sabia",
+     "ini": 0.691,
+     "fim": 1.208
+    },
+    {
+     "w": "de",
+     "ini": 1.208,
+     "fim": 1.467
+    },
+    {
+     "w": "tudo!",
+     "ini": 1.467,
+     "fim": 1.985
+    }
+   ]
+  },
+  {
+   "id": "mae-02",
+   "personagem": "mae",
+   "arquivo": "voz/ep03/mae-02.mp3",
+   "texto": "Eu fugi daqui com nove anos.",
+   "ini": 73.831,
+   "fim": 75.947,
+   "palavras": [
+    {
+     "w": "Eu",
+     "ini": 0.0,
+     "fim": 0.193
+    },
+    {
+     "w": "fugi",
+     "ini": 0.193,
+     "fim": 0.768
+    },
+    {
+     "w": "daqui",
+     "ini": 0.768,
+     "fim": 1.153
+    },
+    {
+     "w": "com",
+     "ini": 1.153,
+     "fim": 1.41
+    },
+    {
+     "w": "nove",
+     "ini": 1.41,
+     "fim": 1.731
+    },
+    {
+     "w": "anos.",
+     "ini": 1.731,
+     "fim": 2.116
+    }
+   ]
+  },
+  {
+   "id": "davi-18",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-18.mp3",
+   "texto": "Por isso cê sabia a regra.",
+   "ini": 76.167,
+   "fim": 78.074,
+   "palavras": [
+    {
+     "w": "Por",
+     "ini": 0.0,
+     "fim": 0.283
+    },
+    {
+     "w": "isso",
+     "ini": 0.283,
+     "fim": 0.636
+    },
+    {
+     "w": "cê",
+     "ini": 0.636,
+     "fim": 0.848
+    },
+    {
+     "w": "sabia",
+     "ini": 0.848,
+     "fim": 1.271
+    },
+    {
+     "w": "a",
+     "ini": 1.271,
+     "fim": 1.413
+    },
+    {
+     "w": "regra.",
+     "ini": 1.413,
+     "fim": 1.907
+    }
+   ]
+  },
+  {
+   "id": "mae-03",
+   "personagem": "mae",
+   "arquivo": "voz/ep03/mae-03.mp3",
+   "texto": "Dez voltas, filho! Acende!",
+   "ini": 78.674,
+   "fim": 80.764,
+   "palavras": [
+    {
+     "w": "Dez",
+     "ini": 0.0,
+     "fim": 0.31
+    },
+    {
+     "w": "voltas,",
+     "ini": 0.31,
+     "fim": 0.929
+    },
+    {
+     "w": "filho!",
+     "ini": 0.929,
+     "fim": 1.471
+    },
+    {
+     "w": "Acende!",
+     "ini": 1.471,
+     "fim": 2.09
     }
    ]
   },
   {
    "id": "davi-19",
    "personagem": "davi",
-   "arquivo": "voz/ep02/davi-19.mp3",
-   "texto": "Eu não largo ele!",
-   "ini": 87.952,
-   "fim": 89.075,
+   "arquivo": "voz/ep03/davi-19.mp3",
+   "texto": "Uma… duas… três… quatro…",
+   "ini": 82.764,
+   "fim": 85.062,
    "palavras": [
     {
-     "w": "Eu",
+     "w": "Uma…",
      "ini": 0.0,
-     "fim": 0.16
+     "fim": 0.334
     },
     {
-     "w": "não",
-     "ini": 0.16,
-     "fim": 0.373
+     "w": "duas…",
+     "ini": 0.334,
+     "fim": 0.87
     },
     {
-     "w": "largo",
-     "ini": 0.373,
-     "fim": 0.693
+     "w": "três…",
+     "ini": 0.87,
+     "fim": 1.426
     },
     {
-     "w": "ele!",
-     "ini": 0.693,
-     "fim": 0.96
+     "w": "quatro…",
+     "ini": 1.426,
+     "fim": 2.299
     }
    ]
   },
   {
-   "id": "bento-06",
-   "personagem": "bento",
-   "arquivo": "voz/ep02/bento-06.mp3",
-   "texto": "Davi… não me deixa aqui.",
-   "ini": 89.875,
-   "fim": 93.349,
+   "id": "davi-20",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-20.mp3",
+   "texto": "Oito… nove… DEZ!",
+   "ini": 85.282,
+   "fim": 87.529,
    "palavras": [
     {
-     "w": "Davi…",
+     "w": "Oito…",
      "ini": 0.0,
-     "fim": 0.769
+     "fim": 0.735
     },
     {
-     "w": "não",
-     "ini": 0.769,
-     "fim": 1.551
+     "w": "nove…",
+     "ini": 0.735,
+     "fim": 1.47
     },
     {
-     "w": "me",
-     "ini": 1.551,
-     "fim": 1.936
+     "w": "DEZ!",
+     "ini": 1.47,
+     "fim": 2.247
+    }
+   ]
+  },
+  {
+   "id": "molhados-01",
+   "personagem": "molhados",
+   "arquivo": "voz/ep03/molhados-01.mp3",
+   "texto": "Obrigado… agora é a vez deles.",
+   "ini": 89.529,
+   "fim": 93.63,
+   "palavras": [
+    {
+     "w": "Obrigado…",
+     "ini": 0.0,
+     "fim": 1.425
     },
     {
-     "w": "deixa",
-     "ini": 1.936,
-     "fim": 2.705
+     "w": "agora",
+     "ini": 1.425,
+     "fim": 2.098
     },
     {
-     "w": "aqui.",
-     "ini": 2.705,
-     "fim": 3.474
+     "w": "é",
+     "ini": 2.098,
+     "fim": 2.485
+    },
+    {
+     "w": "a",
+     "ini": 2.485,
+     "fim": 2.709
+    },
+    {
+     "w": "vez",
+     "ini": 2.709,
+     "fim": 3.317
+    },
+    {
+     "w": "deles.",
+     "ini": 3.317,
+     "fim": 4.101
+    }
+   ]
+  },
+  {
+   "id": "davi-21",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-21.mp3",
+   "texto": "Ele piscou! O Prefeito piscou!",
+   "ini": 93.85,
+   "fim": 95.757,
+   "palavras": [
+    {
+     "w": "Ele",
+     "ini": 0.0,
+     "fim": 0.219
+    },
+    {
+     "w": "piscou!",
+     "ini": 0.219,
+     "fim": 0.658
+    },
+    {
+     "w": "O",
+     "ini": 0.658,
+     "fim": 0.768
+    },
+    {
+     "w": "Prefeito",
+     "ini": 0.768,
+     "fim": 1.261
+    },
+    {
+     "w": "piscou!",
+     "ini": 1.261,
+     "fim": 1.7
+    }
+   ]
+  },
+  {
+   "id": "davi-22",
+   "personagem": "davi",
+   "arquivo": "voz/ep03/davi-22.mp3",
+   "texto": "Bento! Tua mão secou!",
+   "ini": 95.977,
+   "fim": 97.806,
+   "palavras": [
+    {
+     "w": "Bento!",
+     "ini": 0.0,
+     "fim": 0.582
+    },
+    {
+     "w": "Tua",
+     "ini": 0.582,
+     "fim": 0.914
+    },
+    {
+     "w": "mão",
+     "ini": 0.914,
+     "fim": 1.247
+    },
+    {
+     "w": "secou!",
+     "ini": 1.247,
+     "fim": 1.829
+    }
+   ]
+  },
+  {
+   "id": "mae-04",
+   "personagem": "mae",
+   "arquivo": "voz/ep03/mae-04.mp3",
+   "texto": "Vamos pra casa, filho.",
+   "ini": 99.526,
+   "fim": 101.433,
+   "palavras": [
+    {
+     "w": "Vamos",
+     "ini": 0.0,
+     "fim": 0.497
+    },
+    {
+     "w": "pra",
+     "ini": 0.497,
+     "fim": 0.829
+    },
+    {
+     "w": "casa,",
+     "ini": 0.829,
+     "fim": 1.327
+    },
+    {
+     "w": "filho.",
+     "ini": 1.327,
+     "fim": 1.907
     }
    ]
   }
@@ -1228,518 +1228,462 @@
   {
    "personagem": "davi",
    "fala": "davi-01",
-   "texto": "SOLTA ELE!",
+   "texto": "Pula, Bento! PULA!",
    "ini": 0.2,
-   "fim": 0.96
+   "fim": 1.637
+  },
+  {
+   "personagem": "prefeito",
+   "fala": "prefeito-01",
+   "texto": "Molhado não entra, querido!",
+   "ini": 1.857,
+   "fim": 3.765
   },
   {
    "personagem": "davi",
    "fala": "davi-02",
-   "texto": "Pra escadaria! AGORA!",
-   "ini": 1.387,
-   "fim": 2.719
-  },
-  {
-   "personagem": "molhados",
-   "fala": "molhados-01",
-   "texto": "Não vai embora…",
-   "ini": 2.939,
-   "fim": 5.46
-  },
-  {
-   "personagem": "molhados",
-   "fala": "molhados-01",
-   "texto": "a janta esfria…",
-   "ini": 5.46,
-   "fim": 7.981
+   "texto": "Todo mundo parou de bater palma.",
+   "ini": 4.877,
+   "fim": 6.166
   },
   {
    "personagem": "davi",
    "fala": "davi-03",
-   "texto": "Eles viraram.",
-   "ini": 8.2,
-   "fim": 9.211
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-03",
-   "texto": "Todos eles viraram!",
-   "ini": 9.211,
-   "fim": 10.656
+   "texto": "Tão olhando pra capa dele.",
+   "ini": 6.386,
+   "fim": 7.509
   },
   {
    "personagem": "bento",
    "fala": "bento-01",
-   "texto": "Davi… minha mão não seca.",
-   "ini": 10.876,
-   "fim": 13.227
+   "texto": "Davi… as flores tão morrendo.",
+   "ini": 7.729,
+   "fim": 10.158
   },
   {
    "personagem": "davi",
    "fala": "davi-04",
-   "texto": "Que isso no teu dedo?!",
-   "ini": 13.447,
-   "fim": 15.485
+   "texto": "É a tua água…",
+   "ini": 10.379,
+   "fim": 12.23
   },
   {
-   "personagem": "bento",
-   "fala": "bento-02",
-   "texto": "Tô ouvindo o mar aqui dentro.",
-   "ini": 15.955,
-   "fim": 17.715
-  },
-  {
-   "personagem": "prefeito",
-   "fala": "prefeito-01",
-   "texto": "Subam, meus queridos!",
-   "ini": 17.936,
-   "fim": 19.741
+   "personagem": "davi",
+   "fala": "davi-04",
+   "texto": "o mar veio junto.",
+   "ini": 12.23,
+   "fim": 14.611
   },
   {
    "personagem": "prefeito",
-   "fala": "prefeito-01",
-   "texto": "Contem os degraus!",
-   "ini": 19.741,
-   "fim": 21.435
+   "fala": "prefeito-02",
+   "texto": "Devolvam o menino ao mar, queridos.",
+   "ini": 16.211,
+   "fim": 18.98
   },
   {
    "personagem": "davi",
    "fala": "davi-05",
-   "texto": "Contar… pra quê?",
-   "ini": 21.839,
-   "fim": 23.067
+   "texto": "Corre, Bento!",
+   "ini": 19.362,
+   "fim": 20.005
   },
   {
-   "personagem": "mae",
-   "fala": "mae-01",
-   "texto": "Sobe de costas!",
-   "ini": 23.967,
-   "fim": 24.925
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-01",
-   "texto": "Olha pra eles!",
-   "ini": 24.925,
-   "fim": 25.952
+   "personagem": "davi",
+   "fala": "davi-05",
+   "texto": "Pra prefeitura!",
+   "ini": 20.005,
+   "fim": 20.741
   },
   {
    "personagem": "davi",
    "fala": "davi-06",
-   "texto": "Trezentos degraus…",
-   "ini": 26.172,
-   "fim": 27.816
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-06",
-   "texto": "DE COSTAS?!",
-   "ini": 27.816,
-   "fim": 28.855
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-02",
-   "texto": "Três segundos,",
-   "ini": 29.344,
-   "fim": 30.365
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-02",
-   "texto": "filho. Nunca mais que três.",
-   "ini": 30.365,
-   "fim": 32.27
+   "texto": "Mil novecentos e vinte e seis!",
+   "ini": 22.912,
+   "fim": 24.992
   },
   {
    "personagem": "davi",
    "fala": "davi-07",
-   "texto": "Um… dois… três…",
-   "ini": 32.49,
-   "fim": 35.154
-  },
-  {
-   "personagem": "bento",
-   "fala": "bento-03",
-   "texto": "Eles tão esperando a gente piscar.",
-   "ini": 35.374,
-   "fim": 37.488
+   "texto": "É ele em todos!",
+   "ini": 25.436,
+   "fim": 26.681
   },
   {
    "personagem": "davi",
    "fala": "davi-08",
-   "texto": "Quarenta… quarenta e um…",
-   "ini": 37.919,
-   "fim": 39.134
+   "texto": "Sônia, nove anos…",
+   "ini": 27.484,
+   "fim": 28.803
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-08",
+   "texto": "fugiu pelo túnel.",
+   "ini": 28.803,
+   "fim": 30.122
+  },
+  {
+   "personagem": "bento",
+   "fala": "bento-02",
+   "texto": "A mamãe já foi pagamento?",
+   "ini": 30.342,
+   "fim": 32.04
   },
   {
    "personagem": "davi",
    "fala": "davi-09",
-   "texto": "EITA! Subiram dez!",
-   "ini": 41.53,
-   "fim": 42.735
+   "texto": "Foi… e o mar veio cobrar.",
+   "ini": 32.26,
+   "fim": 34.298
   },
   {
-   "personagem": "mae",
-   "fala": "mae-03",
-   "texto": "Olha pra eles!",
-   "ini": 43.134,
-   "fim": 44.15
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-03",
-   "texto": "Eu te guio!",
-   "ini": 44.15,
-   "fim": 44.963
+   "personagem": "bento",
+   "fala": "bento-03",
+   "texto": "Davi! A manivela do farol!",
+   "ini": 34.898,
+   "fim": 37.034
   },
   {
    "personagem": "davi",
    "fala": "davi-10",
-   "texto": "Noventa… noventa e um…",
-   "ini": 45.183,
-   "fim": 46.829
+   "texto": "Dez voltas…",
+   "ini": 37.521,
+   "fim": 38.392
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-10",
+   "texto": "e a gente sai!",
+   "ini": 38.392,
+   "fim": 39.48
   },
   {
    "personagem": "davi",
    "fala": "davi-11",
-   "texto": "Mãe? MÃE!",
-   "ini": 48.229,
-   "fim": 49.222
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-04",
-   "texto": "Sobe! Leva teu irmão!",
-   "ini": 49.441,
-   "fim": 51.452
+   "texto": "Vem, Bento! Corre!",
+   "ini": 40.68,
+   "fim": 41.542
   },
   {
    "personagem": "davi",
    "fala": "davi-12",
-   "texto": "Não, não,",
-   "ini": 51.953,
-   "fim": 52.596
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-12",
-   "texto": "não… Bento,",
-   "ini": 52.596,
-   "fim": 53.367
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-12",
-   "texto": "sobe comigo.",
-   "ini": 53.367,
-   "fim": 54.356
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-13",
-   "texto": "Duzentos. Faltam cem,",
-   "ini": 55.656,
-   "fim": 56.961
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-13",
-   "texto": "Bento. Só cem.",
-   "ini": 56.961,
-   "fim": 57.85
+   "texto": "O bondinho desce até o farol!",
+   "ini": 44.525,
+   "fim": 45.859
   },
   {
    "personagem": "bento",
    "fala": "bento-04",
-   "texto": "Davi… o mar parou de respirar.",
-   "ini": 58.209,
-   "fim": 60.708
+   "texto": "Tão olhando pra cima, Davi.",
+   "ini": 48.844,
+   "fim": 50.49
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-13",
+   "texto": "Cinco fileiras…",
+   "ini": 50.71,
+   "fim": 51.773
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-13",
+   "texto": "quatro… não pisca!",
+   "ini": 51.773,
+   "fim": 53.035
+  },
+  {
+   "personagem": "prefeito",
+   "fala": "prefeito-03",
+   "texto": "Ninguém que desceu voltou, querido!",
+   "ini": 53.635,
+   "fim": 56.326
   },
   {
    "personagem": "davi",
    "fala": "davi-14",
-   "texto": "Isso é bom…",
-   "ini": 62.009,
-   "fim": 62.851
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-14",
-   "texto": "né? Isso é bom?",
-   "ini": 62.851,
-   "fim": 64.125
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-05",
-   "texto": "Davi… volta,",
-   "ini": 64.724,
-   "fim": 65.817
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-05",
-   "texto": "filho. Aqui embaixo é seguro.",
-   "ini": 65.817,
-   "fim": 67.754
+   "texto": "Eu vou ser o primeiro!",
+   "ini": 56.546,
+   "fim": 57.434
   },
   {
    "personagem": "davi",
    "fala": "davi-15",
-   "texto": "Mãe? Cê mandou subir!",
-   "ini": 67.975,
-   "fim": 69.542
+   "texto": "Três fileiras…",
+   "ini": 57.934,
+   "fim": 59.179
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-15",
+   "texto": "tão chegando.",
+   "ini": 59.179,
+   "fim": 60.546
   },
   {
    "personagem": "bento",
    "fala": "bento-05",
-   "texto": "Essa não é a voz dela…",
-   "ini": 69.762,
-   "fim": 71.329
+   "texto": "Não sinto meus dedos, Davi.",
+   "ini": 63.446,
+   "fim": 65.405
   },
   {
    "personagem": "davi",
    "fala": "davi-16",
-   "texto": "É sim…",
-   "ini": 71.549,
-   "fim": 72.124
-  },
-  {
-   "personagem": "davi",
-   "fala": "davi-16",
-   "texto": "não é?",
-   "ini": 72.124,
-   "fim": 72.698
+   "texto": "Aguenta. Só mais uma escada.",
+   "ini": 65.625,
+   "fim": 67.427
   },
   {
    "personagem": "mae",
-   "fala": "mae-06",
-   "texto": "A casa tá aberta.",
-   "ini": 72.919,
-   "fim": 74.003
-  },
-  {
-   "personagem": "mae",
-   "fala": "mae-06",
-   "texto": "A mesa tá posta.",
-   "ini": 74.003,
-   "fim": 75.315
+   "fala": "mae-01",
+   "texto": "Davi! Cê achou a manivela!",
+   "ini": 69.328,
+   "fim": 71.026
   },
   {
    "personagem": "davi",
    "fala": "davi-17",
-   "texto": "Sobe, Bento! SOBE!",
-   "ini": 75.725,
-   "fim": 77.651
+   "texto": "Mãe! Cê sabia de tudo!",
+   "ini": 71.246,
+   "fim": 73.231
   },
   {
-   "personagem": "prefeito",
-   "fala": "prefeito-02",
-   "texto": "Bem-vindo, Davi!",
-   "ini": 78.619,
-   "fim": 80.012
-  },
-  {
-   "personagem": "prefeito",
-   "fala": "prefeito-02",
-   "texto": "Você pode entrar.",
-   "ini": 80.012,
-   "fim": 81.675
+   "personagem": "mae",
+   "fala": "mae-02",
+   "texto": "Eu fugi daqui com nove anos.",
+   "ini": 73.831,
+   "fim": 75.947
   },
   {
    "personagem": "davi",
    "fala": "davi-18",
-   "texto": "E o Bento?",
-   "ini": 81.896,
-   "fim": 82.528
+   "texto": "Por isso cê sabia a regra.",
+   "ini": 76.167,
+   "fim": 78.074
   },
   {
-   "personagem": "davi",
-   "fala": "davi-18",
-   "texto": "Abre pra ele!",
-   "ini": 82.528,
-   "fim": 83.333
+   "personagem": "mae",
+   "fala": "mae-03",
+   "texto": "Dez voltas,",
+   "ini": 78.674,
+   "fim": 79.603
   },
   {
-   "personagem": "prefeito",
-   "fala": "prefeito-03",
-   "texto": "Molhado não sobe.",
-   "ini": 83.787,
-   "fim": 85.951
-  },
-  {
-   "personagem": "prefeito",
-   "fala": "prefeito-03",
-   "texto": "Ele é o pagamento.",
-   "ini": 85.951,
-   "fim": 87.731
+   "personagem": "mae",
+   "fala": "mae-03",
+   "texto": "filho! Acende!",
+   "ini": 79.603,
+   "fim": 80.764
   },
   {
    "personagem": "davi",
    "fala": "davi-19",
-   "texto": "Eu não largo ele!",
-   "ini": 87.952,
-   "fim": 88.912
+   "texto": "Uma… duas…",
+   "ini": 82.764,
+   "fim": 83.634
   },
   {
-   "personagem": "bento",
-   "fala": "bento-06",
-   "texto": "Davi… não me deixa aqui.",
-   "ini": 89.875,
-   "fim": 93.349
+   "personagem": "davi",
+   "fala": "davi-19",
+   "texto": "três… quatro…",
+   "ini": 83.634,
+   "fim": 85.063
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-20",
+   "texto": "Oito… nove… DEZ!",
+   "ini": 85.282,
+   "fim": 87.529
+  },
+  {
+   "personagem": "molhados",
+   "fala": "molhados-01",
+   "texto": "Obrigado… agora é a vez deles.",
+   "ini": 89.529,
+   "fim": 93.63
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-21",
+   "texto": "Ele piscou!",
+   "ini": 93.85,
+   "fim": 94.508
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-21",
+   "texto": "O Prefeito piscou!",
+   "ini": 94.508,
+   "fim": 95.55
+  },
+  {
+   "personagem": "davi",
+   "fala": "davi-22",
+   "texto": "Bento! Tua mão secou!",
+   "ini": 95.977,
+   "fim": 97.806
+  },
+  {
+   "personagem": "mae",
+   "fala": "mae-04",
+   "texto": "Vamos pra casa, filho.",
+   "ini": 99.526,
+   "fim": 101.433
   }
  ],
  "planos": [
   {
    "plano": "01",
    "ini": 0.0,
-   "fim": 1.277
+   "fim": 4.403
   },
   {
    "plano": "02",
-   "ini": 1.277,
-   "fim": 2.866
+   "ini": 4.403,
+   "fim": 7.619
   },
   {
    "plano": "03",
-   "ini": 2.866,
-   "fim": 8.127
+   "ini": 7.619,
+   "fim": 10.306
   },
   {
    "plano": "04",
-   "ini": 8.127,
-   "fim": 10.803
+   "ini": 10.306,
+   "fim": 15.811
   },
   {
    "plano": "05",
-   "ini": 10.803,
-   "fim": 15.557
+   "ini": 15.811,
+   "fim": 19.127
   },
   {
    "plano": "06",
-   "ini": 15.557,
-   "fim": 17.826
+   "ini": 19.127,
+   "fim": 21.827
   },
   {
    "plano": "07",
-   "ini": 17.826,
-   "fim": 21.729
+   "ini": 21.827,
+   "fim": 24.24
   },
   {
    "plano": "08",
-   "ini": 21.729,
-   "fim": 23.667
+   "ini": 24.24,
+   "fim": 27.184
   },
   {
    "plano": "09",
-   "ini": 23.667,
-   "fim": 26.025
+   "ini": 27.184,
+   "fim": 30.269
   },
   {
    "plano": "10",
-   "ini": 26.025,
-   "fim": 32.417
+   "ini": 30.269,
+   "fim": 34.598
   },
   {
    "plano": "11",
-   "ini": 32.417,
-   "fim": 37.809
+   "ini": 34.598,
+   "fim": 37.448
   },
   {
    "plano": "12",
-   "ini": 37.809,
-   "fim": 39.33
+   "ini": 37.448,
+   "fim": 40.28
   },
   {
    "plano": "13",
-   "ini": 39.33,
-   "fim": 41.53
+   "ini": 40.28,
+   "fim": 42.802
   },
   {
    "plano": "14",
-   "ini": 41.53,
-   "fim": 43.061
+   "ini": 42.802,
+   "fim": 47.269
   },
   {
    "plano": "15",
-   "ini": 43.061,
-   "fim": 45.11
+   "ini": 47.269,
+   "fim": 50.637
   },
   {
    "plano": "16",
-   "ini": 45.11,
-   "fim": 48.229
+   "ini": 50.637,
+   "fim": 53.435
   },
   {
    "plano": "17",
-   "ini": 48.229,
-   "fim": 51.753
+   "ini": 53.435,
+   "fim": 57.734
   },
   {
    "plano": "18",
-   "ini": 51.753,
-   "fim": 54.856
+   "ini": 57.734,
+   "fim": 61.462
   },
   {
    "plano": "19",
-   "ini": 54.856,
-   "fim": 57.923
+   "ini": 61.462,
+   "fim": 65.552
   },
   {
    "plano": "20",
-   "ini": 57.923,
-   "fim": 64.424
+   "ini": 65.552,
+   "fim": 68.81
   },
   {
    "plano": "21",
-   "ini": 64.424,
-   "fim": 69.689
+   "ini": 68.81,
+   "fim": 73.531
   },
   {
    "plano": "22",
-   "ini": 69.689,
-   "fim": 72.846
+   "ini": 73.531,
+   "fim": 78.474
   },
   {
    "plano": "23",
-   "ini": 72.846,
-   "fim": 75.615
+   "ini": 78.474,
+   "fim": 82.097
   },
   {
    "plano": "24",
-   "ini": 75.615,
-   "fim": 78.319
+   "ini": 82.097,
+   "fim": 85.172
   },
   {
    "plano": "25",
-   "ini": 78.319,
-   "fim": 81.823
+   "ini": 85.172,
+   "fim": 88.729
   },
   {
    "plano": "26",
-   "ini": 81.823,
-   "fim": 83.732
+   "ini": 88.729,
+   "fim": 93.795
   },
   {
    "plano": "27",
-   "ini": 83.732,
-   "fim": 87.952
+   "ini": 93.795,
+   "fim": 95.904
   },
   {
    "plano": "28",
-   "ini": 87.952,
-   "fim": 89.275
+   "ini": 95.904,
+   "fim": 98.666
   },
   {
    "plano": "29",
-   "ini": 89.275,
-   "fim": 93.749
+   "ini": 98.666,
+   "fim": 101.833
   },
   {
    "plano": "30",
-   "ini": 93.749,
-   "fim": 98.449
+   "ini": 101.833,
+   "fim": 106.533
   }
  ],
  "mapa": [
@@ -1752,280 +1696,280 @@
    0.2
   ],
   [
-   1.9,
-   1.167
+   2.4,
+   1.637
   ],
   [
-   2.1,
-   1.387
+   2.7,
+   1.857
   ],
   [
-   4.0,
-   2.719
+   5.2,
+   4.103
   ],
   [
-   4.3,
-   2.939
+   5.8,
+   4.703
   ],
   [
-   6.6,
-   7.98
+   8.0,
+   6.166
   ],
   [
-   6.9,
-   8.2
+   8.3,
+   6.386
   ],
   [
-   9.0,
-   10.656
+   10.8,
+   7.509
   ],
   [
-   9.3,
-   10.876
-  ],
-  [
-   11.4,
-   13.227
-  ],
-  [
-   11.7,
-   13.447
+   11.2,
+   7.729
   ],
   [
    13.6,
-   15.484
+   10.159
   ],
   [
    13.9,
-   15.704
+   10.379
   ],
   [
-   15.7,
-   17.716
+   16.4,
+   14.611
   ],
   [
-   15.9,
-   17.936
+   17.2,
+   16.211
   ],
   [
-   18.3,
-   21.619
+   19.8,
+   18.98
   ],
   [
-   18.5,
-   21.839
+   20.1,
+   19.2
   ],
   [
-   20.6,
-   23.067
+   22.2,
+   20.741
   ],
   [
-   21.5,
-   23.967
+   22.9,
+   22.641
   ],
   [
-   23.8,
-   25.952
+   25.4,
+   24.992
   ],
   [
-   24.1,
-   26.172
+   25.7,
+   25.212
   ],
   [
-   26.4,
-   29.124
+   28.0,
+   26.884
   ],
   [
-   26.7,
-   29.344
+   28.6,
+   27.484
   ],
   [
-   29.0,
-   32.27
+   31.0,
+   30.122
   ],
   [
-   29.3,
-   32.49
-  ],
-  [
-   31.4,
-   35.154
-  ],
-  [
-   31.7,
-   35.374
+   31.3,
+   30.342
   ],
   [
    33.6,
-   37.699
+   32.04
   ],
   [
-   34.0,
-   37.919
+   33.9,
+   32.26
   ],
   [
-   36.1,
-   39.33
+   36.0,
+   34.298
   ],
   [
-   38.3,
-   41.53
+   36.6,
+   34.898
   ],
   [
-   40.2,
-   42.914
+   38.8,
+   37.301
   ],
   [
-   40.5,
-   43.134
+   39.1,
+   37.521
   ],
   [
-   42.6,
-   44.963
+   41.4,
+   39.48
   ],
   [
-   42.9,
-   45.183
+   42.0,
+   40.68
   ],
   [
-   45.0,
-   46.829
+   44.0,
+   41.725
   ],
   [
-   46.4,
-   48.229
+   45.3,
+   44.525
   ],
   [
-   48.2,
-   49.221
+   47.8,
+   46.144
   ],
   [
-   48.5,
-   49.441
+   49.0,
+   48.844
   ],
   [
-   50.9,
-   51.453
+   51.2,
+   50.49
   ],
   [
-   51.4,
-   51.953
+   51.5,
+   50.71
   ],
   [
-   54.0,
-   54.356
+   53.8,
+   53.035
   ],
   [
-   55.3,
-   55.656
+   54.4,
+   53.635
   ],
   [
-   57.9,
-   57.85
+   57.0,
+   56.326
   ],
   [
-   58.2,
-   58.07
+   57.3,
+   56.546
   ],
   [
-   60.4,
-   60.709
+   59.4,
+   57.434
   ],
   [
-   61.7,
-   62.009
+   59.9,
+   57.934
   ],
   [
-   64.0,
-   64.124
+   62.4,
+   60.546
   ],
   [
-   64.6,
-   64.724
+   64.3,
+   63.446
   ],
   [
-   67.2,
-   67.755
+   66.6,
+   65.405
   ],
   [
-   67.5,
-   67.975
+   66.9,
+   65.625
   ],
   [
    69.4,
-   69.542
+   67.428
   ],
   [
-   69.7,
-   69.762
+   70.5,
+   69.328
   ],
   [
-   71.7,
-   71.329
+   72.6,
+   71.026
   ],
   [
-   72.0,
-   71.549
+   72.9,
+   71.246
   ],
   [
-   73.9,
-   72.699
+   75.0,
+   73.231
   ],
   [
-   74.2,
-   72.919
+   75.6,
+   73.831
   ],
   [
-   76.6,
-   75.505
+   78.0,
+   75.947
   ],
   [
-   77.0,
-   75.725
+   78.3,
+   76.167
   ],
   [
-   79.3,
-   77.919
+   80.6,
+   78.074
   ],
   [
-   80.0,
-   78.619
+   81.2,
+   78.674
   ],
   [
-   82.4,
-   81.676
-  ],
-  [
-   82.7,
-   81.896
-  ],
-  [
-   84.8,
-   83.567
+   84.0,
+   80.764
   ],
   [
    85.2,
-   83.787
+   82.764
+  ],
+  [
+   87.6,
+   85.062
   ],
   [
    88.0,
-   87.732
+   85.282
   ],
   [
-   88.3,
-   87.952
+   90.2,
+   87.529
   ],
   [
-   90.0,
-   89.075
+   90.7,
+   89.529
   ],
   [
-   90.8,
-   89.875
+   93.0,
+   93.63
   ],
   [
-   93.2,
-   93.349
+   93.4,
+   93.85
+  ],
+  [
+   95.4,
+   95.757
+  ],
+  [
+   95.7,
+   95.977
+  ],
+  [
+   97.6,
+   97.806
+  ],
+  [
+   98.0,
+   99.526
+  ],
+  [
+   100.3,
+   101.433
   ]
  ]
 }
