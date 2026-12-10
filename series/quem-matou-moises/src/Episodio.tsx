@@ -87,7 +87,7 @@ const Botao = ({ cor, icone, linhas, s }: { cor: string; icone: React.ReactNode;
   <div style={{ opacity: s, transform: `scale(${0.85 + 0.15 * s})`, background: cor, borderRadius: 36, padding: "24px 30px", width: 920, display: "flex", alignItems: "center", gap: 24, boxShadow: "0 8px 28px rgba(0,0,0,0.55)", border: "5px solid rgba(255,255,255,0.9)" }}>
     <div style={{ width: 50, height: 50, borderRadius: 25, background: "#fff", flexShrink: 0, boxShadow: `inset 0 0 0 12px ${cor}` }} />
     {icone}
-    <div style={{ color: "#fff", fontWeight: 900, fontSize: 44, lineHeight: 1.1, ...contorno(4), whiteSpace: "normal" }}>{linhas[0]}<br /><span style={{ fontSize: 36 }}>{linhas[1]}</span></div>
+    <div style={{ color: "#fff", fontWeight: 900, fontSize: 50, lineHeight: 1.1, ...contorno(4), whiteSpace: "normal" }}>{linhas[0]}<br /><span style={{ fontSize: 42 }}>{linhas[1]}</span></div>
   </div>
 );
 const Cartao = ({ t }: { t: number }) => {

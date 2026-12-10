@@ -36,7 +36,7 @@ const LARA_VEM: V3 = [0.9, 2.8, 1.6];
 const ALVO: Record<string, V3> = {
   mar: [0, -20, -260], mar_dir: [40, -14, -150], mar_esq: [-40, -14, -150], tv: [0.4, 3.45, -5.5], isopor: [3.2, 3.0, -2.1],
   tchelo: [2.6, 4.35, -5.2], grelha: [2.6, 3.7, -4.6], pipoca: [-1.2, 4.0, -6.45], sorr: [-5.6, 4.75, -5.6], frente_vazia: [-5.6, 4.2, -5.6],
-  lara: [-0.6, 4.25, -0.2], celular: [-0.45, 4.2, -0.5], ceu: [0.2, 30, -26], calendario: [0.18, 1.45, -0.45], porta: [-0.4, 1.3, 2.2],
+  lara: [-0.6, 4.25, -0.2], celular: [-0.45, 4.2, -0.5], ceu: [0.2, 17, -30], calendario: [0.18, 1.45, -0.45], porta: [-0.4, 1.3, 2.2],
   passagem: [0.9, 1.5, 3.4], vidro: [-3, 1.5, 0.7], sorr_janela: [-5.3, 4.7, 0.4], caixa: [-2.2, 3.4, -4.9], agua: [-1.2, 3.2, -4.6],
   topo_cimento: [4.5, 3.6, -1.6], degraus_cimento: [4.5, 1.0, -4.6], nonato: [4.35, 0.6, -8.6], atras_beco: [4.6, 1.5, -1.5], sorr_beco: [4.9, 1.75, -8.0],
 };
@@ -206,7 +206,8 @@ const maos = (t: number, c: Cam): Braco[] => {
   const dois = t >= ini(8) + 0.9;
   if (em(ini(8) + 0.4, ini(8) + 0.9)) return [segura(-1, 0.2), { lado: 1, mao: [-0.12, -0.28, -0.4], dedos: [0, -0.4, -1], fecha: 0.2 }];
   if (em(ini(11) + 0.1, fim(11))) return [segura(-1, lerp(0.2, 0.2, 0), lerp(-0.22, -0.1, entre(t, ini(11), ini(11) + 0.4))), segura(1, 0.22, -0.26)];
-  if (em(ini(19) - 0.2, ini(21) + 0.1)) { const x = entre(t, ini(19) - 0.2, ini(19) + 0.2); return [segura(-1, 0.26, lerp(-0.22, 0.02, x)), segura(1, 0.26, lerp(-0.22, 0.02, x))]; }
+  // gol: os latões sobem só um pouco (alto demais, os antebraços viram cones na tela) e saem do quadro quando ele olha os fogos
+  if (em(ini(19) - 0.2, ini(21) + 0.1)) { const y = lerp(lerp(-0.22, -0.16, entre(t, ini(19) - 0.2, ini(19) + 0.2)), -0.6, entre(t, ini(20) + 0.2, ini(20) + 0.7)); return [segura(-1, 0.26, y), segura(1, 0.26, y)]; }
   if (em(ini(21) + 0.1, ini(21) + 1.2)) return [{ lado: -1, mao: [0.04, -0.16, -0.36], dedos: [-0.6, 0.2, -1], fecha: 0.1 }]; // a mão no peito, limpa
   if (em(ini(3) + 1.0, ini(21) + 0.1)) return dois ? [segura(-1, 0.2), segura(1, 0.2)] : [segura(-1, 0.2)];
   // quarto: apalpa o peito; toca o X do calendário

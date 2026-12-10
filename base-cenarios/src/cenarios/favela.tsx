@@ -256,11 +256,11 @@ const Bandeirinhas = ({ a, b, n = 14 }: { a: V3; b: V3; n?: number }) => <>
 const Fogos = ({ t }: { t: number }) => {
   const tx = useCanvas(64, 64, (c) => { const h = c.createRadialGradient(32, 32, 0, 32, 32, 32); h.addColorStop(0, "rgba(255,255,255,1)"); h.addColorStop(0.3, "rgba(255,255,255,0.6)"); h.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = h; c.fillRect(0, 0, 64, 64); }, "fav-faisca");
   const cores = ["#FF4040", "#FFD24A", "#FFFFFF", "#FF7A2A", "#FF5AA0"];
-  return <>{[...Array(14)].map((_, k) => {
+  return <>{[...Array(24)].map((_, k) => {
     const fase = ((t + rnd(k + 300) * 1.6) % 1.6) / 1.6, raio = 2 + 7 * Math.sqrt(fase), op = Math.max(0, 1 - fase) ** 1.3;
     const c: V3 = [(rnd(k + 301) - 0.5) * 120, 18 + rnd(k + 302) * 30 + chao(-20 - rnd(k + 303) * 70), -20 - rnd(k + 303) * 70];
     return <group key={k}>{[...Array(18)].map((_, j) => { const a = (j / 18) * Math.PI * 2, b = (rnd(j + k * 7) - 0.5) * 1.4;
-      return <sprite key={j} position={[c[0] + Math.cos(a) * Math.cos(b) * raio, c[1] + Math.sin(b) * raio - fase * fase * 3, c[2] + Math.sin(a) * Math.cos(b) * raio]} scale={[1.1, 1.1, 1]} userData={{ semSombra: true }}>
+      return <sprite key={j} position={[c[0] + Math.cos(a) * Math.cos(b) * raio, c[1] + Math.sin(b) * raio - fase * fase * 3, c[2] + Math.sin(a) * Math.cos(b) * raio]} scale={[1.5, 1.5, 1]} userData={{ semSombra: true }}>
         <spriteMaterial map={tx} color={cores[k % cores.length]} transparent opacity={op} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>; })}</group>;
   })}</>;
 };
@@ -299,8 +299,8 @@ const Quarto = ({ xis, vidro, hora, porta = 0 }: { xis: number; vidro?: string; 
     c.fillStyle = "#222"; c.font = "bold 22px sans-serif"; c.fillText("DEZEMBRO", 128, 150);
     c.font = "15px sans-serif"; ["D", "S", "T", "Q", "Q", "S", "S"].forEach((d, i) => { c.fillStyle = i === 0 ? "#C8102E" : "#333"; c.fillText(d, 26 + i * 34, 178); });
     for (let d = 1; d <= 31; d++) { const k = d + 1, col = k % 7, lin = Math.floor(k / 7); c.fillStyle = col === 0 ? "#C8102E" : "#333"; c.fillText(String(d), 26 + col * 34, 205 + lin * 30); }
-    // o domingo do loop é o dia 13 (coluna 0, linha 2): os X vermelhos vão em cima dele, um por morte
-    for (let n = 0; n < xis; n++) { c.strokeStyle = "#D0141E"; c.lineWidth = 5; const cx = 26 + (n % 2) * 6, cy = 199 + 2 * 30 + Math.floor(n / 2) * 4, r = 13 - n * 1.5; c.beginPath(); c.moveTo(cx - r, cy - r); c.lineTo(cx + r, cy + r); c.moveTo(cx + r, cy - r); c.lineTo(cx - r, cy + r); c.stroke(); }
+    // o domingo do loop é o dia 13 (coluna 0, linha 2): os X vermelhos vão em cima dele, um por morte, lado a lado para os dois lerem no celular
+    for (let n = 0; n < xis; n++) { c.strokeStyle = "#D0141E"; c.lineWidth = 5; const cx = 20 + n * 13, cy = 199 + 2 * 30 - n * 3, r = 9; c.beginPath(); c.moveTo(cx - r, cy - r); c.lineTo(cx + r, cy + r); c.moveTo(cx + r, cy - r); c.lineTo(cx - r, cy + r); c.stroke(); }
   }, `fav-cal-${xis}`);
   const poster = useCanvas(256, 360, (c) => {
     const g = c.createLinearGradient(0, 0, 0, 360); g.addColorStop(0, "#C8102E"); g.addColorStop(1, "#5A0A14"); c.fillStyle = g; c.fillRect(0, 0, 256, 360);
@@ -312,10 +312,10 @@ const Quarto = ({ xis, vidro, hora, porta = 0 }: { xis: number; vidro?: string; 
   }, "fav-poster");
   const vidroTx = useCanvas(256, 256, (c) => {
     c.fillStyle = "rgba(220,228,232,0.16)"; c.fillRect(0, 0, 256, 256); pontilhado(c, 256, 500, "rgba(255,255,255,0.14)", 3);
-    if (vidro) { c.globalCompositeOperation = "destination-out"; c.font = "bold 56px sans-serif"; c.textAlign = "center"; c.lineWidth = 10; c.strokeStyle = "rgba(0,0,0,1)";
-      vidro.split("\n").forEach((t, i) => c.strokeText(t, 128, 120 + i * 62)); c.globalCompositeOperation = "source-over";
-      c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 2; vidro.split("\n").forEach((t, i) => c.strokeText(t, 128, 120 + i * 62));
-      for (let i = 0; i < 8; i++) { c.fillStyle = "rgba(255,255,255,0.35)"; c.fillRect(60 + rnd(i) * 140, 140 + rnd(i + 3) * 20, 3, 20 + rnd(i + 5) * 40); } } // escorrido
+    if (vidro) { c.globalCompositeOperation = "destination-out"; c.font = "bold 44px sans-serif"; c.textAlign = "center"; c.lineWidth = 10; c.strokeStyle = "rgba(0,0,0,1)";
+      vidro.split("\n").forEach((t, i) => c.strokeText(t, 128, 144 + i * 62)); c.globalCompositeOperation = "source-over";
+      c.strokeStyle = "rgba(255,255,255,0.8)"; c.lineWidth = 3; vidro.split("\n").forEach((t, i) => c.strokeText(t, 128, 144 + i * 62));
+      for (let i = 0; i < 8; i++) { c.fillStyle = "rgba(255,255,255,0.35)"; c.fillRect(60 + rnd(i) * 140, 150 + rnd(i + 3) * 6, 3, 8 + rnd(i + 5) * 10); } } // escorrido (dentro da faixa do meio: o texto todo cabe na folha do meio)
   }, `fav-vidro-${vidro ?? ""}`);
   // cada folha do basculante mostra a sua terça parte do vidro (o texto fica inteiro na janela, não repetido)
   const vidroFaixas = useMemo(() => [0, 1, 2].map((i) => { const x = vidroTx.clone(); x.repeat.set(1, 1 / 3); x.offset.set(0, i / 3); x.needsUpdate = true; return x; }), [vidroTx]);
@@ -338,7 +338,8 @@ const Quarto = ({ xis, vidro, hora, porta = 0 }: { xis: number; vidro?: string; 
       <Cl p={[0, 0.02, 0]} r1={0.2} h={0.04} cor="#E8E8E8" /><Cl p={[0, 0.65, 0]} r1={0.022} h={1.25} cor="#D8D8D8" seg={8} />
       <group position={[0, 1.32, 0.05]}><Cl p={[0, 0, -0.06]} r={[Math.PI / 2, 0, 0]} r1={0.08} h={0.14} cor="#E8E8E8" />
         <mesh position={[0, 0, 0.06]} rotation={[0, 0, 0]}><torusGeometry args={[0.22, 0.008, 6, 28]} /><M cor="#C8C8C8" /></mesh>
-        {[0, 1, 2].map((k) => <mesh key={k} position={[0, 0, 0.05]} rotation={[0, 0, (k * Math.PI * 2) / 3]}><boxGeometry args={[0.07, 0.36, 0.01]} /><M cor="#2F6FB5" /></mesh>)}</group>
+        {/* 3 pás saindo do eixo (cruzadas pelo centro viravam uma estrela de ambulância) */}
+        {[0, 1, 2].map((k) => <group key={k} position={[0, 0, 0.05]} rotation={[0, 0, (k * Math.PI * 2) / 3 + 0.3]}><mesh position={[0, 0.11, 0]} rotation={[0.35, 0, 0]}><boxGeometry args={[0.1, 0.18, 0.008]} /><M cor="#C9D3DA" /></mesh></group>)}</group>
     </group>
     {/* 3 janela basculante com grade · 4 cortina de chita · 23 vidro com mensagem */}
     <group position={[-3, 1.45, 0.7]} rotation={[0, Math.PI / 2, 0]}>
@@ -441,7 +442,9 @@ const Laje = ({ hora, t, caixaFurada, jogo }: { hora: Hora; t: number; caixaFura
     <group position={[-2.2, Y, -4.9]}>
       <Cl p={[0, 0.55, 0]} r1={0.72} r2={0.62} h={1.1} cor="#2F6FB5" seg={20} /><Cl p={[0, 1.14, 0]} r1={0.76} h={0.08} cor="#2A62A0" seg={20} />
       <Bx p={[0, 0.03, 0]} s={[1.5, 0.06, 1.5]} cor="#6E6A60" />
-      {caixaFurada && [...Array(14)].map((_, i) => { const s = i / 13; return <mesh key={i} position={[0.7 + s * 0.9, 0.6 - s * s * 0.55, 0.15 + s * 0.15]} userData={{ semSombra: true }}><sphereGeometry args={[0.035 + s * 0.03, 8, 6]} /><meshToonMaterial color="#BFE4F5" transparent opacity={0.75} /></mesh>; })}
+      {/* jato d'água: gotas bem juntas (lê como um jorro contínuo) e a poça embaixo */}
+      {caixaFurada && [...Array(40)].map((_, i) => { const s = i / 39; return <mesh key={i} position={[0.7 + s * 0.9, 0.6 - s * s * 0.55, 0.15 + s * 0.15]} scale={[1.6, 0.7, 0.7]} rotation={[0, 0, -s * 1.1]} userData={{ semSombra: true }}><sphereGeometry args={[0.03 + s * 0.025, 8, 6]} /><meshToonMaterial color="#DDF2FF" emissive="#6FA8C8" emissiveIntensity={0.4} transparent opacity={0.85} /></mesh>; })}
+      {caixaFurada && <mesh position={[1.6, 0.02, 0.3]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.45, 20]} /><meshToonMaterial color="#8FC4DE" transparent opacity={0.6} /></mesh>}
     </group>
     {/* 2 churrasqueira de tambor cortado · 3 espetos */}
     <group position={[2.6, Y, -4.6]}>
