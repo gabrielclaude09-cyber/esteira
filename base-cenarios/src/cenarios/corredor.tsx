@@ -7,7 +7,7 @@
 import React from "react";
 import * as THREE from "three";
 import { rnd } from "./pecas";
-import { Bx, Cl, LaFora, Parede, Plano, Porta, Quadrinho, T, Tomada, desenhoFoto, desenhoPaisagem, desenhoSanto } from "./casa-pecas";
+import { Bx, Cl, LaFora, azulejo, Parede, Plano, Porta, Quadrinho, T, Tomada, desenhoFoto, desenhoPaisagem, desenhoSanto } from "./casa-pecas";
 import { Luz, tex } from "./acabamento";
 import { Encaixe, Hora, M, V3 } from "./pecas-base";
 
@@ -37,16 +37,6 @@ export const SOM: Record<Hora, string> = {
 };
 
 const H = 2.7;
-/** Azulejo de 15 cm com rejunte; repetição pelo tamanho do plano (não estica). */
-const azulejo = (w: number, h: number, cor = "#EEF1EE", rej = "#B9C0BC", lado = 15) => {
-  const t = tex(`azulejo-${cor}-${lado}`, (c, s) => {
-    c.fillStyle = rej; c.fillRect(0, 0, s, s);
-    const n = 4, q = s / n;
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const k = rnd(i * 7 + j * 13) * 10; c.fillStyle = cor; c.fillRect(i * q + 2, j * q + 2, q - 4, q - 4); c.fillStyle = `rgba(255,255,255,${0.12 + k * 0.01})`; c.fillRect(i * q + 4, j * q + 4, q * 0.35, 3); }
-  }).clone();
-  t.repeat.set(w / ((4 * lado) / 100), h / ((4 * lado) / 100)); t.needsUpdate = true;
-  return t;
-};
 const passadeira = () => tex("passadeira", (c, w) => {
   c.fillStyle = "#8A2E2A"; c.fillRect(0, 0, w, w);
   c.fillStyle = "#D9B98A"; c.fillRect(0, 0, 22, w); c.fillRect(w - 22, 0, 22, w);

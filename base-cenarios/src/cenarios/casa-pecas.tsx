@@ -42,6 +42,17 @@ export const T = {
   forro: () => tex("casa-forro", (c, w) => { c.fillStyle = "#EDE4D0"; c.fillRect(0, 0, w, w); for (let x = 0; x < w; x += 24) { c.fillStyle = "rgba(120,100,70,0.25)"; c.fillRect(x, 0, 2, w); } }, [4, 4]),
 };
 
+/** Azulejo de 15 cm com rejunte; repetição pelo tamanho do plano (não estica). */
+export const azulejo = (w: number, h: number, cor = "#EEF1EE", rej = "#B9C0BC", lado = 15) => {
+  const t = tex(`azulejo-${cor}-${lado}`, (c, s) => {
+    c.fillStyle = rej; c.fillRect(0, 0, s, s);
+    const n = 4, q = s / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const k = rnd(i * 7 + j * 13) * 10; c.fillStyle = cor; c.fillRect(i * q + 2, j * q + 2, q - 4, q - 4); c.fillStyle = `rgba(255,255,255,${0.12 + k * 0.01})`; c.fillRect(i * q + 4, j * q + 4, q * 0.35, 3); }
+  }).clone();
+  t.repeat.set(w / ((4 * lado) / 100), h / ((4 * lado) / 100)); t.needsUpdate = true;
+  return t;
+};
+
 /** Plano texturizado (parede, chão, teto). */
 export const Plano = ({ p, r, w, h, cor, map, lado }: { p: V3; r?: V3; w: number; h: number; cor: string; map?: THREE.Texture; lado?: THREE.Side }) => (
   <mesh position={p} rotation={r}><planeGeometry args={[w, h]} /><M cor={cor} map={map} lado={lado} /></mesh>
