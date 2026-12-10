@@ -12,8 +12,11 @@
 | A10 Thumbnail | ep02 | feita | 2026-12-08 | Frame limpo (composição Ep02Limpo, quadro 1956: o Prefeito sorrindo atrás do portão, plano 25) + `scripts/thumbnail.py`. "PARTE 2" / "AS DUAS CIDADES" / "300 DEGRAUS" / "SEM" / "PISCAR". out/thumb-ep02.jpg |
 | A9 Editor | ep02 | revisão final feita (revisor-quadros, 2 rodadas) | 2026-12-08 | (era) PRONTO PARA RENDERIZAR no PC: ramo claude/project-thread-38xrw2, composição Ep02, skill render-pc |
 | A9 Ajuste | ep02 | em ajuste | 2026-12-09 | Gabriel reprovou o render do PC: ambiente pobre, céu cinza, cortes na subida, zoom no rosto lá em cima, Molhados sem medo. Feito: Molhados novos, céu/névoa/fundo do mar, festa em cima, subidas aceleradas à vista (sem escurecer), plano aberto da Cidade de Cima, Prefeito a ~3 m. Fichas e lugares mandados em /mnt/project-files/duas-cidades/ajuste-ep02/. Gabriel aprovou fichas e lugares (09/12 00h55) e dispensou a prévia. Revisão final automática (revisor-quadros) feita e corrigida (virada final pela esquerda, legenda fora dos rostos, mar azul-escuro). Thumbnail refeita (quadro limpo 82,3 s). PRONTO PARA RENDERIZAR no PC: ramo claude/project-thread-38xrw2, composição Ep02, skill render-pc. |
-| A2 Roteiro | ep03 | revisor-roteiro APROVADO (3 rodadas); aguardando o Gabriel | 2026-12-10 | "O farol" (FINAL), 35 falas, ~174 palavras, ~100 s. Opção vencedora do ep02: 🔴 PULAR O PORTÃO (Gabriel, card 10/12) |
-| Lugares | ep03 | feitos (src/mundo/Final.tsx, composição CenariosEp03) | 2026-12-10 | prefeitura por dentro, mirante + bondinho, mar de volta, farol grande, facho, amanhecer; folhas em qa/cenarios-ep03 |
+| A2 Roteiro | ep03 | APROVADO pelo Gabriel | 2026-12-10 | "O farol" (FINAL), 35 falas, ~171 palavras. Opção vencedora do ep02: 🔴 PULAR O PORTÃO (Gabriel, card 10/12) |
+| Lugares | ep03 | APROVADOS pelo Gabriel; feitos (src/mundo/Final.tsx, composição CenariosEp03) | 2026-12-10 | prefeitura por dentro, mirante + bondinho, mar de volta, farol grande, facho, amanhecer; folhas em qa/cenarios-ep03 |
+| A3 Decupagem | ep03 | aprovado (revisor-decupagem, 3 rodadas) | 2026-12-10 | 29 planos, cartão no 29 |
+| A5 Narração | ep03 | APROVADA pelo Gabriel | 2026-12-10 | 35 falas no Gemini + pausas de ação (pausas.json); total 106,5 s; src/tempos.json montado |
+| A7 Animação | ep03 | em andamento | 2026-12-10 | src/cenas/ep03.tsx, src/Episodio3.tsx |
 
 ## Desempenho
 | Episódio | Views | Opção vencedora | Data |

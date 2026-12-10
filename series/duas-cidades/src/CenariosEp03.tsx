@@ -2,10 +2,9 @@
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import React from "react";
-import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { AguaSubindo, Ceu, ESCADA_X, Escada, LuzBaixo, LuzCima, Nevoa, Portao, PracaBaixo, Topo, Y_TOPO, Z_PORTAO, olhoNoDegrau, yDegrau, zDegrau } from "./mundo/Cidades";
-import { Cabine, Cabo, CeuAmanhecer, Encosta, Facho, FAROL, FarolGrande, LuzFarol, LuzPrefeitura, Mar, Mirante, NevoaSubindo, PREF, Prefeitura, Y_VARANDA, posCabine, YAW_CABO, CABO_A } from "./mundo/Final";
+import { Cabine, Cabo, CeuAmanhecer, Encosta, Facho, FAROL, FarolGrande, LuzFarol, LuzPrefeitura, Mar, Mirante, NevoaSubindo, PREF, Prefeitura, posCabine, YAW_CABO, A_MIRANTE, noFarol, naCabine } from "./mundo/Final";
 import { Sombras } from "./mundo/acabamento";
 import { Personagem, Tipo } from "./mundo/Personagem";
 import { Bola } from "./mundo/pecas";
@@ -18,36 +17,25 @@ const Cam = ({ pos, alvo }: { pos: V3; alvo: V3 }) => {
   cam.position.set(...pos); cam.lookAt(...alvo); cam.updateMatrixWorld();
   return null;
 };
-const dirF = new THREE.Vector3(CABO_A[0] - FAROL[0], 0, CABO_A[2] - FAROL[2]).normalize();
-/** Ponto ao redor do farol, a `r` m do centro, girado `a` rad a partir do lado do mirante, na altura `y` acima da varanda. */
-const noFarol = (r: number, y: number, a = 0): V3 => {
-  const d = dirF.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
-  return [FAROL[0] + d.x * r, Y_VARANDA + y, FAROL[2] + d.z * r];
-};
-const YAW_MIRANTE = Math.atan2(dirF.x, dirF.z);
+const YAW_MIRANTE = A_MIRANTE;
 const S_CAB = 0.74;
-/** Ponto dentro da cabine em s: `frente` m para o farol, `lado` m para a direita, `y` acima do piso. */
-const naCabine = (s: number, frente: number, lado: number, y: number): V3 => {
-  const f = new THREE.Vector3(Math.sin(YAW_CABO), 0, Math.cos(YAW_CABO)), d = new THREE.Vector3(-f.z, 0, f.x);
-  return soma(posCabine(s), [f.x * frente + d.x * lado, y, f.z * frente + d.z * lado]);
-};
 
 /** Os Molhados de volta à praça, agora com água no peito, em fileiras entre o mirante e o farol. */
-export const MolhadosNaAgua = ({ olhar, olhos, fileiras = 5 }: { olhar: V3; olhos?: "normal" | "fechado"; fileiras?: number }) => (
+export const MolhadosNaAgua = ({ olhar, olhos, fileiras = 5, z0 = 10, boca }: { olhar: V3; olhos?: "normal" | "fechado"; fileiras?: number; z0?: number; boca?: number }) => (
   <>{[...Array(fileiras * 7)].map((_, i) => {
-    const l = Math.floor(i / 7), c = i % 7, p: V3 = [15 + c * 1.6 + (l % 2) * 0.6, 0, 10 + l * 2.6];
+    const l = Math.floor(i / 7), c = i % 7, p: V3 = [15 + c * 1.6 + (l % 2) * 0.6, 0.45, z0 + l * 2.6]; // água na cintura: dá para ver o corpo de cima
     const tipo: Tipo = (i * 5) % 3 === 0 ? "molhada" : "molhado";
-    return <Personagem key={i} tipo={tipo} p={p} ry={Math.atan2(olhar[0] - p[0], olhar[2] - p[2])} cabeca={[-0.5, 0, 0]} olhos={olhos} bracoD={[0.05, 0.06]} bracoE={[0.05, 0.06]} />;
+    return <Personagem key={i} tipo={tipo} p={p} ry={Math.atan2(olhar[0] - p[0], olhar[2] - p[2])} cabeca={[-0.5, 0, 0]} olhos={olhos} boca={boca} bracoD={[0.05, 0.06]} bracoE={[0.05, 0.06]} />;
   })}</>
 );
 /** Flores murchas e a poça onde a capa do Bento pinga. */
-const Murchas = ({ p }: { p: V3 }) => (
+export const Murchas = ({ p }: { p: V3 }) => (
   <group position={p}>
     <mesh position={[0, 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.55, 20]} /><meshBasicMaterial color="#1E3A34" transparent opacity={0.8} /></mesh>
     {[...Array(9)].map((_, i) => <Bola key={i} p={[Math.sin(i * 2.1) * 0.5, 0.05, Math.cos(i * 2.1) * 0.45]} r={0.05} s={[1, 0.5, 1]} cor="#1A1A14" />)}
   </group>
 );
-const Corda = ({ p }: { p: V3 }) => (
+export const Corda = ({ p }: { p: V3 }) => (
   <mesh position={p} rotation={[0, 0, 0]}><torusGeometry args={[0.9, 0.012, 4, 24, Math.PI]} /><meshBasicMaterial color="#E8E0C8" /></mesh>
 );
 

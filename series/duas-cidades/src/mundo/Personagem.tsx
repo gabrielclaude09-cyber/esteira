@@ -110,7 +110,7 @@ const Calota = ({ rc, cor, y = 0.1, frente = 0.45, nuca = 0.75, s = 1.06 }: { rc
 
 // ---------- partes ----------
 /** Mão de desenho: palma, quatro dedos com a ponta redonda e o polegar (nunca a mão de bola). Os dedos descem (−y); `fecha` 0..1 dobra os dedos. */
-const Mao = ({ r, cor, map, fecha = 0.25, longo = 1 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number; longo?: number }) => (
+export const Mao = ({ r, cor, map, fecha = 0.25, longo = 1 }: { r: number; cor: string; map?: THREE.Texture; fecha?: number; longo?: number }) => (
   <group>
     <Esf p={[0, -r * 0.35, 0]} s={[r * 0.95, r * 0.95, r * 0.48]} cor={cor} map={map} />
     {[-1.5, -0.5, 0.5, 1.5].map((i) => {

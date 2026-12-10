@@ -23,7 +23,7 @@ export const NIVEL_MAR = 1.3;
 export const Y_PLATAFORMA = Y_VARANDA - 2.4;
 export const CABO_A: V3 = [9, Y_TOPO + 3.4, Z_PORTAO + 4.8];
 const dirFarol = (() => { const d = new THREE.Vector3(CABO_A[0] - FAROL[0], 0, CABO_A[2] - FAROL[2]).normalize(); return d; })();
-export const CABO_B: V3 = [FAROL[0] + dirFarol.x * (R_VARANDA + 1.1), Y_PLATAFORMA + 3.4, FAROL[2] + dirFarol.z * (R_VARANDA + 1.1)];
+export const CABO_B: V3 = [FAROL[0] + dirFarol.x * (R_VARANDA + 1.6), Y_PLATAFORMA + 3.4, FAROL[2] + dirFarol.z * (R_VARANDA + 1.6)]; // a frente da cabine para na ponta da plataforma, a 0,5 m da escada de ferro;
 /** Ângulo (yaw) que aponta do farol para o mirante: a porta da sala, a plataforma do bondinho e a luneta ficam desse lado. */
 export const A_MIRANTE = Math.atan2(dirFarol.x, dirFarol.z);
 /** Centro do piso da cabine no ponto s (0 = mirante, 1 = varanda do farol); a cabine pende 3,4 m abaixo do cabo (piso no nível do deque e da varanda). */
@@ -33,6 +33,13 @@ export const posCabine = (s: number): V3 => {
 };
 /** Para onde a cabine anda (yaw da frente, que aponta para o farol). */
 export const YAW_CABO = Math.atan2(CABO_B[0] - CABO_A[0], CABO_B[2] - CABO_A[2]);
+/** Ponto ao redor do farol, a `r` m do centro, girado `a` rad a partir do lado do mirante, `y` m acima da varanda. */
+export const noFarol = (r: number, y: number, a = 0): V3 => [FAROL[0] + Math.sin(A_MIRANTE + a) * r, Y_VARANDA + y, FAROL[2] + Math.cos(A_MIRANTE + a) * r];
+/** Ponto dentro da cabine em s: `frente` m para o farol, `lado` m para a direita (de quem olha o farol), `y` acima do piso. */
+export const naCabine = (s: number, frente: number, lado: number, y: number): V3 => {
+  const fx = Math.sin(YAW_CABO), fz = Math.cos(YAW_CABO), c = posCabine(s);
+  return [c[0] + fx * frente - fz * lado, c[1] + y, c[2] + fz * frente + fx * lado];
+};
 
 // ---------- quadros desenhados ----------
 const Retrato = ({ p, r, ano, idade = 0 }: { p: V3; r?: V3; ano: string; idade?: number }) => {
@@ -258,7 +265,7 @@ export const Cabine = ({ p, ry, alavanca = 0 }: { p: V3; ry: number; alavanca?: 
     <group position={[0.6, 0.06, 0.5]} rotation={[-0.6 + 1.0 * alavanca, 0, 0]}><Cil p={[0, 0.5, 0]} r1={0.03} h={1.0} cor="#2A2A2E" seg={6} /><Bola p={[0, 1.0, 0]} r={0.06} cor="#8A1E1E" /></group>
     <Caixa p={[0.6, 0.12, 0.5]} s={[0.2, 0.12, 0.3]} cor="#2A2A2E" />
     <group position={[-0.8, 1.7, 0.8]}><Caixa p={[0, 0, 0]} s={[0.14, 0.2, 0.14]} cor="#6A5A3A" /><Caixa p={[0, 0.12, 0]} s={[0.18, 0.04, 0.18]} cor="#2A2A2E" /></group>
-    {[...Array(5)].map((_, i) => <Alga key={i} p={[-0.6 + i * 0.3, 2.08, -0.3 + rnd(i) * 0.6]} comp={0.3 + rnd(i + 8) * 0.4} />)}
+    {[...Array(5)].map((_, i) => <Alga key={i} p={[i % 2 ? 0.85 : -0.85, 2.08, -0.7 + i * 0.35]} comp={0.15 + rnd(i + 8) * 0.2} />)}{/* nas laterais: não tapam a vista */}
     <mesh position={[0.2, 0.065, 0.1]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.5, 16]} /><meshToonMaterial gradientMap={GRAD} color="#1E2E2A" /></mesh>
     {/* a pinça do cabo e a roldana em cima */}
     <Caixa p={[0, 2.8, 0]} s={[0.08, 1.2, 0.08]} cor="#2A2A2E" /><Cil p={[0, 3.4, 0]} r={[0, 0, Math.PI / 2]} r1={0.15} h={0.08} cor="#3A3A3E" />
@@ -318,9 +325,9 @@ const Lente = ({ acesa = 0 }: { acesa?: number }) => (
     <Cil p={[0, 0.5, 0]} r1={0.45} r2={0.6} h={1.0} cor="#3A3A3E" seg={12} />
     {[...Array(9)].map((_, i) => <mesh key={i} position={[0, 1.15 + i * 0.13, 0]} rotation={[Math.PI / 2, 0, 0]}>
       <torusGeometry args={[0.55 - Math.abs(i - 4) * 0.05, 0.045, 6, 24]} />
-      <meshToonMaterial gradientMap={GRAD} color={acesa > 0 ? "#FFF6D8" : "#9FC4C8"} emissive="#FFF6D8" emissiveIntensity={1.6 * acesa} transparent opacity={0.8} />
+      <meshToonMaterial gradientMap={GRAD} color={acesa > 0 ? "#FFF6D8" : "#9FC4C8"} emissive="#FFF6D8" emissiveIntensity={0.6 * acesa} transparent opacity={0.8} />
     </mesh>)}
-    <Cil p={[0, 1.7, 0]} r1={0.35} h={1.2} cor={acesa > 0 ? "#FFFBEA" : "#6E8A8E"} emissivo={2.5 * acesa} />
+    <Cil p={[0, 1.7, 0]} r1={0.35} h={1.2} cor={acesa > 0 ? "#FFE3A0" : "#6E8A8E"} emissivo={0.75 * acesa} />
     <Cil p={[0, 2.4, 0]} r1={0.5} r2={0.3} h={0.2} cor="#B08A3A" />
     {/* o encaixe da manivela, virado para a porta */}
     <group position={[0, 0.7, 0.6]}><Caixa p={[0, 0, 0]} s={[0.22, 0.22, 0.1]} cor="#B08A3A" /><Cil p={[0, 0, 0.06]} r={[Math.PI / 2, 0, 0]} r1={0.05} h={0.03} cor="#111111" /></group>
@@ -329,11 +336,10 @@ const Lente = ({ acesa = 0 }: { acesa?: number }) => (
 /** Facho do farol aceso: cone de luz que gira (`giro` em radianos), com a ponta na lente. */
 export const Facho = ({ giro, forca = 1 }: { giro: number; forca?: number }) => (
   <group position={soma(FAROL, [0, Y_VARANDA + 1.7, 0])} rotation={[0, giro, 0]}>
-    <mesh position={[0, -1.5, 30]} rotation={[-Math.PI / 2 + 0.05, 0, 0]}>{/* ponta do cone na lente */}
-      <coneGeometry args={[7, 60, 24, 1, true]} />
-      <meshBasicMaterial color="#FFF4D0" transparent opacity={0.22 * forca} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} fog={false} />
+    <mesh position={[0, -1.6, 32]} rotation={[-Math.PI / 2 + 0.05, 0, 0]}>{/* o feixe começa a 4 m da lente: quem está na varanda nunca fica dentro dele */}
+      <cylinderGeometry args={[0.5, 7, 56, 24, 1, true]} />
+      <meshBasicMaterial color="#FFF4D0" transparent opacity={0.22 * forca} side={THREE.FrontSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} fog={false} />
     </mesh>
-    <spotLight position={[0, 0, 0.5]} intensity={40 * forca} color="#FFF4D0" angle={0.25} penumbra={0.4} decay={1} distance={160} target-position={[0, -3, 60]} />
   </group>
 );
 /** Ângulo da luneta na varanda, a partir do lado do mirante. */
@@ -377,7 +383,7 @@ export const FarolGrande = ({ acesa = 0, portaAberta = 1 }: { acesa?: number; po
       <Plano p={[0, yv + 0.01, 0]} r={[-Math.PI / 2, 0, 0]} w={sala * 2} h={sala * 2} cor="#3A3530" />
       {/* porta da sala, virada para o mirante */}
       <group rotation={[0, Math.atan2(dirFarol.x, dirFarol.z), 0]}>
-        <group position={[-0.45, yv, sala]} rotation={[0, -1.4 * portaAberta, 0]}><Caixa p={[0.45, 1.0, 0]} s={[0.9, 2.0, 0.06]} cor="#3E4743" /><Bola p={[0.8, 1.0, 0.05]} r={0.04} cor="#B08A3A" /></group>
+        <group position={[-0.45, yv, sala]} rotation={[0, -2.5 * portaAberta, 0]}><Caixa p={[0.45, 1.0, 0]} s={[0.9, 2.0, 0.06]} cor="#3E4743" /><Bola p={[0.8, 1.0, 0.05]} r={0.04} cor="#B08A3A" /></group>
         <group position={[0, yv, 0]}><Lente acesa={acesa} /></group>
         {/* coisas da varanda */}
         <group position={[1.6, yv, 2.7]}><Cil p={[0, 0.6, 0]} r1={0.03} h={1.2} cor="#2A2A2E" seg={5} /><mesh position={[0, 1.15, 0]}><cylinderGeometry args={[0.12, 0.25, 0.35, 12, 1, true]} /><M cor="#8A6A2E" lado={THREE.DoubleSide} /></mesh></group>
