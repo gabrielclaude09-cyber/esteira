@@ -182,3 +182,18 @@ export const Tomada = ({ p, ry }: { p: V3; ry: number }) => (
     <mesh position={[0.05, -0.15, 0.04]} rotation={[0.25, 0, 0.3]}><cylinderGeometry args={[0.005, 0.005, 0.35, 4]} /><M cor="#1E1E22" /></mesh>
   </group>
 );
+
+/** Luz da casa (sala, quarto, cozinha...). Dia/entardecer: sol entrando pela janela e porta. Noite: abajur e lustre. Madrugada: só a lua. */
+export const LuzCasa = ({ hora, alvo: foco = [1.5, 0, 0] }: { hora: Hora; alvo?: V3 }) => {
+  const sol = { dia: { cor: "#FFF0CC", i: 2.4 }, entardecer: { cor: "#FF9E58", i: 2.0 }, noite: { cor: "#8FA8E0", i: 0.5 }, madrugada: { cor: "#8FA8E0", i: 0.45 } }[hora];
+  const claro = hora === "dia" || hora === "entardecer";
+  const alvo = React.useMemo(() => { const o = new THREE.Object3D(); o.position.set(...foco); return o; }, [foco.join()]);
+  return <>
+    <primitive object={alvo} />
+    <directionalLight position={[foco[0] + 6, hora === "entardecer" ? 3.5 : 8, foco[2] - 12]} target={alvo} color={sol.cor} intensity={sol.i} castShadow
+      shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0006} shadow-normalBias={0.03} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-camera-near={1} shadow-camera-far={40} />
+    <hemisphereLight args={[claro ? "#FFF4E0" : "#3A4A70", claro ? "#6A4A30" : "#120E0C", claro ? 1.0 : 0.35]} />
+    <ambientLight intensity={claro ? 0.18 : 0.12} />
+  </>;
+};
+

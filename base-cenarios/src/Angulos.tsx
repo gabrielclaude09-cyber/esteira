@@ -5,6 +5,8 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Cam, Clima, Etiquetas, Hora, SombrasBase, V3 } from "./cenarios/pecas-base";
 import * as F from "./cenarios/floresta";
 import * as S from "./cenarios/sala";
+import * as Q from "./cenarios/quarto";
+import { LuzCasa } from "./cenarios/casa-pecas";
 
 type Angulo = { arquivo: string; titulo: string; pos: V3; alvo: V3; hora: Hora; clima?: Clima; etiquetas?: boolean; fov?: number };
 type Cenario = { angulos: Angulo[]; cena: (a: Angulo) => React.ReactNode };
@@ -35,9 +37,23 @@ CENARIOS.sala = {
     { arquivo: "3", titulo: "Mapa (teto escondido) · encaixes", pos: [-4.6, 13.5, 0.25], alvo: [1.9, 0, 0.25], hora: "dia", etiquetas: true, fov: 62 },
   ],
   cena: (a) => <>
-    <S.LuzSala hora={a.hora} />
+    <LuzCasa hora={a.hora} />
     <S.Sala hora={a.hora} mapa={a.etiquetas} />
     {a.etiquetas && <Etiquetas encaixes={S.ENCAIXES} escala={0.7} />}
+  </>,
+};
+
+CENARIOS.quarto = {
+  angulos: [
+    { arquivo: "1-dia", titulo: "Da porta · dia", pos: Q.OLHOS.porta, alvo: [-0.9, 0.95, -1.3], hora: "dia" },
+    { arquivo: "1-noite", titulo: "Da porta · noite", pos: Q.OLHOS.porta, alvo: [-0.9, 0.95, -1.3], hora: "noite" },
+    { arquivo: "2", titulo: "Debaixo da cama · noite", pos: Q.OLHOS.debaixo_da_cama, alvo: [2, 0.22, 0.6], hora: "noite" },
+    { arquivo: "3", titulo: "Mapa (teto escondido) · encaixes", pos: [0.3, 9.5, 5.2], alvo: [0, 0, 0], hora: "dia", etiquetas: true, fov: 62 },
+  ],
+  cena: (a) => <>
+    <LuzCasa hora={a.hora} alvo={[0.5, 0, -0.5]} />
+    <Q.Quarto hora={a.hora} mapa={a.etiquetas} />
+    {a.etiquetas && <Etiquetas encaixes={Q.ENCAIXES} escala={0.55} />}
   </>,
 };
 
