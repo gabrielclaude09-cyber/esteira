@@ -4,34 +4,38 @@
 import React, { useRef } from "react";
 import * as THREE from "three";
 import { rnd } from "./pecas";
-import { raio, torno, useContorno } from "./acabamento";
+import { raio, tex, torno, useContorno } from "./acabamento";
 import {
   ARQUETIPOS, Arq, Algas, Anel, Mat, Bloco, Braco, Calcado, Calota, Cone, Esf, Mao, Membro, Olho, OlhoBotao, OlhoGelado, Olhos, Pes, Perna, Pingos, Pose, Tecido, Tubo, V3, tecido, kDe,
 } from "./corpo";
 
-export type Cabelo = "curto" | "espetado" | "cacheado" | "rabo" | "coque_alto" | "coque_vo" | "chiquinhas" | "penteado" | "solto" | "colado" | "longo_colado" | "lados" | "nenhum";
+export type Cabelo = "curto" | "espetado" | "cacheado" | "rabo" | "coque_alto" | "coque_vo" | "chiquinhas" | "penteado" | "solto" | "colado" | "longo_colado" | "lados" | "nenhum" | "nevou" | "black" | "trancas" | "raspado";
 /** Peças fixas do vocabulário. cor/cor2/cor3 conforme a peça (ver PECAS.md). */
 export type Peca =
   // cabeça
+  | "bobes" | "argolas" | "barba_curta" | "capacete" | "oculos_escuros"
   | "brinco" | "brinco_bola" | "oculos" | "gorro_natal" | "gorro_noel" | "gorro_duende" | "chapeu_palha" | "chapeu_coco" | "tiara_chifre" | "lenco_cabeca" | "flor_cabelo" | "capuz_capa" | "barba_grande" | "bigode" | "algas"
   // tronco
   | "moletom" | "gola_alta" | "gola_redonda" | "gola_pelo" | "gola_pontas" | "colarinho" | "camisa" | "botoes" | "botoes_duplos" | "alamares" | "cinto" | "terno" | "flor_lapela" | "suspensorio" | "lenco_pescoco" | "avental" | "xale" | "faixa" | "faixa_pelo" | "laco_costas" | "pingos"
   // mãos
+  | "cordao" | "colete" | "escudo" | "faixa_diagonal" | "pochete" | "camisa_aberta" | "pano_ombro"
   | "sino";
-export type Extra = { tipo: Peca; cor: string; cor2?: string; cor3?: string };
+/** texto: número ou letra pintada na peça (ex.: "27" no colete) */
+export type Extra = { tipo: Peca; cor: string; cor2?: string; cor3?: string; texto?: string };
 type Pano = { cor: string; tecido?: Tecido; estampa?: string };
 
 export type Camada = {
   nome: string; arq: Arq;
-  pele: string; iris: string; cabelo: { cor: string; forma: Cabelo };
-  /** tronco e braços; manga curta mostra o antebraço */ cima: Pano & { manga?: "longa" | "curta"; punho?: string; punhoTecido?: Tecido };
+  pele: string; iris: string; cabelo: { cor: string; forma: Cabelo; /** topo descolorido (nevou) ou fios (trancas) */ cor2?: string };
+  /** tronco e braços; manga curta mostra o antebraço */ cima: Pano & { manga?: "longa" | "curta"; punho?: string; punhoTecido?: Tecido; /** manga de cor lisa (sem a estampa do tronco) */ mangaLisa?: boolean };
   /** pernas: cor "pele" = perna de fora; curta = bermuda (canela de fora) */ pernas: Pano & { curta?: boolean };
   /** barra que desce do quadril: casaco comprido, vestido, capa, saia. comp em k (0,12 a 0,75); abre = quanto alarga embaixo */
   saia?: Pano & { comp: number; abre: number; barra?: string; barraTecido?: Tecido };
   pes: Pes;
   extras?: Extra[];
-  /** rosto */ olho?: "normal" | "gelado" | "botao"; olhosPadrao?: Olhos; boca?: "normal" | "sorriso" | "costurada" | "escondida" | "afogada";
+  /** rosto */ olho?: "normal" | "gelado" | "botao"; olhosPadrao?: Olhos; boca?: "normal" | "sorriso" | "costurada" | "escondida" | "afogada" | "mascara";
   labio?: string; bochecha?: string; sobrancelha?: string; nariz?: "normal" | "vermelho" | "furos"; orelha?: "normal" | "pontuda";
+  /** estica o corpo na altura (1,1 = 10% mais alto e magro), só para ameaça alongada */ esticar?: number;
   /** textura da pele (pano de boneco, enrugada de afogado) */ peleTecido?: Tecido; luvas?: string;
 };
 
@@ -105,6 +109,22 @@ export const Personagem = (props: Props) => {
           {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.8, -rc * 0.55, -rc * 0.25]} s={[rc * 0.3, rc * 0.95, rc * 0.34]} cor={cab} />)}
           <Esf p={[0, -rc * 0.5, -rc * 0.7]} s={[rc * 0.85, rc * 1.05, rc * 0.4]} cor={cab} />
         </>}</>;
+      case "nevou": return <>{/* degradê baixo: laterais rentes escuras, topo descolorido */}
+        <Calota rc={rc} cor={cab} frente={0.36} s={1.015} />
+        <mesh position={[0, rc * 0.16, 0]} scale={[rc * 1.06, rc * 1.0, rc * 1.08]} rotation={[-0.15, 0, 0]}><sphereGeometry args={[1, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.3]} /><Mat cor={c.cabelo.cor2 ?? "#F1E3B8"} map={tecido("pelo", c.cabelo.cor2 ?? "#F1E3B8")} /></mesh></>;
+      case "black": return <><Calota rc={rc} cor={cab} frente={0.4} s={1.05} />
+        <Esf p={[0, rc * 0.45, -rc * 0.12]} s={[rc * 1.22, rc * 0.82, rc * 1.15]} cor={cab} map={tecido("pelo", cab)} /></>;
+      case "raspado": return <Calota rc={rc} cor={cab} frente={0.38} s={1.008} />;
+      case "trancas": { const fio = c.cabelo.cor2 ?? "#D4AF37"; return <><Calota rc={rc} cor={cab} frente={0.4} s={1.05} />
+        {[...Array(16)].map((_, i) => { const a = Math.PI * 0.42 + (i / 15) * Math.PI * 1.16, h = rc * (2.2 + 0.4 * rnd(i + 5));
+          return <group key={i} position={[Math.cos(a) * rc * 0.92, rc * 0.3, -Math.abs(Math.sin(a)) * rc * 0.75 - rc * 0.05]} rotation={[0.08, 0, 0]}>
+            <Tubo p={[0, -h / 2, 0]} r1={rc * 0.075} r2={rc * 0.06} h={h} cor={cab} map={tecido("trico", cab)} seg={8} />
+            {i % 3 === 0 && <Tubo p={[0, -h * 0.4, 0]} r1={rc * 0.082} h={rc * 0.08} cor={fio} brilho={0.2} seg={8} />}
+          </group>; })}
+        {[1, -1].map((l) => [0, 1, 2].map((j) => <group key={l + "f" + j} position={[l * rc * (0.98 - j * 0.06), rc * 0.1, rc * (0.1 - j * 0.14)]} rotation={[0.05, 0, l * 0.06]}>
+          <Tubo p={[0, -rc * 1.1, 0]} r1={rc * 0.075} r2={rc * 0.06} h={rc * 2.2} cor={cab} map={tecido("trico", cab)} seg={8} />
+          {j === 1 && <Tubo p={[0, -rc * 0.9, 0]} r1={rc * 0.082} h={rc * 0.08} cor={fio} brilho={0.2} seg={8} />}
+        </group>))}</>; }
       case "lados": return <>
         {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.85, -rc * 0.05, -rc * 0.2]} s={[rc * 0.35, rc * 0.5, rc * 0.5]} cor={cab} />)}
         <Esf p={[0, -rc * 0.2, -rc * 0.42]} s={[rc * 0.92, rc * 0.78, rc * 0.62]} cor={cab} map={tecido("pelo", cab)} /></>;
@@ -114,6 +134,24 @@ export const Personagem = (props: Props) => {
   // ---------- acessórios da cabeça ----------
   const e = (t: Peca, f: (x: Extra) => React.ReactNode) => { const x = ex(t); return x ? <React.Fragment key={t}>{f(x)}</React.Fragment> : null; };
   const naCabeca = <>
+    {e("bobes", (x) => [[-0.55, 0.98, 0.05], [0, 1.12, 0.12], [0.55, 0.98, 0.05], [-0.4, 0.9, -0.55], [0.4, 0.9, -0.55]].map(([a, b, d], i) =>
+      <Tubo key={i} p={[a * rc, b * rc, d * rc]} r={[0, 0, Math.PI / 2]} r1={rc * 0.13} h={rc * 0.34} cor={x.cor} map={tecido("plastico", x.cor)} />))}
+    {e("argolas", (x) => [1, -1].map((l) => <Anel key={l} p={[l * rc * 1.02, -rc * 0.55, 0]} r={[0, Math.PI / 2, 0]} raioA={rc * 0.26} tubo={rc * 0.025} cor={x.cor} brilho={0.25} />))}
+    {e("barba_curta", (x) => <mesh position={[0, -rc * 0.18, rc * 0.04]} scale={[rc * R.s[0] * 1.03, rc * R.s[1] * 1.02, rc * R.s[2] * 1.04]} rotation={[Math.PI * 0.86, 0, 0]}>
+      <sphereGeometry args={[1, 28, 12, 0, Math.PI * 2, 0, Math.PI * 0.3]} /><Mat cor={x.cor} /></mesh>)}
+    {e("capacete", (x) => <group position={[0, rc * 0.18, -rc * 0.03]}>
+      <mesh scale={[rc * 1.2, rc * 1.15, rc * 1.22]} rotation={[-0.3, 0, 0]}><sphereGeometry args={[1, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.55]} /><Mat cor={x.cor} map={tecido("plastico", x.cor)} /></mesh>
+      <Anel p={[0, -rc * 0.05, rc * 0.15]} r={[0.1, 0, 0]} raioA={rc * 1.12} tubo={rc * 0.05} arco={Math.PI} cor={x.cor2 ?? "#2A2A2E"} />
+      {[1, -1].map((l) => <Bloco key={l} p={[l * rc * 1.05, -rc * 0.55, 0]} d={[rc * 0.04, rc * 0.7, rc * 0.08]} cor="#1A1A1A" />)}
+    </group>)}
+    {e("oculos_escuros", (x) => <>
+      {[1, -1].map((l) => <group key={l} position={[l * rc * 0.36, rc * 0.08, rc * 1.0]}>
+        <Esf s={[rc * 0.3, rc * 0.2, rc * 0.06]} cor={x.cor} brilho={0.15} sem />
+        <Esf p={[-rc * 0.08, rc * 0.06, rc * 0.04]} s={[rc * 0.1, rc * 0.04, rc * 0.02]} cor={x.cor2 ?? "#E8F0FF"} brilho={0.8} sem />
+      </group>)}
+      <Bloco p={[0, rc * 0.12, rc * 1.03]} d={[rc * 0.2, rc * 0.03, rc * 0.03]} cor="#1A1A1A" sem />
+      {[1, -1].map((l) => <Bloco key={"h" + l} p={[l * rc * 0.68, rc * 0.1, rc * 0.4]} r={[0, l * 1.35, 0]} d={[rc * 1.1, rc * 0.03, rc * 0.03]} cor="#1A1A1A" sem />)}
+    </>)}
     {e("brinco", (x) => [1, -1].map((l) => <Esf key={l} p={[l * rc * 1.0, -rc * 0.3, 0]} s={[rc * 0.07, rc * 0.07, rc * 0.07]} cor={x.cor} brilho={0.2} />))}
     {e("brinco_bola", (x) => [1, -1].map((l) => <group key={l} position={[l * rc * 1.0, -rc * 0.38, rc * 0.02]}>
       <Tubo p={[0, rc * 0.08, 0]} r1={0.004} h={rc * 0.12} cor="#D8A531" sem />
@@ -211,6 +249,11 @@ export const Personagem = (props: Props) => {
         <Bloco p={[0, -rc * 0.06, rc * 0.03]} d={[rc * 0.3, rc * (0.05 + 0.03 * boca), rc * 0.02]} cor="#F7F3EA" sem />
         {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.26, rc * 0.02, 0]} s={[rc * 0.035, rc * 0.035, rc * 0.02]} cor="#B65A4E" sem />)}
       </group>
+      : forma === "mascara" ? <group position={[0, -rc * 0.4, rc * 0.84]}>{/* sorriso enorme pintado: arco escuro + dentes brancos */}
+        <mesh rotation={[0.15, 0, 0]} scale={[rc * 0.62, rc * 0.3, rc * 0.08]}><sphereGeometry args={[1, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /><Mat cor="#2A0A0C" /></mesh>
+        {[...Array(9)].map((_, i) => { const a = -1 + (i / 8) * 2; return <Bloco key={i} p={[a * rc * 0.5, -rc * 0.06 - (1 - a * a) * rc * 0.05, rc * 0.07]} d={[rc * 0.1, rc * 0.12, rc * 0.02]} cor="#F5F5F5" sem />; })}
+        {[1, -1].map((l) => <Esf key={l} p={[l * rc * 0.62, rc * 0.04, -rc * 0.02]} s={[rc * 0.04, rc * 0.04, rc * 0.02]} cor="#2A0A0C" sem />)}
+      </group>
       : forma === "costurada" ? [...Array(9)].map((_, i) => { const a = -0.9 + (i / 8) * 1.8;
         return <Bloco key={i} p={[Math.sin(a) * rc * 0.5, -rc * 0.32 - Math.cos(a) * rc * 0.12, rc * (0.86 - Math.abs(a) * 0.12)]} r={[0, a * 0.6, i % 2 ? 0.9 : -0.9]} d={[rc * 0.1, rc * 0.018, 0.004]} cor={c.labio ?? "#3A1F14"} sem />; })
       : forma === "afogada" ? <group position={[0, -rc * 0.62, rc * 0.74]} rotation={[0.35, 0, 0.12]}>
@@ -282,6 +325,24 @@ export const Personagem = (props: Props) => {
         {[1, -1].map((l) => [0, 1, 2].map((i) => <Tubo key={l + "f" + i} p={[l * 0.1 * k + (i - 1) * 0.02 * k, 0.1 * k, frente(0.1) + 0.022]} r1={0.003} h={0.06 * k} cor={x.cor2!} sem seg={4} />))}
       </>}
     </>)}
+    {e("cordao", (x) => <Anel p={[0, 0.56 * k, 0.02 * k]} r={[Math.PI / 2 - 0.35, 0, 0]} raioA={0.1 * k} tubo={0.005} cor={x.cor} brilho={0.3} />)}
+    {e("escudo", (x) => <group position={[0.075 * k, 0.45 * k, Math.sqrt(frente(0.45) ** 2 - (0.075 * k) ** 2) + 0.004]} rotation={[0, Math.asin((0.075 * k) / frente(0.45)), 0]}>
+      <Bloco d={[0.06 * k, 0.065 * k, 0.004]} cor={x.cor} /><Cone p={[0, -0.045 * k, 0]} r={[0, 0, Math.PI]} raioC={0.03 * k} h={0.03 * k} cor={x.cor} />
+      <Bloco p={[0, 0.005 * k, 0.003]} d={[0.035 * k, 0.012 * k, 0.003]} cor={x.cor2 ?? "#C8102E"} sem /></group>)}
+    {e("faixa_diagonal", (x) => [...Array(16)].map((_, i) => { const t = i / 15, y = 0.6 - t * 0.55, xx = (0.17 - t * 0.34) * k * 0.9;
+      return <Bloco key={"fd" + i} p={[xx, y * k, Math.sqrt(Math.max(0, frente(y) ** 2 - xx * xx)) + 0.004]} r={[0, Math.asin(Math.max(-1, Math.min(1, xx / frente(y)))), 0.85]} d={[0.1 * k, 0.05 * k, 0.006]} cor={x.cor} />; }))}
+    {e("colete", (x) => <>
+      <Tubo p={[0, 0.3 * k, 0]} r1={frente(0.5) + 0.016} r2={frente(0.1) + 0.016} h={0.46 * k} cor={x.cor} map={tecido("plastico", x.cor)} aberto seg={24} />
+      {x.texto && <mesh position={[0, 0.32 * k, -frente(0.32) - 0.022]} rotation={[0, Math.PI, 0]}><planeGeometry args={[0.18 * k, 0.13 * k]} /><meshBasicMaterial map={tex("txt-" + x.texto + (x.cor2 ?? ""), (cv: CanvasRenderingContext2D, w: number) => { cv.clearRect(0, 0, w, w); cv.fillStyle = x.cor2 ?? "#FFFFFF"; cv.font = `bold ${w * 0.62}px sans-serif`; cv.textAlign = "center"; cv.textBaseline = "middle"; cv.fillText(x.texto!, w / 2, w / 2); })} transparent depthWrite={false} /></mesh>}
+      {x.texto && <mesh position={[0.05 * k, 0.4 * k, frente(0.4) + 0.022]}><planeGeometry args={[0.08 * k, 0.06 * k]} /><meshBasicMaterial map={tex("txt-" + x.texto + (x.cor2 ?? ""), () => {})} transparent depthWrite={false} /></mesh>}
+    </>)}
+    {e("pochete", (x) => <>
+      <Tubo p={[0, 0.06 * k, 0]} r={[0, 0, 0.12]} r1={frente(0.06) + 0.008} h={0.025 * k} cor="#1A1A1A" />
+      <Bloco p={[0.02, 0.04 * k, frente(0.04) + 0.035]} r={[0, 0, 0.12]} d={[0.17 * k, 0.09 * k, 0.07]} cor={x.cor} map={tecido("plastico", x.cor)} />
+    </>)}
+    {e("camisa_aberta", (x) => [1, -1].map((l) => { const Rr = frente(0.3), a = Math.asin((0.13 * k) / Rr);
+      return <Bloco key={"ca" + l} p={[l * Math.sin(a) * Rr, 0.3 * k, Math.cos(a) * Rr + 0.004]} r={[0, l * a, 0]} d={[0.1 * k, 0.62 * k, 0.008]} cor={x.cor} map={tecido("listras_v", x.cor, x.cor2 ?? "#FFFFFF")} />; }))}
+    {e("pano_ombro", (x) => <Bloco p={[0.15 * k, 0.5 * k, 0.02 * k]} r={[0.1, 0, -0.4]} d={[0.09 * k, 0.32 * k, 0.012]} cor={x.cor} map={tecido("xadrez", x.cor, x.cor2 ?? "#C8302C")} />)}
     {e("faixa", (x) => <Tubo p={[0, 0.3 * k, 0]} r1={frente(0.3) + 0.006} h={0.05 * k} cor={x.cor} />)}
     {e("faixa_pelo", (x) => [...Array(12)].map((_, i) => { const y = -0.02 + i * 0.05; return <Bloco key={"fx" + i} p={[0, y * k, frente(y) - 0.004]} r={[Math.atan2(frente(y + 0.03) - frente(y - 0.03), 0.06 * k), 0, 0]} d={[0.09 * k, 0.058 * k, 0.04]} cor={x.cor} map={tecido("pelo", x.cor)} />; }))}
     {e("laco_costas", (x) => <>
@@ -304,11 +365,11 @@ export const Personagem = (props: Props) => {
   const pes = <Calcado k={k} pes={c.pes} pele={c.pele} />;
   const punhoMap = c.cima.punho ? tecido(c.cima.punhoTecido, c.cima.punho) : undefined;
   const braco = (lado: 1 | -1, b: Braco, obj?: React.ReactNode) => (
-    <Membro lado={lado} k={k} ombro={[lado * ombroX, ombroY, 0]} braco={b} manga={c.cima.cor} mangaMap={cimaMap} punho={c.cima.punho} punhoMap={punhoMap}
+    <Membro lado={lado} k={k} ombro={[lado * ombroX, ombroY, 0]} braco={b} manga={c.cima.cor} mangaMap={c.cima.mangaLisa ? undefined : cimaMap} punho={c.cima.punho} punhoMap={punhoMap}
       pele={c.pele} peleMap={peleMap} maoCor={c.luvas} curta={c.cima.manga === "curta"} objeto={obj} alonga={A.alonga} unha={coro ? "#2A3330" : undefined} />
   );
   return (
-    <group position={p} rotation={[0, ry, 0]} scale={escala} ref={ref}>
+    <group position={p} rotation={[0, ry, 0]} scale={[escala * (c.esticar ? 0.94 : 1), escala * (c.esticar ?? 1), escala * (c.esticar ? 0.94 : 1)]} ref={ref}>
       <Perna lado={1} k={k} yQ={yQ} pose={pose} calca={calca} calcaMap={calcaMap} sapato={pes} pele={c.pele} peleMap={peleMap} curta={c.pernas.curta} />
       <Perna lado={-1} k={k} yQ={yQ} pose={pose} calca={calca} calcaMap={calcaMap} sapato={pes} pele={c.pele} peleMap={peleMap} curta={c.pernas.curta} />
       <group position={[0, yQ, 0]} rotation={[curva, 0, 0]}>
@@ -337,7 +398,7 @@ export const BracoPOV = ({ c, lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, o
   const curta = c.cima.manga === "curta";
   return (
     <group ref={ref}>
-      <Tubo p={meio.toArray() as V3} r={rot} r1={rb * 0.85} r2={rb * 1.2} h={comp} cor={curta ? c.pele : c.cima.cor} map={curta ? undefined : tecido(c.cima.tecido, c.cima.cor, c.cima.estampa)} />
+      <Tubo p={meio.toArray() as V3} r={rot} r1={rb * 0.85} r2={rb * 1.2} h={comp} cor={curta ? c.pele : c.cima.cor} map={curta || c.cima.mangaLisa ? undefined : tecido(c.cima.tecido, c.cima.cor, c.cima.estampa)} />
       {c.cima.punho && !curta && <group position={mao} rotation={rot}><Tubo p={[0, 0.01, 0]} r1={rb * 1.05} h={0.07 * k} cor={c.cima.punho} map={tecido(c.cima.punhoTecido, c.cima.punho)} /></group>}
       <group position={mao} rotation={rotMao}>
         <group position={[0, 0.05 * k, 0]} rotation={giro} scale={[lado, 1, 1]}>

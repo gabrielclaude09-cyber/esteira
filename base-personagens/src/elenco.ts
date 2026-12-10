@@ -81,3 +81,34 @@ export const ARQ_CRUS: Camada[] = (Object.keys(ARQUETIPOS) as Arq[]).map((a) => 
   nome: `${a} · ${ARQUETIPOS[a].altura.toFixed(2).replace(".", ",")} m`, arq: a, pele: "#C9A184", iris: "#3A2A1F", cabelo: { cor: "#3A2E28", forma: "curto" },
   cima: { cor: "#8A8F99" }, pernas: { cor: "#5A606B" }, pes: { tipo: "sapato", cor: "#3A3A40" }, ...NEUTRA[a],
 }) as Camada);
+
+// ---------- Quem Matou Moisés? (cores da bíblia do Gabriel, 10/12/2026) ----------
+const FLA = { cor: "#C8102E", tecido: "listras" as const, estampa: "#111111" };
+export const QUEM_MATOU_MOISES: Camada[] = [
+  { nome: "Moisés (você) · 19", arq: "protagonista", pele: "#8D5524", iris: "#3A2416", cabelo: { cor: "#1B1B1B", forma: "nevou", cor2: "#F1E3B8" }, sobrancelha: "#1B1B1B",
+    cima: { ...FLA, manga: "curta", mangaLisa: true }, pernas: { cor: "#1A1A1A", tecido: "plastico", curta: true }, pes: { tipo: "chinelo", cor: "#111111", detalhe: "#111111" },
+    extras: [{ tipo: "gola_redonda", cor: "#111111" }, { tipo: "escudo", cor: "#FFFFFF", cor2: "#C8102E" }, { tipo: "cordao", cor: "#C0C0C0" }] },
+  { nome: "Dona Socorro · 48", arq: "mae", pele: "#C68642", iris: "#3A2416", cabelo: { cor: "#2A1A10", forma: "coque_alto" }, labio: "#9A4A3A",
+    cima: { cor: "#E8833A", tecido: "chita", estampa: "#C8102E", manga: "curta" }, pernas: { cor: "pele" },
+    saia: { cor: "#E8833A", tecido: "chita", estampa: "#C8102E", comp: 0.62, abre: 1.35 }, pes: { tipo: "chinelo", cor: "#6B4A2E" },
+    extras: [{ tipo: "bobes", cor: "#F48FB1" }, { tipo: "avental", cor: "#FAFAFA" }, { tipo: "pano_ombro", cor: "#FAFAFA", cor2: "#C8102E" }] },
+  { nome: "Tchelo · 20", arq: "protagonista", pele: "#5C3A21", iris: "#2A1A10", cabelo: { cor: "#1B1B1B", forma: "black" },
+    cima: { cor: "#111111", manga: "curta" }, pernas: { cor: "#3E5A86", tecido: "jeans", curta: true }, pes: { tipo: "chinelo", cor: "#2A2A2E" },
+    extras: [{ tipo: "faixa_diagonal", cor: "#FFFFFF" }, { tipo: "bigode", cor: "#1B1B1B" }, { tipo: "avental", cor: "#7A5A3E" }, { tipo: "pano_ombro", cor: "#F2EDE2", cor2: "#3E5A86" }] },
+  { nome: "Lara · 19", arq: "moradora", pele: "#7B4B2A", iris: "#2A1A10", cabelo: { cor: "#3B1F0E", forma: "trancas", cor2: "#D4AF37" }, labio: "#6E3A2A",
+    cima: { cor: "#3FBFAA", manga: "curta" }, pernas: { cor: "#8FB3D9", tecido: "jeans", curta: true }, pes: { tipo: "chinelo", cor: "#F2EDE2" },
+    extras: [{ tipo: "argolas", cor: "#D4AF37" }] },
+  { nome: "Seu Nonato · 74", arq: "vo_homem", pele: "#6B4423", iris: "#3A2A1F", cabelo: { cor: "#E6E6E6", forma: "raspado" }, sobrancelha: "#E6E6E6",
+    cima: { cor: "#F4F4F0", manga: "curta" }, pernas: { cor: "#CDBB97", tecido: "linho", curta: true }, pes: { tipo: "chinelo", cor: "#5A3A22" },
+    extras: [{ tipo: "chapeu_palha", cor: "#D9B26F", cor2: "#4A6FA5" }, { tipo: "bigode", cor: "#F2F2F2" }, { tipo: "camisa_aberta", cor: "#4A6FA5", cor2: "#FFFFFF" }] },
+  { nome: "Pipoca · 9", arq: "crianca", pele: "#A0663D", iris: "#2A1A10", cabelo: { cor: "#1B1B1B", forma: "raspado" },
+    cima: { ...FLA, manga: "curta", mangaLisa: true }, pernas: { cor: "pele" }, saia: { ...FLA, comp: 0.4, abre: 1.3 }, pes: { tipo: "descalco", cor: "#A0663D" },
+    extras: [{ tipo: "gola_redonda", cor: "#111111" }, { tipo: "escudo", cor: "#FFFFFF", cor2: "#C8102E" }, { tipo: "pochete", cor: "#F2C230" }] },
+  { nome: "Dudu Mototáxi · 31", arq: "pai", pele: "#8A5A3B", iris: "#2A1A10", cabelo: { cor: "#1B1B1B", forma: "raspado" },
+    cima: { cor: "#2E2E33", manga: "curta" }, pernas: { cor: "#2A3550", tecido: "jeans" }, pes: { tipo: "tenis", cor: "#E8E4DA", sola: "#2A2A2A" },
+    extras: [{ tipo: "barba_curta", cor: "#1B1B1B" }, { tipo: "capacete", cor: "#111111" }, { tipo: "oculos_escuros", cor: "#3A4A6A", cor2: "#CFE0FF" }, { tipo: "colete", cor: "#FF7A00", cor2: "#FFFFFF", texto: "27" }] },
+  { nome: "O Sorridente · ?", arq: "gentil", esticar: 1.1, pele: "#E8D3B5", peleTecido: "pano", iris: "#000000", olhosPadrao: "buraco", boca: "mascara", bochecha: "#E58A8A", sobrancelha: "#2A1A10",
+    cabelo: { cor: "#F1E3B8", forma: "espetado" }, cima: { cor: "#C8102E", tecido: "cetim", estampa: "#111111" }, pernas: { cor: "#C8102E", tecido: "cetim", estampa: "#111111" },
+    saia: { cor: "#C8102E", tecido: "cetim", estampa: "#111111", comp: 0.3, abre: 1.45 }, pes: { tipo: "sapato", cor: "#111111" }, luvas: "#FFFFFF",
+    extras: [{ tipo: "gola_pontas", cor: "#111111" }] },
+];

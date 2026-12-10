@@ -37,7 +37,7 @@ export const ARQUETIPOS: Record<Arq, Arquetipo> = BASE;
 export const kDe = (a: Arq) => (ARQUETIPOS[a].altura - 2 * ARQUETIPOS[a].rc) / 1.48;
 
 // ---------- tecidos ----------
-export type Tecido = "liso" | "feltro" | "trico" | "jeans" | "canelado" | "veludo" | "linho" | "plastico" | "pelo" | "pano" | "rena" | "bolinha" | "florzinha" | "xadrez" | "encharcado" | "enrugada";
+export type Tecido = "liso" | "feltro" | "trico" | "jeans" | "canelado" | "veludo" | "linho" | "plastico" | "pelo" | "pano" | "rena" | "bolinha" | "florzinha" | "xadrez" | "encharcado" | "enrugada" | "listras" | "listras_v" | "cetim" | "chita";
 const renas = (fundo: string, rena: string) => (c: CanvasRenderingContext2D, w: number) => {
   c.fillStyle = fundo; c.fillRect(0, 0, w, w);
   pontilhado(c, w, 1400, "rgba(0,0,0,0.12)", 2);
@@ -78,6 +78,28 @@ export const tecido = (t: Tecido | undefined, cor: string, cor2 = "#F1E3C6"): TH
     case "bolinha": return tex("bolinha-" + cor + cor2, (c, w) => { c.fillStyle = cor; c.fillRect(0, 0, w, w); pontilhado(c, w, 900, "rgba(0,0,0,0.05)", 2); c.fillStyle = cor2; for (let i = 0; i < 40; i++) { c.globalAlpha = 0.55; c.beginPath(); c.arc(rnd(i) * w, rnd(i + 3) * w, 4, 0, Math.PI * 2); c.fill(); } c.globalAlpha = 1; }, [3, 3]);
     case "florzinha": return tex("flor-" + cor + cor2, (c, w) => { c.fillStyle = cor; c.fillRect(0, 0, w, w); c.fillStyle = cor2; for (let i = 0; i < 30; i++) { const x = rnd(i) * w, y = rnd(i + 7) * w; for (let p = 0; p < 5; p++) { const a = (p / 5) * Math.PI * 2; c.beginPath(); c.arc(x + Math.cos(a) * 5, y + Math.sin(a) * 5, 3.5, 0, Math.PI * 2); c.fill(); } } }, [3, 3]);
     case "xadrez": return tex("xadrez-" + cor + cor2, (c, w) => { c.fillStyle = cor; c.fillRect(0, 0, w, w); c.fillStyle = cor2; c.globalAlpha = 0.35; for (let i = 0; i < w; i += 32) { c.fillRect(i, 0, 12, w); c.fillRect(0, i, w, 12); } c.globalAlpha = 1; }, [3, 3]);
+    // listras horizontais (camisa de time): cor e cor2 alternadas, com letrinhas apagadas dentro
+    case "listras": return tex("listras-" + cor + cor2, (c, w) => {
+      for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? cor2 : cor; c.fillRect(0, (i * w) / 8, w, w / 8); }
+      c.fillStyle = "rgba(255,255,255,0.05)"; c.font = "bold 14px sans-serif";
+      for (let i = 0; i < 24; i++) c.fillText("CRF", rnd(i) * w, rnd(i + 4) * w);
+      pontilhado(c, w, 700, "rgba(0,0,0,0.08)", 2);
+    }, [1, 2]);
+    case "listras_v": return tex("listrasv-" + cor + cor2, (c, w) => { c.fillStyle = cor; c.fillRect(0, 0, w, w); c.fillStyle = cor2; for (let i = 0; i < 10; i++) c.fillRect((i * w) / 10, 0, w / 20, w); pontilhado(c, w, 500, "rgba(0,0,0,0.06)", 2); }, [2, 1]);
+    // cetim listrado (bate-bola): listras largas em diagonal com faixas de brilho
+    case "cetim": return tex("cetim-" + cor + cor2, (c, w) => {
+      c.fillStyle = cor; c.fillRect(0, 0, w, w);
+      c.save(); c.translate(w / 2, w / 2); c.rotate(-0.5); c.fillStyle = cor2; for (let i = -6; i < 6; i++) c.fillRect(-w, (i * w) / 6, 2 * w, w / 12); c.restore();
+      for (let x = 0; x < w; x++) { const d = Math.max(0, Math.sin((x / w) * Math.PI * 5)); c.fillStyle = `rgba(255,255,255,${0.16 * d ** 4})`; c.fillRect(x, 0, 1, w); }
+    }, [2, 2]);
+    // chita: flores grandes (cor2) com folhas verdes sobre a cor de fundo
+    case "chita": return tex("chita-" + cor + cor2, (c, w) => {
+      c.fillStyle = cor; c.fillRect(0, 0, w, w);
+      for (let i = 0; i < 9; i++) { const x = rnd(i + 11) * w, y = rnd(i + 23) * w;
+        c.fillStyle = "#2E7D32"; for (const a of [0.6, 2.4, 4.2]) { c.beginPath(); c.ellipse(x + Math.cos(a) * 20, y + Math.sin(a) * 20, 12, 5, a, 0, Math.PI * 2); c.fill(); }
+        c.fillStyle = cor2; for (let p = 0; p < 6; p++) { const a = (p / 6) * Math.PI * 2; c.beginPath(); c.arc(x + Math.cos(a) * 10, y + Math.sin(a) * 10, 8, 0, Math.PI * 2); c.fill(); }
+        c.fillStyle = "#F2C230"; c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2); c.fill(); }
+    }, [2, 2]);
     case "encharcado": return tex("encharcado-" + cor, (c, w) => {
       c.fillStyle = cor; c.fillRect(0, 0, w, w);
       pontilhado(c, w, 1300, "rgba(0,0,0,0.18)", 2);
@@ -222,15 +244,16 @@ export const Calcado = ({ k, pes, pele }: { k: number; pes: Pes; pele: string })
 };
 
 // ---------- olhos ----------
-export type Olhos = "normal" | "vidrado" | "fechado" | "arregalado" | "espiando" | "vazio"; // vazio: todo preto com um pontinho
+export type Olhos = "normal" | "vidrado" | "fechado" | "arregalado" | "espiando" | "vazio" | "buraco"; // vazio: todo preto com um pontinho; buraco: máscara vazada, todo preto
 export const Olho = ({ x, rc, iris, olhos, pele, tam = 1, cilios, fundo = 0.86 }: { x: number; rc: number; iris: string; olhos: Olhos; pele: string; tam?: number; cilios?: boolean; fundo?: number }) => {
-  const re = rc * 0.27 * tam * (olhos === "arregalado" ? 1.15 : olhos === "vazio" ? 1.2 : 1);
+  const buraco = olhos === "buraco"; if (buraco) olhos = "vazio";
+  const re = rc * 0.27 * tam * (olhos === "arregalado" ? 1.15 : buraco ? 1.35 : olhos === "vazio" ? 1.2 : 1);
   const a = Math.asin(x / rc) * 0.95; // gira o olho junto com a superfície da cabeça
   const palp = olhos === "espiando" ? 0.85 : olhos === "fechado" ? 1 : 0;
   return (
     <group position={[Math.sin(a) * rc * fundo, rc * 0.08, Math.cos(a) * rc * fundo]} rotation={[0, a, 0]}>
       <Esf s={[re, re * 1.1, re * 0.55]} cor={olhos === "vazio" ? "#030404" : "#FAF7F0"} sem />
-      {olhos === "vazio" && <Esf p={[re * 0.1, re * 0.05, re * 0.55]} s={[re * 0.09, re * 0.09, re * 0.04]} cor="#E9F2EE" sem />}
+      {olhos === "vazio" && !buraco && <Esf p={[re * 0.1, re * 0.05, re * 0.55]} s={[re * 0.09, re * 0.09, re * 0.04]} cor="#E9F2EE" sem />}
       {olhos !== "fechado" && olhos !== "vazio" && <>
         <Esf p={[0, -re * 0.05, re * 0.42]} s={[re * 0.62, re * 0.66, re * 0.2]} cor={iris} sem />
         <Esf p={[0, -re * 0.05, re * 0.52]} s={[re * (olhos === "vidrado" ? 0.18 : 0.32), re * (olhos === "vidrado" ? 0.18 : 0.34), re * 0.1]} cor="#140C0A" sem />
