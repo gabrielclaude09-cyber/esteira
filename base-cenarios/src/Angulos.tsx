@@ -6,6 +6,7 @@ import { Cam, Clima, Etiquetas, Hora, SombrasBase, V3 } from "./cenarios/pecas-b
 import * as F from "./cenarios/floresta";
 import * as S from "./cenarios/sala";
 import * as Q from "./cenarios/quarto";
+import * as C from "./cenarios/corredor";
 import { LuzCasa } from "./cenarios/casa-pecas";
 
 type Angulo = { arquivo: string; titulo: string; pos: V3; alvo: V3; hora: Hora; clima?: Clima; etiquetas?: boolean; fov?: number };
@@ -54,6 +55,20 @@ CENARIOS.quarto = {
     <LuzCasa hora={a.hora} alvo={[0.5, 0, -0.5]} />
     <Q.Quarto hora={a.hora} mapa={a.etiquetas} />
     {a.etiquetas && <Etiquetas encaixes={Q.ENCAIXES} escala={0.55} />}
+  </>,
+};
+
+CENARIOS.corredor = {
+  angulos: [
+    { arquivo: "1-dia", titulo: "Começo do corredor · dia", pos: C.OLHOS.comeco, alvo: C.ALVOS.fundo, hora: "dia" },
+    { arquivo: "1-noite", titulo: "Começo do corredor · noite", pos: C.OLHOS.comeco, alvo: C.ALVOS.fundo, hora: "noite" },
+    { arquivo: "2", titulo: "Porta do banheiro · noite", pos: C.OLHOS.porta_banheiro, alvo: C.ALVOS.espelho, hora: "noite" },
+    { arquivo: "3", titulo: "Mapa (teto escondido) · encaixes", pos: [1.0, 10, 1.2], alvo: [1.0, 0, -3.6], hora: "dia", etiquetas: true, fov: 62 },
+  ],
+  cena: (a) => <>
+    <LuzCasa hora={a.hora} alvo={[0.8, 0, -3.8]} />
+    <C.Corredor hora={a.hora} mapa={a.etiquetas} />
+    {a.etiquetas && <Etiquetas encaixes={C.ENCAIXES} escala={0.5} />}
   </>,
 };
 
