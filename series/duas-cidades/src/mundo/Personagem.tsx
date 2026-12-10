@@ -517,22 +517,23 @@ export const Personagem = (props: Props) => {
 
 /** Braço do Davi na câmera (POV), em coordenadas de câmera (−z à frente). A manga do moletom laranja sai do canto de baixo até `mao`.
  *  lado 1 = mão esquerda do Davi, que aparece à esquerda da tela. */
-export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, objeto }: { lado: 1 | -1; mao: V3; giro?: V3; dedos?: V3; fecha?: number; objeto?: React.ReactNode }) => {
+/** `manga`, `pele` e `ombro`: para o braço de outra pessoa entrando no quadro (ex.: a mão da Mãe no ombro do Davi). */
+export const BracoPOV = ({ lado, mao, giro = [0, 0, 0], dedos, fecha = 0.1, objeto, manga, pele, ombro: ombroP }: { lado: 1 | -1; mao: V3; giro?: V3; dedos?: V3; fecha?: number; objeto?: React.ReactNode; manga?: string; pele?: string; ombro?: V3 }) => {
   const ref = useRef<THREE.Group>(null);
   useContorno(ref);
   const k = (VISUAL.davi.altura - 2 * VISUAL.davi.rc) / 1.48, rb = 0.062 * k;
-  const ombro = new THREE.Vector3(-lado * 0.3, -0.48, -0.1), m = new THREE.Vector3(...mao);
+  const ombro = ombroP ? new THREE.Vector3(...ombroP) : new THREE.Vector3(-lado * 0.3, -0.48, -0.1), m = new THREE.Vector3(...mao);
   const dir = m.clone().sub(ombro), comp = dir.length();
   const ang = (d: THREE.Vector3) => { const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); return [e.x, e.y, e.z] as V3; };
   const rot = ang(dir), rotMao = dedos ? ang(new THREE.Vector3(...dedos)) : rot; // `dedos`: para onde os dedos apontam (coordenadas de câmera)
   const meio = ombro.clone().add(m).multiplyScalar(0.5);
   return (
     <group ref={ref}>
-      <Tubo p={meio.toArray() as V3} r={rot} r1={rb * 0.85} r2={rb * 1.2} h={comp} cor={TRAJE.davi.moletom} map={T.moletom()} />
-      <group position={mao} rotation={rot}><Tubo p={[0, 0.01, 0]} r1={rb * 1.05} h={0.07 * k} cor={TRAJE.davi.punho} map={T.punho()} /></group>
+      <Tubo p={meio.toArray() as V3} r={rot} r1={rb * 0.85} r2={rb * 1.2} h={comp} cor={manga ?? TRAJE.davi.moletom} map={manga ? undefined : T.moletom()} />
+      <group position={mao} rotation={rot}><Tubo p={[0, 0.01, 0]} r1={rb * 1.05} h={0.07 * k} cor={manga ?? TRAJE.davi.punho} map={manga ? undefined : T.punho()} /></group>
       <group position={mao} rotation={rotMao}>
         <group position={[0, 0.05 * k, 0]} rotation={giro} scale={[lado, 1, 1]}>
-          <group position={[0, 0.02, 0]} rotation={[Math.PI, 0, 0]}><Mao r={0.058 * k} cor={VISUAL.davi.pele} fecha={fecha} /></group>
+          <group position={[0, 0.02, 0]} rotation={[Math.PI, 0, 0]}><Mao r={0.058 * k} cor={pele ?? VISUAL.davi.pele} fecha={fecha} /></group>
           {objeto}
         </group>
       </group>

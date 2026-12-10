@@ -329,7 +329,7 @@ const Lente = ({ acesa = 0 }: { acesa?: number }) => (
 /** Facho do farol aceso: cone de luz que gira (`giro` em radianos), com a ponta na lente. */
 export const Facho = ({ giro, forca = 1 }: { giro: number; forca?: number }) => (
   <group position={soma(FAROL, [0, Y_VARANDA + 1.7, 0])} rotation={[0, giro, 0]}>
-    <mesh position={[0, -1.5, 30]} rotation={[Math.PI / 2 + 0.05, 0, 0]}>
+    <mesh position={[0, -1.5, 30]} rotation={[-Math.PI / 2 + 0.05, 0, 0]}>{/* ponta do cone na lente */}
       <coneGeometry args={[7, 60, 24, 1, true]} />
       <meshBasicMaterial color="#FFF4D0" transparent opacity={0.22 * forca} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} fog={false} />
     </mesh>
