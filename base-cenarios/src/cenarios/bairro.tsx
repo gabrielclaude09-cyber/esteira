@@ -168,7 +168,7 @@ const calcada = () => canvasTex("calcada", 256, 256, (c) => {
   c.fillStyle = "rgba(40,60,30,0.5)"; for (let k = 0; k < 40; k++) c.fillRect(rnd(k + 70) * 256, Math.round(rnd(k + 90) * 4) * 64 - 2, 6, 4); // matinho nas juntas
 }, [2, 60]);
 
-export const Chao = () => (
+export const Chao = ({ pocas = true }: { pocas?: boolean }) => (
   <group>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -70]}><planeGeometry args={[2 * RUA, 160]} /><Mat map={asfalto()} /></mesh>
     {[-1, 1].map((l) => <group key={l}>
@@ -179,13 +179,13 @@ export const Chao = () => (
     <Bx p={[-0.09, 0.006, -70]} s={[0.1, 0.01, 160]} cor="#E9B83A" /><Bx p={[0.09, 0.006, -70]} s={[0.1, 0.01, 160]} cor="#E9B83A" />
     {Array.from({ length: 8 }, (_, k) => <Bx key={k} p={[-RUA + 0.6 + k * 0.95, 0.007, -17]} s={[0.5, 0.01, 2.6]} cor="#ECE8DC" />)}
     {[-30, -62, -95].map((z) => <Bx key={z} p={[RUA - 0.5, 0.008, z]} s={[0.7, 0.01, 0.5]} cor="#1A1A1E" />)}
-    {[[-2.2, -11], [1.5, -24], [-0.8, -40]].map(([x, z], k) => <mesh key={k} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.009, z]}><circleGeometry args={[0.9 + k * 0.3, 24]} /><meshToonMaterial gradientMap={GRAD} color="#1E2236" transparent opacity={0.7} /></mesh>) /* poças */}
+    {pocas && [[-2.2, -11], [1.5, -24], [-0.8, -40]].map(([x, z], k) => <mesh key={k} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.009, z]}><circleGeometry args={[0.9 + k * 0.3, 24]} /><meshToonMaterial gradientMap={GRAD} color="#1E2236" transparent opacity={0.7} /></mesh>) /* poças */}
   </group>
 );
 
 // ---------- postes e fios ----------
-const POSTES = Array.from({ length: 10 }, (_, k) => ({ lado: (k % 2 ? 1 : -1) as 1 | -1, z: 2 - k * 15 }));
-const topo = (p: { lado: number; z: number }): V3 => [p.lado * (RUA + 0.35), 8.2, p.z];
+export const POSTES = Array.from({ length: 10 }, (_, k) => ({ lado: (k % 2 ? 1 : -1) as 1 | -1, z: 2 - k * 15 }));
+export const topo = (p: { lado: number; z: number }): V3 => [p.lado * (RUA + 0.35), 8.2, p.z];
 export const Fio = ({ a, b, cai = 0.6 }: { a: V3; b: V3; cai?: number }) => {
   const pts = Array.from({ length: 9 }, (_, k) => { const t = k / 8; return new THREE.Vector3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - cai * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t); });
   const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.012, 4), [a.join(), b.join(), cai]);

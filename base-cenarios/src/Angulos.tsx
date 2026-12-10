@@ -9,6 +9,7 @@ import * as Q from "./cenarios/quarto";
 import * as C from "./cenarios/corredor";
 import * as K from "./cenarios/cozinha";
 import * as QT from "./cenarios/quintal";
+import * as R from "./cenarios/rua";
 import { LuzFora } from "./cenarios/fora-pecas";
 import { LuzCasa } from "./cenarios/casa-pecas";
 
@@ -100,6 +101,20 @@ CENARIOS.quintal = {
     <LuzFora hora={a.hora} clima={a.clima} foco={[0, 0, -6]} mapa={a.etiquetas} raio={18} />
     <QT.Quintal hora={a.hora} clima={a.clima} mapa={a.etiquetas} />
     {a.etiquetas && <Etiquetas encaixes={QT.ENCAIXES} escala={1.1} />}
+  </>,
+};
+
+CENARIOS.rua = {
+  angulos: [
+    { arquivo: "1-dia", titulo: "Na calçada · dia", pos: R.OLHOS.calcada, alvo: R.ALVOS.fundo, hora: "dia" },
+    { arquivo: "1-noite", titulo: "Na calçada · noite", pos: R.OLHOS.calcada, alvo: R.ALVOS.fundo, hora: "noite" },
+    { arquivo: "2", titulo: "No meio da rua · noite com chuva", pos: R.OLHOS.meio_da_rua, alvo: [3.2, 1.8, -24], hora: "noite", clima: "chuva" },
+    { arquivo: "3", titulo: "Mapa · encaixes", pos: [0, 34, 12], alvo: [0, 0, -20], hora: "dia", etiquetas: true, fov: 62 },
+  ],
+  cena: (a) => <>
+    <LuzFora hora={a.hora} clima={a.clima} foco={[0, 0, -16]} mapa={a.etiquetas} raio={30} />
+    <R.Rua hora={a.hora} clima={a.clima} mapa={a.etiquetas} />
+    {a.etiquetas && <Etiquetas encaixes={R.ENCAIXES} escala={1.6} />}
   </>,
 };
 
