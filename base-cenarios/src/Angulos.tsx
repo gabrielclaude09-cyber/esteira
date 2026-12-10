@@ -4,6 +4,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Cam, Clima, Etiquetas, Hora, SombrasBase, V3 } from "./cenarios/pecas-base";
 import * as F from "./cenarios/floresta";
+import * as S from "./cenarios/sala";
 
 type Angulo = { arquivo: string; titulo: string; pos: V3; alvo: V3; hora: Hora; clima?: Clima; etiquetas?: boolean; fov?: number };
 type Cenario = { angulos: Angulo[]; cena: (a: Angulo) => React.ReactNode };
@@ -26,6 +27,20 @@ export const CENARIOS: Record<string, Cenario> = {
     },
   },
 };
+CENARIOS.sala = {
+  angulos: [
+    { arquivo: "1-dia", titulo: "Do sofá · dia", pos: S.OLHOS.sofa, alvo: [0.2, 1.0, -2.5], hora: "dia" },
+    { arquivo: "1-noite", titulo: "Do sofá · noite", pos: S.OLHOS.sofa, alvo: [0.2, 1.0, -2.5], hora: "noite" },
+    { arquivo: "2", titulo: "Virando para a sala de jantar · noite", pos: [-0.4, 1.6, 1.6], alvo: [5, 1.0, -0.6], hora: "noite" },
+    { arquivo: "3", titulo: "Mapa (teto escondido) · encaixes", pos: [-4.6, 13.5, 0.25], alvo: [1.9, 0, 0.25], hora: "dia", etiquetas: true, fov: 62 },
+  ],
+  cena: (a) => <>
+    <S.LuzSala hora={a.hora} />
+    <S.Sala hora={a.hora} mapa={a.etiquetas} />
+    {a.etiquetas && <Etiquetas encaixes={S.ENCAIXES} escala={0.7} />}
+  </>,
+};
+
 export type Props = { cenario: string; nomes?: string[] };
 
 export const Angulos = ({ cenario }: Props) => {
