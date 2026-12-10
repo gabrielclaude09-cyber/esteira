@@ -33,6 +33,13 @@ O casting é automático (decisão do Gabriel, 07/12/2026): ele julga as vozes a
 
 **Voz de criança (07/12/2026):** voz adulta com a tag `[childlike voice]` soa robótica, e o Voice Design bloqueia voz de criança. Use uma voz de menina ou menino da biblioteca (busca "little girl", "cute", idade young, uso characters_animation), mesmo que de outro idioma: o Eleven v3 faz ela falar português. Sem a tag `[childlike voice]`.
 
+## Voz do protagonista: normal e sólida (pedido do Gabriel, 10/12/2026)
+O Gabriel não quer o protagonista "sempre apressado e com a voz fina". Daqui em diante:
+- **Timbre base** do protagonista no style: voz normal, firme e encorpada (grave para a idade), ritmo de conversa, sem pressa. Nada de "fast", "nervous", "breathless" no timbre base.
+- **Emoção só onde o roteiro marca:** a fala sem tag sai calma e clara; medo, grito e choro só nas falas com tag, e são esses momentos que ganham força. Não empilhe tags em toda fala.
+- **Não acelere a voz** (`atempo` 1.0 no protagonista). Para caber no tempo, corte texto no roteiro, nunca acelere a fala.
+- Vale para as séries novas; episódios já aprovados não são refeitos.
+
 ## A5 Vozes do episódio
 1. **Um pedido por fala, um arquivo por fala:** `public/voz/epNN/<personagem>-<nn>.mp3`. Assim o tempo de cada fala sai exato, sem cortar áudio depois.
 2. **Emoção:** use as tags do Eleven v3 que vieram no roteiro (`[scared]`, `[whispers]`, `[shouts]`, `[angry]`, `[crying]`, `[sighs]`, `[laughs]`, `[gasps]`). Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]`; gere-as como fala à parte se precisar e anote para o sonoplasta deixá-las alguns dB acima.
@@ -51,7 +58,7 @@ Escreva `scripts/montar_tempos.py`, que monta a sequência de falas e pausas e g
 
 O script termina com `assert` de que o total fica entre 90 e 115 s e de que nenhum trecho deixa o protagonista mais de ~5 s calado.
 - Ritmo: falas rápidas e naturais, 0,3 a 1 s de respiro entre uma e outra.
-- Para caber na duração: acelere (`atempo=1.1`), escolha o take mais curto ou corte falas dispensáveis. **Cortar uma fala muda o roteiro aprovado:** antes, peça ao produtor para levar o corte ao Gabriel.
+- Para caber na duração: escolha o take mais curto ou corte falas dispensáveis (o protagonista nunca é acelerado: pedido do Gabriel, 10/12/2026). **Cortar uma fala muda o roteiro aprovado:** antes, peça ao produtor para levar o corte ao Gabriel.
 - `-ss corte_ini` no ffmpeg pula o silêncio e as tags do começo do arquivo; depois disso, o áudio começa exatamente em `audio_ini`.
 
 Ao terminar, faça commit e push de `public/voz/` e do `tempos.json` (ver "Salvar na nuvem").

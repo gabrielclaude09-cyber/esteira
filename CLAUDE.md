@@ -14,6 +14,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - Vozes prontas nunca são geradas de novo, a não ser que o Gabriel peça. Economizar saldo.
 - Chaves de API só em variável de ambiente ou `.env`. Nunca no código nem no chat.
 - O protagonista fala com sotaque neutro de capital (paulistano). Nada de R caipira ou "puxado".
+- Voz do protagonista normal e sólida, sem pressa e sem voz fina; emoção forte só nos picos marcados no roteiro; nunca acelerar a fala dele (10/12).
 - Roteiros com no máximo ~35 falas / ~170 palavras (o Gemini fala devagar, ~2,7 s por fala). Episódio de 90 a 115 s.
 - Cenários SEMPRE cheios: no mínimo 20 elementos por lugar, entre pessoas e objetos (decisão de 09/12). Biblioteca em `modelos/bairro.tsx`.
 - Base fixa de cenários (10/12): antes de construir um lugar, veja se ele já existe em `base-cenarios/` (skill `cenografo`). A geometria da base nunca muda; a série muda só hora, clima, estado e o que põe nos pontos de encaixe.

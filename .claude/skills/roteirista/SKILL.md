@@ -48,6 +48,7 @@ A referência usou outros nomes de atos (Confirmação, A regra, A proteção, A
 - Curtas, até 8 palavras, no máximo duas por plano. Pingue-pongue: pergunta curta, resposta curta, informação nova. Reticências e frases interrompidas valem.
 - **O protagonista fala bastante** (decisão do Gabriel, 06/12/2026): reage, pergunta e pensa alto o vídeo inteiro, nunca mais de ~5 s calado. Ele repete a frase quando está em choque.
 - Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]` e saem mais altas; marque-as para o agente de vozes.
+- **Emoção com medida (pedido do Gabriel, 10/12/2026):** o protagonista fala em voz normal e sólida a maior parte do tempo. Marque emoção forte (`[scared]`, `[shouts]`, `[crying]`) só nos picos da história, no máximo em ~1 de cada 3 falas dele; as outras vão com `[calm]` ou `[serious]`. Gritar e tremer o tempo todo deixa a voz apressada e fina.
 - Cada fala já vem com a emoção em tag do Eleven v3, no começo ou no meio: `[scared]`, `[whispers]`, `[shouts]`, `[angry]`, `[crying]`, `[sighs]`, `[laughs]`, `[gasps]`, `[excited]`.
 - Palavrão só em pico de susto.
 - **A fala combina com o que se vê** (pedido do Gabriel depois do ep01 de Quem Matou Moisés, 10/12/2026): leia cada fala junto com a imagem do momento. Se ele está olhando para a ameaça, não pergunta "Onde?"; diz o que vê ("Ele tá ali!") ou pergunta o que falta ("Quem é esse?").

@@ -20,6 +20,7 @@ O caminho da bíblia (`docs/01-biblia.md`) e, se houver, do roteiro (`docs/02-ro
    - falas com até 8 palavras e no máximo duas por plano previsto (liste as que passam);
    - o protagonista nunca mais de ~5 s calado (liste os vazios);
    - toda fala com tag de emoção; exclamações com `[shouts]` ou `[excited]`;
+   - emoção forte do protagonista (`[scared]`, `[shouts]`, `[crying]`) só nos picos, em no máximo ~1 de cada 3 falas dele; o resto `[calm]` ou `[serious]` (pedido do Gabriel, 10/12/2026);
    - cada fala faz sentido com o que a câmera mostra naquele momento (ex.: olhando para a ameaça e perguntando "Onde?" = erro);
    - `[whispers]` só nas falas "(pensando)"; falando com alguém, o protagonista usa voz normal (assustada, não sussurrada);
    - todo objeto que o protagonista pega tem uso na cena (pegou a bebida, bebe); nada segurado à toa;
