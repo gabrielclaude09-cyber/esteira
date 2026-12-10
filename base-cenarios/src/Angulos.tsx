@@ -1,0 +1,43 @@
+// Ângulos de aprovação da base fixa de cenários (um quadro por ângulo). Rode: node scripts/angulos.mjs <cenario>
+import { ThreeCanvas } from "@remotion/three";
+import React from "react";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { Cam, Clima, Etiquetas, Hora, SombrasBase, V3 } from "./cenarios/pecas-base";
+import * as F from "./cenarios/floresta";
+
+type Angulo = { arquivo: string; titulo: string; pos: V3; alvo: V3; hora: Hora; clima?: Clima; etiquetas?: boolean; fov?: number };
+type Cenario = { angulos: Angulo[]; cena: (a: Angulo) => React.ReactNode };
+
+export const CENARIOS: Record<string, Cenario> = {
+  floresta: {
+    angulos: [
+      { arquivo: "1-dia", titulo: "Entrada da trilha · dia", pos: F.OLHOS.entrada, alvo: F.ALVOS.trilha_fundo, hora: "dia" },
+      { arquivo: "1-noite", titulo: "Entrada da trilha · noite", pos: F.OLHOS.entrada, alvo: F.ALVOS.trilha_fundo, hora: "noite" },
+      { arquivo: "2", titulo: "Borda da clareira · entardecer", pos: [F.CLAREIRA[0] - 2.5, 1.6, F.CLAREIRA[2] + 6.5], alvo: [F.MARCO[0] - 1, 3.2, F.MARCO[2]], hora: "entardecer" },
+      { arquivo: "3", titulo: "Mapa (copas escondidas) · encaixes", pos: [5, 32, 21], alvo: [-1, 0, -10], hora: "dia", etiquetas: true, fov: 62 },
+    ],
+    cena: (a) => {
+      const foco: V3 = a.etiquetas ? [0, 0, -12] : [a.pos[0], 0, a.pos[2] - 6];
+      return <>
+        <F.LuzFloresta hora={a.hora} clima={a.clima} foco={foco} mapa={a.etiquetas} />
+        <F.Floresta hora={a.hora} clima={a.clima} foco={foco} mapa={a.etiquetas} />
+        {a.etiquetas && <Etiquetas encaixes={F.ENCAIXES} escala={2.2} />}
+      </>;
+    },
+  },
+};
+export type Props = { cenario: string; nomes?: string[] };
+
+export const Angulos = ({ cenario }: Props) => {
+  const nome = cenario, lista = CENARIOS[nome].angulos, a = lista[useCurrentFrame() % lista.length];
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <ThreeCanvas width={1080} height={1920} shadows flat camera={{ fov: a.fov ?? 72, near: 0.03, far: 400 }}>
+        <Cam pos={a.pos} alvo={a.alvo} />
+        <SombrasBase />
+        {CENARIOS[nome].cena(a)}
+      </ThreeCanvas>
+      <div style={{ position: "absolute", top: 50, width: "100%", textAlign: "center", color: "#fff", fontFamily: "sans-serif", fontWeight: 800, fontSize: 46, textShadow: "0 2px 10px #000" }}>{a.titulo}</div>
+    </AbsoluteFill>
+  );
+};
