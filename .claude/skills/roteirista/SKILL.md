@@ -50,6 +50,9 @@ A referência usou outros nomes de atos (Confirmação, A regra, A proteção, A
 - Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]` e saem mais altas; marque-as para o agente de vozes.
 - Cada fala já vem com a emoção em tag do Eleven v3, no começo ou no meio: `[scared]`, `[whispers]`, `[shouts]`, `[angry]`, `[crying]`, `[sighs]`, `[laughs]`, `[gasps]`, `[excited]`.
 - Palavrão só em pico de susto.
+- **A fala combina com o que se vê** (pedido do Gabriel depois do ep01 de Quem Matou Moisés, 10/12/2026): leia cada fala junto com a imagem do momento. Se ele está olhando para a ameaça, não pergunta "Onde?"; diz o que vê ("Ele tá ali!") ou pergunta o que falta ("Quem é esse?").
+- **Sussurro só no pensamento:** quando o protagonista fala com alguém, a voz é normal (assustada, nervosa), nunca `[whispers]`. `[whispers]` e tom de pensamento só nas falas marcadas "(pensando)".
+- **Objeto na mão tem uso:** se o protagonista pega algo, ele usa (pegou o latão, bebe). Nada de pegar um segundo objeto e ficar segurando os dois sem motivo.
 
 **Cartão de escolha**
 - Pergunta "O QUE VOCÊ FARIA?" (pode usar o nome do protagonista: "O QUE O <NOME> FAZ?").

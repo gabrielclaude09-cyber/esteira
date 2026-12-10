@@ -49,6 +49,9 @@ Conte como elemento cada coisa que se distingue no quadro: um figurante, um móv
 - **Cara de Brasil (quando a história se passa aqui):** loja de bairro com nome inventado, porta de aço, caixa d'água azul, fio de poste, ar-condicionado na fachada, mesa de bar de plástico com engradado, orelhão, moto de entrega com baú, placa de carro. Nunca copie nomes de lojas da referência.
 - **Vida ao fundo:** silhueta de alguém numa janela acesa, um figurante encostado que ninguém comenta, carros parados, luzes de casas. O fundo parece habitado.
 
+## Sósia, duplo ou máscara com o rosto de alguém (pedido do Gabriel depois do ep01 de Quem Matou Moisés, 10/12/2026)
+Quando a bíblia diz que um personagem tem o rosto de outro (sósia, duplo, máscara), ele tem que ser **parecido de verdade**: o mesmo rosto (formato, olhos, nariz, boca, pele), o mesmo cabelo e a mesma roupa do original, mudando só o detalhe que a bíblia pede (o sorriso, os olhos pretos). Monte o duplo a partir da camada do original no `base-personagens/`, nunca de outro arquétipo. Na ficha, ponha os dois lado a lado.
+
 ## Fichas (A7)
 1. Copie `modelos/fichas.tsx` para `src/Fichas.tsx` e `modelos/fichas.mjs` para `scripts/`. Troque o `ELENCO` pelo da bíblia.
 2. Cada ficha mostra o personagem inteiro **de frente, de lado e de costas**, mais o **rosto de perto** (de frente e de 3/4), com nome, altura em metros, quantas cabeças e as cores do traje em hex.

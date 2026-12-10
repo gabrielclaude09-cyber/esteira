@@ -53,6 +53,8 @@ Use quando a cena pedir; não são obrigatórios em todo episódio. Já a densid
   - **Confira toda pose de mão num quadro de teste** antes de renderizar: as duas mãos, os dedos e o objeto.
 - **Câmera perto de porta:** confira se a folha aberta não fica na frente da lente (no ep01, o quadro inteiro ficou marrom). Abra a porta contra a parede (`porta` da `Sala`) quando a câmera passa por ela.
 
+- **Objeto na mão tem uso** (pedido do Gabriel depois do ep01 de Quem Matou Moisés, 10/12/2026): se a mão pega algo, ela usa (o latão sobe até a boca e ele bebe). Não ponha um segundo objeto na outra mão só para preencher o quadro.
+
 ## Personagens em cena
 - **A boca vem das palavras:** `boca(personagem, t)` usa os tempos de cada palavra do `tempos.json`, abre e fecha em sílabas (~7 por segundo) e fecha no fim de cada palavra. **Só quem fala mexe a boca.**
 - A expressão e a pose mudam a cada fala (braços erguidos, apontar, virar de lado), pelas props `pose`, `bracoE`, `bracoD`, `cabeca`, `olhos`, `maoD`.

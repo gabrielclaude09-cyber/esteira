@@ -22,6 +22,9 @@ Referências de forma: `referencias/engenharia-reversa.md` seção 4 (como a câ
 - Nos trechos de tensão, um **pulso visual** curto (aberração e brilho) a cada ~0,4 s, como um batimento. Falha (glitch) e pixelização em momentos de pânico.
 - Opcional: começar pelo clímax (2–3 s), cortar para "X HORAS ANTES" e alcançar essa cena no ato 8.
 
+- **Objeto na mão tem uso** (pedido do Gabriel depois do ep01 de Quem Matou Moisés, 10/12/2026): pegou o latão, ele bebe num plano. Não pegue um segundo objeto para ficar segurando os dois sem motivo.
+- **Fala e imagem juntas:** a fala do plano combina com o que a câmera mostra nele (olhando a ameaça, ele não pergunta "Onde?").
+
 ## Ritmo dos planos
 - Troca de plano a cada 2,5 a 4 s (uma virada de cabeça conta como troca), nunca mais de 7 s no mesmo plano.
 - Cada plano se entende em menos de 1 s no celular: o que importa no centro e grande, uma ideia por enquadramento. Telas (celular, placas) com texto enorme e curto.

@@ -36,6 +36,7 @@ O casting é automático (decisão do Gabriel, 07/12/2026): ele julga as vozes a
 ## A5 Vozes do episódio
 1. **Um pedido por fala, um arquivo por fala:** `public/voz/epNN/<personagem>-<nn>.mp3`. Assim o tempo de cada fala sai exato, sem cortar áudio depois.
 2. **Emoção:** use as tags do Eleven v3 que vieram no roteiro (`[scared]`, `[whispers]`, `[shouts]`, `[angry]`, `[crying]`, `[sighs]`, `[laughs]`, `[gasps]`). Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]`; gere-as como fala à parte se precisar e anote para o sonoplasta deixá-las alguns dB acima.
+   - **Sussurro só no pensamento** (pedido do Gabriel depois do ep01 de Quem Matou Moisés, 10/12/2026): fala dita a outra pessoa sai em tom normal, assustado, nunca sussurrada, mesmo que o roteiro traga `[whispers]` (troque por `[scared]` no style). Sussurro e tom de pensamento só nas falas "(pensando)".
 3. **Volume igual:** `ffmpeg -i in.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 out.mp3`.
 4. **Duração real** de cada fala com `ffprobe`. Para transcrever palavra por palavra nas nossas falas isoladas, use o Whisper (ele erra quando há música por baixo, mas acerta em voz limpa).
 5. Leve as falas ao produtor para o Gabriel ouvir (A5). Ajuste pedido = gere só a fala pedida de novo, com outra tag ou texto, mantendo o arquivo antigo até ele aprovar.
