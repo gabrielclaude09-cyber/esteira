@@ -8,10 +8,13 @@ import { existsSync } from "node:fs";
 const NUVEM = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const BROWSER = existsSync(NUVEM) ? NUVEM : null;
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-const opts = { serveUrl, id: "Cenarios", browserExecutable: BROWSER, chromiumOptions: { gl: BROWSER ? "swangle" : "angle" } };
+const ID = process.argv[2] ?? "Cenarios", PASTA = ID === "Cenarios" ? "qa/cenarios" : "qa/cenarios-" + ID.replace("Cenarios", "").toLowerCase();
+const SO = process.argv[3]?.split(",").map(Number);
+const opts = { serveUrl, id: ID, browserExecutable: BROWSER, chromiumOptions: { gl: BROWSER ? "swangle" : "angle" } };
 const composition = await selectComposition(opts);
-fs.mkdirSync("qa/cenarios", { recursive: true });
+fs.mkdirSync(PASTA, { recursive: true });
 for (let frame = 0; frame < composition.durationInFrames; frame++) {
-  await renderStill({ ...opts, composition, frame, output: `qa/cenarios/c${frame}.jpg`, imageFormat: "jpeg", jpegQuality: 82, scale: 0.5 });
+  if (SO && !SO.includes(frame)) continue;
+  await renderStill({ ...opts, composition, frame, output: `${PASTA}/c${frame}.jpg`, imageFormat: "jpeg", jpegQuality: 82, scale: 0.5 });
   console.log("ok", frame);
 }

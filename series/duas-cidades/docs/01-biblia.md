@@ -89,6 +89,7 @@ Rádio conta "três… dois…" com voz de Molhado; o carro sai do túnel e frei
 |---|---|
 | 1 — (ep01, fora da esteira) | chegar pelo túnel; a cidade sorridente manda descer; os Molhados chegam mais perto a cada virada de cabeça; a mesa posta; um Molhado segura a mão do Bento |
 | 2 — "Os 300 degraus" | subir a escadaria DE COSTAS (não dar as costas aos Molhados), contando os degraus; a mãe some no escuro e a voz dela chama de baixo; Bento começa a virar Molhado; no topo, o portão dos secos fecha para quem está molhado |
+| 3 — "O farol" (FINAL) | dentro da Cidade de Cima quem está seco é o inimigo; os retratos e o caderno da prefeitura revelam o Prefeito eterno e a mãe que fugiu em 1996; a manivela; o bondinho por cima do mar que voltou; as 10 voltas no farol |
 
 **Ideias de problemas futuros:** os pratos com os nomes da família (quem escreveu?); o caderno de registros da prefeitura (a família anterior entregue); a mãe que voltou "diferente" e não seca; as crianças da corda e a cantiga que conta quem falta; a manivela do farol e a travessia do trecho aberto de lodo durante a maré.
 
@@ -112,6 +113,13 @@ Rádio conta "três… dois…" com voz de Molhado; o carro sai do túnel e frei
 - **Escadaria (à esquerda do mirante):** 300 degraus de pedra com lodo, corrimão de ferro, placa no pé "300 DEGRAUS"; patamar no meio com placa "DEGRAU 200"; placa pintada à mão "QUANDO A BANDA TOCAR… SUBA."; no topo, **portão de ferro com cadeado, enfeitado de flores**.
 - **Cidade de Cima:** PREFEITURA (relógio na fachada), praça com canteiros, casas de cal com as janelas do lado do mar tampadas com tijolo.
 - **Cidade de Baixo:** PRAÇA com o CORETO (banda), IGREJA com o sino à esquerda, RUA DAS MESAS em frente, CASARÃO no fim da rua, FAROL na ponta, à direita, depois do lodo aberto.
+
+## Lugares do episódio final (Parte 3), objeto por objeto
+- **Prefeitura por dentro (gabinete):** placa "GABINETE DO PREFEITO" na porta; parede de 4 retratos "PREFEITO OTÁVIO — 1926 / 1961 / 1996 / 2026" (o mesmo rosto); mesa de madeira escura com o **caderno de registros** aberto, tinteiro e pena, carimbo, máquina de escrever, telefone antigo; cadeira de espaldar alto; **caixa de vidro com a MANIVELA DO FAROL — 10 VOLTAS**; foto antiga do bondinho descendo até o farol; mapa "AS DUAS CIDADES" na parede; relógio de pêndulo; estante de livros; arquivo de gavetas; cofre; quadro de chaves; bandeira da cidade no mastro; busto do Prefeito; tapete vermelho; lustre aceso; dois vasos de flores; cabideiro com chapéu; janela do lado do mar tampada com tijolo. Porta virada para a praça; a saída para o mirante é pela direita.
+- **Mirante (à direita do topo da escada):** guarda-corpo de ferro, binóculo de moedas enferrujado, placa "MIRANTE — BEM-VINDOS À CIDADE DE CIMA", dois bancos, lampiões, lixeira, canteiro de flores, o **carro da família** parado de porta aberta (do ep01), a estação do **bondinho** (dois postes, roda do cabo, casinha do freio, cabine enferrujada) e a placa "BONDINHO DO FAROL — DESATIVADO". Lá embaixo, o mar de volta: só a torre da igreja, telhados, mastros de barcos e o farol (à direita) saem da água; os Molhados em fileiras com água no peito.
+- **Bondinho por dentro:** cabine de ferro com 4 janelas de vidro rachado, banco de madeira, alavanca do freio, placa "LOTAÇÃO 6 PESSOAS", corrente, lampião apagado, algas no teto, poça no chão.
+- **Farol (varanda e sala da lente):** grade da varanda com cracas, porta de ferro, a **lente grande** em anéis de vidro, o pedestal com o **encaixe da manivela**, cúpula e cata-vento, sino de neblina, boia salva-vidas, lata de querosene, caixa de ferramentas, lampião velho, rolo de corda, livro de bordo numa mesinha, banquinho, alçapão da escada caracol, bandeira rasgada, algas e cracas, as mãos dos Molhados subindo pela grade.
+- **Depois do farol aceso:** o facho branco varrendo o mar; a Cidade de Cima apagando as lanternas uma a uma, coberta pela névoa que sobe o penhasco; amanhecer cor-de-rosa e cinza no horizonte.
 
 ## Objetos que viram contagem
 - **Os 300 degraus** (contados em voz alta na subida).

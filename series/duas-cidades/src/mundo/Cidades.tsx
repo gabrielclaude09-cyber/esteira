@@ -30,17 +30,17 @@ export const ALVOS: Record<string, V3> = {
   escada_sobe: [ESCADA_X, 2.2, -9], coreto: [4, 2, 6], igreja: [-10, 4, 3],
 };
 
-const M = ({ cor, map, lado, brilho }: { cor: string; map?: THREE.Texture; lado?: THREE.Side; brilho?: number }) =>
+export const M = ({ cor, map, lado, brilho }: { cor: string; map?: THREE.Texture; lado?: THREE.Side; brilho?: number }) =>
   <meshToonMaterial gradientMap={GRAD} color={map ? "#ffffff" : cor} map={map} side={lado} emissive={cor} emissiveIntensity={brilho ?? 0} />;
-const Plano = ({ p, r, w, h, cor, map }: { p: V3; r?: V3; w: number; h: number; cor: string; map?: THREE.Texture }) => (
+export const Plano = ({ p, r, w, h, cor, map }: { p: V3; r?: V3; w: number; h: number; cor: string; map?: THREE.Texture }) => (
   <mesh position={p} rotation={r} receiveShadow><planeGeometry args={[w, h]} /><M cor={cor} map={map} /></mesh>
 );
-const Bloco = ({ p, s, cor, map, r }: { p: V3; s: V3; cor: string; map?: THREE.Texture; r?: V3 }) => (
+export const Bloco = ({ p, s, cor, map, r }: { p: V3; s: V3; cor: string; map?: THREE.Texture; r?: V3 }) => (
   <mesh position={p} rotation={r}><boxGeometry args={s} /><M cor={cor} map={map} /></mesh>
 );
 
 // ---------- texturas ----------
-const T = {
+export const T = {
   lodo: () => tex("lodo-praca", (c, w) => {
     c.fillStyle = "#2A3329"; c.fillRect(0, 0, w, w);
     for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(${40 + rnd(i) * 30},${55 + rnd(i + 1) * 25},${42 + rnd(i + 2) * 20},0.6)`; c.beginPath(); c.ellipse(rnd(i + 3) * w, rnd(i + 4) * w, 10 + rnd(i + 5) * 30, 6 + rnd(i + 6) * 16, rnd(i + 7) * 3, 0, Math.PI * 2); c.fill(); }
@@ -148,14 +148,14 @@ export const Ceu = ({ y = 0 }: { y?: number }) => {
 /** `k` 0 = embaixo, 1 = em cima (passa aos poucos na subida). */
 export const Nevoa = ({ k = 0 }: { k?: number }) => <fogExp2 attach="fog" args={[new THREE.Color("#0F181B").lerp(new THREE.Color("#2E2A34"), k), 0.028 + (0.008 - 0.028) * k]} />;
 /** Névoa rasteira: lençóis claros e transparentes perto do chão. */
-const Rasteira = ({ p, w }: { p: V3; w: number }) => {
+export const Rasteira = ({ p, w }: { p: V3; w: number }) => {
   const tx = useCanvas(128, 128, (c) => { const h = c.createRadialGradient(64, 64, 0, 64, 64, 64); h.addColorStop(0, "rgba(255,255,255,1)"); h.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = h; c.fillRect(0, 0, 128, 128); }, "nevoa-rasteira");
   return <mesh position={p} rotation={[-Math.PI / 2, 0, rnd(p[0] + p[2]) * 3]} userData={{ sem: true }}><planeGeometry args={[w, w * 0.6]} /><meshBasicMaterial map={tx} color="#9DB2AE" transparent opacity={0.22} depthWrite={false} /></mesh>;
 };
 
 // ---------- o fundo do mar exposto ----------
 /** Cracas: um punhado de cones claros grudados numa superfície (normal +z local). */
-const Cracas = ({ p, r = [0, 0, 0], n = 9, s = 1 }: { p: V3; r?: V3; n?: number; s?: number }) => (
+export const Cracas = ({ p, r = [0, 0, 0], n = 9, s = 1 }: { p: V3; r?: V3; n?: number; s?: number }) => (
   <group position={p} rotation={r}>{[...Array(n)].map((_, i) => <mesh key={i} position={[(rnd(i + p[0] * 3) - 0.5) * 0.4 * s, (rnd(i + 7 + p[1]) - 0.5) * 0.3 * s, 0]} rotation={[Math.PI / 2, 0, 0]}>
     <coneGeometry args={[0.035 * s * (0.6 + rnd(i + 3)), 0.05 * s, 6]} /><M cor={i % 3 ? "#A9A496" : "#8E8A7E"} /></mesh>)}</group>
 );
@@ -187,7 +187,7 @@ const Ancora = ({ p, ry }: { p: V3; ry: number }) => (
   </group>
 );
 /** Barco de pesca encalhado, tombado de lado, com o mastro quebrado e o nome no casco. */
-const Barco = ({ p, ry, s = 1, nome }: { p: V3; ry: number; s?: number; nome?: string }) => (
+export const Barco = ({ p, ry, s = 1, nome }: { p: V3; ry: number; s?: number; nome?: string }) => (
   <group position={p} rotation={[0, ry, 0]} scale={s}>
     <group rotation={[0, 0, 0.42]} position={[0, 0.55, 0]}>
       <mesh rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.75]}><cylinderGeometry args={[1.1, 1.1, 5, 16, 1, true, Math.PI, Math.PI]} /><M cor="#3A2E22" map={T.madeiraPodre()} lado={THREE.DoubleSide} /></mesh>
@@ -304,7 +304,7 @@ export const Caranguejo = ({ p, ry = 0 }: { p: V3; ry?: number }) => (
   </group>
 );
 
-export const PracaBaixo = () => (
+export const PracaBaixo = ({ semFarol = false }: { semFarol?: boolean } = {}) => (
   <group>
     <Plano p={[0, 0, 4]} r={[-Math.PI / 2, 0, 0]} w={60} h={50} cor="#2A3329" map={T.lodo()} />
     <Coreto />
@@ -320,7 +320,7 @@ export const PracaBaixo = () => (
     <Barco p={[-11, 0, 22]} ry={-0.3} s={1.6} />
     <Ancora p={[2.8, 0.05, 3.2]} ry={0.8} />
     <Baleia p={[3, 0, 17]} ry={0.25} />
-    <Farol p={[24, 0, 30]} />
+    {!semFarol && <Farol p={[24, 0, 30]} />}
     {[[-3, 0, 2], [8, 0, 3]].map((q, i) => <Rede key={"r" + i} p={[q[0] + 0.2, 3.3, q[2] + 0.1]} r={[0, i * 0.8, 0.05]} />)}
     {[...Array(14)].map((_, i) => <Peixe key={"f" + i} p={[(rnd(i + 200) - 0.5) * 18, 0.06, -1 + rnd(i + 201) * 14]} ry={rnd(i + 202) * 6} />)}
     {[...Array(12)].map((_, i) => <Estrela key={"e" + i} p={[(rnd(i + 300) - 0.5) * 16, 0.0, -2 + rnd(i + 301) * 13]} ry={rnd(i + 302) * 6} />)}
@@ -394,7 +394,7 @@ export const AguaSubindo = ({ nivel, t }: { nivel: number; t: number }) => (
 );
 
 // ---------- Cidade de Cima: o topo e o portão ----------
-const Flor = ({ p, cor }: { p: V3; cor: string }) => (
+export const Flor = ({ p, cor }: { p: V3; cor: string }) => (
   <group position={p}>{[0, 1, 2, 3, 4].map((i) => { const a = (i / 5) * Math.PI * 2; return <Bola key={i} p={[Math.sin(a) * 0.035, Math.cos(a) * 0.035, 0]} r={0.028} cor={cor} />; })}<Bola p={[0, 0, 0.012]} r={0.02} cor="#F2D46B" /></group>
 );
 const CasaCima = ({ p, ry, w = 5, semente }: { p: V3; ry: number; w?: number; semente: number }) => (
@@ -413,7 +413,7 @@ const CasaCima = ({ p, ry, w = 5, semente }: { p: V3; ry: number; w?: number; se
     <Bola p={[0, 0.02 + rnd(semente) * 0, 0]} r={0.001} cor="#000" />
   </group>
 );
-const Lampiao = ({ p }: { p: V3 }) => (
+export const Lampiao = ({ p }: { p: V3 }) => (
   <group position={p}>
     <Cil p={[0, 1.5, 0]} r1={0.05} r2={0.07} h={3} cor="#2A2A2E" seg={8} />
     <Caixa p={[0, 3.15, 0]} s={[0.3, 0.4, 0.3]} cor="#FFD58A" emissivo={1.2} />
@@ -448,7 +448,7 @@ export const Portao = ({ abertura = 0 }: { abertura?: number }) => {
     </group>
   );
 };
-export const Topo = () => {
+export const Topo = ({ semPrefeitura = false }: { semPrefeitura?: boolean } = {}) => {
   const y = Y_TOPO, z = Z_PORTAO;
   return (
     <group>
@@ -463,7 +463,7 @@ export const Topo = () => {
       <CasaCima p={[ESCADA_X - 6, y, z - 8]} ry={0.25} semente={1} />
       <CasaCima p={[ESCADA_X + 6.5, y, z - 8.5]} ry={-0.3} w={6} semente={2} />
       {/* a prefeitura com o relógio, ao fundo */}
-      <group position={[ESCADA_X, y, z - 13]}>
+      {!semPrefeitura && <group position={[ESCADA_X, y, z - 13]}>
         <Bloco p={[0, 3.2, 0]} s={[8, 6.4, 4]} cor="#EDE6D6" map={T.cal()} />
         <Bloco p={[0, 7.4, 0]} s={[2.4, 2.4, 2.4]} cor="#EDE6D6" map={T.cal()} />
         <Cil p={[0, 7.5, 1.22]} r={[Math.PI / 2, 0, 0]} r1={0.7} h={0.05} cor="#F7F3EA" />
@@ -471,7 +471,7 @@ export const Topo = () => {
         <Placa p={[0, 5.6, 2.03]} texto="PREFEITURA" w={2.6} h={0.5} fundo="#A8553A" cor="#F7F3EA" fonte={90} />
         {[-3, -1.5, 1.5, 3].map((x) => <Caixa key={x} p={[x, 2.6, 2.01]} s={[0.8, 1.4, 0.04]} cor="#FFCF7A" emissivo={0.8} />)}
         {[-3, -1.5, 1.5, 3].map((x) => <Caixa key={"j" + x} p={[x, 4.4, 2.01]} s={[0.7, 0.9, 0.04]} cor={x > 0 ? "#FFCF7A" : "#3A5A7A"} emissivo={x > 0 ? 0.7 : 0} />)}
-      </group>
+      </group>}
       {[-2.4, 2.4].map((x) => <Lampiao key={x} p={[ESCADA_X + x, y, z - 2.2]} />)}
       {[-4.5, 4.5].map((x) => <Lampiao key={"l" + x} p={[ESCADA_X + x, y, z - 9]} />)}
       <CasaCima p={[ESCADA_X - 12, y, z - 4]} ry={1.0} semente={3} />
