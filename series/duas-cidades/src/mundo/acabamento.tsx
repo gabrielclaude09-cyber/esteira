@@ -33,6 +33,8 @@ export const Sombras = () => {
       if (!(o instanceof THREE.Mesh) || o.userData.sombra) return;
       o.userData.sombra = true;
       o.castShadow = o.receiveShadow = !o.userData.contorno;
+      // as mãos do POV não fazem sombra (a lanterna sai do celular, atrás delas)
+      for (let p = o.parent; p; p = p.parent) if (p.userData.semSombra) { o.castShadow = false; break; }
     });
   });
   return null;

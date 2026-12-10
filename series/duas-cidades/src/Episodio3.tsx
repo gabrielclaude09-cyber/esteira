@@ -13,7 +13,7 @@ const Camera = ({ t }: { t: number }) => {
   cam.rotation.set(c.pitch, c.yaw, c.roll, "YXZ");
   cam.updateMatrixWorld();
   return (
-    <group position={c.pos} rotation={[c.pitch, c.yaw, c.roll, "YXZ"]}>
+    <group position={c.pos} rotation={[c.pitch, c.yaw, c.roll, "YXZ"]} userData={{ semSombra: true }}>
       <MaosPOV t={t} c={c} />
     </group>
   );

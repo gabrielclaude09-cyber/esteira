@@ -116,8 +116,8 @@ const ESQ_DIA = esquerdaDe(FW_DIA);
 /** O horizonte, um pouco à direita (o Bento entra no canto do quadro). */
 const HORIZONTE = somar(somar(somar(AM, vezes(FW_DIA, 60)), vezes(ESQ_DIA, -14)), [0, -12, 0]);
 const BD = chao(somar(somar(AM, vezes(ESQ_DIA, -0.35)), vezes(FW_DIA, 0.6)), YV);
-/** Bento correndo ao lado: meio passo atrás e à esquerda do Davi. */
-const aoLado = (t: number): V3 => { const p = posBase(t - 0.25); return chao(somar(p, vezes(esquerdaDe(andando(t)), 0.55)), p[1] - 1.6); };
+/** Bento correndo ao lado: meio passo à frente e à esquerda (o Davi vai puxando a capa dele). */
+const aoLado = (t: number): V3 => { const p = posBase(t + 0.35); return chao(somar(p, vezes(esquerdaDe(andando(t)), 0.5)), p[1] - 1.6); };
 const BENTO_CAB = (s: number) => naCabine(s, -0.55, 0.62, 0);
 export const posBento = (t: number): V3 => {
   if (t < m(0.3)) return B0;
@@ -143,7 +143,7 @@ const ENCAIXE = noFarol(0.65, 0.7, 0);
 const voltas = (t: number) => 10 * Math.pow(clamp((t - GIRA[0]) / (GIRA[1] - GIRA[0])), 1.3);
 const punho = (t: number): V3 => {
   const th = voltas(t) * Math.PI * 2;
-  return somar(somar(somar(ENCAIXE, vezes(U, 0.32)), vezes(VH, 0.25 * Math.cos(th))), [0, 0.25 * Math.sin(th), 0]);
+  return somar(somar(somar(ENCAIXE, vezes(U, 0.32)), vezes(VH, -0.25 * Math.cos(th))), [0, -0.25 * Math.sin(th), 0]);
 };
 
 // ---------- câmera ----------
@@ -163,7 +163,7 @@ const A = {
   bondinho: [9, Y + 1.6, Z + 4.6] as V3, placa: [7.5, Y + 2.2, Z + 3.6] as V3, farol_longe: [14, 20, 0] as V3, cabine_porta: naCabine(0, 1.2, 0, 1.0),
   molhados_agua: [19, 1.0, 6] as V3, molhados_farol: [19, 1.0, 19] as V3, mirante: somar(PM, [0, 1.5, 0]),
   plataforma: noFarol(3.4, -2.2, 0), escada: noFarol(3.52, 0.2, 0), luneta: somar(BASE_LUNETA, [0, 1.3, 0]), porta_sala: noFarol(2.3, 1.2, 0),
-  encaixe: ENCAIXE, porta_fora: noFarol(3.4, 0.5, 0.05), grade: noFarol(3.4, 0.9, 0.5), lente: noFarol(0, 1.9, 0), mar_facho: [19.5, 1.3, 18] as V3,
+  encaixe: ENCAIXE, girar: noFarol(0.55, 0.95, 0.22), porta_fora: noFarol(3.4, 0.5, 0.05), grade: noFarol(3.4, 0.9, 0.5), lente: noFarol(0, 1.9, 0), mar_facho: [19.5, 1.3, 18] as V3,
   pela_luneta: somar(OCULAR, vezes(EIXO_LUNETA, 5)), mao_bento: (t: number, p: V3) => somar(somar(p, vezes(ESQ_L, 0.7)), [U[0] * 0.35, -0.75, U[2] * 0.35]),
   ombro: somar(somar(somar(AM, vezes(FW_DIA, 2 * Math.cos(0.96))), vezes(ESQ_DIA, 2 * Math.sin(0.96))), [0, -1.15, 0]), horizonte: HORIZONTE,
 };
@@ -196,12 +196,13 @@ const PASSOS: Passo[] = [
   { t: 45.75, alvo: A.farol_longe, dur: 0.3, real: true }, // o mar de volta e o farol
   { t: 46.5, alvo: A.cabine_porta, dur: 0.3, real: true },
   { t: 47.3, alvo: (t) => bolaAlavanca(t), dur: 0.3, real: true }, // 15 a alavanca do freio
-  { t: m(49.2), alvo: A.molhados_agua, dur: 0.4, real: true }, // pela janela: os Molhados na água
+  { t: 48.55, alvo: A.molhados_agua, dur: 0.4, real: true }, // pela janela: os Molhados na água
   { t: 54.2, alvo: A.mirante, dur: 0.4 }, // 17 para trás e para cima: o Prefeito no mirante
   { t: 59.7, alvo: A.molhados_farol, dur: 0.3 }, // 18
   { t: 63.0, alvo: A.plataforma, dur: 0.3 }, // 19
   { t: 63.9, alvo: (t) => somar(posBento(t), [0, 0.65, 0]), dur: 0.4 }, // o Bento olhando as mãos
   { t: 65.75, alvo: A.escada, dur: 0.4, real: true }, // 20 a escada de ferro
+  { t: 66.5, alvo: (t, p) => somar(p, [-U[0], 0.9, -U[2]]), dur: 0.35, real: true }, // sobe olhando os degraus de cima
   { t: 67.95, alvo: A.luneta, dur: 0.3, real: true }, // em cima: passa pela luneta
   { t: 68.45, alvo: rostoMae, dur: 0.4, real: true }, // 21 a mãe de costas pela porta
   { t: 72.9, alvo: A.encaixe, dur: 0.3 },
@@ -209,9 +210,9 @@ const PASSOS: Passo[] = [
   { t: 78.0, alvo: (t) => somar(posMae(t), [0, 1.0, 0]), dur: 0.3 }, // 22 as mãos dela
   { t: 78.9, alvo: rostoMae, dur: 0.3 },
   { t: 80.9, alvo: A.porta_fora, dur: 0.3, real: true }, // 23 a água na varanda
-  { t: 81.6, alvo: A.encaixe, dur: 0.4, real: true }, // 24
+  { t: 81.6, alvo: A.girar, dur: 0.4, real: true }, // 24
   { t: 88.4, alvo: A.grade, dur: 0.3 }, // 25 as mãos na grade
-  { t: 89.4, alvo: A.encaixe, dur: 0.3 },
+  { t: 89.4, alvo: A.girar, dur: 0.3 },
   { t: 90.5, alvo: A.lente, dur: 0.3 }, // 26 a lente acende
   { t: 89.5, alvo: A.mar_facho, dur: 0.5, real: true }, // sai pela porta: o facho varre o mar
   { t: 92.2, alvo: A.luneta, dur: 0.4, real: true }, // vai até a luneta
@@ -283,12 +284,13 @@ const naCamera = (c: Cam, w: V3): V3 => {
 const CelularDavi = () => (
   <group position={[0, 0.06, 0.03]} rotation={[-0.25, 0, 0]}>
     <Caixa p={[0, 0, 0]} s={[0.076, 0.156, 0.012]} cor="#1A2228" />
-    <mesh position={[0, 0, 0.0065]}><planeGeometry args={[0.068, 0.142]} /><meshBasicMaterial color="#141C26" toneMapped={false} /></mesh>
+    <mesh position={[0, 0, 0.0065]}><planeGeometry args={[0.068, 0.142]} /><meshBasicMaterial color="#2A3A52" toneMapped={false} /></mesh>
+    <mesh position={[0, -0.03, 0.007]}><circleGeometry args={[0.016, 20]} /><meshBasicMaterial color="#F2E6B0" toneMapped={false} /></mesh>
   </group>
 );
 /** A manivela de ferro na mão (coordenadas de câmera): o eixo para a frente, o braço e o punho de madeira na ponta. */
 const ManivelaNaMao = ({ p }: { p: V3 }) => (
-  <group position={p} rotation={[-0.5, 0.2, -0.5]}>
+  <group position={p} rotation={[-2.3, 0, 0.3]}>
     <Cil p={[0, 0.13, 0]} r1={0.018} h={0.3} cor="#4A4A50" seg={8} />
     <Caixa p={[0.08, 0.28, 0]} s={[0.17, 0.035, 0.035]} cor="#4A4A50" />
     <Cil p={[0.16, 0.28, 0.05]} r={[Math.PI / 2, 0, 0]} r1={0.022} h={0.1} cor="#8A4A28" seg={8} />
@@ -307,7 +309,7 @@ const ManivelaNaLente = ({ t }: { t: number }) => (
 
 // ---------- mãos do POV (coordenadas de câmera) ----------
 const FORA_E: V3 = [-0.22, -0.62, -0.3], FORA_D: V3 = [0.22, -0.62, -0.3];
-const SEGURA_E: V3 = [-0.22, -0.38, -0.4], CEL_D: V3 = [0.17, -0.29, -0.42];
+const SEGURA_E: V3 = [-0.24, -0.47, -0.4], CEL_D: V3 = [0.17, -0.29, -0.42];
 export const MaosPOV = ({ t, c }: { t: number; c: Cam }) => {
   if (c.luneta) return null;
   const tr = PULSO.some(([a, b]) => em(t, a, b)) ? 0.006 * Math.sin(t * 47) : 0;
@@ -360,12 +362,12 @@ export const MaosPOV = ({ t, c }: { t: number; c: Cam }) => {
     if (t > 66.4 && t < 68.0) { const f = Math.sin((t - 66.4) * Math.PI * 3); mao = [-0.17, -0.12 + 0.07 * f, -0.36]; } // 20 os degraus da escada de ferro
     if (t > NA_MANIVELA[1]) mao = lerp3(mao, w(ENCAIXE), entre(t, NA_MANIVELA[1], GIRA[0]));
     esq = E(mao, 0.8);
-    extra = <ManivelaNaMao p={somar(mao, [0.02, 0.02, 0])} />;
+    if (!(t > 66.4 && t < 68.0)) extra = <ManivelaNaMao p={somar(mao, [0.02, 0.02, 0])} />;
   }
   if (t > 66.4 && t < 68.0 && dir) { const f = Math.sin((t - 66.4) * Math.PI * 3); dir = D([0.17, -0.12 - 0.07 * f, -0.36], 0.6, [0, 1, -0.25], celular); }
   if (t >= GIRA[0] && t < 89.3) { // 24–25 as duas mãos giram a manivela
     const k = punho(Math.min(t, GIRA[1]));
-    esq = E(w(somar(k, [0, 0.05, 0])), 0.85, [0.3, 0.2, -1]);
+    esq = E(w(somar(somar(ENCAIXE, vezes(U, 0.12)), [0, 0.1, 0])), 0.7, [0.3, -0.3, -1]);
     dir = D(lerp3(FORA_D, w(somar(k, [0, -0.02, 0])), entre(t, BOLSO[1], GIRA[0] + 0.15)), 0.85, [-0.3, 0.2, -1]);
   } else if (t >= BOLSO[1] && t < GIRA[0]) dir = D(lerp3(FORA_D, w(punho(GIRA[0])), entre(t, BOLSO[1], GIRA[0])), 0.4);
   if (t >= 92.7 && t < 96.0) { // 27 as mãos na luneta
@@ -384,8 +386,8 @@ export const MaosPOV = ({ t, c }: { t: number; c: Cam }) => {
     const mao = lerp3(somar(OMBRO_DIA, somar(vezes(FW_DIA, -0.3), [0, 0.25, 0])), OMBRO_DIA, chega);
     const ombro = somar(somar(somar(AM, vezes(FW_DIA, -0.55)), vezes(ESQ_DIA, 0.35)), [0, -0.12, 0]);
     extra = <>
-      <BracoPOV lado={1} mao={w(mao)} ombro={w(ombro)} dedos={w(somar(mao, vezes(FW_DIA, 0.3))).map((v, i) => v - w(mao)[i] - (i === 1 ? 0.4 : 0)) as V3} fecha={0.35} manga={TRAJE.mae.casaco} pele="#7E9088" />
-      {[0, 1, 2].map((i) => { const f = ((t * 1.3 + i * 0.37) % 1); return <Bola key={i} p={w(somar(mao, [0.02 * i, -0.06 - f * 0.4, 0.03]))} r={0.006} s={[1, 1.6, 1]} cor="#BFE8DA" />; })}
+      <BracoPOV lado={1} mao={w(mao)} ombro={w(ombro)} dedos={w(somar(mao, vezes(FW_DIA, 0.3))).map((v, i) => v - w(mao)[i] - (i === 1 ? 0.4 : 0)) as V3} fecha={0.35} manga="#0E1426" pele="#8C6A5C" />
+      {[0, 1, 2, 3, 4].map((i) => { const f = ((t * 1.3 + i * 0.23) % 1); return <Bola key={i} p={w(somar(mao, [0.025 * (i - 2), -0.05 - f * 0.4, 0.03]))} r={0.01} s={[1, 1.6, 1]} cor="#BFE8DA" />; })}
     </>;
   }
   return <><pointLight position={[0, -0.05, -0.15]} intensity={0.9} distance={0.9} decay={2} color="#E8D9A8" />{dir}{esq}{extra}</>;
@@ -532,7 +534,7 @@ export const Mundo = ({ t }: { t: number }) => {
         {fase === "mirante" && <LuzBaixo k={0.3} />}
       </>}
       {c.luneta && <><LuzCima k={0.55} /><Luz pos={somar(somar(ROSTO_PM, vezes(PARA_FAROL, 9)), [0, 2, 0])} alvo={ROSTO_PM} intensidade={3.2} cor="#FFF4D0" angulo={0.45} /></>}
-      {(fase === "cabine" || fase === "farol" || fase === "mirante") && <Luz pos={[20, 32, z0 + 6]} alvo={[20, 0, z0 + 6]} intensidade={1.8} cor="#A8D0C8" angulo={0.55} />}{/* a lua em cima dos Molhados */}
+      {(fase === "cabine" || fase === "farol" || fase === "mirante") && <Luz pos={[20, 32, z0 + 6]} alvo={[20, 0, z0 + 6]} intensidade={fase === "cabine" ? 3.4 : 1.8} cor="#A8D0C8" angulo={0.55} />}{/* a lua em cima dos Molhados */}
       {fase === "cabine" && <pointLight position={[5.2, Y + 3.2, Z + 3.2]} intensity={4} distance={12} decay={1.5} color="#FFD58A" />}
       {dia ? <CeuAmanhecer y={cam[1] - 1.6} /> : <Ceu y={cam[1] - 1.6} />}
       <Nevoa k={fase === "cabine" || c.luneta ? 1 : embaixo ? 0.75 : 1} />
