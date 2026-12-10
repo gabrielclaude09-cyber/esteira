@@ -11,6 +11,7 @@ import * as K from "./cenarios/cozinha";
 import * as QT from "./cenarios/quintal";
 import * as R from "./cenarios/rua";
 import * as E from "./cenarios/estrada";
+import * as P from "./cenarios/praca";
 import { LuzFora } from "./cenarios/fora-pecas";
 import { LuzCasa } from "./cenarios/casa-pecas";
 
@@ -130,6 +131,20 @@ CENARIOS.estrada = {
     <LuzFora hora={a.hora} clima={a.clima} foco={a.etiquetas ? [0, 0, -50] : [a.pos[0], 0, a.pos[2] - 14]} mapa={a.etiquetas} raio={a.etiquetas ? 70 : 30} />
     <E.Estrada hora={a.hora} clima={a.clima} mapa={a.etiquetas} />
     {a.etiquetas && <Etiquetas encaixes={E.ENCAIXES} escala={3.2} />}
+  </>,
+};
+
+CENARIOS.praca = {
+  angulos: [
+    { arquivo: "1-dia", titulo: "No meio da praça · dia", pos: P.OLHOS.meio, alvo: [1.5, 4.5, -40], hora: "dia" },
+    { arquivo: "1-noite", titulo: "No meio da praça · noite", pos: P.OLHOS.meio, alvo: [1.5, 4.5, -40], hora: "noite" },
+    { arquivo: "2", titulo: "Na escadaria da igreja · noite", pos: P.OLHOS.escadaria, alvo: [1, 1.2, -8], hora: "noite" },
+    { arquivo: "3", titulo: "Mapa (copas escondidas) · encaixes", pos: [0, 58, 18], alvo: [0, 0, -17], hora: "dia", etiquetas: true, fov: 62 },
+  ],
+  cena: (a) => <>
+    <LuzFora hora={a.hora} clima={a.clima} foco={[0, 0, -18]} mapa={a.etiquetas} raio={34} />
+    <P.Praca hora={a.hora} clima={a.clima} mapa={a.etiquetas} />
+    {a.etiquetas && <Etiquetas encaixes={P.ENCAIXES} escala={2.4} />}
   </>,
 };
 
