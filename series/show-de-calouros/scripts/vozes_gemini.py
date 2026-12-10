@@ -25,7 +25,7 @@ DESCRICAO = {
     "tio": ("male", "A 1980s Brazilian TV game-show host, theatrical announcer voice, cheerful drawling showman with an uncanny, creepy edge, like a clown who smiles too much. Native Brazilian Portuguese."),
 }
 ESTADO = {  # tag do roteiro -> direção contínua (style)
-    "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
+    "calm": "calm, steady, clear", "serious": "serious, grounded, firm", "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
     "excited": "excited", "crying": "crying, voice breaking", "showman": "booming game-show host, theatrical",
     "sweetly": "sickly sweet, fake kindness", "cold": "cold, flat and menacing", "mocking": "mocking, sarcastic",
 }

@@ -26,7 +26,7 @@ BASE = {"moises": "young man, 22, medium-low voice, " + CARIOCA,
         "narrador": "Brazilian TV football commentator, explosive goal call, stretched GOOOL",
         "todos": "a group of friends celebrating a goal together, loud chant"}
 ESTADO = {  # tag do roteiro -> direção contínua (style)
-    "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
+    "calm": "calm, steady, clear", "serious": "serious, grounded, firm", "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
     "excited": "excited", "crying": "crying, voice breaking", "showman": "booming game-show host, theatrical",
     "sweetly": "sickly sweet, fake kindness", "cold": "cold, flat and menacing", "mocking": "mocking, sarcastic",
     "eerie": "eerily over-cheerful, unnaturally happy, sing-song", "phone": "urgent, fast, talking on a bad phone line",
