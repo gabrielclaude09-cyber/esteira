@@ -14,6 +14,7 @@ import * as E from "./cenarios/estrada";
 import * as P from "./cenarios/praca";
 import * as ES from "./cenarios/escola";
 import * as FV from "./cenarios/favela";
+const chaoFV = FV.chao;
 import { LuzFora } from "./cenarios/fora-pecas";
 import { LuzCasa } from "./cenarios/casa-pecas";
 
@@ -166,17 +167,20 @@ CENARIOS.escola = {
 
 // BASE-FAVELA (Quem Matou Moisés?): os 4 ambientes conectados + o mapa do caminho
 const ROTA: Record<string, { p: V3; ry: number; nota: string }> = {
-  "1 QUARTO": { p: [-1.4, 3.2, 0.4], ry: 0, nota: "" }, "2 ESCADA DE FERRO": { p: [0.9, 4.2, 3.0], ry: 0, nota: "" }, "3 LAJE": { p: [0.6, 4.4, -3], ry: 0, nota: "" },
-  "4 ESCADA DE CIMENTO": { p: [4.5, 4.4, -2.6], ry: 0, nota: "" }, "5 BECO": { p: [5, 3.5, -10], ry: 0, nota: "" }, "6 ESCADARIA": { p: [5, 1, -22], ry: 0, nota: "" }, "7 VIA ÁPIA": { p: [-2, -1, -34.5], ry: 0, nota: "" },
+  "1 QUARTO": { p: [-5.5, 1, 1.5], ry: 0, nota: "" }, "2 ESCADA FERRO": { p: [-1.5, 3.5, 6.5], ry: 0, nota: "" }, "3 LAJE": { p: [-2.5, 2, -3.5], ry: 0, nota: "" },
+  "4 ESCADA CIMENTO": { p: [11, 0.5, 1], ry: 0, nota: "" }, "5 BECO": { p: [11, -1, -11], ry: 0, nota: "" }, "6 ESCADARIA": { p: [12, -6, -24], ry: 0, nota: "" }, "7 VIA ÁPIA": { p: [-9, -8, -35], ry: 0, nota: "" },
 };
 CENARIOS.favela = {
   angulos: [
     { arquivo: "1a-quarto", titulo: "1 · Quarto do Moisés · 16h", pos: [-0.25, 1.6, 1.75], alvo: [-2.3, 1.15, -0.4], hora: "dia", fov: 78, favela: { onde: "quarto", xis: 1, foco: [-1.4, 0, 0.5], raio: 8 } },
     { arquivo: "1b-quarto", titulo: "(virando para a porta)", pos: [-1.1, 1.65, 1.75], alvo: [-0.7, 1.05, -1.0], hora: "dia", fov: 90, favela: { onde: "quarto", xis: 1, foco: [-1.4, 0, 0.5], raio: 8 } },
+    { arquivo: "2b-laje", titulo: "(virando para o varal e a escada de ferro)", pos: [2.6, 4.4, -3.2], alvo: [-1.4, 3.2, 1.6], hora: "entardecer", fov: 82, favela: { onde: "laje", foco: [0.5, 2.8, -1], raio: 12 } },
     { arquivo: "2-laje", titulo: "2 · A laje · pôr do sol", pos: [0.9, 4.45, 1.9], alvo: [0.0, 3.9, -8], hora: "entardecer", fov: 80, favela: { onde: "laje", foco: [0.5, 2.8, -3], raio: 12 } },
-    { arquivo: "3-beco", titulo: "3 · Becos e escadaria · noite de jogo", pos: [5.0, 1.6, -4.6], alvo: [5.0, 0.2, -18], hora: "noite", fov: 74, favela: { onde: "beco", fogos: 0.7, foco: [5, 0, -12], raio: 14, jogo: { placar: "0 × 0", tempo: "40' 2ºT" } } },
+    { arquivo: "3-beco", titulo: "3 · Becos e escadaria · noite de jogo", pos: [5.15, 1.6, -5.4], alvo: [4.9, 0.3, -18], hora: "noite", fov: 74, favela: { onde: "beco", fogos: 0.7, foco: [5, 0, -12], raio: 14, jogo: { placar: "0 × 0", tempo: "40' 2ºT" } } },
+    { arquivo: "3b-beco", titulo: "(descendo a escadaria)", pos: [5.4, chaoFV(-19) + 1.6, -19], alvo: [4.6, chaoFV(-27) + 0.6, -27], hora: "noite", fov: 80, favela: { onde: "beco", fogos: 0.4, foco: [5, -3, -24], raio: 12 } },
+    { arquivo: "4b-via", titulo: "(mototáxis e a passarela)", pos: [4.0, -4.25, -30.9], alvo: [17, -4.7, -32.6], hora: "noite", fov: 80, favela: { onde: "via", foco: [12, -6, -33], raio: 14, jogo: { placar: "0 × 0", tempo: "40' 2ºT" } } },
     { arquivo: "4-via", titulo: "4 · Via Ápia · torcida", pos: [5.0, -4.4, -31.2], alvo: [-4, -4.6, -37.5], hora: "noite", fov: 76, favela: { onde: "via", foco: [0, -6, -35], raio: 18, jogo: { placar: "0 × 0", tempo: "40' 2ºT" } } },
-    { arquivo: "5-mapa", titulo: "O caminho sem cortes (de cima)", pos: [-8, 28, 6], alvo: [4, -1.5, -15], hora: "dia", fov: 62, etiquetas: true, favela: { onde: "mapa", mapa: true, foco: [1, 0, -16], raio: 30 } },
+    { arquivo: "5-mapa", titulo: "O caminho sem cortes (de cima)", pos: [-12, 31, 12], alvo: [2, -2, -14], hora: "dia", fov: 64, etiquetas: true, favela: { onde: "mapa", mapa: true, rota: true, foco: [1, 0, -16], raio: 30 } },
   ],
   cena: (a) => <>
     <FV.LuzFavela hora={a.hora} foco={a.favela?.foco} raio={a.favela?.raio} onde={a.favela?.onde} />

@@ -7,9 +7,9 @@ Cenário: "base-favela" (QUARTO → escada de ferro → LAJE → escada de cimen
 | Etapa | Episódio | Situação | Data | Observação |
 |---|---|---|---|---|
 | A1 Bíblia | — | aprovado | 2026-12-10 | Escrita e enviada pelo Gabriel. Salva em docs/01-biblia.md. |
-| A2 Roteiro | ep01 | em revisão | 2026-12-10 | "O mesmo domingo", segue a seção 5 da bíblia. |
-| A7 Fichas | — | em produção | 2026-12-10 | Arquétipos de base-personagens + camada da série. |
-| Base-favela | — | em produção | 2026-12-10 | 4 ambientes conectados; prévia ao Gabriel antes de animar. |
+| A2 Roteiro | ep01 | com o Gabriel | 2026-12-10 | "O mesmo domingo", seção 5 da bíblia. revisor-roteiro: 2 rodadas, ajustes feitos. 32 falas, ~2 min. |
+| A7 Fichas | — | com o Gabriel | 2026-12-10 | 8 personagens (camadas em base-personagens/src/elenco.ts). revisor-quadros: ajustes feitos. |
+| Base-favela | — | com o Gabriel | 2026-12-10 | base-cenarios/src/cenarios/favela.tsx, 9 ângulos (node scripts/angulos.mjs favela). Vira base fixa após o ok. |
 
 ## Desempenho
 | Episódio | Audiência | Opção vencedora | Data |

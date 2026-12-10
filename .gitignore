@@ -5,3 +5,4 @@ node_modules/
 __pycache__/
 entregas/
 base-personagens/node_modules
+series/*/node_modules

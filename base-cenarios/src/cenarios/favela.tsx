@@ -131,7 +131,7 @@ export const Figurante = ({ p, ry = 0, cor, pele, sentado, escala = 1, braco = 0
       ? <group key={x}><Cl p={[x, yq, 0.2]} r={[Math.PI / 2, 0, 0]} r1={0.065} h={0.42} cor="#1A1A1A" /><Cl p={[x, yq / 2, 0.4]} r1={0.055} h={yq} cor={pele} /></group>
       : <Cl key={x} p={[x, yq / 2, 0]} r1={0.065} r2={0.055} h={yq} cor={x < 0 ? "#1A1A1A" : "#22252C"} />)}
     <mesh position={[0, yq + 0.3, 0]}><cylinderGeometry args={[0.17, 0.15, 0.6, 12]} /><meshToonMaterial gradientMap={GRAD} color={fla ? "#fff" : cor} map={fla ? listrasFla() : undefined} /></mesh>
-    {[-1, 1].map((l) => <group key={l} position={[l * 0.21, yq + 0.55, 0]} rotation={[l === 1 ? braco : 0, 0, l * 0.12]}>
+    {[-1, 1].map((l) => <group key={l} position={[l * 0.21, yq + 0.55, 0]} rotation={[l === 1 ? braco * 0.15 : 0, 0, l * 0.12 + (l === 1 && braco ? 2.7 : 0)]}>
       <Cl p={[0, -0.25, 0]} r1={0.05} h={0.5} cor={pele} /><mesh position={[0, -0.52, 0]}><sphereGeometry args={[0.055, 8, 6]} /><M cor={pele} /></mesh>
     </group>)}
     <mesh position={[0, yq + 0.82, 0]}><sphereGeometry args={[0.15, 14, 10]} /><M cor={pele} /></mesh>
@@ -311,7 +311,7 @@ const Quarto = ({ xis, vidro, hora }: { xis: number; vidro?: string; hora: Hora 
     c.fillStyle = "#fff"; c.font = "bold 34px sans-serif"; c.textAlign = "center"; c.fillText("RAÇA, AMOR", 128, 300); c.fillText("E PAIXÃO", 128, 336);
   }, "fav-poster");
   const vidroTx = useCanvas(256, 256, (c) => {
-    c.fillStyle = "rgba(220,228,232,0.32)"; c.fillRect(0, 0, 256, 256); pontilhado(c, 256, 900, "rgba(255,255,255,0.18)", 3);
+    c.fillStyle = "rgba(220,228,232,0.16)"; c.fillRect(0, 0, 256, 256); pontilhado(c, 256, 500, "rgba(255,255,255,0.14)", 3);
     if (vidro) { c.globalCompositeOperation = "destination-out"; c.font = "bold 56px sans-serif"; c.textAlign = "center"; c.lineWidth = 10; c.strokeStyle = "rgba(0,0,0,1)";
       vidro.split("\n").forEach((t, i) => c.strokeText(t, 128, 120 + i * 62)); c.globalCompositeOperation = "source-over";
       c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 2; vidro.split("\n").forEach((t, i) => c.strokeText(t, 128, 120 + i * 62));
@@ -349,7 +349,7 @@ const Quarto = ({ xis, vidro, hora }: { xis: number; vidro?: string; hora: Hora 
     {/* 5 pôster rubro-negro com urubu */}
     <mesh position={[-1.7, 1.62, -0.985]}><planeGeometry args={[0.52, 0.73]} /><meshToonMaterial gradientMap={GRAD} map={poster} /></mesh>
     {/* 6 calendário de padaria com os X */}
-    <mesh position={[0.185, 1.5, -0.45]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.36, 0.5]} /><meshToonMaterial gradientMap={GRAD} map={cal} /></mesh>
+    <mesh position={[0.185, 1.45, -0.45]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.5, 0.7]} /><meshToonMaterial gradientMap={GRAD} map={cal} /></mesh>
     <Cl p={[0.18, 1.78, -0.45]} r={[0, 0, Math.PI / 2]} r1={0.006} h={0.03} cor="#666" />
     {/* 8 guarda-roupa de compensado com a porta torta · 9 espelho com adesivos */}
     <group position={[-2.25, 0, 1.7]}>
@@ -537,13 +537,14 @@ const Beco = ({ hora, onde, t }: { hora: Hora; onde: Onde; t: number }) => {
     <Cadeira p={[4.4, 0, -10.2]} ry={Math.PI / 2} cor="#F2C230" /><Cadeira p={[5.7, chao(-15.5), -15.5]} ry={-Math.PI / 2 - 0.3} cor="#F2C230" />
     {/* 10 plantas em latas · 15 lixeira transbordando · 16 moto estacionada */}
     <Lata p={[4.25, 0, -6.4]} planta="comigo" /><Lata p={[5.75, 0, -2.6]} /><Lata p={[4.25, chao(-19), -19]} cor="#E2DCCC" />
-    <group position={[5.6, 0, -6.8]}><Cl p={[0, 0.38, 0]} r1={0.28} r2={0.24} h={0.76} cor="#2A5A3A" /><mesh position={[0, 0.82, 0]} scale={[1, 0.5, 1]}><sphereGeometry args={[0.32, 10, 8]} /><M cor="#2A2A2A" /></mesh>
+    <group position={[5.7, 0, -9.6]}><Cl p={[0, 0.38, 0]} r1={0.28} r2={0.24} h={0.76} cor="#2A5A3A" /><mesh position={[0, 0.82, 0]} scale={[1, 0.5, 1]}><sphereGeometry args={[0.32, 10, 8]} /><M cor="#2A2A2A" /></mesh>
       {[0, 1, 2].map((k) => <mesh key={k} position={[0.35 * Math.cos(k * 2), 0.1, 0.35 * Math.sin(k * 2) + 0.2]} scale={[0.2, 0.15, 0.18]}><sphereGeometry args={[1, 8, 6]} /><M cor={k % 2 ? "#1A1A1A" : "#E8E2D6"} /></mesh>)}</group>
     <group position={[4.5, 0, -3.0]} rotation={[0, Math.PI / 2, 0]} scale={0.9}><Moto p={[0, 0, 0]} /></group>
     {/* 13 cadeira de praia do Seu Nonato (o radinho é da série) */}
     <group position={[4.35, 0, -8.6]} rotation={[0, -Math.PI / 2 + 0.2, 0]}>
       {[-0.25, 0.25].map((x) => <group key={x}><Cl p={[x, 0.2, 0.15]} r={[0.5, 0, 0]} r1={0.015} h={0.5} cor="#C9C9C9" seg={5} /><Cl p={[x, 0.45, -0.15]} r={[-0.35, 0, 0]} r1={0.015} h={0.95} cor="#C9C9C9" seg={5} /></group>)}
       <mesh position={[0, 0.32, 0.12]} rotation={[-1.2, 0, 0]}><planeGeometry args={[0.5, 0.42]} /><meshToonMaterial gradientMap={GRAD} map={tex("fav-praia", (c, w) => { for (let i = 0; i < 8; i++) { c.fillStyle = ["#1E5AA8", "#F2F2F2", "#F2C230", "#F2F2F2"][i % 4]; c.fillRect((i * w) / 8, 0, w / 8, w); } })} side={THREE.DoubleSide} /></mesh>
+      <group position={[0.12, 0.42, 0.12]} rotation={[0, 0.4, 0]}><Bx p={[0, 0.06, 0]} s={[0.2, 0.12, 0.06]} cor="#3A2A20" /><Cl p={[0.06, 0.2, 0]} r1={0.004} h={0.2} cor="#C0C0C0" seg={4} /><Cl p={[-0.04, 0.06, 0.031]} r={[Math.PI / 2, 0, 0]} r1={0.035} h={0.005} cor="#B8A880" /></group>
       <mesh position={[0, 0.65, -0.2]} rotation={[-0.35, 0, 0]}><planeGeometry args={[0.5, 0.65]} /><meshToonMaterial gradientMap={GRAD} map={tex("fav-praia", () => {})} side={THREE.DoubleSide} /></mesh>
     </group>
     {/* 2 gatos de fiação embolados · 19 varal sobre o beco · 11 bandeirinhas rubro-negras */}
@@ -727,9 +728,19 @@ const Vizinhos = ({ noite }: { noite: boolean }) => <group>
   {noite && <pointLight position={[9, 7.5, -3]} intensity={3} distance={9} color="#FFD49A" decay={1.4} />}
 </group>;
 
-export type FavelaProps = { hora: Hora; onde?: Onde; t?: number; xis?: number; vidro?: string; caixaFurada?: boolean; jogo?: { placar: string; tempo: string }; fogos?: number; pipas?: boolean; mapa?: boolean };
+/** Caminho do plano-sequência, desenhado por cima de tudo (só para o mapa de aprovação). */
+export const ROTA_PONTOS: V3[] = [[-1.6, 0.4, 0.4], [-0.4, 0.4, 2.5], [0.9, 0.4, 3.3], [0.9, 3.2, 2.0], [0.6, 3.2, -1.2], [2.6, 3.2, -0.6], [4.5, 3.2, -0.7], [4.5, 0.4, -4.9], [5, 0.4, -10], [5, 0.4, -14], [5, -5.6, -30.5], [0, -5.6, -34.5], [-8, -5.6, -34.5]];
+const Rota = () => {
+  const curva = useMemo(() => new THREE.CatmullRomCurve3(ROTA_PONTOS.map((p) => new THREE.Vector3(...p)), false, "catmullrom", 0.05), []);
+  return <group renderOrder={20}>
+    <mesh renderOrder={20} userData={{ sem: true }}><tubeGeometry args={[curva, 220, 0.28, 8]} /><meshBasicMaterial color="#FFD400" depthTest={false} transparent opacity={0.95} fog={false} /></mesh>
+    {[0.08, 0.2, 0.33, 0.45, 0.58, 0.72, 0.86, 0.97].map((u) => { const p = curva.getPointAt(u), d = curva.getTangentAt(u), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      return <mesh key={u} position={p} quaternion={q} renderOrder={21} userData={{ sem: true }}><coneGeometry args={[0.75, 1.3, 10]} /><meshBasicMaterial color="#FF3A1A" depthTest={false} transparent fog={false} /></mesh>; })}
+  </group>;
+};
+export type FavelaProps = { hora: Hora; onde?: Onde; t?: number; xis?: number; vidro?: string; caixaFurada?: boolean; jogo?: { placar: string; tempo: string }; fogos?: number; pipas?: boolean; mapa?: boolean; rota?: boolean };
 /** A favela inteira, num mundo só. Para animar, passe `t` (segundos) e mude só as camadas. */
-export const Favela = ({ hora, onde = "laje", t = 0, xis = 0, vidro, caixaFurada, jogo = { placar: "0 × 0", tempo: "0'" }, fogos = 0, pipas, mapa }: FavelaProps) => {
+export const Favela = ({ hora, onde = "laje", t = 0, xis = 0, vidro, caixaFurada, jogo = { placar: "0 × 0", tempo: "0'" }, fogos = 0, pipas, mapa, rota }: FavelaProps) => {
   const noite = hora === "noite" || hora === "madrugada";
   return <group>
     <Quarto xis={xis} vidro={vidro} hora={hora} />
@@ -742,5 +753,6 @@ export const Favela = ({ hora, onde = "laje", t = 0, xis = 0, vidro, caixaFurada
     <Longe noite={noite} hora={hora} />
     {(pipas ?? !noite) && <Pipas t={t} />}
     {fogos > 0 && <Fogos t={fogos} />}
+    {rota && <Rota />}
   </group>;
 };
