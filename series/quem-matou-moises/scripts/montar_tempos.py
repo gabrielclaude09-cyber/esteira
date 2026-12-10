@@ -11,7 +11,7 @@ Uso: python3 scripts/montar_tempos.py [EP] [--medir]
 import json, re, subprocess, sys, pathlib
 
 SERIE = pathlib.Path(__file__).resolve().parent.parent
-EP = next((a for a in sys.argv[1:] if not a.startswith("-")), "02")
+EP = next((a for a in sys.argv[1:] if not a.startswith("-")), "01")
 FPS, RESPIRO, MIN_PREVISTO = 24, 0.22, 0.45
 VOZ = SERIE / f"public/voz/ep{EP}"
 
@@ -74,48 +74,56 @@ def planos_da_decupagem():
     return out
 
 
+def falas_da_decupagem():
+    num = lambda x: float(x.replace(",", "."))
+    out = {}
+    for l in (SERIE / f"docs/03-decupagem-ep{EP}.md").read_text().splitlines():
+        m = re.match(r"\| ([a-z]+-\d\d) \| ([\d,]+) \| ([\d,]+) \|", l)
+        if m: out[m[1]] = num(m[2])
+    return out
+
+
 def montar():
+    # Quem Matou Moisés: a decupagem já foi feita com as vozes prontas, então o início de cada fala vem dela (tabela "Falas").
     falas = json.loads((VOZ / "falas.json").read_text())
-    seq, mapa, fim_prev, fim_prev_previsto = [], [(0.0, 0.0)], 0.0, 0.0
+    inicio = falas_da_decupagem()
+    whisper = json.loads((VOZ / "palavras.json").read_text()) if (VOZ / "palavras.json").exists() else {}
+    seq = []
     for f in falas:
-        arq = VOZ / f"{f.get('igual_a', f['id'])}.mp3"
-        dur = duracao(arq)
-        previsto = f["prev_ini"] - fim_prev_previsto
-        ini = f["prev_ini"] if not seq else fim_prev + (previsto if previsto >= MIN_PREVISTO else RESPIRO)
+        nome = f["id"] if "cortado_de" in f else f.get("igual_a", f["id"])
+        arq = VOZ / f"{nome}.mp3"
+        dur, ini = duracao(arq), inicio[f["id"]]
         texto = re.sub(r"\[[^\]]*\]\s*", "", f["texto"]).strip()
+        for falado, escrito in [("Um xis…", "Um X…"), ("Às cinco.", "…às cinco.")]: texto = texto.replace(falado, escrito)  # legenda = roteiro
         fala = {"id": f["id"], "personagem": f["personagem"], "arquivo": f"voz/ep{EP}/{arq.name}",
                 "texto": texto, "ini": round(ini, 3), "fim": round(ini + dur, 3)}
-        fala["palavras"] = palavras(texto, trechos_com_voz(arq, dur))
+        w = whisper.get(nome, [])
+        # Whisper dá o tempo real de cada palavra; se ele ouviu outro número de palavras, divide pelas letras
+        fala["palavras"] = ([{"w": a, "ini": min(x["ini"], dur), "fim": min(x["fim"], dur)} for a, x in zip(texto.split(), w)]
+                            if len(w) == len(texto.split()) else palavras(texto, trechos_com_voz(arq, dur)))
         seq.append(fala)
-        mapa += [(f["prev_ini"], fala["ini"]), (f["prev_fim"], fala["fim"])]
-        fim_prev, fim_prev_previsto = ini + dur, f["prev_fim"]
-
-    def mapear(t):
-        for (p0, r0), (p1, r1) in zip(mapa, mapa[1:]):
-            if p0 <= t <= p1 and p1 > p0: return r0 + (t - p0) * (r1 - r0) / (p1 - p0)
-        return mapa[-1][1] + (t - mapa[-1][0])  # depois da última fala: mesmo ritmo do roteiro
-
-    planos = [{"plano": n, "ini": round(mapear(a), 3), "fim": round(mapear(b), 3)} for n, a, b in planos_da_decupagem()]
+    planos = [{"plano": n, "ini": a, "fim": b} for n, a, b in planos_da_decupagem()]
     total = planos[-1]["fim"]
     return {"fps": FPS, "total_s": round(total, 3), "total_frames": round(total * FPS),
             "falas": seq, "legendas": [l for f in seq for l in legendas(f["palavras"], f)],
-            "planos": planos, "mapa": [[round(p, 3), round(r, 3)] for p, r in mapa]}
+            "planos": planos, "mapa": [[0, 0], [total, total]]}
 
 
 def maior_silencio_do_leo(t):
-    d = [f for f in t["falas"] if f["personagem"] == "leo"]
+    d = [f for f in t["falas"] if f["personagem"] == "moises"]
     return max(((b["ini"] - a["fim"]), a["id"]) for a, b in zip(d, d[1:]))
 
 
 if __name__ == "__main__":
     t = montar()
     calado = maior_silencio_do_leo(t)
-    print(f"total {t['total_s']:.1f} s ({t['total_frames']} quadros); Léo mais calado: {calado[0]:.1f} s depois de {calado[1]}")
+    print(f"total {t['total_s']:.1f} s ({t['total_frames']} quadros); Moisés mais calado: {calado[0]:.1f} s depois de {calado[1]}")
     if "--medir" in sys.argv: sys.exit()
-    assert all(a["fim"] <= b["ini"] for a, b in zip(t["falas"], t["falas"][1:])), "falas encavaladas"
+    assert all(a["fim"] - b["ini"] <= 1.1 for a, b in zip(t["falas"], t["falas"][1:])), "falas encavaladas"  # só as sobreposições da decupagem
     # A tela preta do sino (bíblia) é a exceção aos ~5 s calado: lá quem fala é o som.
-    LIMITE, CALADO = 115, 6.5
+    # Bíblia de Quem Matou Moisés: ~2 min, abertura só de ambiente e protocolos da morte sem fala (o gol + a morte 1 + o despertar = ~21 s)
+    LIMITE, CALADO = 122, 22
     assert 90 <= t["total_s"] <= LIMITE, f"duração fora de 90–{LIMITE} s: {t['total_s']:.1f}"
-    assert calado[0] <= CALADO, f"Léo calado {calado[0]:.1f} s depois de {calado[1]}"
+    assert calado[0] <= CALADO, f"Moisés calado {calado[0]:.1f} s depois de {calado[1]}"
     (SERIE / "src/tempos.json").write_text(json.dumps(t, ensure_ascii=False, indent=1))
     print("src/tempos.json gravado")

@@ -1,0 +1,1424 @@
+{
+ "fps": 24,
+ "total_s": 121.17,
+ "total_frames": 2908,
+ "falas": [
+  {
+   "id": "moises-01",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-01.mp3",
+   "texto": "Quando o Flamengo fez o gol…",
+   "ini": 0.4,
+   "fim": 1.993,
+   "palavras": [
+    {
+     "w": "Quando",
+     "ini": 0.0,
+     "fim": 0.58
+    },
+    {
+     "w": "o",
+     "ini": 0.58,
+     "fim": 0.7
+    },
+    {
+     "w": "Flamengo",
+     "ini": 0.7,
+     "fim": 1.0
+    },
+    {
+     "w": "fez",
+     "ini": 1.0,
+     "fim": 1.2
+    },
+    {
+     "w": "o",
+     "ini": 1.2,
+     "fim": 1.38
+    },
+    {
+     "w": "gol…",
+     "ini": 1.38,
+     "fim": 1.52
+    }
+   ]
+  },
+  {
+   "id": "moises-02",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-02.mp3",
+   "texto": "…ninguém ouviu o tiro que me matou.",
+   "ini": 2.29,
+   "fim": 4.119,
+   "palavras": [
+    {
+     "w": "…ninguém",
+     "ini": 0.0,
+     "fim": 0.4
+    },
+    {
+     "w": "ouviu",
+     "ini": 0.4,
+     "fim": 0.84
+    },
+    {
+     "w": "o",
+     "ini": 0.84,
+     "fim": 0.96
+    },
+    {
+     "w": "tiro",
+     "ini": 0.96,
+     "fim": 1.08
+    },
+    {
+     "w": "que",
+     "ini": 1.08,
+     "fim": 1.26
+    },
+    {
+     "w": "me",
+     "ini": 1.26,
+     "fim": 1.46
+    },
+    {
+     "w": "matou.",
+     "ini": 1.46,
+     "fim": 1.74
+    }
+   ]
+  },
+  {
+   "id": "tchelo-01",
+   "personagem": "tchelo",
+   "arquivo": "voz/ep01/tchelo-01.mp3",
+   "texto": "Hoje vocês perdem.",
+   "ini": 15.9,
+   "fim": 17.781,
+   "palavras": [
+    {
+     "w": "Hoje",
+     "ini": 0.0,
+     "fim": 1.06
+    },
+    {
+     "w": "vocês",
+     "ini": 1.06,
+     "fim": 1.32
+    },
+    {
+     "w": "perdem.",
+     "ini": 1.32,
+     "fim": 1.66
+    }
+   ]
+  },
+  {
+   "id": "moises-03",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-03.mp3",
+   "texto": "Aposta quanto?",
+   "ini": 18.08,
+   "fim": 19.7,
+   "palavras": [
+    {
+     "w": "Aposta",
+     "ini": 0.0,
+     "fim": 0.756
+    },
+    {
+     "w": "quanto?",
+     "ini": 0.756,
+     "fim": 1.62
+    }
+   ]
+  },
+  {
+   "id": "tchelo-02",
+   "personagem": "tchelo",
+   "arquivo": "voz/ep01/tchelo-02.mp3",
+   "texto": "O churrasco do mês que vem.",
+   "ini": 21.45,
+   "fim": 23.357,
+   "palavras": [
+    {
+     "w": "O",
+     "ini": 0.58,
+     "fim": 0.92
+    },
+    {
+     "w": "churrasco",
+     "ini": 0.92,
+     "fim": 1.26
+    },
+    {
+     "w": "do",
+     "ini": 1.26,
+     "fim": 1.36
+    },
+    {
+     "w": "mês",
+     "ini": 1.36,
+     "fim": 1.52
+    },
+    {
+     "w": "que",
+     "ini": 1.52,
+     "fim": 1.7
+    },
+    {
+     "w": "vem.",
+     "ini": 1.7,
+     "fim": 1.82
+    }
+   ]
+  },
+  {
+   "id": "moises-04",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-04.mp3",
+   "texto": "Fechado. Pode ir comprando a carne.",
+   "ini": 23.66,
+   "fim": 25.123,
+   "palavras": [
+    {
+     "w": "Fechado.",
+     "ini": 0.32,
+     "fim": 0.6
+    },
+    {
+     "w": "Pode",
+     "ini": 0.68,
+     "fim": 0.82
+    },
+    {
+     "w": "ir",
+     "ini": 0.82,
+     "fim": 1.04
+    },
+    {
+     "w": "comprando",
+     "ini": 1.04,
+     "fim": 1.12
+    },
+    {
+     "w": "a",
+     "ini": 1.12,
+     "fim": 1.26
+    },
+    {
+     "w": "carne.",
+     "ini": 1.26,
+     "fim": 1.4
+    }
+   ]
+  },
+  {
+   "id": "lara-01",
+   "personagem": "lara",
+   "arquivo": "voz/ep01/lara-01.mp3",
+   "texto": "Moisés, fala alguma coisa pro vídeo.",
+   "ini": 25.47,
+   "fim": 28.918,
+   "palavras": [
+    {
+     "w": "Moisés,",
+     "ini": 0.0,
+     "fim": 0.688
+    },
+    {
+     "w": "fala",
+     "ini": 0.688,
+     "fim": 1.118
+    },
+    {
+     "w": "alguma",
+     "ini": 1.118,
+     "fim": 1.72
+    },
+    {
+     "w": "coisa",
+     "ini": 1.72,
+     "fim": 2.502
+    },
+    {
+     "w": "pro",
+     "ini": 2.502,
+     "fim": 2.846
+    },
+    {
+     "w": "vídeo.",
+     "ini": 2.846,
+     "fim": 3.448
+    }
+   ]
+  },
+  {
+   "id": "moises-05",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-05.mp3",
+   "texto": "Melhor domingo do ano!",
+   "ini": 29.27,
+   "fim": 30.785,
+   "palavras": [
+    {
+     "w": "Melhor",
+     "ini": 0.0,
+     "fim": 0.44
+    },
+    {
+     "w": "domingo",
+     "ini": 0.44,
+     "fim": 0.84
+    },
+    {
+     "w": "do",
+     "ini": 0.84,
+     "fim": 0.98
+    },
+    {
+     "w": "ano!",
+     "ini": 0.98,
+     "fim": 1.28
+    }
+   ]
+  },
+  {
+   "id": "pipoca-01",
+   "personagem": "pipoca",
+   "arquivo": "voz/ep01/pipoca-01.mp3",
+   "texto": "Moisés! Tem um cara com tua cara ali!",
+   "ini": 31.27,
+   "fim": 33.308,
+   "palavras": [
+    {
+     "w": "Moisés!",
+     "ini": 0.0,
+     "fim": 0.54
+    },
+    {
+     "w": "Tem",
+     "ini": 0.88,
+     "fim": 1.0
+    },
+    {
+     "w": "um",
+     "ini": 1.0,
+     "fim": 1.1
+    },
+    {
+     "w": "cara",
+     "ini": 1.1,
+     "fim": 1.28
+    },
+    {
+     "w": "com",
+     "ini": 1.28,
+     "fim": 1.46
+    },
+    {
+     "w": "tua",
+     "ini": 1.46,
+     "fim": 1.54
+    },
+    {
+     "w": "cara",
+     "ini": 1.54,
+     "fim": 1.74
+    },
+    {
+     "w": "ali!",
+     "ini": 1.74,
+     "fim": 1.9
+    }
+   ]
+  },
+  {
+   "id": "moises-06",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-06.mp3",
+   "texto": "Onde?",
+   "ini": 35.07,
+   "fim": 35.854,
+   "palavras": [
+    {
+     "w": "Onde?",
+     "ini": 0.0,
+     "fim": 0.784
+    }
+   ]
+  },
+  {
+   "id": "moises-07",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-07.mp3",
+   "texto": "…Sumiu.",
+   "ini": 37.87,
+   "fim": 38.523,
+   "palavras": [
+    {
+     "w": "…Sumiu.",
+     "ini": 0.0,
+     "fim": 0.6
+    }
+   ]
+  },
+  {
+   "id": "moises-08",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-08.mp3",
+   "texto": "Quem era aquele?",
+   "ini": 40.07,
+   "fim": 40.958,
+   "palavras": [
+    {
+     "w": "Quem",
+     "ini": 0.0,
+     "fim": 0.28
+    },
+    {
+     "w": "era",
+     "ini": 0.28,
+     "fim": 0.52
+    },
+    {
+     "w": "aquele?",
+     "ini": 0.52,
+     "fim": 0.72
+    }
+   ]
+  },
+  {
+   "id": "tchelo-03",
+   "personagem": "tchelo",
+   "arquivo": "voz/ep01/tchelo-03.mp3",
+   "texto": "Vou buscar gelo.",
+   "ini": 44.17,
+   "fim": 45.999,
+   "palavras": [
+    {
+     "w": "Vou",
+     "ini": 0.0,
+     "fim": 0.374
+    },
+    {
+     "w": "buscar",
+     "ini": 0.374,
+     "fim": 1.029
+    },
+    {
+     "w": "gelo.",
+     "ini": 1.029,
+     "fim": 1.829
+    }
+   ]
+  },
+  {
+   "id": "narrador-01",
+   "personagem": "narrador",
+   "arquivo": "voz/ep01/narrador-01.mp3",
+   "texto": "…é GOOOL!",
+   "ini": 46.47,
+   "fim": 50.728,
+   "palavras": [
+    {
+     "w": "…é",
+     "ini": 0.0,
+     "fim": 1.62
+    },
+    {
+     "w": "GOOOL!",
+     "ini": 1.62,
+     "fim": 4.04
+    }
+   ]
+  },
+  {
+   "id": "todos-01",
+   "personagem": "todos",
+   "arquivo": "voz/ep01/todos-01.mp3",
+   "texto": "MENGOOO!",
+   "ini": 49.73,
+   "fim": 51.036,
+   "palavras": [
+    {
+     "w": "MENGOOO!",
+     "ini": 0.0,
+     "fim": 0.9
+    }
+   ]
+  },
+  {
+   "id": "socorro-01",
+   "personagem": "socorro",
+   "arquivo": "voz/ep01/socorro-01.mp3",
+   "texto": "Moisés! Acorda, o jogo é às cinco!",
+   "ini": 57.77,
+   "fim": 60.774,
+   "palavras": [
+    {
+     "w": "Moisés!",
+     "ini": 0.0,
+     "fim": 0.636
+    },
+    {
+     "w": "Acorda,",
+     "ini": 0.636,
+     "fim": 1.272
+    },
+    {
+     "w": "o",
+     "ini": 1.272,
+     "fim": 1.431
+    },
+    {
+     "w": "jogo",
+     "ini": 1.431,
+     "fim": 2.05
+    },
+    {
+     "w": "é",
+     "ini": 2.05,
+     "fim": 2.209
+    },
+    {
+     "w": "às",
+     "ini": 2.209,
+     "fim": 2.447
+    },
+    {
+     "w": "cinco!",
+     "ini": 2.447,
+     "fim": 3.004
+    }
+   ]
+  },
+  {
+   "id": "moises-09",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-09.mp3",
+   "texto": "Foi um sonho?",
+   "ini": 61.52,
+   "fim": 62.356,
+   "palavras": [
+    {
+     "w": "Foi",
+     "ini": 0.0,
+     "fim": 0.28
+    },
+    {
+     "w": "um",
+     "ini": 0.28,
+     "fim": 0.52
+    },
+    {
+     "w": "sonho?",
+     "ini": 0.52,
+     "fim": 0.78
+    }
+   ]
+  },
+  {
+   "id": "moises-10",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-10.mp3",
+   "texto": "Um X…",
+   "ini": 63.52,
+   "fim": 64.304,
+   "palavras": [
+    {
+     "w": "Um",
+     "ini": 0.0,
+     "fim": 0.4
+    },
+    {
+     "w": "X…",
+     "ini": 0.46,
+     "fim": 0.66
+    }
+   ]
+  },
+  {
+   "id": "moises-11",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-11.mp3",
+   "texto": "Tudo igual…",
+   "ini": 69.12,
+   "fim": 69.799,
+   "palavras": [
+    {
+     "w": "Tudo",
+     "ini": 0.0,
+     "fim": 0.22
+    },
+    {
+     "w": "igual…",
+     "ini": 0.22,
+     "fim": 0.52
+    }
+   ]
+  },
+  {
+   "id": "tchelo-04",
+   "personagem": "tchelo",
+   "arquivo": "voz/ep01/tchelo-04.mp3",
+   "texto": "Hoje vocês…",
+   "ini": 70.52,
+   "fim": 71.878,
+   "palavras": [
+    {
+     "w": "Hoje",
+     "ini": 0.0,
+     "fim": 0.692
+    },
+    {
+     "w": "vocês…",
+     "ini": 0.692,
+     "fim": 1.358
+    }
+   ]
+  },
+  {
+   "id": "moises-12",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-12.mp3",
+   "texto": "…perdem. Valendo o churrasco do mês que vem.",
+   "ini": 72.13,
+   "fim": 74.246,
+   "palavras": [
+    {
+     "w": "…perdem.",
+     "ini": 0.42,
+     "fim": 0.74
+    },
+    {
+     "w": "Valendo",
+     "ini": 0.74,
+     "fim": 1.06
+    },
+    {
+     "w": "o",
+     "ini": 1.06,
+     "fim": 1.2
+    },
+    {
+     "w": "churrasco",
+     "ini": 1.2,
+     "fim": 1.54
+    },
+    {
+     "w": "do",
+     "ini": 1.54,
+     "fim": 1.66
+    },
+    {
+     "w": "mês",
+     "ini": 1.66,
+     "fim": 1.82
+    },
+    {
+     "w": "que",
+     "ini": 1.82,
+     "fim": 1.98
+    },
+    {
+     "w": "vem.",
+     "ini": 1.98,
+     "fim": 2.04
+    }
+   ]
+  },
+  {
+   "id": "tchelo-05",
+   "personagem": "tchelo",
+   "arquivo": "voz/ep01/tchelo-05.mp3",
+   "texto": "…Como tu sabia que eu ia falar isso?",
+   "ini": 74.6,
+   "fim": 76.69,
+   "palavras": [
+    {
+     "w": "…Como",
+     "ini": 0.0,
+     "fim": 0.24
+    },
+    {
+     "w": "tu",
+     "ini": 0.24,
+     "fim": 0.5
+    },
+    {
+     "w": "sabia",
+     "ini": 0.5,
+     "fim": 0.9
+    },
+    {
+     "w": "que",
+     "ini": 0.9,
+     "fim": 1.1
+    },
+    {
+     "w": "eu",
+     "ini": 1.1,
+     "fim": 1.2
+    },
+    {
+     "w": "ia",
+     "ini": 1.2,
+     "fim": 1.34
+    },
+    {
+     "w": "falar",
+     "ini": 1.34,
+     "fim": 1.58
+    },
+    {
+     "w": "isso?",
+     "ini": 1.58,
+     "fim": 1.82
+    }
+   ]
+  },
+  {
+   "id": "lara-02",
+   "personagem": "lara",
+   "arquivo": "voz/ep01/lara-02.mp3",
+   "texto": "Moisés, fala alguma…",
+   "ini": 77.6,
+   "fim": 79.951,
+   "palavras": [
+    {
+     "w": "Moisés,",
+     "ini": 0.0,
+     "fim": 0.847
+    },
+    {
+     "w": "fala",
+     "ini": 0.847,
+     "fim": 1.376
+    },
+    {
+     "w": "alguma…",
+     "ini": 1.376,
+     "fim": 2.351
+    }
+   ]
+  },
+  {
+   "id": "moises-13",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-13.mp3",
+   "texto": "…coisa pro vídeo.",
+   "ini": 80.3,
+   "fim": 81.084,
+   "palavras": [
+    {
+     "w": "…coisa",
+     "ini": 0.0,
+     "fim": 0.32
+    },
+    {
+     "w": "pro",
+     "ini": 0.32,
+     "fim": 0.46
+    },
+    {
+     "w": "vídeo.",
+     "ini": 0.46,
+     "fim": 0.7
+    }
+   ]
+  },
+  {
+   "id": "moises-14",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-14.mp3",
+   "texto": "Vai ser agora…",
+   "ini": 86.6,
+   "fim": 88.298,
+   "palavras": [
+    {
+     "w": "Vai",
+     "ini": 0.0,
+     "fim": 0.395
+    },
+    {
+     "w": "ser",
+     "ini": 0.395,
+     "fim": 0.791
+    },
+    {
+     "w": "agora…",
+     "ini": 0.791,
+     "fim": 1.483
+    }
+   ]
+  },
+  {
+   "id": "narrador-02",
+   "personagem": "narrador",
+   "arquivo": "voz/ep01/narrador-01.mp3",
+   "texto": "…é GOOOL!",
+   "ini": 88.6,
+   "fim": 92.858,
+   "palavras": [
+    {
+     "w": "…é",
+     "ini": 0.0,
+     "fim": 1.62
+    },
+    {
+     "w": "GOOOL!",
+     "ini": 1.62,
+     "fim": 4.04
+    }
+   ]
+  },
+  {
+   "id": "moises-15",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-15.mp3",
+   "texto": "Não, não, não…",
+   "ini": 93.51,
+   "fim": 96.227,
+   "palavras": [
+    {
+     "w": "Não,",
+     "ini": 0.0,
+     "fim": 0.96
+    },
+    {
+     "w": "não,",
+     "ini": 1.72,
+     "fim": 1.72
+    },
+    {
+     "w": "não…",
+     "ini": 2.02,
+     "fim": 2.18
+    }
+   ]
+  },
+  {
+   "id": "moises-16",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-16.mp3",
+   "texto": "Seu Nonato?",
+   "ini": 100.21,
+   "fim": 101.098,
+   "palavras": [
+    {
+     "w": "Seu",
+     "ini": 0.0,
+     "fim": 0.42
+    },
+    {
+     "w": "Nonato?",
+     "ini": 0.42,
+     "fim": 0.74
+    }
+   ]
+  },
+  {
+   "id": "socorro-02",
+   "personagem": "socorro",
+   "arquivo": "voz/ep01/socorro-02.mp3",
+   "texto": "Moisés! Acorda, o jogo é…",
+   "ini": 108.41,
+   "fim": 110.918,
+   "palavras": [
+    {
+     "w": "Moisés!",
+     "ini": 0.0,
+     "fim": 0.704
+    },
+    {
+     "w": "Acorda,",
+     "ini": 0.704,
+     "fim": 1.407
+    },
+    {
+     "w": "o",
+     "ini": 1.407,
+     "fim": 1.583
+    },
+    {
+     "w": "jogo",
+     "ini": 1.583,
+     "fim": 2.244
+    },
+    {
+     "w": "é…",
+     "ini": 2.244,
+     "fim": 2.508
+    }
+   ]
+  },
+  {
+   "id": "moises-17",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-17.mp3",
+   "texto": "…às cinco.",
+   "ini": 110.77,
+   "fim": 111.423,
+   "palavras": [
+    {
+     "w": "…às",
+     "ini": 0.0,
+     "fim": 0.237
+    },
+    {
+     "w": "cinco.",
+     "ini": 0.237,
+     "fim": 0.653
+    }
+   ]
+  },
+  {
+   "id": "moises-18",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-18.mp3",
+   "texto": "Dois.",
+   "ini": 112.17,
+   "fim": 113.137,
+   "palavras": [
+    {
+     "w": "Dois.",
+     "ini": 0.0,
+     "fim": 0.8
+    }
+   ]
+  },
+  {
+   "id": "moises-19",
+   "personagem": "moises",
+   "arquivo": "voz/ep01/moises-19.mp3",
+   "texto": "Lá embaixo… ou aqui em cima?",
+   "ini": 114.97,
+   "fim": 117.06,
+   "palavras": [
+    {
+     "w": "Lá",
+     "ini": 0.0,
+     "fim": 0.181
+    },
+    {
+     "w": "embaixo…",
+     "ini": 0.181,
+     "fim": 0.723
+    },
+    {
+     "w": "ou",
+     "ini": 0.723,
+     "fim": 0.904
+    },
+    {
+     "w": "aqui",
+     "ini": 0.904,
+     "fim": 1.548
+    },
+    {
+     "w": "em",
+     "ini": 1.548,
+     "fim": 1.728
+    },
+    {
+     "w": "cima?",
+     "ini": 1.728,
+     "fim": 2.09
+    }
+   ]
+  }
+ ],
+ "legendas": [
+  {
+   "personagem": "moises",
+   "fala": "moises-01",
+   "texto": "Quando o Flamengo fez o gol…",
+   "ini": 0.4,
+   "fim": 1.92
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-02",
+   "texto": "…ninguém ouviu o tiro que",
+   "ini": 2.29,
+   "fim": 3.55
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-02",
+   "texto": "me matou.",
+   "ini": 3.55,
+   "fim": 4.03
+  },
+  {
+   "personagem": "tchelo",
+   "fala": "tchelo-01",
+   "texto": "Hoje vocês perdem.",
+   "ini": 15.9,
+   "fim": 17.56
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-03",
+   "texto": "Aposta quanto?",
+   "ini": 18.08,
+   "fim": 19.7
+  },
+  {
+   "personagem": "tchelo",
+   "fala": "tchelo-02",
+   "texto": "O churrasco do mês que vem.",
+   "ini": 22.03,
+   "fim": 23.27
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-04",
+   "texto": "Fechado. Pode ir comprando a carne.",
+   "ini": 23.98,
+   "fim": 25.06
+  },
+  {
+   "personagem": "lara",
+   "fala": "lara-01",
+   "texto": "Moisés, fala alguma coisa pro vídeo.",
+   "ini": 25.47,
+   "fim": 28.918
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-05",
+   "texto": "Melhor domingo do ano!",
+   "ini": 29.27,
+   "fim": 30.55
+  },
+  {
+   "personagem": "pipoca",
+   "fala": "pipoca-01",
+   "texto": "Moisés! Tem um cara com",
+   "ini": 31.27,
+   "fim": 32.73
+  },
+  {
+   "personagem": "pipoca",
+   "fala": "pipoca-01",
+   "texto": "tua cara ali!",
+   "ini": 32.73,
+   "fim": 33.17
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-06",
+   "texto": "Onde?",
+   "ini": 35.07,
+   "fim": 35.854
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-07",
+   "texto": "…Sumiu.",
+   "ini": 37.87,
+   "fim": 38.47
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-08",
+   "texto": "Quem era aquele?",
+   "ini": 40.07,
+   "fim": 40.79
+  },
+  {
+   "personagem": "tchelo",
+   "fala": "tchelo-03",
+   "texto": "Vou buscar gelo.",
+   "ini": 44.17,
+   "fim": 45.999
+  },
+  {
+   "personagem": "narrador",
+   "fala": "narrador-01",
+   "texto": "…é GOOOL!",
+   "ini": 46.47,
+   "fim": 50.51
+  },
+  {
+   "personagem": "todos",
+   "fala": "todos-01",
+   "texto": "MENGOOO!",
+   "ini": 49.73,
+   "fim": 50.63
+  },
+  {
+   "personagem": "socorro",
+   "fala": "socorro-01",
+   "texto": "Moisés! Acorda,",
+   "ini": 57.77,
+   "fim": 59.042
+  },
+  {
+   "personagem": "socorro",
+   "fala": "socorro-01",
+   "texto": "o jogo é às cinco!",
+   "ini": 59.042,
+   "fim": 60.774
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-09",
+   "texto": "Foi um sonho?",
+   "ini": 61.52,
+   "fim": 62.3
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-10",
+   "texto": "Um X…",
+   "ini": 63.52,
+   "fim": 64.18
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-11",
+   "texto": "Tudo igual…",
+   "ini": 69.12,
+   "fim": 69.64
+  },
+  {
+   "personagem": "tchelo",
+   "fala": "tchelo-04",
+   "texto": "Hoje vocês…",
+   "ini": 70.52,
+   "fim": 71.878
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-12",
+   "texto": "…perdem. Valendo o churrasco do",
+   "ini": 72.55,
+   "fim": 73.79
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-12",
+   "texto": "mês que vem.",
+   "ini": 73.79,
+   "fim": 74.17
+  },
+  {
+   "personagem": "tchelo",
+   "fala": "tchelo-05",
+   "texto": "…Como tu sabia que eu",
+   "ini": 74.6,
+   "fim": 75.8
+  },
+  {
+   "personagem": "tchelo",
+   "fala": "tchelo-05",
+   "texto": "ia falar isso?",
+   "ini": 75.8,
+   "fim": 76.42
+  },
+  {
+   "personagem": "lara",
+   "fala": "lara-02",
+   "texto": "Moisés, fala alguma…",
+   "ini": 77.6,
+   "fim": 79.951
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-13",
+   "texto": "…coisa pro vídeo.",
+   "ini": 80.3,
+   "fim": 81.0
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-14",
+   "texto": "Vai ser agora…",
+   "ini": 86.6,
+   "fim": 88.083
+  },
+  {
+   "personagem": "narrador",
+   "fala": "narrador-02",
+   "texto": "…é GOOOL!",
+   "ini": 88.6,
+   "fim": 92.64
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-15",
+   "texto": "Não, não, não…",
+   "ini": 93.51,
+   "fim": 95.69
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-16",
+   "texto": "Seu Nonato?",
+   "ini": 100.21,
+   "fim": 100.95
+  },
+  {
+   "personagem": "socorro",
+   "fala": "socorro-02",
+   "texto": "Moisés! Acorda,",
+   "ini": 108.41,
+   "fim": 109.817
+  },
+  {
+   "personagem": "socorro",
+   "fala": "socorro-02",
+   "texto": "o jogo é…",
+   "ini": 109.817,
+   "fim": 110.918
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-17",
+   "texto": "…às cinco.",
+   "ini": 110.77,
+   "fim": 111.423
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-18",
+   "texto": "Dois.",
+   "ini": 112.17,
+   "fim": 112.97
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-19",
+   "texto": "Lá embaixo…",
+   "ini": 114.97,
+   "fim": 115.693
+  },
+  {
+   "personagem": "moises",
+   "fala": "moises-19",
+   "texto": "ou aqui em cima?",
+   "ini": 115.693,
+   "fim": 117.06
+  }
+ ],
+ "planos": [
+  {
+   "plano": "01",
+   "ini": 0.0,
+   "fim": 4.4
+  },
+  {
+   "plano": "02",
+   "ini": 4.4,
+   "fim": 7.4
+  },
+  {
+   "plano": "03",
+   "ini": 7.4,
+   "fim": 10.0
+  },
+  {
+   "plano": "04",
+   "ini": 10.0,
+   "fim": 12.8
+  },
+  {
+   "plano": "05",
+   "ini": 12.8,
+   "fim": 15.6
+  },
+  {
+   "plano": "06",
+   "ini": 15.6,
+   "fim": 19.85
+  },
+  {
+   "plano": "07",
+   "ini": 19.85,
+   "fim": 21.35
+  },
+  {
+   "plano": "08",
+   "ini": 21.35,
+   "fim": 25.27
+  },
+  {
+   "plano": "09",
+   "ini": 25.27,
+   "fim": 29.07
+  },
+  {
+   "plano": "10",
+   "ini": 29.07,
+   "fim": 31.07
+  },
+  {
+   "plano": "11",
+   "ini": 31.07,
+   "fim": 33.47
+  },
+  {
+   "plano": "12",
+   "ini": 33.47,
+   "fim": 36.47
+  },
+  {
+   "plano": "13",
+   "ini": 36.47,
+   "fim": 38.87
+  },
+  {
+   "plano": "14",
+   "ini": 38.87,
+   "fim": 41.47
+  },
+  {
+   "plano": "15",
+   "ini": 41.47,
+   "fim": 43.97
+  },
+  {
+   "plano": "16",
+   "ini": 43.97,
+   "fim": 46.37
+  },
+  {
+   "plano": "17",
+   "ini": 46.37,
+   "fim": 51.37
+  },
+  {
+   "plano": "18",
+   "ini": 51.37,
+   "fim": 53.77
+  },
+  {
+   "plano": "19",
+   "ini": 53.77,
+   "fim": 57.37
+  },
+  {
+   "plano": "20",
+   "ini": 57.37,
+   "fim": 60.92
+  },
+  {
+   "plano": "21",
+   "ini": 60.92,
+   "fim": 62.72
+  },
+  {
+   "plano": "22",
+   "ini": 62.72,
+   "fim": 64.52
+  },
+  {
+   "plano": "23",
+   "ini": 64.52,
+   "fim": 67.92
+  },
+  {
+   "plano": "24",
+   "ini": 67.92,
+   "fim": 70.32
+  },
+  {
+   "plano": "25",
+   "ini": 70.32,
+   "fim": 74.4
+  },
+  {
+   "plano": "26",
+   "ini": 74.4,
+   "fim": 77.4
+  },
+  {
+   "plano": "27",
+   "ini": 77.4,
+   "fim": 80.1
+  },
+  {
+   "plano": "28",
+   "ini": 80.1,
+   "fim": 82.3
+  },
+  {
+   "plano": "29",
+   "ini": 82.3,
+   "fim": 84.1
+  },
+  {
+   "plano": "30",
+   "ini": 84.1,
+   "fim": 86.5
+  },
+  {
+   "plano": "31",
+   "ini": 86.5,
+   "fim": 88.5
+  },
+  {
+   "plano": "32",
+   "ini": 88.5,
+   "fim": 93.01
+  },
+  {
+   "plano": "33",
+   "ini": 93.01,
+   "fim": 96.41
+  },
+  {
+   "plano": "34",
+   "ini": 96.41,
+   "fim": 99.01
+  },
+  {
+   "plano": "35",
+   "ini": 99.01,
+   "fim": 101.61
+  },
+  {
+   "plano": "36",
+   "ini": 101.61,
+   "fim": 104.81
+  },
+  {
+   "plano": "37",
+   "ini": 104.81,
+   "fim": 108.21
+  },
+  {
+   "plano": "38",
+   "ini": 108.21,
+   "fim": 111.57
+  },
+  {
+   "plano": "39",
+   "ini": 111.57,
+   "fim": 113.37
+  },
+  {
+   "plano": "40",
+   "ini": 113.37,
+   "fim": 117.57
+  },
+  {
+   "plano": "41",
+   "ini": 117.57,
+   "fim": 121.17
+  }
+ ],
+ "mapa": [
+  [
+   0,
+   0
+  ],
+  [
+   121.17,
+   121.17
+  ]
+ ]
+}
