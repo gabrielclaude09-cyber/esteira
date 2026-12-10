@@ -5,6 +5,8 @@ Uso: python3 scripts/som.py [EP]  ->  public/sons/epNN/mix.wav (mono, 44,1 kHz)
   item sem tempo cai no início do plano; efeito contínuo vai até o fim do plano.
 - "silêncio total (a–b)" na decupagem zera fundo e efeitos nesse trecho.
 - O impacto principal é o item com "mais alto": canal à parte, não abaixa sob a voz.
+- Episódio com tabela em TABELA (ep03): a decupagem não traz tempos no Som-chave, então os eventos ficam numa
+  lista em tempo de roteiro (os mesmos números da decupagem), também passados pelo mapa.
 """
 import importlib.util, json, re, subprocess, sys, pathlib
 import numpy as np
@@ -112,6 +114,140 @@ def de_baixo(x, d=0.8):  # voz vindo escada abaixo: abafada, com eco de pedra (1
     return x + 0.4 * np.roll(x, int(0.18 * SR)) + 0.2 * np.roll(x, int(0.36 * SR))
 
 
+# ---------- sons da Parte 3 ----------
+def mais(*xs): n = max(map(len, xs)); return sum(np.pad(x, (0, n - len(x))) for x in xs)
+def atraso(x, s): return np.pad(x, (int(s * SR), 0))
+
+
+def vento(d):  # vento de penhasco: ruído médio com rajadas lentas
+    t = tt(d); return bp(ruido(d), 150, 900, 1) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t + 2 * np.sin(2 * np.pi * 0.037 * t)))
+
+
+def corda_um(): return bp(ruido(0.06), 150, 2500) * decai(0.06, 0.012)
+def corda(d): return batidas(d, np.arange(0.05, d, 0.55), corda_um)  # a corda das meninas batendo no chão
+def corda_cai(): return mais(corda_um() * 1.5, atraso(corda_um() * 0.5, 0.12))
+def tranco(): return mais(lp(ruido(0.4), 180) * decai(0.4, 0.06) * 3, pedra())  # o corpo caindo do portão
+
+
+def murchar(d):  # flores murchando: estalinhos secos e um chiado que cresce
+    x = batidas(d, np.sort(rng.uniform(0, d, int(40 * d))), lambda: B.clique(rng.uniform(2000, 6000)) * rng.uniform(0.2, 1))
+    return x + 0.3 * hp(ruido(d), 3000) * np.linspace(0.3, 1, len(x))
+
+
+def cadeado():  # cadeado de ferro caindo na pedra: plim e dois quiques
+    t = tt(0.4); um = lambda g: g * sum(w * np.sin(2 * np.pi * f * t) * decai(0.4, tau) for f, w, tau in ((1250, 1, .08), (2900, .6, .05), (4400, .4, .03)))
+    return mais(um(1), atraso(um(0.4), 0.16), atraso(um(0.15), 0.27))
+
+
+def passo_todos(): return batidas(0.4, rng.uniform(0, 0.05, 14), lambda: B.passo() * rng.uniform(0.5, 1))  # um passo, todos juntos
+
+
+def pendulo(d):  # relógio de pêndulo: tique e taque com caixa de madeira
+    um = lambda f: lambda: mais(B.clique(f) * 3, np.sin(2 * np.pi * f / 4 * tt(0.08)) * decai(0.08, 0.02))
+    return batidas(d, np.arange(0.1, d, 1.2), um(2600)) + batidas(d, np.arange(0.7, d, 1.2), um(1900))
+
+
+def folha(): t = tt(0.4); return mais(bp(ruido(0.4), 800, 6000) * np.sin(np.pi * t / 0.4) ** 2, atraso(B.clique(1500) * 2, 0.35))
+
+
+def vidro():  # vidro estourando: estalo, baque do cotovelo e cacos tilintando
+    d = 1.2; caco = lambda: np.sin(2 * np.pi * rng.uniform(3000, 7000) * tt(0.06)) * decai(0.06, 0.012) * rng.uniform(0.2, 1)
+    return hp(ruido(d), 1500) * decai(d, 0.04) + 0.6 * lp(ruido(d), 300) * decai(d, 0.03) + 0.5 * batidas(d, np.sort(rng.uniform(0.02, 1.0, 40)), caco)
+
+
+def tranco_ferro(): return mais(tranco(), metal() * 0.6)  # o freio do bondinho soltando
+def chegada():  # a cabine batendo na plataforma; cauda curta para o silêncio logo depois ser silêncio de verdade
+    return mais(B.pancada(), 0.7 * metal(), 0.5 * hp(ruido(0.3), 800) * decai(0.3, 0.03))[:int(0.7 * SR)] * decai(0.7, 0.15)
+
+
+def roldana(d):  # roldana no cabo: tique de ferro a cada volta, cada vez mais rápido, e o cabo chiando
+    t = tt(d); fase = np.cumsum(2 + 6 * (t / d) ** 1.5) / SR
+    vezes = np.searchsorted(fase, np.arange(1, fase[-1])) / SR
+    tique = batidas(d, vezes, lambda: metal()[:int(0.1 * SR)] * decai(0.1, 0.03))
+    return tique + 0.3 * bp(ruido(d), 1500, 4000) * (0.3 + 0.7 * t / d) + 0.3 * np.sin(2 * np.pi * np.cumsum(220 + 180 * t / d) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * fase))
+
+
+def passos_ferro(d):  # escada de ferro molhada
+    um = lambda: mais(B.passo(), 0.35 * metal() * decai(0.5, 0.06), 0.3 * bp(ruido(0.08), 1000, 4000) * decai(0.08, 0.02))
+    return batidas(d, np.arange(0, d, 1 / 3), um)  # um degrau a cada 1/3 s, como a câmera
+
+
+def pingos_ferro(d):  # gotas caindo no piso de ferro da sala da lente
+    um = lambda: mais(pingo(), 0.4 * np.sin(2 * np.pi * 2300 * tt(0.25)) * decai(0.25, 0.06)) * rng.uniform(0.4, 1)
+    return batidas(d, np.sort(rng.uniform(0, d, int(1.5 * d) + 1)), um)
+
+
+def catraca(): return batidas(0.2, [0, 0.04, 0.08, 0.12], lambda: mais(B.clique(3500) * 2, metal()[:int(0.05 * SR)] * decai(0.05, 0.01) * 0.5))
+
+
+def zumbido_lente(d):  # a lente acendendo: zumbido elétrico que sobe de tom em ~1,3 s e fica
+    t = tt(d); fase = 2 * np.pi * np.cumsum(100 - 45 * np.exp(-t / 0.4)) / SR
+    x = np.sin(fase) + 0.5 * np.sin(2 * fase) + 0.3 * np.sin(3 * fase) + 0.08 * np.sin(24 * fase)
+    return x * np.clip(t / 1.3, 0, 1) ** 2 * (0.9 + 0.1 * np.sin(2 * np.pi * 0.5 * t))
+
+
+def apagar(d):  # as luzes da festa apagando lá em cima: estalos suaves
+    um = lambda: mais(B.clique(1800) * 2, 0.6 * np.sin(2 * np.pi * 120 * tt(0.15)) * decai(0.15, 0.03)) * rng.uniform(0.5, 1)
+    return batidas(d, np.sort(rng.uniform(0.3, d - 0.3, 7)), um)
+
+
+def gaivota():  # gaivota longe: dois "kiê" descendo
+    def um(): t = tt(0.3); return lp(np.sin(2 * np.pi * np.cumsum(1900 - 700 * t / 0.3 + 40 * np.sin(2 * np.pi * 30 * t)) / SR) * np.sin(np.pi * t / 0.3), 3000)
+    return mais(um(), atraso(um() * 0.7, 0.38))
+
+
+SONS = dict(  # nome -> som(d); d = duração do trecho (efeito pontual recebe 1,5)
+    vento=vento, vento_dentro=lambda d: lp(vento(d), 600), mar=lambda d: mar(d, 5.0), mar_rapido=lambda d: mar(d, 3.0, True),
+    agua_subindo=agua_subindo, ondas=lambda d: mar(d, 7.0), pingos=lambda d: pingos(d, 2.5), pingos_grossos=lambda d: pingos(d, 5),
+    palmas=B.palmas_ritmadas, murmurio=murmurio, corda=corda, corda_cai=lambda d: corda_cai(), rangido=lambda d: rangido(),
+    tranco=lambda d: tranco(), murchar=murchar, cadeado=lambda d: cadeado(), passo_todos=lambda d: passo_todos(),
+    corrida=lambda d: passos_pedra(d, 1 / 2.8), ofegante=lambda d: respiracao(d, 0.55), porta_bate=lambda d: mais(tranco(), B.clique(900) * 3),
+    pendulo=pendulo, folha=lambda d: folha(), vidro=lambda d: vidro(), tranco_ferro=lambda d: tranco_ferro(), roldana=roldana,
+    gargarejo=gargarejo, glitch=B.glitch, splash=lambda d: splash(), chegada=lambda d: chegada(), passos_ferro=passos_ferro,
+    pingos_ferro=pingos_ferro, catraca=lambda d: catraca(), zumbido_lente=zumbido_lente, apagar=apagar, gaivota=lambda d: gaivota(),
+    pancada=lambda d: B.pancada(), grave=lambda d: lp(B.drone(d), 150) * np.linspace(1, 0, int(d * SR)) ** 2,
+)
+
+
+def eventos_03(tem, m):
+    """Lista (nome, início, fim, nível de pico em dBFS ou "impacto") em tempo REAL. Os números são tempo de ROTEIRO
+    (os da decupagem do ep03), passados pelo mapa m; fim None = efeito pontual. "silencio" zera fundo e efeitos."""
+    R = [  # plano 01-06: portão e praça de cima (a festa para de uma vez em 5,8, quando o Davi fala que pararam)
+        ("vento", 0.0, 22.6, -20), ("mar", 0.0, 22.6, -26), ("pingos", 0.0, 20.0, -30), ("palmas", 0.0, 5.8, -24),
+        ("murmurio", 0.0, 5.8, -32), ("corda", 0.0, 5.8, -30), ("rangido", 3.2, None, -20), ("tranco", 5.3, None, -12),
+        ("corda_cai", 5.9, None, -20), ("pingos_grossos", 11.0, 17.0, -20), ("murchar", 11.2, 13.8, -26),
+        ("cadeado", 17.2, None, -14), ("passo_todos", 17.5, None, -12), ("corrida", 20.2, 22.8, -20), ("ofegante", 20.2, 22.8, -30),
+        # 07-13: gabinete da prefeitura
+        ("porta_bate", 22.9, None, -12), ("vento_dentro", 22.6, 44.5, -18), ("pendulo", 22.6, 44.5, -12), ("folha", 28.6, None, -22),
+        ("vidro", 42.0, None, -6), ("ofegante", 42.0, 48.3, -30),
+        # 14-18: mirante e bondinho
+        ("corrida", 43.4, 47.5, -20), ("vento", 44.5, 63.0, -26), ("mar", 44.5, 63.0, -24), ("rangido", 48.5, None, -16),
+        ("tranco_ferro", 49.0, None, -12), ("roldana", 49.0, 63.0, -24), ("gargarejo", 51.4, 54.2, -28),
+        ("glitch", 59.7, 60.6, -16), ("splash", 59.8, None, -10),
+        # 19: a cabine encosta: o impacto principal e ~1 s de silêncio total (o mar parou); depois só vento baixo
+        ("chegada", 63.0, None, "impacto"), ("silencio", 63.05, 63.95, None), ("vento", 63.95, 97.8, -20),
+        # 20-27: escada de ferro, sala da lente, o farol acende
+        ("passos_ferro", 68.25, 69.7, -20), ("ofegante", 66.8, 70.2, -32), ("pingos_ferro", 70.2, 90.5, -16),
+        ("mar_rapido", 81.0, 93.3, -22), ("glitch", 88.0, 90.5, -16), ("zumbido_lente", 90.2, 97.8, -22),
+        ("agua_subindo", 93.3, 97.8, -18), ("apagar", 93.3, 97.8, -24),
+        # 28: escurecimento de 0,5 s (passagem de tempo) e amanhecer calmo; 29: cartão
+        ("silencio", 97.72, 97.83, None), ("ondas", 97.83, 100.7, -20), ("gaivota", 97.85, None, -24), ("pancada", 100.7, None, -4),
+        ("grave", 100.7, 105.4, -16),
+    ]
+    ev = [(n, m(a), None if b is None else m(b), v) for n, a, b, v in R]
+    f = {x["id"]: x for x in tem["falas"]}
+    # catraca no fim de cada uma das 10 voltas, do "Uma" ao fim do "DEZ!", acelerando como a manivela da animação (voltas ~ x^1,3)
+    a, b = f["davi-19"]["ini"], f["davi-20"]["fim"]
+    ev += [("catraca", a + (b - a) * (k / 10) ** (1 / 1.3), None, -16) for k in range(1, 11)]
+    # gargarejo bem baixinho no fim do "filho" da mãe (o gancho: a mão dela não secou)
+    w = next(w for w in f["mae-04"]["palavras"] if w["w"].lower().startswith("filho"))
+    ev.append(("gargarejo", f["mae-04"]["ini"] + w["fim"] - 0.1, None, -26))
+    return ev
+
+
+TABELA = {"03": (eventos_03, [(0, 6, -38), (17, 22, -36), (49, 63, -33), (84, 93, -30)])}  # trilha: trechos de roteiro e nível
+
+
 # ---------- decupagem ----------
 def ler_decupagem():
     planos = []
@@ -190,50 +326,66 @@ def montar():
     i = lambda t: int(t * SR)
     k50 = np.hanning(int(0.1 * SR)); k50 /= k50.sum()
 
-    # ambiente: o mar respirando lá embaixo (some aos poucos lá no alto), goteiras na escada, moradores no topo
-    m, go, mu = mar(D), pingos(D, 1.5), murmurio(D)
-    g_m, g_go, g_mu = np.zeros(N), np.zeros(N), np.zeros(N)
-    for p in planos:
-        a, b, l = i(p["rini"]), i(p["rfim"]), p["lugar"]
-        if l == "cartão": continue
-        g_m[a:b] = 10 ** ((-48 if "topo" in l else -40) / 20)
-        if "escada (" in l or l == "escada" or "patamar" in l: g_go[a:b] = 10 ** (-46 / 20)
-        if "topo" in l: g_mu[a:b] = 10 ** (-46 / 20)
-    fundo = sum(x / db_lin(x) * np.convolve(g, k50, "same") for x, g in ((m, g_m), (go, g_go), (mu, g_mu)))
+    if EP in TABELA:  # ep03: eventos da tabela; trilha só nos trechos pedidos (roteiro), com rampa de 0,6 s
+        lista, trilha = TABELA[EP]
+        fundo, efeitos, impacto, silencios, sobra = np.zeros(N), np.zeros(N), np.zeros(N), [], []
+        dr = B.drone(D); curva = np.zeros(N)
+        for a, b, nv in trilha: curva[i(mapear(a)):i(mapear(b))] = 10 ** (nv / 20)
+        k600 = np.hanning(int(0.6 * SR)); k600 /= k600.sum()
+        fundo += dr / db_lin(dr) * np.convolve(curva, k600, "same")
+        for nome, a, b, nv in lista(tem, mapear):
+            if nome == "silencio": silencios.append((a, b)); continue
+            s = SONS[nome](b - a if b is not None else 1.5)
+            if b is not None: s = s * env(len(s), 0.05, 0.05)
+            alvo = impacto if nv == "impacto" else efeitos
+            s = pico(s, 1.5 if alvo is impacto else nv)  # as falas gritadas do ep03 passam de 0 dBFS antes do ganho final
+            k = min(len(s), N - i(a)); alvo[i(a):i(a) + k] += s[:k]
+    else:
+        # ambiente: o mar respirando lá embaixo (some aos poucos lá no alto), goteiras na escada, moradores no topo
+        m, go, mu = mar(D), pingos(D, 1.5), murmurio(D)
+        g_m, g_go, g_mu = np.zeros(N), np.zeros(N), np.zeros(N)
+        for p in planos:
+            a, b, l = i(p["rini"]), i(p["rfim"]), p["lugar"]
+            if l == "cartão": continue
+            g_m[a:b] = 10 ** ((-48 if "topo" in l else -40) / 20)
+            if "escada (" in l or l == "escada" or "patamar" in l: g_go[a:b] = 10 ** (-46 / 20)
+            if "topo" in l: g_mu[a:b] = 10 ** (-46 / 20)
+        fundo = sum(x / db_lin(x) * np.convolve(g, k50, "same") for x, g in ((m, g_m), (go, g_go), (mu, g_mu)))
 
-    # trilha: drone grave que cresce até o último plano antes do cartão; some no cartão
-    ult = planos[-2]; dr = B.drone(D)
-    curva = np.interp(np.arange(N) / SR, [0, ult["rini"], ult["rfim"]], [10 ** (-50 / 20), 10 ** (-34 / 20), 10 ** (-30 / 20)])
-    curva[i(planos[-1]["rini"]):] = 0
-    fundo += dr / db_lin(dr) * np.convolve(curva, k50, "same")
+        # trilha: drone grave que cresce até o último plano antes do cartão; some no cartão
+        ult = planos[-2]; dr = B.drone(D)
+        curva = np.interp(np.arange(N) / SR, [0, ult["rini"], ult["rfim"]], [10 ** (-50 / 20), 10 ** (-34 / 20), 10 ** (-30 / 20)])
+        curva[i(planos[-1]["rini"]):] = 0
+        fundo += dr / db_lin(dr) * np.convolve(curva, k50, "same")
 
-    NIVEL = dict(sino=-8, mar_rapido=-24, mar_fim=-22, mar_forte=-28, passos_lama=-22, passos_pedra=-22, estalos=-16, gargarejo=-20,
-                 ofegante=-28, respiracao=-30, pingos=-26, concha=-20, trancos=-18, escorregao=-14, glitch=-16, splash=-1,
-                 arrasto=-18, murmurio=-30, flores=-38, rangido=-20, grade=-12, agua=-14, pancada=-4)
-    efeitos, impacto = np.zeros(N), np.zeros(N)
-    ev, sobra = eventos(planos)
-    for e in ev:
-        nome, t = e["nome"], mapear(e["t"])
-        d = (mapear(e["fim"]) - t) if e["fim"] is not None else 1.5
-        if nome == "mar_fim": d = D - t
-        g = {"sino": sino, "mar_rapido": lambda: mar(d, 3.0, True), "mar_fim": lambda: mar(d, 3.5) * env(int(d * SR), 0.5, 1.0),
-             "mar_forte": lambda: mar(d, 4.0), "passos_lama": lambda: passos_lama(d), "passos_pedra": lambda: passos_pedra(d),
-             "estalos": estalos, "gargarejo": gargarejo, "ofegante": lambda: respiracao(d, 0.55), "respiracao": lambda: respiracao(d, 1.1),
-             "pingos": lambda: pingos(d, 4), "concha": lambda: concha(d), "trancos": lambda: trancos(d), "escorregao": escorregao,
-             "glitch": lambda: B.glitch(0.6), "splash": splash, "arrasto": arrasto, "murmurio": lambda: murmurio(d),
-             "flores": lambda: flores(d), "rangido": rangido, "grade": grade_batendo, "agua": lambda: agua_subindo(d),
-             "pancada": B.pancada}[nome]
-        s = g()
-        if not len(s): continue
-        alvo = impacto if "mais alto" in e["item"] else efeitos
-        s = pico(s, -1 if alvo is impacto else NIVEL[nome])
-        a = i(t); k = min(len(s), N - a); alvo[a:a + k] += s[:k]
+        NIVEL = dict(sino=-8, mar_rapido=-24, mar_fim=-22, mar_forte=-28, passos_lama=-22, passos_pedra=-22, estalos=-16, gargarejo=-20,
+                     ofegante=-28, respiracao=-30, pingos=-26, concha=-20, trancos=-18, escorregao=-14, glitch=-16, splash=-1,
+                     arrasto=-18, murmurio=-30, flores=-38, rangido=-20, grade=-12, agua=-14, pancada=-4)
+        efeitos, impacto = np.zeros(N), np.zeros(N)
+        ev, sobra = eventos(planos)
+        for e in ev:
+            nome, t = e["nome"], mapear(e["t"])
+            d = (mapear(e["fim"]) - t) if e["fim"] is not None else 1.5
+            if nome == "mar_fim": d = D - t
+            g = {"sino": sino, "mar_rapido": lambda: mar(d, 3.0, True), "mar_fim": lambda: mar(d, 3.5) * env(int(d * SR), 0.5, 1.0),
+                 "mar_forte": lambda: mar(d, 4.0), "passos_lama": lambda: passos_lama(d), "passos_pedra": lambda: passos_pedra(d),
+                 "estalos": estalos, "gargarejo": gargarejo, "ofegante": lambda: respiracao(d, 0.55), "respiracao": lambda: respiracao(d, 1.1),
+                 "pingos": lambda: pingos(d, 4), "concha": lambda: concha(d), "trancos": lambda: trancos(d), "escorregao": escorregao,
+                 "glitch": lambda: B.glitch(0.6), "splash": splash, "arrasto": arrasto, "murmurio": lambda: murmurio(d),
+                 "flores": lambda: flores(d), "rangido": rangido, "grade": grade_batendo, "agua": lambda: agua_subindo(d),
+                 "pancada": B.pancada}[nome]
+            s = g()
+            if not len(s): continue
+            alvo = impacto if "mais alto" in e["item"] else efeitos
+            s = pico(s, -1 if alvo is impacto else NIVEL[nome])
+            a = i(t); k = min(len(s), N - a); alvo[a:a + k] += s[:k]
     for t in viradas(planos):
         s = pico(B.whoosh(), -26); a = i(mapear(t)); efeitos[a:a + len(s)] += s
 
     # silêncios (decupagem): fundo e efeitos quase zerados, com rampa curta
-    textos = " ".join(p["ve"] + " " + p["som"] for p in planos)
-    silencios = [(mapear(num(a)), mapear(num(b))) for a, b in re.findall(r"silêncio total \(" + TEMPO + "–" + TEMPO + r"\)", textos)]
+    if EP not in TABELA:
+        textos = " ".join(p["ve"] + " " + p["som"] for p in planos)
+        silencios = [(mapear(num(a)), mapear(num(b))) for a, b in re.findall(r"silêncio total \(" + TEMPO + "–" + TEMPO + r"\)", textos)]
     assert silencios, "a decupagem pede ~1 s de silêncio total"
     mudo = np.ones(N)
     for a, b in silencios: mudo[i(a):i(b)] = 0.03
