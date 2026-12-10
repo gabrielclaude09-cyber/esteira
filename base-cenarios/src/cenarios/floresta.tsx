@@ -448,7 +448,7 @@ export const Floresta = ({ hora, clima = "limpo", t = 0, foco = [0, 0, -6], mapa
     {hora === "dia" && !mapa && <RaiosDeSol />}
     {clima === "chuva" && <>
       <Chuva centro={[foco[0], 0, foco[2]]} t={t} />
-      {[...Array(14)].map((_, i) => { const z = 8 - i * 2.2; return <mesh key={i} position={[trilhaX(z) + (rnd(i + 5000) - 0.5) * 0.8, 0.02, z]} rotation={[-Math.PI / 2, 0, rnd(i) * 3]}><circleGeometry args={[0.25 + rnd(i + 5001) * 0.35, 12]} /><meshToonMaterial color={noite ? "#3A4A66" : "#8AA0B8"} /></mesh>; })}
+      {[...Array(14)].map((_, i) => { const z = 8 - i * 2.2; return <mesh key={i} position={[trilhaX(z) + (rnd(i + 5000) - 0.5) * 0.8, 0.02, z]} rotation={[-Math.PI / 2, 0, rnd(i) * 3]} scale={[1, 0.45 + rnd(i + 5002) * 0.4, 1]} userData={{ semSombra: true }}><circleGeometry args={[0.2 + rnd(i + 5001) * 0.3, 9]} /><meshBasicMaterial color={noite ? "#141A26" : "#5E6A74"} transparent opacity={0.5} depthWrite={false} /></mesh>; })}
     </>}
   </group>;
 };
