@@ -12,9 +12,9 @@ Cenário: "base-favela" (QUARTO → escada de ferro → LAJE → escada de cimen
 | A4 Casting | — | automático | 2026-12-10 | Gemini: Moisés Fenrir, Tchelo Charon, Lara Kore, Socorro Sulafat, Pipoca Leda, Narrador Rasalgethi, Todos Iapetus (sotaque no style). |
 | A5 Narração | ep01 | aprovado | 2026-12-10 | 30 arquivos Gemini (+2 reaproveitados). moises-10 e 17 refeitos (saíram palavras erradas). |
 | A3 Decupagem | ep01 | aprovado (revisor) | 2026-12-10 | 42 planos, ~122 s, plano-sequência. |
-| A8 Animação | ep01 | pronta | 2026-12-10 | src/cenas/ep01.tsx (composição Ep01); quadros conferidos. |
+| A8 Animação | ep01 | pronta para renderizar no PC | 2026-12-10 | composição Ep01; revisor-quadros APROVADO (rodada 2). Render: skill render-pc, `npx remotion render Ep01 out/ep01.mp4`. |
 | A6 Som | ep01 | com o Gabriel | 2026-12-10 | scripts/som.py (sintetizado). |
-| A10 Thumbnail | ep01 | pronta | 2026-12-10 | composição Thumb01 (quadro 0, salvo em qa/thumb-frame.jpg); `python3 scripts/thumbnail.py qa/thumb-frame.jpg public/fontes/BarlowCondensed-ExtraBold.ttf out/thumb-ep01.jpg "PARTE 1" "ELE TEM MEU ROSTO" "MORRI 2 VEZES" "NO MESMO" "DOMINGO"`. |
+| A10 Thumbnail | ep01 | aprovada (revisor) | 2026-12-10 | composição Thumb01 (quadro 0, salvo em qa/thumb-frame.jpg); `python3 scripts/thumbnail.py qa/thumb-frame.jpg public/fontes/BarlowCondensed-ExtraBold.ttf out/thumb-ep01.jpg "PARTE 1" "ELE TEM MEU ROSTO" "MORRI 2 VEZES" "NO MESMO" "DOMINGO"`. |
 | Base-favela | — | aprovado | 2026-12-10 | Virou base fixa (base-cenarios/LEIA.md, item 11). |
 
 ## Desempenho

@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 frame, fonte, saida, SELO, TITULO, LINHA1, LINHA2, DESTAQUE = sys.argv[1:9]
 SELO_VELHO = None  # quadro limpo (composição Thumb01)
 # ep01: Sorridente na laje (composição Thumb01); rosto centrado abaixo do título.
-CX0, CY0, Z = 63, 219, 1.45
+CX0, CY0, Z = 117, 322, 1.7
 W, H = 1080, 1920
 im = Image.open(frame).convert("RGB").resize((W, H))
 from PIL import ImageEnhance
