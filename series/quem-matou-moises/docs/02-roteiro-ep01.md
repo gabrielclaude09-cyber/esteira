@@ -1,5 +1,5 @@
 # Quem Matou Moisés? — Parte 1 — "O mesmo domingo"
-Duração prevista: ~115 s (25 falas, ~115 palavras) · Episódio 1 (sem opção anterior)
+Duração prevista: ~120 s, como a bíblia pede (32 falas, ~118 palavras; 30 arquivos de voz) · Episódio 1 (sem opção anterior)
 
 Segue a seção 5 da bíblia (escrita pelo Gabriel), que vale acima da tabela padrão de 8 atos: o domingo acontece **3 vezes** (a original + 2 repetições). Os atos abaixo cobrem as funções da tabela, mas com os tempos da bíblia.
 **Exceções pedidas pela bíblia:** os primeiros ~20 s são só ambiente (o Moisés fica calado, só a voz de pensamento no gancho); as mortes têm ~4 s sem fala (protocolo da morte).
@@ -24,11 +24,12 @@ MOISÉS (pensamento): [whispers] …ninguém ouviu o tiro que me matou.
 [imagem] Tchelo vira a linguiça com a pinça, olhando para você. Dedos sujos de vermelho e preto.
 TCHELO: [laughs] Hoje vocês perdem.
 MOISÉS: [laughs] Aposta quanto?
-TCHELO: O churrasco do mês que vem.
+[imagem] A cabeça baixa para o isopor (mão pega outro latão) e volta para o Tchelo.
+TCHELO: [laughs] O churrasco do mês que vem.
 MOISÉS: [excited] Fechado. Pode ir comprando a carne.
 (som) risada geral.
 [imagem] A cabeça vira: a Lara chega filmando com o celular.
-LARA: Moisés, fala alguma coisa pro vídeo.
+LARA: [sighs] Moisés, fala alguma coisa pro vídeo.
 MOISÉS: [excited] Melhor domingo do ano!
 (a mão dele ergue o latão para o celular dela)
 
@@ -41,9 +42,11 @@ MOISÉS: [scared] Onde?
 MOISÉS: [whispers] …Sumiu.
 
 ## Ato 5 — O gol e a morte 1 (48–65 s) · LAJE
-[imagem] Moisés senta na cadeira de frente para a TV. **O TEMPO ACELERA no mesmo plano (2–3 s):** o céu vai de laranja a roxo e a azul, as pipas são recolhidas, as luzes de São Conrado acendem, o relógio da TV corre até 40' 2ºT.
+[imagem] Moisés senta na cadeira de frente para a TV, ainda olhando a outra laje.
+MOISÉS: [whispers][scared] Quem era aquele?
+[imagem] **O TEMPO ACELERA no mesmo plano (2–3 s):** o céu vai de laranja a roxo e a azul, as pipas são recolhidas, as luzes de São Conrado acendem, o relógio da TV corre até 40' 2ºT.
 (som) whoosh curto, o ambiente acelera junto.
-TCHELO (passando na frente): Vou buscar gelo.
+TCHELO (passando na frente): [excited] Vou buscar gelo.
 [imagem] Tchelo desce a escada de cimento. Todo mundo se levanta.
 NARRADOR (na TV): [shouts] …é GOOOL!
 TODOS: [shouts] MENGOOO!
@@ -65,22 +68,26 @@ MOISÉS: [whispers] Um X…
 ## Ato 7 — Já vivi isso (75–92 s) · LAJE
 [imagem] A laje se abre de novo: as mesmas pipas, a mesma fumaça, o mesmo latido. Ele olha tudo um segundo antes de acontecer.
 (som) o ambiente com leve eco, como lembrança.
+MOISÉS: [whispers] Tudo igual…
+[imagem] Tchelo vira a linguiça com a pinça, olhando para você.
 TCHELO: [laughs] Hoje vocês…
 MOISÉS: [whispers] …perdem. Valendo o churrasco do mês que vem.
 [imagem] Tchelo para a pinça no ar.
 TCHELO: [confused] …Como tu sabia que eu ia falar isso?
 (silêncio; o Moisés não responde; o pagode continua; ninguém volta ao assunto)
 [imagem] Vira: a Lara chegando, filmando.
-LARA: Moisés, fala alguma…
+LARA: [sighs] Moisés, fala alguma…
 MOISÉS (baixo, já olhando para a outra laje): [whispers] …coisa pro vídeo.
 [imagem] Lara abaixa o celular devagar e fica olhando para ele.
 
 ## Ato 8 — Fuga e morte 2 (92–110 s) · LAJE → BECO
-[imagem] **O TEMPO ACELERA** no mesmo plano até 40' 2ºT.
-NARRADOR (o MESMO áudio): …é GOOOL!
+[imagem] **O TEMPO ACELERA** no mesmo plano até 40' 2ºT. O Tchelo desce "pra buscar gelo" ao fundo.
+MOISÉS: [scared] Vai ser agora…
+NARRADOR (o MESMO áudio): [shouts] …é GOOOL!
 [imagem] Os fogos explodem. Moisés se joga atrás da caixa d'água. O ESTALO: a caixa é furada e jorra água do lado do rosto dele.
 MOISÉS: [gasps][scared] Não, não, não…
 [imagem] Corre até a escada de cimento e desce para o beco. Luminárias amarelas piscando com os fogos. Passa pela cadeira do Seu Nonato: vazia, o radinho em cima ainda narrando o jogo.
+MOISÉS: [scared] Seu Nonato?
 (som) PÁ… PÁ… vindo de trás.
 [imagem] Ele vira: nada. Vira de volta: a máscara colada no rosto dele. A lâmina brilha na luz amarela.
 → **PROTOCOLO DA MORTE (facada):** empurrão na lateral, flash branco, a câmera tomba no chão do beco, as luminárias giram, a máscara inclinada, as pálpebras fecham. Preto, 1 s.
@@ -89,21 +96,23 @@ MOISÉS: [gasps][scared] Não, não, não…
 
 ## Dilema — De novo (110–116 s) · QUARTO · 16h00
 [imagem] As pálpebras abrem no quarto. Susto. Ventilador.
-SOCORRO (o MESMO áudio, cortado em "é…"): Moisés! Acorda, o jogo é…
+SOCORRO (o MESMO áudio, CORTADO no arquivo em "é…"): [shouts] Moisés! Acorda, o jogo é…
 MOISÉS (sussurrando junto): [whispers] …às cinco.
 [imagem] A cabeça vira para o calendário: DOIS X vermelhos.
 MOISÉS: [whispers][scared] Dois.
 [imagem] Vai até a janela. No vidro embaçado, escrito com o dedo, por fora: "DE NOVO." Ele foca através do vidro: na laje em frente, o Sorridente já está lá, esperando. A cabeça inclina.
-(som) PÁ… PÁ…
+(som) PÁ… PÁ…; lá embaixo, uma moto 125 subindo o morro e a torcida da Via Ápia ao longe (planta a opção vermelha).
+MOISÉS: [whispers][scared] Lá embaixo… ou aqui em cima?
 
 ## Cartão (116–120 s) · por cima da última imagem, desfocada
 O QUE VOCÊ FARIA?
 🔵 FICAR NA LAJE / E VIGIAR QUEM SOME ANTES DO GOL
 🔴 DESCER PRA VIA ÁPIA / E SE MISTURAR NA TORCIDA
-Em jogo (amarelo): Dois X no calendário.
+Em jogo (amarelo): A terceira morte.
 Comenta aqui 👇
 
 ## Contas
-- Falas a gerar no Gemini: 23 arquivos (os 3 repetidos do loop reaproveitam o áudio). ~115 palavras.
-- Previsão: 25 falas × 2,7 s ≈ 68 s de voz + 20 s de ambiente + ~8 s das duas mortes + 2 acelerações de tempo + 4 s do cartão ≈ 115 s.
-- Pistas plantadas (segredo do roteirista): dedos "de tempero" do Tchelo (Ato 3) e o Tchelo saindo "pra buscar gelo" antes do gol (Ato 5).
+- 32 falas, ~118 palavras. Arquivos no Gemini: 30 (o "é GOOOL!" e o grito da mãe se repetem com o MESMO áudio; o da 3ª vez é cortado em "é…").
+- Previsão: ~65 s de voz e respiros + 20 s de ambiente + ~10 s das duas mortes + 2 acelerações de tempo (~6 s) + ~15 s de ação sem fala (escada, fuga) + 4 s do cartão ≈ 120 s (a bíblia pede ≈2 min).
+- Déjà vu: a bíblia do Gabriel tem 3 completações (Tchelo, Lara e a mãe); mantidas como ele escreveu. Só o Tchelo pergunta "Como tu sabia".
+- Pistas plantadas (segredo do roteirista): dedos "de tempero" do Tchelo (Ato 3) e o Tchelo saindo "pra buscar gelo" antes do gol (Atos 5 e 8).
