@@ -7,10 +7,10 @@ import { existsSync } from "node:fs";
 const NUVEM = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const BROWSER = existsSync(NUVEM) ? NUVEM : null;
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-const opts = { serveUrl, id: process.env.COMP ?? "Ep02", browserExecutable: BROWSER, chromiumOptions: { gl: BROWSER ? "swangle" : "angle" } };
+const opts = { serveUrl, id: process.env.COMP ?? "Ep01", browserExecutable: BROWSER, chromiumOptions: { gl: BROWSER ? "swangle" : "angle" } };
 const composition = await selectComposition(opts);
 for (const s of process.argv.slice(2)) {
   const frame = Math.round(Number(s) * 24);
-  await renderStill({ ...opts, composition, frame, output: `qa/t${s}.jpg`, imageFormat: "jpeg", jpegQuality: 80, scale: 0.5 });
+  await renderStill({ ...opts, composition, frame, output: `qa/t${s}.jpg`, imageFormat: "jpeg", jpegQuality: 80, scale: Number(process.env.ESCALA ?? 0.5) });
   console.log("ok", s);
 }

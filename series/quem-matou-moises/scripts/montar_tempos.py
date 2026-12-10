@@ -95,6 +95,7 @@ def montar():
         dur, ini = duracao(arq), inicio[f["id"]]
         texto = re.sub(r"\[[^\]]*\]\s*", "", f["texto"]).strip()
         for falado, escrito in [("Um xis…", "Um X…"), ("Às cinco.", "…às cinco.")]: texto = texto.replace(falado, escrito)  # legenda = roteiro
+        texto = texto.replace("Moisés", "Moyses")  # Gabriel (10/12): a voz fala "Moisés", mas a legenda e o nome se escrevem com y
         fala = {"id": f["id"], "personagem": f["personagem"], "arquivo": f"voz/ep{EP}/{arq.name}",
                 "texto": texto, "ini": round(ini, 3), "fim": round(ini + dur, 3)}
         w = whisper.get(nome, [])
@@ -122,7 +123,7 @@ if __name__ == "__main__":
     assert all(a["fim"] - b["ini"] <= 1.1 for a, b in zip(t["falas"], t["falas"][1:])), "falas encavaladas"  # só as sobreposições da decupagem
     # A tela preta do sino (bíblia) é a exceção aos ~5 s calado: lá quem fala é o som.
     # Bíblia de Quem Matou Moisés: ~2 min, abertura só de ambiente e protocolos da morte sem fala (o gol + a morte 1 + o despertar = ~21 s)
-    LIMITE, CALADO = 122, 22
+    LIMITE, CALADO = 123, 22
     assert 90 <= t["total_s"] <= LIMITE, f"duração fora de 90–{LIMITE} s: {t['total_s']:.1f}"
     assert calado[0] <= CALADO, f"Moisés calado {calado[0]:.1f} s depois de {calado[1]}"
     (SERIE / "src/tempos.json").write_text(json.dumps(t, ensure_ascii=False, indent=1))

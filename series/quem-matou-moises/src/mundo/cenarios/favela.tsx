@@ -6,7 +6,7 @@
 // Do outro lado do beco estreito do oeste (x −5…−3), a "laje em frente" (casa x −10…−5): onde o mascarado aparece, vista do quarto e da laje.
 // Laje vizinha ao norte, mais baixa (x −3…4 · z −11…−6, piso y 2,2): a do Pipoca. Longe: o morro descendo, São Conrado, o mar e o Dois Irmãos.
 // Camadas: hora (dia = 16h, entardecer, noite), xis (X do calendário), vidro (texto no vidro da janela), caixaFurada, jogo (placar e relógio da TV),
-// fogos (tempo em s, 0 = sem fogos), pipas (padrão: só de dia e no entardecer), onde (liga as luzes pontuais só no ambiente filmado).
+// porta (0 = encostada, 1 = aberta para a parede, para a câmera passar), fogos (tempo em s, 0 = sem fogos), pipas (padrão: só de dia e no entardecer), onde (liga as luzes pontuais só no ambiente filmado).
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { GRAD, rnd, useCanvas } from "./pecas";
@@ -291,7 +291,7 @@ const TelaJogo = ({ p, ry = 0, w, h, placar, tempo, brilho = true }: { p: V3; ry
 };
 
 // ---------- QUARTO ----------
-const Quarto = ({ xis, vidro, hora }: { xis: number; vidro?: string; hora: Hora }) => {
+const Quarto = ({ xis, vidro, hora, porta = 0 }: { xis: number; vidro?: string; hora: Hora; porta?: number }) => {
   const parede = tijolo(1, "quarto", true);
   const cal = useCanvas(256, 360, (c) => {
     c.fillStyle = "#F7F1E2"; c.fillRect(0, 0, 256, 360); c.fillStyle = "#C8102E"; c.fillRect(0, 0, 256, 120);
@@ -317,6 +317,8 @@ const Quarto = ({ xis, vidro, hora }: { xis: number; vidro?: string; hora: Hora 
       c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 2; vidro.split("\n").forEach((t, i) => c.strokeText(t, 128, 120 + i * 62));
       for (let i = 0; i < 8; i++) { c.fillStyle = "rgba(255,255,255,0.35)"; c.fillRect(60 + rnd(i) * 140, 140 + rnd(i + 3) * 20, 3, 20 + rnd(i + 5) * 40); } } // escorrido
   }, `fav-vidro-${vidro ?? ""}`);
+  // cada folha do basculante mostra a sua terça parte do vidro (o texto fica inteiro na janela, não repetido)
+  const vidroFaixas = useMemo(() => [0, 1, 2].map((i) => { const x = vidroTx.clone(); x.repeat.set(1, 1 / 3); x.offset.set(0, i / 3); x.needsUpdate = true; return x; }), [vidroTx]);
   return <group>
     <Plano p={[-1.4, 0.001, 0.5]} r={[-Math.PI / 2, 0, 0]} w={3.2} h={3} cor="#fff" map={vermelhao()} />
     <Parede de={[-3, -1]} ate={[-3, 2]} H={2.6} map={parede} cor="#fff" vaos={[{ u: 1.7, w: 1.0, y0: 0.95, h: 1.0 }]} />{/* oeste, janela */}
@@ -341,7 +343,7 @@ const Quarto = ({ xis, vidro, hora }: { xis: number; vidro?: string; hora: Hora 
     {/* 3 janela basculante com grade · 4 cortina de chita · 23 vidro com mensagem */}
     <group position={[-3, 1.45, 0.7]} rotation={[0, Math.PI / 2, 0]}>
       {[-0.52, 0.52].map((x) => <Bx key={x} p={[x, 0, 0]} s={[0.05, 1.05, 0.08]} cor="#3A3A3A" />)}{[-0.52, 0.52].map((y) => <Bx key={"h" + y} p={[0, y, 0]} s={[1.05, 0.05, 0.08]} cor="#3A3A3A" />)}
-      {[-0.25, 0.08, 0.41].map((y, i) => <mesh key={i} position={[0, y - 0.08, 0.02]} rotation={[i === 1 ? -0.5 : -0.15, 0, 0]}><planeGeometry args={[0.98, 0.3]} /><meshBasicMaterial map={vidroTx} transparent side={THREE.DoubleSide} depthWrite={false} /></mesh>)}
+      {[-0.25, 0.08, 0.41].map((y, i) => <mesh key={i} position={[0, y - 0.08, 0.02]} rotation={[i === 1 ? -0.5 : -0.15, 0, 0]}><planeGeometry args={[0.98, 0.3]} /><meshBasicMaterial map={vidroFaixas[i]} transparent side={THREE.DoubleSide} depthWrite={false} /></mesh>)}
       {[...Array(7)].map((_, i) => <Cl key={i} p={[-0.45 + i * 0.15, 0, -0.06]} r1={0.008} h={1.0} cor="#1E1E1E" seg={5} />)}
       <Cl p={[0, 0.66, 0.16]} r={[0, 0, Math.PI / 2]} r1={0.012} h={1.5} cor="#8A6A3A" />
       {[-1, 1].map((l) => <mesh key={l} position={[l * 0.62, -0.05, 0.16]}><planeGeometry args={[0.36, 1.4]} /><meshToonMaterial gradientMap={GRAD} map={tex("fav-chita", (c, w) => { c.fillStyle = "#E8833A"; c.fillRect(0, 0, w, w); for (let i = 0; i < 14; i++) { const x = rnd(i + 80) * w, y = rnd(i + 81) * w; c.fillStyle = "#2E7D32"; c.beginPath(); c.ellipse(x + 10, y + 8, 10, 4, 0.6, 0, 7); c.fill(); c.fillStyle = "#C2185B"; for (let p = 0; p < 6; p++) { const a = (p / 6) * 6.28; c.beginPath(); c.arc(x + Math.cos(a) * 8, y + Math.sin(a) * 8, 6, 0, 7); c.fill(); } c.fillStyle = "#F2C230"; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); } }, [1, 3])} side={THREE.DoubleSide} /></mesh>)}
@@ -380,7 +382,7 @@ const Quarto = ({ xis, vidro, hora }: { xis: number; vidro?: string; hora: Hora 
     <group position={[-2.75, 0, 0.25]}><Bx p={[0, 0.2, 0]} s={[0.38, 0.4, 0.3]} cor="#B08A5A" map={tex("fav-caixote", (c, w) => { c.fillStyle = "#B08A5A"; c.fillRect(0, 0, w, w); for (let y = 0; y < w; y += 48) { c.fillStyle = "#5A3A20"; c.fillRect(0, y + 38, w, 10); } })} />
       <Cl p={[-0.08, 0.44, 0.02]} r1={0.04} h={0.05} cor="#2A2A6A" /><Cl p={[0.08, 0.45, -0.02]} r1={0.035} r2={0.03} h={0.1} cor="#C8E0E8" /></group>
     {/* 20 boné na maçaneta · 24 porta de madeira (aberta para a passagem) */}
-    <group position={[-0.81, 0, 2]} rotation={[0, 0.25, 0]}>
+    <group position={[-0.81, 0, 2]} rotation={[0, 0.25 + porta * 1.3, 0]}>
       <Bx p={[0.4, 1.05, 0.02]} s={[0.8, 2.08, 0.04]} cor="#7A4C2A" map={tex("fav-porta", (c, w) => { c.fillStyle = "#7A4C2A"; c.fillRect(0, 0, w, w); for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(30,15,5,${0.08 + rnd(i) * 0.15})`; c.beginPath(); c.moveTo(rnd(i + 3) * w, 0); c.lineTo(rnd(i + 4) * w, w); c.stroke(); } c.fillStyle = "rgba(255,255,255,0.12)"; c.fillRect(0, w * 0.4, w, 3); })} />
       <mesh position={[0.72, 1.0, -0.03]}><sphereGeometry args={[0.03, 10, 8]} /><M cor="#C9A14A" /></mesh>
       <group position={[0.72, 0.9, -0.08]} rotation={[0.2, 0, 0.3]}><mesh scale={[1, 0.6, 1]}><sphereGeometry args={[0.1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} /><M cor="#C8102E" /></mesh><Bx p={[0, 0, 0.1]} s={[0.16, 0.012, 0.1]} cor="#111" /></group>
@@ -738,12 +740,12 @@ const Rota = () => {
       return <mesh key={u} position={p} quaternion={q} renderOrder={21} userData={{ sem: true }}><coneGeometry args={[0.75, 1.3, 10]} /><meshBasicMaterial color="#FF3A1A" depthTest={false} transparent fog={false} /></mesh>; })}
   </group>;
 };
-export type FavelaProps = { hora: Hora; onde?: Onde; t?: number; xis?: number; vidro?: string; caixaFurada?: boolean; jogo?: { placar: string; tempo: string }; fogos?: number; pipas?: boolean; mapa?: boolean; rota?: boolean };
+export type FavelaProps = { hora: Hora; onde?: Onde; t?: number; xis?: number; vidro?: string; caixaFurada?: boolean; jogo?: { placar: string; tempo: string }; fogos?: number; pipas?: boolean; mapa?: boolean; rota?: boolean; porta?: number };
 /** A favela inteira, num mundo só. Para animar, passe `t` (segundos) e mude só as camadas. */
-export const Favela = ({ hora, onde = "laje", t = 0, xis = 0, vidro, caixaFurada, jogo = { placar: "0 × 0", tempo: "0'" }, fogos = 0, pipas, mapa, rota }: FavelaProps) => {
+export const Favela = ({ hora, onde = "laje", t = 0, xis = 0, vidro, caixaFurada, jogo = { placar: "0 × 0", tempo: "0'" }, fogos = 0, pipas, mapa, rota, porta }: FavelaProps) => {
   const noite = hora === "noite" || hora === "madrugada";
   return <group>
-    <Quarto xis={xis} vidro={vidro} hora={hora} />
+    <Quarto xis={xis} vidro={vidro} hora={hora} porta={porta} />
     <CasaMoises mapa={mapa} />
     <Laje hora={hora} t={t} caixaFurada={caixaFurada} jogo={jogo} />
     <Vizinhos noite={noite} />

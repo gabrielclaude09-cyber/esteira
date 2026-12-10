@@ -85,7 +85,7 @@ export const ARQ_CRUS: Camada[] = (Object.keys(ARQUETIPOS) as Arq[]).map((a) => 
 // ---------- Quem Matou Moisés? (cores da bíblia do Gabriel, 10/12/2026) ----------
 const FLA = { cor: "#C8102E", tecido: "listras" as const, estampa: "#111111" };
 export const QUEM_MATOU_MOISES: Camada[] = [
-  { nome: "Moisés (você) · 19", arq: "protagonista", pele: "#8D5524", iris: "#3A2416", cabelo: { cor: "#1B1B1B", forma: "nevou", cor2: "#F1E3B8" }, sobrancelha: "#1B1B1B",
+  { nome: "Moyses (você) · 19", arq: "protagonista", pele: "#8D5524", iris: "#3A2416", cabelo: { cor: "#1B1B1B", forma: "nevou", cor2: "#F1E3B8" }, sobrancelha: "#1B1B1B",
     cima: { ...FLA, manga: "curta", mangaLisa: true }, pernas: { cor: "#1A1A1A", tecido: "plastico", curta: true }, pes: { tipo: "chinelo", cor: "#111111", detalhe: "#111111" },
     extras: [{ tipo: "gola_redonda", cor: "#111111" }, { tipo: "escudo", cor: "#FFFFFF", cor2: "#C8102E" }, { tipo: "cordao", cor: "#C0C0C0" }] },
   { nome: "Dona Socorro · 48", arq: "mae", pele: "#C68642", iris: "#3A2416", cabelo: { cor: "#2A1A10", forma: "coque_alto" }, labio: "#9A4A3A",
