@@ -42,6 +42,6 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 ## Onde cada série está (08/12/2026)
 - **Noite Feliz** (`series/noite-feliz`): Parte 3 (ep03, "Debaixo da cama") PRONTA PARA RENDERIZAR no PC (composição `Ep03`), no ramo `claude/project-thread-26aeiy` (09/12). Parte 2 aprovada (08/12); a composição Ep02 saiu do Root (volta pelo git).
 - **Show de Calouros** (`series/show-de-calouros`): ENCERRADA (09/12, série fraca; o Gabriel não quer gastar mais com ela).
-- **As Duas Cidades** (`series/duas-cidades`): ep02 "Os 300 degraus" PRONTO PARA RENDERIZAR no PC (composição `Ep02`), no ramo `claude/project-thread-38xrw2`. O ep01 foi feito fora da esteira.
+- **As Duas Cidades** (`series/duas-cidades`): ep03 "O farol" (FINAL DA SÉRIE) PRONTO PARA RENDERIZAR no PC (composição `Ep03`), no ramo `claude/project-thread-e7hr36` (10/12). O ep02 saiu do Root (volta pelo git, commit b4e39d6). O ep01 foi feito fora da esteira.
 - **Quem Matou Moisés?** (`series/quem-matou-moises`): série nova (10/12). Ep01 em produção no ramo `claude/project-thread-3253dl`. Cenário: base-favela (`base-cenarios/src/cenarios/favela.tsx`). Voz do Moisés carioca natural (pedido da bíblia).
 - Ramo com tudo: `claude/project-thread-kwvobf` (inclui o 38xrw2 inteiro, o nk2qy0, o ep02 de As Duas Cidades, as trilhas em paralelo e a caixa de ferramentas de cenário cheio de 09/12).

@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 frame, fonte, saida, SELO, TITULO, LINHA1, LINHA2, DESTAQUE = sys.argv[1:9]
 SELO_VELHO = None  # quadro limpo (composição Ep02Limpo)
 CX0, CY0, Z = 140, 149, 1.4  # o Prefeito sorrindo atrás do portão (plano 26, 82,3 s, depois do ajuste de 09/12)
+import os
+if os.environ.get("ENQUADRE"): CX0, CY0, Z = map(float, os.environ["ENQUADRE"].split(","))  # ep03: ENQUADRE=155,330,1.4 (a mãe, 76 s)
 W, H = 1080, 1920
 im = Image.open(frame).convert("RGB").resize((W, H))
 from PIL import ImageEnhance
