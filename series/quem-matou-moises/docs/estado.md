@@ -9,6 +9,8 @@ Cenário: "base-favela" (QUARTO → escada de ferro → LAJE → escada de cimen
 | A1 Bíblia | — | aprovado | 2026-12-10 | Escrita e enviada pelo Gabriel. Salva em docs/01-biblia.md. |
 | A2 Roteiro | ep01 | aprovado | 2026-12-10 | "O mesmo domingo", seção 5 da bíblia. revisor-roteiro: 2 rodadas, ajustes feitos. 32 falas, ~2 min. |
 | A7 Fichas | — | aprovado | 2026-12-10 | 8 personagens (camadas em base-personagens/src/elenco.ts). revisor-quadros: ajustes feitos. |
+| A4 Casting | — | automático | 2026-12-10 | Gemini: Moisés Fenrir, Tchelo Charon, Lara Kore, Socorro Sulafat, Pipoca Leda, Narrador Rasalgethi, Todos Iapetus (sotaque no style). |
+| A5 Narração | ep01 | com o Gabriel | 2026-12-10 | 30 arquivos Gemini (+2 reaproveitados). moises-10 e 17 refeitos (saíram palavras erradas). |
 | Base-favela | — | aprovado | 2026-12-10 | Virou base fixa (base-cenarios/LEIA.md, item 11). |
 
 ## Desempenho

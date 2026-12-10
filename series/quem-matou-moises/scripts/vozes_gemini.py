@@ -10,21 +10,27 @@ As tags do roteiro (estilo Eleven v3) viram: estado contínuo -> speech_metadata
 import base64, json, os, pathlib, re, sys, time, urllib.error, urllib.request
 
 SERIE = pathlib.Path(__file__).resolve().parent.parent
-EP = os.environ.get("EP", "02")
+EP = os.environ.get("EP", "01")
 MODELO = "gemini-3.8-flash-tts"
 API = "https://generativelanguage.googleapis.com/v1beta"
 
 # Vozes prontas do Gemini (bíblia); nada de Voice design nesta série. Timbre base de cada personagem vai no style.
-BASE = {"noel": "deep, slow, warm-too-warm and uncanny voice", "vo": "old Brazilian grandmother, firm",
-        "nina": "7-year-old little girl",
-        # Gabriel (08/12): o R do Léo saía caipira, "puxado". Sotaque neutro de capital, R de fim de sílaba leve.
-        "leo": "16-year-old boy, fast and nervous, neutral Brazilian Portuguese accent from São Paulo city (paulistano), "
-               "the R at the end of syllables is a light tap, never the curled retroflex caipira or interior R"}
+CARIOCA = ("natural Rio de Janeiro (carioca) Brazilian Portuguese accent: S at the end of syllables sounds soft 'sh', "
+           "relaxed and musical, never exaggerated, no slang added")
+# Timbre e sotaque de cada personagem (bíblia, seção de personagens). Vozes prontas do Gemini, sem Voice design.
+BASE = {"moises": "young man, 22, medium-low voice, " + CARIOCA,
+        "tchelo": "young man, deep, warm and laughing voice, " + CARIOCA,
+        "lara": "young woman, medium voice, ironic and dry tone, " + CARIOCA,
+        "socorro": "Brazilian mother in her late forties, firm voice, soft northeastern Brazilian accent",
+        "pipoca": "9-year-old boy from a Rio favela, high-pitched and fast, " + CARIOCA,
+        "narrador": "Brazilian TV football commentator, explosive goal call, stretched GOOOL",
+        "todos": "a group of friends celebrating a goal together, loud chant"}
 ESTADO = {  # tag do roteiro -> direção contínua (style)
     "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
     "excited": "excited", "crying": "crying, voice breaking", "showman": "booming game-show host, theatrical",
     "sweetly": "sickly sweet, fake kindness", "cold": "cold, flat and menacing", "mocking": "mocking, sarcastic",
     "eerie": "eerily over-cheerful, unnaturally happy, sing-song", "phone": "urgent, fast, talking on a bad phone line",
+    "confused": "puzzled, uneasy, slowing down",
 }
 SOM = {"laughs": "<laugh>", "sighs": "<sigh>", "gasps": "<gasp>"}  # som curto -> tag no começo
 
@@ -68,7 +74,7 @@ if __name__ == "__main__":
     assert converter("[angry][shouts] Oi!") == ("Oi!", "angry, shouting")
     assert converter("[laughs][excited] É!") == ("<laugh> É!", "excited")
     cmd = sys.argv[1]
-    assert converter("[whispers] Oi.", "noel")[1].startswith("deep")
+    assert converter("[whispers] Oi.", "moises")[1].startswith("young man")
     if cmd == "teste":
         p, i = sys.argv[2], sys.argv[3]
         f = next(x for x in falas() if x["id"] == i)
@@ -79,7 +85,6 @@ if __name__ == "__main__":
             if falar(f["texto"], f["voice_id"], SERIE / f"public/voz/ep{EP}/gemini/refeito/{i}.wav", f["personagem"]): print("ok", i, flush=True)
     elif cmd == "todas":
         for f in falas():
-            if "igual_a" in f: continue
-            if falar(f["texto"], f["voice_id"], SERIE / f"public/voz/ep{EP}/gemini/bruto/{f['id']}.wav",
-                     "noel" if f["voice_id"] == "Algenib" else f["personagem"]):  # ep03: o "tio" vira o Noel
+            if "igual_a" in f or "cortado_de" in f: continue
+            if falar(f["texto"], f["voice_id"], SERIE / f"public/voz/ep{EP}/gemini/bruto/{f['id']}.wav", f["personagem"]):
                 print("ok", f["id"], flush=True)

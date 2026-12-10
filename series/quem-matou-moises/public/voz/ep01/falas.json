@@ -1,0 +1,196 @@
+[
+ {
+  "id": "moises-01",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Quando o Flamengo fez o gol…"
+ },
+ {
+  "id": "moises-02",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] …ninguém ouviu o tiro que me matou."
+ },
+ {
+  "id": "tchelo-01",
+  "personagem": "tchelo",
+  "voice_id": "Charon",
+  "texto": "[laughs] Hoje vocês perdem."
+ },
+ {
+  "id": "moises-03",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[laughs] Aposta quanto?"
+ },
+ {
+  "id": "tchelo-02",
+  "personagem": "tchelo",
+  "voice_id": "Charon",
+  "texto": "[laughs] O churrasco do mês que vem."
+ },
+ {
+  "id": "moises-04",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[excited] Fechado. Pode ir comprando a carne."
+ },
+ {
+  "id": "lara-01",
+  "personagem": "lara",
+  "voice_id": "Kore",
+  "texto": "[sighs] Moisés, fala alguma coisa pro vídeo."
+ },
+ {
+  "id": "moises-05",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[excited] Melhor domingo do ano!"
+ },
+ {
+  "id": "pipoca-01",
+  "personagem": "pipoca",
+  "voice_id": "Leda",
+  "texto": "[shouts] Moisés! Tem um cara com tua cara ali!"
+ },
+ {
+  "id": "moises-06",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Onde?"
+ },
+ {
+  "id": "moises-07",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] …Sumiu."
+ },
+ {
+  "id": "moises-08",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers][scared] Quem era aquele?"
+ },
+ {
+  "id": "tchelo-03",
+  "personagem": "tchelo",
+  "voice_id": "Charon",
+  "texto": "[excited] Vou buscar gelo."
+ },
+ {
+  "id": "narrador-01",
+  "personagem": "narrador",
+  "voice_id": "Rasalgethi",
+  "texto": "[shouts] …é GOOOL!"
+ },
+ {
+  "id": "todos-01",
+  "personagem": "todos",
+  "voice_id": "Iapetus",
+  "texto": "[shouts] MENGOOO!"
+ },
+ {
+  "id": "socorro-01",
+  "personagem": "socorro",
+  "voice_id": "Sulafat",
+  "texto": "[shouts] Moisés! Acorda, o jogo é às cinco!"
+ },
+ {
+  "id": "moises-09",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers][scared] Foi um sonho?"
+ },
+ {
+  "id": "moises-10",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Um xis…"
+ },
+ {
+  "id": "moises-11",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Tudo igual…"
+ },
+ {
+  "id": "tchelo-04",
+  "personagem": "tchelo",
+  "voice_id": "Charon",
+  "texto": "[laughs] Hoje vocês…"
+ },
+ {
+  "id": "moises-12",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] …perdem. Valendo o churrasco do mês que vem."
+ },
+ {
+  "id": "tchelo-05",
+  "personagem": "tchelo",
+  "voice_id": "Charon",
+  "texto": "[confused] …Como tu sabia que eu ia falar isso?"
+ },
+ {
+  "id": "lara-02",
+  "personagem": "lara",
+  "voice_id": "Kore",
+  "texto": "[sighs] Moisés, fala alguma…"
+ },
+ {
+  "id": "moises-13",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] …coisa pro vídeo."
+ },
+ {
+  "id": "moises-14",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Vai ser agora…"
+ },
+ {
+  "id": "narrador-02",
+  "personagem": "narrador",
+  "voice_id": "Rasalgethi",
+  "texto": "[shouts] …é GOOOL!",
+  "igual_a": "narrador-01"
+ },
+ {
+  "id": "moises-15",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[gasps][scared] Não, não, não…"
+ },
+ {
+  "id": "moises-16",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Seu Nonato?"
+ },
+ {
+  "id": "socorro-02",
+  "personagem": "socorro",
+  "voice_id": "Sulafat",
+  "texto": "[shouts] Moisés! Acorda, o jogo é…",
+  "cortado_de": "socorro-01"
+ },
+ {
+  "id": "moises-17",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Às cinco."
+ },
+ {
+  "id": "moises-18",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers][scared] Dois."
+ },
+ {
+  "id": "moises-19",
+  "personagem": "moises",
+  "voice_id": "Fenrir",
+  "texto": "[whispers][scared] Lá embaixo… ou aqui em cima?"
+ }
+]
