@@ -13,13 +13,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 frame, fonte, saida, SELO, TITULO, LINHA1, LINHA2, DESTAQUE = sys.argv[1:9]
-SELO_VELHO = None  # quadro limpo (composição Ep03Limpo)
-# ep03: o ajudante com o rosto de pano no vão (plano 06, quadro 590); CY0 negativo desce o rosto para baixo do título (a faixa de cima fica escura). ep02 era: 90, 120, 1.2, brilho 1.75, olhos do Noel.
-CX0, CY0, Z = 98, -133, 1.1
+SELO_VELHO = None  # quadro limpo (composição Thumb01)
+# ep01: Sorridente na laje (composição Thumb01); rosto centrado abaixo do título.
+CX0, CY0, Z = 63, 219, 1.45
 W, H = 1080, 1920
 im = Image.open(frame).convert("RGB").resize((W, H))
 from PIL import ImageEnhance
-im = ImageEnhance.Brightness(im).enhance(1.15)  # o ep03 já sai claro (exposição 1,15 no vídeo); clareia só um pouco antes da gradação
+im = ImageEnhance.Brightness(im).enhance(1.0)  # ep01: o pôr do sol já é claro
 # apaga o selo queimado no frame (preenche por difusão a partir das bordas)
 x0, y0, x1, y1 = SELO_VELHO or (0, 0, 0, 0)
 a = np.asarray(im).astype(np.float32)

@@ -14,6 +14,7 @@ Cenário: "base-favela" (QUARTO → escada de ferro → LAJE → escada de cimen
 | A3 Decupagem | ep01 | aprovado (revisor) | 2026-12-10 | 42 planos, ~122 s, plano-sequência. |
 | A8 Animação | ep01 | pronta | 2026-12-10 | src/cenas/ep01.tsx (composição Ep01); quadros conferidos. |
 | A6 Som | ep01 | com o Gabriel | 2026-12-10 | scripts/som.py (sintetizado). |
+| A10 Thumbnail | ep01 | pronta | 2026-12-10 | composição Thumb01 (quadro 0, salvo em qa/thumb-frame.jpg); `python3 scripts/thumbnail.py qa/thumb-frame.jpg public/fontes/BarlowCondensed-ExtraBold.ttf out/thumb-ep01.jpg "PARTE 1" "ELE TEM MEU ROSTO" "MORRI 2 VEZES" "NO MESMO" "DOMINGO"`. |
 | Base-favela | — | aprovado | 2026-12-10 | Virou base fixa (base-cenarios/LEIA.md, item 11). |
 
 ## Desempenho
