@@ -17,6 +17,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - Roteiros com no máximo ~35 falas / ~170 palavras (o Gemini fala devagar, ~2,7 s por fala). Episódio de 90 a 115 s.
 - Cenários SEMPRE cheios: no mínimo 20 elementos por lugar, entre pessoas e objetos (decisão de 09/12). Biblioteca em `modelos/bairro.tsx`.
 - Base fixa de cenários (10/12): antes de construir um lugar, veja se ele já existe em `base-cenarios/` (skill `cenografo`). A geometria da base nunca muda; a série muda só hora, clima, estado e o que põe nos pontos de encaixe.
+- Base fixa de personagens (10/12): personagem = arquétipo travado de `base-personagens/` + uma camada de cores e roupas da série (`base-personagens/LEIA.md`). Nada de modelar corpo do zero.
 - Mãos sempre com dedos. Sem luz verde perto de rostos. Sem cortes até o cartão. Terror sem violência explícita.
 - O render final roda no PC do Gabriel, na placa de vídeo, sempre na qualidade máxima, pela skill `render-pc` (decisão de 08/12). A produção continua na nuvem.
 - O Gabriel revisa pelo CELULAR: entregue MP4 H.264 leve (720x1280, crf 24, `+faststart`), MP3 e JPG.

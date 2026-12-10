@@ -86,5 +86,5 @@ Tons de pele de referência (escolher um por personagem e manter):
 - Protagonista sempre com sotaque neutro de capital (paulistano). Vozes só no Gemini.
 - Terror sem violência explícita: "machucado" é sujeira, rasgo de roupa, olhar; nunca sangue.
 
-## Próximo passo
-Construir a base 3D em `base-personagens/` (um `Personagem` único com os arquétipos travados e a camada como dado), com as fichas de cada arquétipo, e passar as duas séries para ela.
+## Base 3D (pronta, 10/12)
+Código em `base-personagens/src/` (ver `LEIA.md`): `ARQUETIPOS` travados em `corpo.tsx`, a `Camada` em `Personagem.tsx` e os dois elencos já no padrão em `elenco.ts`. O coro adulto virou dois arquétipos: `coro_adulto` (1,74) e `coro_adulta` (1,62). Fichas: `node scripts/fichas.mjs`.
