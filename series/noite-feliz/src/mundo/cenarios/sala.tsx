@@ -187,13 +187,14 @@ const Abandono = () => (
 );
 
 /** A sala inteira. `tela` vai dentro da TV. `mapa` tira o teto (plano de cima da aprovação). */
-/** `portaCozinha`: quanto a porta da cozinha está aberta (radianos; 0,55 = a base de sempre, 1,5 = escancarada). */
-export const Sala = ({ hora, estado = "normal", luzes, t = 0, tela, mapa, portaCozinha = 0.55 }: { hora: Hora; estado?: EstadoCasa; luzes?: boolean; t?: number; tela?: React.ReactNode; mapa?: boolean; portaCozinha?: number }) => {
+/** `portaCozinha`: quanto a porta da cozinha está aberta (radianos; 0,55 = a base de sempre, 1,5 = escancarada).
+ * `arcoAberto`: tira o pedaço de corredor falso atrás do arco (quando a série encaixa um corredor de verdade ali). Padrão: falso, nada muda. */
+export const Sala = ({ hora, estado = "normal", luzes, t = 0, tela, mapa, portaCozinha = 0.55, arcoAberto = false }: { hora: Hora; estado?: EstadoCasa; luzes?: boolean; t?: number; tela?: React.ReactNode; mapa?: boolean; portaCozinha?: number; arcoAberto?: boolean }) => {
   const acesas = luzes ?? (hora === "noite" || hora === "entardecer");
   const papel = T.papel(), taco = T.taco();
   return <group>
     {!mapa && <LaFora p={[2.1, 1.5, -4.6]} ry={0} hora={hora} w={5} h={3.4} />}
-    {!mapa && <LaFora p={[2.4, 1.3, 5.5]} ry={Math.PI} hora="noite" w={3} h={2.6} />}{/* fundo do corredor: escuro */}
+    {!mapa && !arcoAberto && <LaFora p={[2.4, 1.3, 5.5]} ry={Math.PI} hora="noite" w={3} h={2.6} />}{/* fundo do corredor: escuro */}
     {/* chão e teto */}
     <Plano p={[1.75, 0, 0.25]} r={[-Math.PI / 2, 0, 0]} w={9.5} h={5.5} cor="#6E4A2C" map={taco} />
     {!mapa && <Plano p={[1.75, H, 0.25]} r={[Math.PI / 2, 0, 0]} w={9.5} h={5.5} cor="#EDE4D0" map={T.forro()} />}
@@ -204,7 +205,7 @@ export const Sala = ({ hora, estado = "normal", luzes, t = 0, tela, mapa, portaC
     {!mapa && <Parede de={[6.5, 3]} ate={[-3, 3]} map={papel} vaos={[{ u: 4.1, w: 1.1, y0: 0, h: 2.2 }]} />}
     <Parede de={[3, 3]} ate={[3, -2.5]} map={papel} vaos={[{ u: 3.0, w: 2.6, y0: 0, h: 2.25 }]} />
     {/* corredor atrás do arco: paredes curtas no escuro */}
-    {!mapa && [1.85, 2.95].map((x) => <Plano key={x} p={[x, 1.35, 4.2]} r={[0, Math.PI / 2, 0]} w={2.4} h={2.7} cor="#8A7A5A" map={papel} lado={THREE.DoubleSide} />)}
+    {!mapa && !arcoAberto && [1.85, 2.95].map((x) => <Plano key={x} p={[x, 1.35, 4.2]} r={[0, Math.PI / 2, 0]} w={2.4} h={2.7} cor="#8A7A5A" map={papel} lado={THREE.DoubleSide} />)}
     <Porta p={[-1.6, 0, -2.5]} ry={0} olho />
     <Bx p={[-1.6, 0.006, -2.15]} s={[0.7, 0.012, 0.4]} cor="#7A5A3A" />{/* capacho */}
     <Porta p={[5.6, 0, -2.5]} ry={0} aberta={portaCozinha} cor="#E8E2D0" />

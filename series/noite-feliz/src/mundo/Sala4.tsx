@@ -67,6 +67,11 @@ export const CartaNoGalho = ({ balanca = 0 }: { balanca?: number }) => {
     <group position={[0, -0.1, 0]}><Carta w={0.2} h={0.26} tx={tx} /></group>
   </group>;
 };
+/** A carta dobrada na mão (Parte 4, plano 16 em diante): o mesmo papel do galho, em coordenadas da mão. */
+export const CartaPequena = ({ p = [0, 0, 0], r, w = 0.12 }: { p?: V3; r?: V3; w?: number }) => {
+  const tx = useCanvas(256, 340, desenhaCartaFrente, "carta-nina-frente");
+  return <group position={p} rotation={r}><mesh><planeGeometry args={[w, (w * 340) / 256]} /><meshToonMaterial map={tx} side={THREE.DoubleSide} /></mesh></group>;
+};
 /** Inserto: a carta aberta nas mãos (letra grande, lida em 1 s). */
 export const CartaGrande = ({ p, r, w = 0.19 }: { p: V3; r?: V3; w?: number }) => {
   const tx = useCanvas(768, 1024, desenhaCartaGrande, "carta-nina-grande");
@@ -124,15 +129,15 @@ export const PortaFundos = () => {
 };
 
 /** Luz da Parte 4 na sala: luz cortada, só o pisca-pisca, a vela do presépio e o luar pela janela. */
-export const LuzSala4 = ({ t = 0 }: { t?: number }) => <>
-  <pointLight position={[ARV[0] + 0.5, 1.2, ARV[2] + 0.4]} intensity={1.4 * (0.75 + 0.25 * Math.sin(t * 5))} color={Math.sin(t * 2.5) > 0 ? "#FF7A5A" : "#7AA8FF"} decay={1.4} distance={6} />
+export const LuzSala4 = ({ t = 0, pisca = 1 }: { t?: number; /** o pisca-pisca (0 = apagado: o tranco do CEM) */ pisca?: number }) => <>
+  <pointLight position={[ARV[0] + 0.5, 1.2, ARV[2] + 0.4]} intensity={1.4 * pisca * (0.75 + 0.25 * Math.sin(t * 5))} color={Math.sin(t * 2.5) > 0 ? "#FF7A5A" : "#7AA8FF"} decay={1.4} distance={6} />
   <spotLight position={[2.1, 2.0, -3.4]} target-position={[1.2, 0, 0.6]} angle={0.7} penumbra={0.6} intensity={6} color="#9FC4FF" castShadow decay={1.5} distance={9} />
   <hemisphereLight args={["#24304F", "#0C0A08", 0.35]} />
   <ambientLight intensity={0.08} />
 </>;
 
-export const Sala4 = ({ t = 0, carta = true, vira = -1, cabeca = 0 }: { t?: number; carta?: boolean; vira?: number; cabeca?: number }) => <>
-  <Sala hora="noite" estado="natal" luzes={false} t={t} portaCozinha={-1.45} />
+export const Sala4 = ({ t = 0, carta = true, vira = -1, cabeca = 0, arcoAberto = false }: { t?: number; carta?: boolean; vira?: number; cabeca?: number; /** episódio: o corredor de verdade encaixado no arco */ arcoAberto?: boolean }) => <>
+  <Sala hora="noite" estado="natal" luzes={false} t={t} portaCozinha={-1.45} arcoAberto={arcoAberto} />
   {carta && <CartaNoGalho balanca={Math.sin(t * 2)} />}
   <Presepio t={t} />
   <RodaAjudantes vira={vira} cabeca={cabeca} />

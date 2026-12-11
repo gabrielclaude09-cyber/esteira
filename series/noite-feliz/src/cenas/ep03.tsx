@@ -275,7 +275,7 @@ const Vo = ({ t }: { t: number }) => {
 };
 
 /** Braço do Noel: manga de veludo, punho de pelo e a luva branca grande (dedos para −y). `sino`: segura o sino de bronze. */
-const BracoNoel = ({ p, r, fecha = 0.35, sino, t = 0 }: { p: V3; r: V3; fecha?: number; sino?: boolean; t?: number }) => (
+export const BracoNoel = ({ p, r, fecha = 0.35, sino, t = 0 }: { p: V3; r: V3; fecha?: number; sino?: boolean; t?: number }) => (
   <group position={p} rotation={r}>
     <group scale={1.35}>
       <Mao r={0.075} cor="#D8D5CC" fecha={fecha} fino={1.15} />
@@ -297,7 +297,7 @@ const barra = (t: number) => {
   return Math.max(aj, vo, luva);
 };
 const XB = 0.45 + (2.22 - 0.45) / 2; // meio da barra
-const bordaBarra = (a: number): V3 => [XB, 0.685 - 0.335 * Math.cos(a), -0.715 - 0.335 * Math.sin(a)];
+export const bordaBarra = (a: number): V3 => [XB, 0.685 - 0.335 * Math.cos(a), -0.715 - 0.335 * Math.sin(a)];
 const Noel = ({ t }: { t: number }) => {
   if (t > m(27.6) && t < m(45.5)) // 07–10: parado na soleira, do lado de fora (as botas na fresta da porta)
     return <Personagem tipo="noel" p={[0.28, 0, -1.83]} ry={0} curva={0.35} cabeca={[0.4, 0, 0]} bracoD={[0.2, 0.1]} bracoE={[0.2, 0.1]} boca={boca("noel", t)} />;

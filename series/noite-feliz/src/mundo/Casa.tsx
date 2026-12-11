@@ -417,7 +417,8 @@ export const LuzVo = ({ t = 0, lua = 1, velas = 1 }: { t?: number; lua?: number;
 };
 
 // ---------- CORREDOR ----------
-export const Corredor = ({ t = 0, pisca = 1 }: { t?: number; pisca?: number }) => {
+/** `boca`: a sala falsa na boca da sala (parede escura e árvore). A Parte 4 encaixa a sala de verdade ali e passa `boca={false}`. */
+export const Corredor = ({ t = 0, pisca = 1, boca = true }: { t?: number; pisca?: number; boca?: boolean }) => {
   const papel = T.papelCorredor();
   const cores = ["#FF4A3A", "#FFC83A", "#3A8AFF", "#FF7AD0"];
   return (
@@ -443,6 +444,7 @@ export const Corredor = ({ t = 0, pisca = 1 }: { t?: number; pisca?: number }) =
       <Plano p={[1.6, 1.3, -5.5]} r={[0, -Math.PI / 2, 0]} w={1.6} h={2.6} cor="#8A9AA0" />
       <Plano p={[1.1, 0.001, -5.5]} r={[-Math.PI / 2, 0, 0]} w={1.0} h={1.6} cor="#3A4048" />
       {/* boca da sala (à esquerda): árvore de Natal com pisca-pisca no escuro */}
+      {boca && <>
       <Plano p={[-3.2, 1.3, -7.2]} r={[0, Math.PI / 2, 0]} w={4} h={2.6} cor="#2A2430" />
       <Plano p={[-1.9, 0, -7.2]} r={[-Math.PI / 2, 0, 0]} w={2.6} h={3} cor="#3A2A20" />
       <group position={[-1.7, 0, -7.35]}>
@@ -454,6 +456,7 @@ export const Corredor = ({ t = 0, pisca = 1 }: { t?: number; pisca?: number }) =
         })}
         <Brilho p={[0, 2.05, 0]} s={[0.06, 0.06, 0.06]} cor="#FFD866" opac={pisca} />
       </group>
+      </>}
     </group>
   );
 };
