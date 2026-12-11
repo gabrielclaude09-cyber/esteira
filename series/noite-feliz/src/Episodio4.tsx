@@ -128,7 +128,7 @@ export const Episodio4 = ({ limpo = false }: { limpo?: boolean }) => {
   const gl = !noCartao && glitchEm(real, frame);
   // desfoque de movimento nas viradas, proporcional à velocidade da cabeça
   let giro = Math.abs(c.yaw - c0.yaw);
-  giro = Math.min(giro, 2 * Math.PI - giro) + Math.abs(c.pitch - c0.pitch) + Math.abs(c.roll - c0.roll) + 2 * Math.hypot(c.pos[0] - c0.pos[0], c.pos[1] - c0.pos[1], c.pos[2] - c0.pos[2]);
+  giro = Math.min(giro, 2 * Math.PI - giro) + Math.abs(c.pitch - c0.pitch) + Math.abs(c.roll - c0.roll) + 0.5 * Math.hypot(c.pos[0] - c0.pos[0], c.pos[1] - c0.pos[1], c.pos[2] - c0.pos[2]);
   const borrao = noCartao ? 14 * entre(real, CARTAO, CARTAO + 0.3) : Math.min(5, giro * 60);
   const p = pulso(real);
   return (

@@ -39,7 +39,7 @@ const NOEL_ROSTO: V3 = [1.2, 0.2, -1.2];
 const ALVO: Record<string, Olhar> = {
   rosto_noel: NOEL_ROSTO, vao: [0, -2], botas: [14, -2], porta_baixo: [24, -2], nina: [-82, 8], estrado: [-50, 52], estrado_meio: [-20, 58],
   celular: [14, -16], estrado_perto: [-5, 62],
-  porta: [0.0, 1.4, -2.8], corredor_fim: [0, 1.25, -8.6], ajudante_3: [0.36, 0.95, -6.2], dentro_sala: S([0, 1.2, 0.3]),
+  porta: [0.0, 1.4, -2.8], corredor_fim: [0, 1.25, -8.6], ajudante_3: [0.36, 0.95, -6.2], dentro_sala: S([-1.0, 1.1, 0.7]),
   porta_fundos: S(PORTA_FUNDOS), arvore: S([-2.45, 1.05, 0.5]), carta_galho: S(CARTA_GALHO),
   vela: S(VELA), porta_frente: S([0.4, 1.25, -2.5]),
   forro_mae: S([0.6, 2.7, 0.7]), forro_vo: S([-1.2, 2.7, 0.9]), nina_sofa: S([NINA_SOFA[0], 0.68, NINA_SOFA[2]]),
@@ -60,7 +60,7 @@ const TRILHA: [number, V3, boolean?][] = [
   // 14–15: anda até a roda da árvore
   [38.6, S([2.2, 1.6, 1.75])], [44.3, ALCANCE, true],
   // 16: se estica por cima do gorro, pega a carta, recua de costas e agacha atrás do sofá
-  [45.0, ALCANCE], [45.45, S([-1.62, 1.42, 0.16]), true], [45.9, ALCANCE, true],
+  [45.0, ALCANCE], [45.45, S([-1.7, 1.4, 0.18]), true], [45.9, ALCANCE, true],
   [46.5, S([-1.05, 1.35, 1.3])], [47.2, S([-1.1, 1.0, 2.75])], [47.9, S(ESCONDIDO), true],
   // 25: ajoelha na ponta do sofá para espiar
   [77.8, S(ESCONDIDO)], [78.3, S(ESPIA), true], [80.6, S(ESPIA)], [84.5, S([1.12, 1.24, 2.78]), true],
@@ -80,7 +80,7 @@ const OLHARES: [number, string | Olhar, number?][] = [
   [22.1, "estrado_perto", 0.3], [24.0, "nina", 0.4],
   [26.4, "vao", 0.3], [27.6, "porta", 0.6], [29.0, "corredor_fim", 0.5],
   [29.7, "ajudante_3", 0.35], [32.2, "corredor_fim", 0.3], [35.1, "dentro_sala", 0.7],
-  [36.0, "porta_fundos", 0.4], [37.8, "arvore", 0.4], [41.9, "carta_galho", 0.4],
+  [36.5, "porta_fundos", 0.5], [37.8, "arvore", 0.4], [41.9, "carta_galho", 0.4],
   [45.9, "recua", 0.4], [47.0, "carta_mao", 0.5], [48.9, "nina_sofa", 0.3], [52.3, "carta_mao", 0.3],
   [54.3, "forro_mae", 0.4], [58.9, "forro_vo", 0.4], [63.0, "forro_mae", 0.3], [67.5, "carta_mao", 0.4], [70.6, "forro_mae", 0.4],
   [77.8, "porta_frente", 0.4], [85.0, "vela", 0.3], [88.8, "porta_fundos", 0.4], [90.5, "vela", 0.4], [92.6, "porta_fundos", 0.4],
@@ -138,7 +138,7 @@ const TACO = (t: number, so?: 1 | -1, puxa = 0) => {
   const s = 0.006 * Math.sin(t * 43) * 0, e = puxa * 0.05 * Math.sin(t * 9), d = -puxa * 0.05 * Math.sin(t * 9);
   return <>{so !== -1 && mao(1, [-0.125 + s, -0.075, -0.34 + e], [0.7, -0.1, -0.8], 0.08)}{so !== 1 && mao(-1, [0.125, -0.075, -0.35 + d], [-0.7, -0.1, -0.8], 0.1)}</>;
 };
-const cel = (props: React.ComponentProps<typeof Celular>) => <group position={[0.04, 0.01, 0]}><Celular {...props} /></group>;
+const cel = (props: React.ComponentProps<typeof Celular>) => <group position={[0.055, 0.03, 0.012]} rotation={[0, 0, 0]}><Celular {...props} /></group>;
 const fundo = (k: number) => k > 0 ? <mesh position={[0, 0, -0.75]}><planeGeometry args={[3, 3]} /><meshBasicMaterial color="#000" transparent opacity={0.6 * k} depthWrite={false} /></mesh> : null;
 /** A mão da Nina (manga do vestido branco) entrando pela borda direita: segurando a do Léo ou apontando para cima. */
 const MaoNina = ({ p, aponta = 0 }: { p: V3; aponta?: number }) => {
@@ -168,15 +168,15 @@ export const MaosPOV = ({ t, c }: { t: number; c: Cam }) => {
   }
   if (t >= 14.8 && t < 18.6) { // 06: o celular na esquerda: 23:25
     const sobe = entre(t, 14.9, 15.3) * (1 - entre(t, 18.2, 18.5));
-    return mao(1, [lerp(-0.2, -0.04, sobe), lerp(-0.3, -0.07, sobe), -0.3], [0.1, 1, -0.2], 0.5, { objeto: cel({ grande: "23:25" }) });
+    return mao(1, [lerp(-0.2, -0.05, sobe), lerp(-0.3, -0.1, sobe), -0.3], [0.1, 1, -0.2], 0.55, { objeto: cel({ grande: "23:25" }) });
   }
   if (t >= 26.4 && t < 27.6) return TACO(t, undefined, 1); // 10: puxa o corpo para fora pelo vão
   if (t < 27.6) return olhaCima || Math.abs(c.yaw / G + 82) < 25 ? null : TACO(t);
   // em pé daqui em diante. A esquerda leva o celular (tela apagada) quase sempre fora do quadro, embaixo.
-  const celBaixo = maoPe(1, [-0.2, -0.33, -0.4], [0.2, 1, -0.3], 0.5, { objeto: cel({ grande: "23:27", acesa: 0.15 }) });
+  const celBaixo = maoPe(1, [-0.2, -0.33, -0.4], [0.1, 1, -0.2], 0.55, { objeto: cel({ grande: "23:27", acesa: 0.15 }) });
   if (t < 29.2) { // 10: a esquerda empurra a porta (o celular na palma); a direita vai para trás buscar a Nina
     const vai = entre(t, 28.45, 28.7) * (1 - entre(t, 28.9, 29.15));
-    return <>{maoPe(1, [lerp(-0.2, -0.1, vai), lerp(-0.33, -0.1, vai), lerp(-0.4, -0.48, vai)], [0.1, 1, -0.4], 0.25, { objeto: cel({ grande: "23:27", acesa: 0.15 }) })}</>;
+    return <>{maoPe(1, [lerp(-0.2, -0.1, vai), lerp(-0.33, -0.1, vai), lerp(-0.4, -0.48, vai)], [0.1, 1, -0.4], 0.4, { objeto: cel({ grande: "23:27", acesa: 0.15 }) })}</>;
   }
   if (t < 41.8) { // 11–14: a direita segura a mão da Nina (ela vem atrás, à direita)
     const segura: V3 = [0.2, -0.3, -0.36];
@@ -188,14 +188,14 @@ export const MaosPOV = ({ t, c }: { t: number; c: Cam }) => {
   }
   if (t < 45.9) { // 16: a direita passa por cima do gorro e pega a carta no galho
     const alvo = naCamera(c, CARTA_GALHO_W), vai = entre(t, 45.0, 45.45), volta = entre(t, 45.55, 45.9);
-    const longe: V3 = [alvo[0] * 0.92, alvo[1] - 0.1, Math.max(alvo[2] + 0.06, -0.55)];
+    const k = Math.min(1, 0.44 / Math.max(0.3, -alvo[2])), longe: V3 = [alvo[0] * k + 0.03, alvo[1] * k - 0.08, Math.max(alvo[2] * k, -0.46)];
     const p = lerp3(lerp3([0.2, -0.36, -0.38], longe, vai), [0.09, -0.2, -0.36], volta);
-    return mao(-1, p, [lerp(0.1, -0.2, volta), lerp(0.4, 0.6, volta), -1], lerp(0.15, 0.7, entre(t, 45.4, 45.5)), { objeto: t > 45.48 ? <CartaPequena p={[0, -0.05, 0.02]} r={[0.2, 0.3, 0.1]} w={0.1} /> : undefined });
+    return mao(-1, p, [lerp(-0.35, -0.2, volta), lerp(0.75, 0.6, volta), -0.55], lerp(0.08, 0.7, entre(t, 45.4, 45.5)), { objeto: t > 45.48 ? <CartaPequena p={[0, -0.05, 0.02]} r={[0.2, 0.3, 0.1]} w={0.1} /> : undefined });
   }
   if (t < 47.4) { // recuando: a carta dobrada na direita; a esquerda, com o celular, vem ajudar a desdobrar
     const junta = entre(t, 46.6, 47.1);
     return <>{mao(-1, [lerp(0.09, 0.07, junta), -0.2, -0.36], [-0.2, 0.6, -1], 0.7, { objeto: <CartaPequena p={[0, -0.05, 0.02]} r={[0.2, 0.3, 0.1]} w={0.1} /> })}
-      {mao(1, [lerp(-0.2, -0.08, junta), lerp(-0.34, -0.2, junta), -0.36], [0.2, 1, -0.3], 0.5, { objeto: cel({ grande: "23:27", acesa: 0.15 }) })}</>;
+      {mao(1, [lerp(-0.2, -0.08, junta), lerp(-0.34, -0.2, junta), -0.36], [0.1, 1, -0.2], 0.55, { objeto: cel({ grande: "23:27", acesa: 0.15 }) })}</>;
   }
   // a carta aberta à frente (inserto): mãos nas bordas; o celular na esquerda é a lanterna
   const CARTA = (k: number, sobe: number, treme = 0) => {
@@ -211,12 +211,12 @@ export const MaosPOV = ({ t, c }: { t: number; c: Cam }) => {
   if (t >= 67.5 && t < 70.7) return CARTA(0.5 * entre(t, 67.6, 67.9), entre(t, 67.5, 67.85) * (1 - entre(t, 70.5, 70.7)), 1); // 22: treme
   if (olhaCima) return <>{luzMao}</>;
   if (t < 85) // 25: a carta dobrada na direita, o celular apagado na esquerda, embaixo
-    return <>{luzMao}{mao(-1, [0.15, -0.28, -0.36], [-0.2, 0.7, -1], 0.7, { objeto: <CartaPequena p={[0, -0.05, 0.02]} r={[0.2, 0.3, 0.1]} w={0.1} /> })}{mao(1, [-0.17, -0.3, -0.38], [0.2, 1, -0.3], 0.5, { objeto: cel({ grande: "23:31", acesa: 0.3 }) })}</>;
+    return <>{luzMao}{mao(-1, [0.15, -0.28, -0.36], [-0.2, 0.7, -1], 0.7, { objeto: <CartaPequena p={[0, -0.05, 0.02]} r={[0.2, 0.3, 0.1]} w={0.1} /> })}{mao(1, [-0.17, -0.3, -0.38], [0.1, 1, -0.2], 0.55, { objeto: cel({ grande: "23:31", acesa: 0.3 }) })}</>;
   // 27–30 (fresta): a carta na direita e o celular na esquerda à frente; em 29 a carta sobe na direção da vela
   const mostra = entre(t, 85.1, 85.5) * (1 - entre(t, 88.6, 88.9)), sobeVela = entre(t, 90.7, 91.4) * (1 - entre(t, 92.6, 93.0));
   return <>
     {mao(-1, [lerp(0.13, 0.05, sobeVela), lerp(-0.24, -0.1, sobeVela), -0.36], [-0.3, 0.8, -1], 0.7, { objeto: <CartaPequena p={[0, -0.06, 0.02]} r={[0.25, 0.4, 0.15]} w={0.11} /> })}
-    {mao(1, [lerp(-0.2, -0.07, mostra), lerp(-0.32, -0.12, mostra), lerp(-0.38, -0.3, mostra)], [0.1, 1, -0.2], 0.5, { objeto: cel({ grande: "23:31", acesa: lerp(0.35, 1, mostra) }) })}</>;
+    {mao(1, [lerp(-0.2, -0.07, mostra), lerp(-0.32, -0.12, mostra), lerp(-0.38, -0.3, mostra)], [0.1, 1, -0.2], 0.55, { objeto: cel({ grande: "23:31", acesa: lerp(0.35, 1, mostra) }) })}</>;
 };
 
 // ---------- personagens ----------
@@ -334,6 +334,56 @@ const porta = (t: number) => {
 };
 const CARTA_GALHO_W = S(CARTA_GALHO);
 
+// ---------- camada da Parte 4 no corredor e debaixo da cama (só acrescenta objetos) ----------
+const Bx = ({ p, s, cor, r }: { p: V3; s: V3; cor: string; r?: V3 }) => <mesh position={p} rotation={r}><boxGeometry args={s} /><meshToonMaterial color={cor} /></mesh>;
+const Cl = ({ p, r1, r2, h, cor, r }: { p: V3; r1: number; r2?: number; h: number; cor: string; r?: V3 }) => <mesh position={p} rotation={r}><cylinderGeometry args={[r1, r2 ?? r1, h, 14]} /><meshToonMaterial color={cor} /></mesh>;
+const Esf = ({ p, r, cor, s = [1, 1, 1] }: { p: V3; r: number; cor: string; s?: V3 }) => <mesh position={p} scale={s.map((x) => x * r) as V3}><sphereGeometry args={[1, 14, 10]} /><meshToonMaterial color={cor} /></mesh>;
+/** O corredor da Parte 4: cabideiro com casacos, sapateira, vaso, quadros, arandelas, varal de pisca-pisca no forro e a porta do quarto de hóspedes fechada com guirlanda no fundo. */
+const ExtrasCorredor = ({ t }: { t: number }) => {
+  const cores = ["#FF4A3A", "#FFC83A", "#3A8AFF", "#FF7AD0"];
+  return <group>
+    {/* porta de hóspedes fechada, guirlanda e capacho */}
+    <Bx p={[0, 1.05, -8.57]} s={[0.86, 2.1, 0.04]} cor="#D8CCB0" />
+    <Esf p={[0.32, 1.0, -8.53]} r={0.03} cor="#C8A24A" />
+    <mesh position={[0, 1.55, -8.52]}><torusGeometry args={[0.18, 0.06, 10, 24]} /><meshToonMaterial color="#1E4A2A" /></mesh>
+    {[0, 1, 2, 3, 4, 5].map((i) => <Esf key={i} p={[0.18 * Math.cos(i), 1.55 + 0.18 * Math.sin(i), -8.48]} r={0.025} cor={i % 2 ? "#C8302C" : "#D8A531"} />)}
+    <Bx p={[0, 0.01, -8.3]} s={[0.6, 0.015, 0.35]} cor="#7A5A3A" />
+    {/* cabideiro com dois casacos e um cachecol */}
+    <group position={[-0.47, 0, -2.45]}>
+      <Cl p={[0, 0.9, 0]} r1={0.02} h={1.8} cor="#4A2E1C" /><Cl p={[0, 0.02, 0]} r1={0.18} r2={0.2} h={0.04} cor="#4A2E1C" />
+      <Cl p={[0.03, 1.3, 0.1]} r1={0.12} r2={0.17} h={0.75} cor="#2F4A6A" /><Cl p={[0.03, 1.35, -0.1]} r1={0.11} r2={0.15} h={0.65} cor="#6A2A2A" />
+      <Bx p={[0.08, 1.45, 0]} s={[0.03, 0.5, 0.08]} cor="#D8A531" />
+    </group>
+    {/* sapateira com sapatos e o vaso de planta */}
+    <group position={[0.45, 0, -2.7]}>
+      <Bx p={[0, 0.25, 0]} s={[0.26, 0.5, 0.6]} cor="#5A3A24" />
+      {[-0.18, 0, 0.18].map((z, i) => <Bx key={z} p={[-0.02, 0.54, z]} s={[0.1, 0.07, 0.15]} cor={["#2A2A2A", "#7A2A1E", "#E8E2D0"][i]} />)}
+      {[-0.2, 0.05, 0.2].map((z, i) => <Bx key={"c" + z} p={[-0.16, 0.04, z]} s={[0.12, 0.06, 0.26]} cor={["#3A2A1E", "#1E3A5A", "#5A3A24"][i]} />)}
+    </group>
+    <group position={[0.42, 0, -3.35]}><Cl p={[0, 0.18, 0]} r1={0.12} r2={0.09} h={0.36} cor="#A8452F" />{[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[0.08 * Math.cos(i * 1.3), 0.55, 0.08 * Math.sin(i * 1.3)]} rotation={[0.4 * Math.cos(i * 1.3), 0, 0.4 * Math.sin(i * 1.3)]}><coneGeometry args={[0.07, 0.45, 6]} /><meshToonMaterial color="#2F6B3A" /></mesh>)}</group>
+    {/* mais quadros e as arandelas apagadas */}
+    {[[-0.59, -2.9, "#3A6FB0"], [-0.59, -4.5, "#B8322B"], [-0.59, -5.6, "#2F6B4F"], [0.59, -7.4, "#D9A441"]].map(([x, z, c], i) =>
+      <group key={i} position={[x as number, 1.6 - (i % 2) * 0.12, z as number]} rotation={[0, (x as number) < 0 ? Math.PI / 2 : -Math.PI / 2, 0]}>
+        <Bx p={[0, 0, 0]} s={[0.26, 0.32, 0.02]} cor="#5A3A24" /><Bx p={[0, 0, 0.012]} s={[0.2, 0.26, 0.005]} cor="#E8DCC0" /><Esf p={[0, 0.02, 0.016]} r={0.05} s={[1, 1.2, 0.1]} cor={c as string} />
+      </group>)}
+    {[-3.1, -5.9].map((z) => [-0.57, 0.57].map((x) => <group key={`${x}${z}`} position={[x, 1.95, z]}><Cl p={[0, 0, 0]} r1={0.05} r2={0.08} h={0.14} cor="#EFE6D2" /><Bx p={[-Math.sign(x) * -0.02, -0.06, 0]} s={[0.03, 0.04, 0.03]} cor="#8A6A3A" /></group>))}
+    {/* varal de pisca-pisca no alto da parede esquerda, piscando fraco */}
+    {[...Array(22)].map((_, i) => { const z = -2.0 - i * 0.3, y = 2.42 - 0.06 * Math.abs(Math.sin(i * 1.57)), on = Math.sin(t * 4 + i * 1.3) > 0 ? 1 : 0.25;
+      return <Brilho key={i} p={[-0.57, y, z]} s={[0.018, 0.018, 0.018]} cor={cores[i % 4]} opac={0.9 * on} />; })}
+    {/* tomadas e o rodapé escuro */}
+    {[-3.0, -6.6].map((z) => <Bx key={z} p={[0.589, 0.32, z]} s={[0.01, 0.1, 0.07]} cor="#F4F1E8" />)}
+  </group>;
+};
+/** Debaixo da cama, preso nas ripas e no chão: teia, um envelope com fita, um chinelo e um carrinho velho. */
+const ExtrasEstrado = () => <group>
+  <Bx p={[1.08, 0.428, -0.53]} s={[0.16, 0.004, 0.11]} cor="#EDE6D6" r={[0, -0.4, 0]} />
+  <Bx p={[1.08, 0.425, -0.53]} s={[0.05, 0.006, 0.13]} cor="#D8C890" r={[0, -0.4, 0]} />
+  {[0, 1, 2, 3, 4, 5].map((i) => <mesh key={i} position={[0.62, 0.38, -0.55]} rotation={[0, 0, (i * Math.PI) / 6]}><boxGeometry args={[0.22, 0.002, 0.002]} /><meshBasicMaterial color="#DCD8CC" transparent opacity={0.6} /></mesh>)}
+  <mesh position={[0.62, 0.38, -0.55]}><torusGeometry args={[0.06, 0.001, 4, 20]} /><meshBasicMaterial color="#DCD8CC" transparent opacity={0.6} /></mesh>
+  <Bx p={[1.7, 0.02, 0.35]} s={[0.1, 0.03, 0.25]} cor="#7A4A6A" r={[0, 0.5, 0]} />
+  <group position={[1.85, 0.03, -0.3]} rotation={[0, 0.7, 0]}><Bx p={[0, 0.03, 0]} s={[0.14, 0.04, 0.07]} cor="#2F6FA8" />{[-0.05, 0.05].map((x) => [-0.04, 0.04].map((z) => <Cl key={`${x}${z}`} p={[x, 0.015, z]} r1={0.015} h={0.01} cor="#141012" r={[Math.PI / 2, 0, 0]} />))}</group>
+</group>;
+
 // ---------- mundo ----------
 export const Mundo = ({ t }: { t: number }) => {
   const f = frio(t);
@@ -358,6 +408,7 @@ export const Mundo = ({ t }: { t: number }) => {
         <CamaAlta levanta={[1, barra(t) + 0.55 * Math.sin(Math.PI * entre(t, 26.7, 27.5))]} />
         <ExtrasVo t={t} fita={1} />
         <DebaixoCama t={t} lata={false} />
+        <ExtrasEstrado />
         <Lata p={[0.66, 0.165, -0.38]} ry={0.15} aberta={0} dentro={false} />
         <NinaDeitada t={t} />
         <Noel t={t} />
@@ -366,7 +417,7 @@ export const Mundo = ({ t }: { t: number }) => {
         <LuzCorredor t={t} />
         <pointLight position={[0, 1.9, -8.3]} intensity={1.4} color="#9FC4FF" decay={1.5} distance={6} />
       </>}
-      {(quarto || corredor) && <Corredor t={t} boca={false} />}
+      {(quarto || corredor) && <><Corredor t={t} boca={false} /><ExtrasCorredor t={t} /></>}
       {(t > 5 || corredor) && <Ajudantes t={t} />}
       {sala && <>
         <group position={SALA_P} rotation={[0, Math.PI / 2, 0]}>
