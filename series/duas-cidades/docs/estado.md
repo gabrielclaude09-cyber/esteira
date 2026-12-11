@@ -16,10 +16,10 @@
 | Lugares | ep03 | APROVADOS pelo Gabriel; feitos (src/mundo/Final.tsx, composição CenariosEp03) | 2026-12-10 | prefeitura por dentro, mirante + bondinho, mar de volta, farol grande, facho, amanhecer; folhas em qa/cenarios-ep03 |
 | A3 Decupagem | ep03 | aprovado (revisor-decupagem, 3 rodadas) | 2026-12-10 | 29 planos, cartão no 29 |
 | A5 Narração | ep03 | APROVADA pelo Gabriel | 2026-12-10 | 35 falas no Gemini + pausas de ação (pausas.json); total 106,5 s; src/tempos.json montado |
-| A6 Som | ep03 | enviado ao Gabriel (aguardando) | 2026-12-10 | scripts/som.py 03 -> public/sons/ep03/mix.wav (-18 LUFS); celular: /mnt/project-files/duas-cidades/ep03/som-ep03.mp3 |
+| A6 Som | ep03 | APROVADO pelo Gabriel | 2026-12-11 | scripts/som.py 03 -> public/sons/ep03/mix.wav (-18 LUFS); celular: /mnt/project-files/duas-cidades/ep03/som-ep03.mp3 |
 | A7 Animação | ep03 | feita; revisão de quadros (revisor-quadros) aplicada | 2026-12-10 | src/cenas/ep03.tsx, src/Episodio3.tsx; composições Ep03 / Ep03Limpo / Ep03Quadros. Prévia dispensada (regra do Gabriel) |
 | A10 Thumbnail | ep03 | feita | 2026-12-10 | Ep03Limpo 76 s (a mãe de frente) + scripts/thumbnail.py (ENQUADRE=155,330,1.4). "PARTE 3" / "AS DUAS CIDADES" / "A MÃE" / "VOLTOU" / "MESMO?". out/thumb-ep03.jpg |
-| A9 Final | ep03 | PRONTO PARA RENDERIZAR no PC (depois do ok do som) | 2026-12-10 | ramo claude/project-thread-e7hr36, composição Ep03, skill render-pc. Falta: Gabriel aprovar o som (A6), renderizar e aprovar o vídeo (A9) |
+| A9 Final | ep03 | PRONTO PARA RENDERIZAR no PC | 2026-12-11 | ramo claude/project-thread-e7hr36, composição Ep03, skill render-pc. Falta: Gabriel renderizar e aprovar o vídeo (A9) |
 
 ## Desempenho
 | Episódio | Views | Opção vencedora | Data |
