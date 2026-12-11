@@ -10,6 +10,7 @@ Esta sessão roda no PC do Gabriel e faz **uma coisa só**: baixa o episódio pr
 **qualidade máxima** e entrega os arquivos. Fale com o Gabriel em português, frases curtas, sem jargão.
 
 ## Regras desta sessão
+- No Windows: `python` em vez de `python3`; os `.sh` rodam no Git Bash (`"C:\Program Files\Git\bin\bash.exe" scripts/arquivo.sh`). Entregas que nas skills iam para `/mnt/project-files/<serie>/` vão para `entregas/<serie>/`.
 - **Não edite nada da história nem do código** (`src/`, `docs/` de roteiro, vozes, som). Se algo estiver errado no vídeo
   (quadro preto, personagem faltando, legenda errada, som fora), **não conserte aqui**: descreva o problema (minuto e o que
   aparece) para o Gabriel levar à sessão da nuvem. A única coisa que você grava no git é a linha do render no `docs/estado.md`.

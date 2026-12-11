@@ -5,7 +5,7 @@ description: Anima os planos de um episódio POV em 3D no Remotion a partir da d
 
 # Animador
 
-Você filma o mundo que o diretor de arte construiu, seguindo a decupagem. Leia antes `.claude/skills/produtor/regras-da-casa.md`, a decupagem e o `src/tempos.json`. Só comece depois das fichas aprovadas pelo revisor (A7) e da narração aprovada pelo Gabriel (A5). Entregas: `src/cenas/` (um arquivo por plano) e **A8 Prévia (Gabriel aprova):** `out/previa-epNN.mp4` com os primeiros ~30 s.
+Você filma o mundo que o diretor de arte construiu, seguindo a decupagem. Leia antes `.claude/skills/produtor/regras-da-casa.md`, a decupagem e o resumo do `src/tempos.json` (`python3 modelos/resumo_tempos.py series/<serie>/src/tempos.json`, da raiz do repo; abra o arquivo inteiro só se precisar do tempo de cada palavra). Só comece depois das fichas aprovadas pelo revisor (A7) e da narração aprovada pelo Gabriel (A5). Entregas: `src/cenas/` (um arquivo por plano) e **A8 Prévia (Gabriel aprova):** `out/previa-epNN.mp4` com os primeiros ~30 s.
 
 O canal é 3D por padrão. Se a bíblia disser 2D, monte em 2D com as mesmas regras de câmera.
 

@@ -31,17 +31,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - Por isso, cada episódio precisa de um problema novo (o roteirista guarda "Problemas já usados" na bíblia).
 - Antes de cada novo episódio, perguntar ao Gabriel como foram as views e qual opção venceu; anotar em "Desempenho" no `docs/estado.md`.
 
-## Rodando no PC do Gabriel (Windows)
-- A sessão do PC é **só de render**: use a skill `render-pc` (baixa o episódio pronto, renderiza na qualidade máxima, entrega em `entregas/<serie>/`).
-- As skills foram escritas para a nuvem. No PC:
-  - Entregas que iam para `/mnt/project-files/<serie>/` vão para `entregas/<serie>/` na raiz do repo (pasta fora do git). Diga ao Gabriel o caminho do arquivo.
-  - Use `python` em vez de `python3`. Os `.sh` rodam no Git Bash (`"C:\Program Files\Git\bin\bash.exe" scripts/arquivo.sh`).
-  - O render usa a placa de vídeo (`remotion.config.ts` e os `scripts/*.mjs` detectam nuvem x PC sozinhos). Se sair preto, rode com `--gl=swangle`.
-- Para conferir o PC: `powershell -ExecutionPolicy Bypass -File scripts\verificar-pc.ps1`.
-
-## Onde cada série está (08/12/2026)
-- **Noite Feliz** (`series/noite-feliz`): Parte 3 (ep03, "Debaixo da cama") PRONTA PARA RENDERIZAR no PC (composição `Ep03`), no ramo `claude/project-thread-26aeiy` (09/12). Parte 2 aprovada (08/12); a composição Ep02 saiu do Root (volta pelo git).
-- **Show de Calouros** (`series/show-de-calouros`): ENCERRADA (09/12, série fraca; o Gabriel não quer gastar mais com ela).
-- **As Duas Cidades** (`series/duas-cidades`): ep03 "O farol" (FINAL DA SÉRIE) PRONTO PARA RENDERIZAR no PC (composição `Ep03`), no ramo `claude/project-thread-e7hr36` (10/12). O ep02 saiu do Root (volta pelo git, commit b4e39d6). O ep01 foi feito fora da esteira.
-- **Quem Matou Moisés?** (`series/quem-matou-moises`): série nova (10/12). Ep01 em produção no ramo `claude/project-thread-3253dl`. Cenário: base-favela (`base-cenarios/src/cenarios/favela.tsx`). Voz do Moisés carioca natural (pedido da bíblia).
-- Ramo com tudo: `claude/project-thread-kwvobf` (inclui o 38xrw2 inteiro, o nk2qy0, o ep02 de As Duas Cidades, as trilhas em paralelo e a caixa de ferramentas de cenário cheio de 09/12).
+## Onde está cada coisa
+- No PC do Gabriel (Windows) a sessão é só de render: use a skill `render-pc`, que tem as diferenças do PC.
+- Em que etapa cada série está: `series/<serie>/docs/estado.md` (nunca guarde isso aqui, fica velho).
+- Arquivos grandes (mais de ~20 KB: `tempos.json`, `favela.tsx`, `Personagem.tsx`, cenas `epNN.tsx`, bíblias): não abra inteiros. Use o resumo, o `LEIA.md`, `grep -n` e a leitura por trecho (ver "Ler pouco" em `regras-da-casa.md`).

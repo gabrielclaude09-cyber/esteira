@@ -14,11 +14,12 @@ Referências de forma (nunca copie história, nomes ou falas):
 ## 1. Bíblia da série (A1, uma vez por série)
 Escreva em `docs/01-biblia.md`:
 - **Gênero:** terror ou suspense que dá frio na barriga, sem violência explícita.
-- **Elenco:** 3 a 4 personagens. Para cada um: nome, quem é em uma linha, bordões e manias, como fala e o **tom de voz** com as tags do Eleven v3 que ele usa (ex.: `[whispers]`, `[shouts]`). A escolha da voz no ElevenLabs fica com o agente `vozes`.
+- **Elenco:** 3 a 4 personagens. Para cada um: nome, quem é em uma linha, bordões e manias, como fala e o **tom de voz** com as tags do Eleven v3 que ele usa (ex.: `[whispers]`, `[shouts]`). A escolha da voz (Gemini) fica com o agente `vozes`.
 - **O vilão:** a aparência, o "mundo" dele (o lugar, as regras, os sons) e a **atuação**: como se move, bordões, mudanças bruscas de tom, como interage com o espaço.
 - **Cenário:** cada lugar com **no mínimo 20 elementos, entre pessoas e objetos** (regra do Gabriel, 09/12/2026), descrito objeto por objeto, com as placas de cada lugar (ESCADA B, FARMÁCIA, SAÍDA ↓) e a geografia fixa (quem fica onde, de que lado estão a porta e a janela).
 - **O objeto que vira contagem:** balas, bateria, horas.
 - Deixe a seção **"Visual"** com os títulos em branco (paleta, altura e proporção de cada personagem, trajes em hex, cores da legenda): o `diretor-de-arte` preenche.
+- A bíblia não guarda as cenas de cada episódio: elas vão no roteiro. Se a bíblia que o Gabriel mandar trouxer cenas de um episódio, salve-as em `docs/01-biblia-epNN.md` e deixe na bíblia só uma linha apontando para lá (cada agente lê a bíblia, e cena de episódio pesa para todos).
 - Exemplo completo de bíblia caprichada: `referencias/referencia-hospital.md`.
 
 ## 2. Roteiro em 8 atos (A2, cerca de 95 s)

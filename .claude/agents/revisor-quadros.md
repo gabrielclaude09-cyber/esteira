@@ -14,7 +14,7 @@ O id da composição Remotion (ex.: `Ep01`) e uma lista de tempos em segundos (g
 1. Gere os quadros com `node scripts/qa.mjs <t1> <t2> ...` (modelo em `modelos/qa.mjs`; troque o id da composição se precisar). Saída em `qa/t<seg>.jpg`, escala 0,5.
 2. Junte os quadros numa folha de contato com o PIL (`qa/folha-<data>.jpg`) e abra-a com a ferramenta Read para ver as imagens.
 3. Para um vídeo pronto: `ffmpeg -i <video> -vf "fps=1/5,scale=216:-1,tile=7x4" qa/folha-video.jpg` e `ffprobe` para formato, fps, áudio e duração.
-4. Leia o `src/tempos.json` para saber quem fala em cada quadro e o que a legenda deveria dizer.
+4. Leia o resumo do `src/tempos.json` (`python3 modelos/resumo_tempos.py series/<serie>/src/tempos.json`, da raiz do repo; nunca o arquivo inteiro) para saber quem fala em cada quadro e o que a legenda deveria dizer.
 5. Confira em cada quadro:
    1. dá para entender o plano olhando só esse quadro;
    2. a legenda diz exatamente o que foi falado, com a etiqueta do nome certo e na cor de quem fala, e não cobre o rosto;

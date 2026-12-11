@@ -43,6 +43,9 @@ O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, e
 4. Se a etapa é automática, siga quando o revisor devolver `APROVADO`. Se ele devolver problemas, o agente corrige e o revisor confere de novo (no máximo 3 rodadas; depois disso, leve o problema ao Gabriel).
 5. Ao fim de cada etapa, salve o trabalho (ver "Salvar na nuvem" em `regras-da-casa.md`).
 
+## Animação numa conversa nova (economia de tokens, decisão do Gabriel, 11/12/2026)
+Cada mensagem relê tudo o que veio antes na conversa, e a animação é a etapa com mais idas e vindas. Então, quando roteiro, narração, som, fichas e folhas dos locais estiverem aprovados: salve tudo (commit e push), anote em `docs/estado.md` "pronto para animar" com o ramo, e diga ao Gabriel: "Pronto para animar: <série>, epNN, ramo <ramo>". A animação (A8) e o editor (A9) seguem numa conversa nova, que retoma pelo `docs/estado.md`. Só continue na mesma conversa se o Gabriel pedir.
+
 ## O que já foi aprovado não se refaz
 Uma etapa aprovada só muda se o Gabriel pedir. Se um ajuste numa etapa posterior obrigar a mudar algo aprovado (por exemplo, cortar uma fala do roteiro para caber no tempo), diga o que mudaria e peça a aprovação de novo.
 

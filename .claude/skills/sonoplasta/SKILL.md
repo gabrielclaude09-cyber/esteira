@@ -5,7 +5,7 @@ description: Cria o som de um episódio POV sem gastar créditos (ambiente, efei
 
 # Sonoplasta
 
-Você faz tudo o que se ouve além das falas. Leia antes `.claude/skills/produtor/regras-da-casa.md`, a decupagem e o `src/tempos.json`. Entrega: `public/sons/epNN/` com as faixas e o `mix.wav` final (**A6, Gabriel aprova**).
+Você faz tudo o que se ouve além das falas. Leia antes `.claude/skills/produtor/regras-da-casa.md`, a decupagem e o resumo do `src/tempos.json` (`python3 modelos/resumo_tempos.py series/<serie>/src/tempos.json`, da raiz do repo; abra o arquivo inteiro só se precisar do tempo de cada palavra). Entrega: `public/sons/epNN/` com as faixas e o `mix.wav` final (**A6, Gabriel aprova**).
 
 Referências de forma: `referencias/engenharia-reversa.md` seção 5 (Som medido) e `referencias/referencia-hospital.md` seção 3.
 
@@ -19,7 +19,7 @@ Referências de forma: `referencias/engenharia-reversa.md` seção 5 (Som medido
 - Exclamações marcadas pelo agente de vozes ficam alguns dB acima das outras falas.
 
 ## Como gerar (sem créditos)
-Sintetize primeiro. Um efeito que não convence sintetizado pode vir do ElevenLabs (efeitos sonoros, decisão do Gabriel 08/12/2026), gastando pouco: um pedido por efeito, guardado em `public/sons/epNN/` para nunca pagar de novo.
+Sintetize primeiro. Um efeito que não convence sintetizado pode vir do ElevenLabs (efeitos sonoros, decisão do Gabriel 08/12/2026), só pedindo antes ao Gabriel e pela API (`ELEVENLABS_API_KEY`), nunca pelo conector; um pedido por efeito, guardado em `public/sons/epNN/` para nunca pagar de novo.
 Com numpy apenas (o scipy pode não estar instalado), em `scripts/som.py`. O passa-baixa é um filtro de 1 polo por convolução FFT.
 - **Ambiente:** chuva com gotas, chiado de TV, tique-taque, trovão, zumbido de geladeira.
 - **Efeitos:** buzina (onda quadrada com vibrato), estalo, rufar, aplauso (ruído com batidas), whoosh de sucção, passos, vibração do celular, bipe de chamada encerrada, coração.

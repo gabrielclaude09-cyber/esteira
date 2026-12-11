@@ -11,27 +11,19 @@ Você dá voz aos personagens. Leia antes `.claude/skills/produtor/regras-da-cas
 
 ## Narração no Gemini (decisão do Gabriel, 08/12/2026)
 A narração é feita no **Gemini TTS** (`gemini-3.8-flash-tts`), que soou "muito melhor que o ElevenLabs". O ElevenLabs fica só para efeitos sonoros, se precisar.
-- Script pronto: `series/show-de-calouros/scripts/vozes_gemini.py` (copie para a série nova). Chave em `GEMINI_API_KEY`. Endpoint `/v1beta/interactions`; a emoção vai em `speech_metadata.style` e sons curtos em tags `<laugh>`, `<sigh>`, `<gasp>`. O texto vai limpo: direção escrita no texto é lida em voz alta.
+- Scripts prontos: `modelos/vozes/` (versão mais nova; copie com `cp` para a série nova e mude só as constantes do topo, ver `modelos/vozes/LEIA.md`). Chave em `GEMINI_API_KEY`. Endpoint `/v1beta/interactions`; a emoção vai em `speech_metadata.style` e sons curtos em tags `<laugh>`, `<sigh>`, `<gasp>`. O texto vai limpo: direção escrita no texto é lida em voz alta.
 - As tags do roteiro (estilo Eleven v3) são convertidas pelo script; o roteirista não muda nada.
 - **Casting:** adultos por Voice design (`criar <personagem>`, descrição em inglês com idade, timbre e "Native Brazilian Portuguese"); ids guardados em `docs/vozes-gemini.json`. O Voice design **bloqueia voz de criança e de adolescente**: use uma voz pronta da biblioteca pt-BR (`GET /v1beta/voices?language_code=pt-BR`, a mais jovem) ou uma das 30 prontas (ex.: `Leda`). Não tente contornar o bloqueio com descrições.
 - Antes das falas todas, gere 1 ou 2 falas de teste por personagem e leve ao Gabriel.
 - Custo: centavos de dólar por episódio. Mesmo assim, nunca gere de novo um arquivo que já existe.
 
-## ElevenLabs (só se o Gabriel pedir para uma voz)
-**O ElevenLabs cobra por caractere.** Nunca gere de novo uma fala que já existe: antes de cada pedido, confira se o arquivo já está lá. Amostras de casting também ficam salvas.
-
-## Como chamar o ElevenLabs
-- **API (preferido):** `POST https://api.elevenlabs.io/v1/text-to-speech/<voice_id>?output_format=mp3_44100_128` com `model_id: "eleven_v3"` e `voice_settings.stability` (criativo 0,0 · natural 0,5 · robusto 1,0). Chave em `ELEVENLABS_API_KEY` (variável de ambiente da nuvem ou `.env`, nunca no código).
-- **Sem a chave:** use o conector ElevenLabs desta conta (`creative_list_voices` para a biblioteca, `creative_generate_speech` para a fala) e baixe o arquivo gerado para o mesmo caminho. Um pedido por fala, sem repetir chamada para "tentar de novo".
-- O Gemini TTS foi testado (07/12/2026): a cota grátis é de 10 pedidos por dia por modelo e o pedido único por personagem lê as instruções em voz alta. Só vale no plano pago, um pedido por fala.
-
 ## A4 Casting (uma vez por série)
 O casting é automático (decisão do Gabriel, 07/12/2026): ele julga as vozes ao ouvir a narração (A5).
-1. Chame o subagente `casting-vozes` com a bíblia. Ele devolve 2 ou 3 candidatas por personagem, da biblioteca do ElevenLabs, em ordem de preferência.
-2. Fique com a primeira de cada personagem, sem gerar amostras (economiza créditos). Guarde as outras na bíblia como reservas.
-3. Anote a escolhida na bíblia, uma linha por personagem: `- NOME | nome da voz | voice_id | criativo/natural/robusto`. Personagens expressivos usam `criativo`. O voice_id vem da biblioteca, nunca da memória.
+1. Chame o subagente `casting-vozes` com o caminho da bíblia. Ele devolve 2 vozes do Gemini por personagem, em ordem de preferência, com o timbre base (style) de cada um.
+2. Fique com a primeira de cada personagem e ponha em `VOZES` (`falas.py`) e o timbre em `BASE` (`vozes_gemini.py`). Guarde a segunda na bíblia como reserva: `- NOME | voz | reserva`.
+3. Criança e adolescente: voz pronta do Gemini (o Voice design bloqueia); nunca uma voz adulta "fingindo" criança.
 
-**Voz de criança (07/12/2026):** voz adulta com a tag `[childlike voice]` soa robótica, e o Voice Design bloqueia voz de criança. Use uma voz de menina ou menino da biblioteca (busca "little girl", "cute", idade young, uso characters_animation), mesmo que de outro idioma: o Eleven v3 faz ela falar português. Sem a tag `[childlike voice]`.
+O ElevenLabs não faz voz (regra do Gabriel, 08/12/2026). Se ele pedir uma voz de lá, pergunte antes, porque cobra por caractere.
 
 ## Voz do protagonista: normal e sólida (pedido do Gabriel, 10/12/2026)
 O Gabriel não quer o protagonista "sempre apressado e com a voz fina". Daqui em diante:
@@ -42,7 +34,7 @@ O Gabriel não quer o protagonista "sempre apressado e com a voz fina". Daqui em
 
 ## A5 Vozes do episódio
 1. **Um pedido por fala, um arquivo por fala:** `public/voz/epNN/<personagem>-<nn>.mp3`. Assim o tempo de cada fala sai exato, sem cortar áudio depois.
-2. **Emoção:** use as tags do Eleven v3 que vieram no roteiro (`[scared]`, `[whispers]`, `[shouts]`, `[angry]`, `[crying]`, `[sighs]`, `[laughs]`, `[gasps]`). Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]`; gere-as como fala à parte se precisar e anote para o sonoplasta deixá-las alguns dB acima.
+2. **Emoção:** use as tags que vieram no roteiro (estilo Eleven v3; o `vozes_gemini.py` converte) (`[scared]`, `[whispers]`, `[shouts]`, `[angry]`, `[crying]`, `[sighs]`, `[laughs]`, `[gasps]`). Exclamações ("Oxe!", "Eita!") levam `[shouts]` ou `[excited]`; gere-as como fala à parte se precisar e anote para o sonoplasta deixá-las alguns dB acima.
    - **Sussurro só no pensamento** (pedido do Gabriel depois do ep01 de Quem Matou Moisés, 10/12/2026): fala dita a outra pessoa sai em tom normal, assustado, nunca sussurrada, mesmo que o roteiro traga `[whispers]` (troque por `[scared]` no style). Sussurro e tom de pensamento só nas falas "(pensando)".
 3. **Volume igual:** `ffmpeg -i in.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 out.mp3`.
 4. **Duração real** de cada fala com `ffprobe`. Para transcrever palavra por palavra nas nossas falas isoladas, use o Whisper (ele erra quando há música por baixo, mas acerta em voz limpa).

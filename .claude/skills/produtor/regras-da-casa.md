@@ -42,9 +42,25 @@ A produção roda na nuvem (decisão do Gabriel, 07/12/2026), e o contêiner é 
 - vídeos e thumbnails (`out/`) não vão para o git: copie-os para a pasta de arquivos do projeto (`/mnt/project-files/<serie>/`) e entregue por lá.
 
 ## Chaves de API
-- **Narração no Gemini TTS, efeitos no ElevenLabs** (decisão do Gabriel, 08/12/2026). Chave do Gemini em `GEMINI_API_KEY` (variável do ambiente de nuvem).
-- Na nuvem, a chave do ElevenLabs fica como variável de ambiente `ELEVENLABS_API_KEY` do ambiente de nuvem (configurada pelo Gabriel nas configurações do projeto), ou num `.env` que nunca vai para o git.
+- **Narração e vozes no Gemini TTS** (decisão do Gabriel, 08/12/2026). Chave em `GEMINI_API_KEY` (variável do ambiente de nuvem).
+- O ElevenLabs só entra para um efeito sonoro que não convence sintetizado, e só pedindo antes ao Gabriel. Use a API com `ELEVENLABS_API_KEY` (variável do ambiente ou `.env` fora do git); se ela não existir, peça ao Gabriel. Não use o conector do ElevenLabs: ele pesa em toda conversa.
 - Nunca escreva uma chave no código, num commit ou numa mensagem.
+
+## Ler pouco (economia de tokens, decisão do Gabriel, 11/12/2026)
+Cada arquivo lido entra na conversa e é pago de novo a cada mensagem. Então:
+- **Arquivo grande (mais de ~20 KB) nunca é aberto inteiro.** Ache o trecho com `grep -n` e leia só ele (Read com início e limite).
+- **Bíblia:** veja os títulos com `grep -n '^#' docs/01-biblia.md` e leia só as seções do seu trabalho:
+  - `roteirista` e `revisor-roteiro`: a bíblia inteira;
+  - `diretor-de-cena` e `revisor-decupagem`: regras do mundo e da câmera, lugares, objetos-chave;
+  - `vozes` e `casting-vozes`: personagens e como cada um fala;
+  - `diretor-de-arte`, `cenografo`, `animador` e `revisor-quadros`: visual, paleta, aparência dos personagens, lugares;
+  - `sonoplasta`: sons e clima, lugares;
+  - `editor` e `thumbnail`: elenco (cores da legenda), título e thumbnail.
+- **`src/tempos.json`:** leia o resumo (`python3 modelos/resumo_tempos.py series/<serie>/src/tempos.json`, da raiz do repo). O arquivo inteiro só se precisar do tempo de cada palavra, e aí só o trecho.
+- **Base fixa** (`base-cenarios/src/cenarios/*.tsx`, `base-personagens/src/Personagem.tsx` e a cópia `src/mundo/base/` da série, de 30 a 85 KB): leia o `LEIA.md` da base e procure com `grep -n` o que precisa (`OLHOS`, `ALVOS`, `ENCAIXES`, `SOM`, o nome do componente). A geometria da base não muda, então não há por que ler o arquivo todo.
+- **Cena do episódio** (`src/cenas/epNN.tsx`, ~40 KB): para ajustar um plano, ache-o com `grep -n` e leia só ele.
+- **Subagentes:** mande os caminhos e quais seções ler, nunca o texto colado.
+- **Scripts:** comece a série nova copiando os modelos de `modelos/vozes/` (`cp`), e mude só o bloco de constantes do topo. Não reescreva script que já existe.
 
 ## Registro
 Guarde as decisões importantes do Gabriel em `docs/estado.md` da série, com data. Uma decisão que vale para o canal todo entra também aqui, nesta página, marcada como "decisão do Gabriel".
