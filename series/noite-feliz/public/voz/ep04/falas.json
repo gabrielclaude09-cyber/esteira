@@ -4,255 +4,255 @@
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[serious] Não.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 1.4,
+  "prev_fim": 1.97
  },
  {
   "id": "noel-01",
   "personagem": "noel",
   "voice_id": "Algenib",
   "texto": "[whispers] Não…? Então eu perdi a vez.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 2.32,
+  "prev_fim": 5.02
  },
  {
   "id": "leo-02",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[calm] Funcionou. Pararam todos.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 5.37,
+  "prev_fim": 7.51
  },
  {
   "id": "noel-02",
   "personagem": "noel",
   "voice_id": "Algenib",
   "texto": "[calm] Um… dois… três…",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 7.86,
+  "prev_fim": 11.93
  },
  {
   "id": "leo-03",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[serious] Ele tá contando. Lá do telhado.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 12.28,
+  "prev_fim": 14.66
  },
  {
   "id": "leo-04",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[calm] Trinta e cinco minutos. No cem, ele volta.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 15.01,
+  "prev_fim": 18.09
  },
  {
   "id": "vo-01",
   "personagem": "vo",
   "voice_id": "Gacrux",
   "texto": "[serious] Léo. A carta da Nina. Tira da árvore.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 18.44,
+  "prev_fim": 21.94
  },
  {
   "id": "leo-05",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[serious] Vó? Cê tá bem?",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 22.29,
+  "prev_fim": 23.86
  },
  {
   "id": "nina-01",
   "personagem": "nina",
   "voice_id": "Leda",
   "texto": "[whispers] A minha carta? Por quê?",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 24.21,
+  "prev_fim": 26.2
  },
  {
   "id": "leo-06",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[thinking][whispers] Eles só escutam. Devagar.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 26.55,
+  "prev_fim": 28.87
  },
  {
   "id": "nina-02",
   "personagem": "nina",
   "voice_id": "Leda",
   "texto": "[whispers][scared] Léo… ele virou.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 30.02,
+  "prev_fim": 31.87
  },
  {
   "id": "leo-07",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[calm] Não para. Continua andando.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 32.22,
+  "prev_fim": 34.0
  },
  {
   "id": "noel-03",
   "personagem": "noel",
   "voice_id": "Algenib",
   "texto": "[calm] …quarenta e um… quarenta e dois…",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 34.35,
+  "prev_fim": 38.22
  },
  {
   "id": "leo-08",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[scared] Tão de roda… em volta da árvore.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 38.57,
+  "prev_fim": 41.81
  },
  {
   "id": "nina-03",
   "personagem": "nina",
   "voice_id": "Leda",
   "texto": "[whispers] Ali, Léo. No galho de cima.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 42.16,
+  "prev_fim": 44.74
  },
  {
   "id": "leo-09",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[serious] Peguei.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 45.09,
+  "prev_fim": 45.93
  },
  {
   "id": "leo-10",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[calm] A família junta… pra sempre.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 46.28,
+  "prev_fim": 48.68
  },
  {
   "id": "nina-04",
   "personagem": "nina",
   "voice_id": "Leda",
   "texto": "[crying] Eu não queria que ninguém fosse embora.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 49.03,
+  "prev_fim": 52.09
  },
  {
   "id": "leo-11",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[serious] Ele tá cumprindo o seu pedido.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 52.44,
+  "prev_fim": 54.11
  },
  {
   "id": "mae-01",
   "personagem": "mae",
   "voice_id": "Despina",
   "texto": "[eerie][excited] Filho! Sobe pela escada! Traz a carta!",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 54.46,
+  "prev_fim": 58.12
  },
  {
   "id": "leo-12",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[serious] Mãe?",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 58.47,
+  "prev_fim": 58.88
  },
  {
   "id": "vo-02",
   "personagem": "vo",
   "voice_id": "Gacrux",
   "texto": "[serious] Não sobe. Queima a carta na vela.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 59.23,
+  "prev_fim": 62.76
  },
  {
   "id": "mae-02",
   "personagem": "mae",
   "voice_id": "Despina",
   "texto": "[eerie][laughs] Se queimar, a gente nunca mais desce.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 63.11,
+  "prev_fim": 67.32
  },
  {
   "id": "leo-13",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[scared] Quem eu escuto? A vó ou a mãe?",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 67.67,
+  "prev_fim": 70.41
  },
  {
   "id": "noel-04",
   "personagem": "noel",
   "voice_id": "Algenib",
   "texto": "[calm] …noventa e oito… noventa e nove…",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 70.76,
+  "prev_fim": 74.86
  },
  {
   "id": "noel-05",
   "personagem": "noel",
   "voice_id": "Algenib",
   "texto": "[shouts] CEM!",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 76.21,
+  "prev_fim": 77.67
  },
  {
   "id": "leo-14",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[serious] O sino. Fecha o olho, Nina.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 78.02,
+  "prev_fim": 80.06
  },
  {
   "id": "noel-06",
   "personagem": "noel",
   "voice_id": "Algenib",
   "texto": "[whispers] Léo… o seu \"não\" já foi.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 81.21,
+  "prev_fim": 84.79
  },
  {
   "id": "vo-03",
   "personagem": "vo",
   "voice_id": "Gacrux",
   "texto": "[shouts] Queima, Léo!",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 85.14,
+  "prev_fim": 86.63
  },
  {
   "id": "leo-15",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[scared] Não abre o olho, Nina.",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 86.98,
+  "prev_fim": 88.6
  },
  {
   "id": "mae-03",
   "personagem": "mae",
   "voice_id": "Despina",
   "texto": "[eerie][excited] Sobe, filho!",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 88.95,
+  "prev_fim": 90.18
  },
  {
   "id": "leo-16",
   "personagem": "leo",
   "voice_id": "Puck",
   "texto": "[thinking][whispers] Vinte e nove minutos… queimo ou subo?",
-  "prev_ini": null,
-  "prev_fim": null
+  "prev_ini": 90.53,
+  "prev_fim": 94.81
  }
 ]

@@ -109,6 +109,10 @@ def telhado(x, d=0.4):  # abafado pelas telhas, com um pouco de sala
     return x + 0.3 * np.roll(x, int(0.09 * SR)) + 0.15 * np.roll(x, int(0.19 * SR))
 
 
+# vozes que vêm do telhado sem a tag [eerie] (a vó, que fala como ela mesma, e a contagem do Noel)
+TELHADO = {"04": ("vo-01", "vo-02", "vo-03", "noel-02", "noel-03", "noel-04", "noel-05")}
+
+
 # ---------- decupagem ----------
 def ler_decupagem():
     planos = []
@@ -141,6 +145,9 @@ CATALOGO = [
     (r"gaveta rangendo", "gaveta", False), (r"papel", "papel", False), (r"chiado forte", "chiado_tel", True),
     (r"rangido da maçaneta", "macaneta", False), (r"risadinha", "risadinha", False), (r"pancada grave", "pancada", False),
     (r"cantarolada, grave e lenta", "cantarolar_grave", True),
+    # Parte 4
+    (r"um guizo sozinho", "guizo", False), (r"rangido do taco", "rangido", False), (r"bolinha de vidro", "sininho", False),
+    (r"pisca-pisca zumbindo", "pisca", True), (r"joelhos no taco", "raspar", False),
 ]
 
 
@@ -206,7 +213,7 @@ def montar():
                  tremer=-20, vela=-40, arrastar=-22, hoho_longe=-24, vibracao_abafada=-28, vibracao=-19, passos_tel=-30,
                  tique_tel=-32, hoho_tel=-28, bipe=-24, telhado=-16, telhado_longe=-24, respiracao=-30, cantarolar=-27,
                  grilos_alto=-34, gaveta=-26, tombo=-12, passinhos=-26, rangido=-22, hic=-20, hic_alto=-8,
-                 batida_porta_leve=-20, passos_sala=-16, clique=-26, lata=-20, fungada=-30, sininho=-24, raspar=-28, colcha=-26, papel=-31, chiado_tel=-30, macaneta=-20, risadinha=-22, pancada=-4, cantarolar_grave=-18)
+                 batida_porta_leve=-20, passos_sala=-16, clique=-26, lata=-20, fungada=-30, sininho=-24, raspar=-28, colcha=-26, papel=-31, chiado_tel=-30, macaneta=-20, risadinha=-22, pancada=-4, cantarolar_grave=-18, guizo=-22, pisca=-40)
     efeitos, impacto = np.zeros(N), np.zeros(N)
     ev, sobra = eventos(planos)
     hoho = trecho_voz("voz/ep02/noel-01.mp3", 0, 1.3)
@@ -227,7 +234,7 @@ def montar():
              "cantarolar": lambda: cantarolar(d), "grilos_alto": lambda: grilos(d), "gaveta": lambda: B.porta()[:int(0.6 * SR)],
              "papel": lambda: B.plastico(0.4), "chiado_tel": lambda: B.chiado_tel(d), "macaneta": lambda: B.porta()[:int(0.9 * SR)],
              "risadinha": risadinha, "pancada": B.pancada, "cantarolar_grave": lambda: cantarolar(d, -1, 0.42),
-             "tombo": tombo, "passinhos": lambda: passinhos(d), "rangido": rangido, "hic": hic, "hic_alto": hic,
+             "tombo": tombo, "guizo": guizo, "pisca": lambda: bp(ruido(d), 100, 400) * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 2 * tt(d)))), "passinhos": lambda: passinhos(d), "rangido": rangido, "hic": hic, "hic_alto": hic,
              "batida_porta_leve": lambda: batida_porta() * 0.4, "passos_sala": lambda: B.passos(d), "clique": lambda: B.clique(2500),
              "lata": lata, "fungada": fungada, "sininho": sininho, "raspar": raspar, "colcha": lambda: B.whoosh(0.5)}[nome]
         s = g()
@@ -244,7 +251,7 @@ def montar():
     for f in tem["falas"]:
         x = B.carregar(f["arquivo"]); tg = tags[f["id"]]
         if "[phone]" in tg or (EP == "02" and f["id"] in ("pai-01", "pai-02")): x = pico(telefone(x), -3)
-        elif "[eerie]" in tg: x = pico(telhado(x), -4)
+        elif "[eerie]" in tg or f["id"] in TELHADO.get(EP, ()): x = pico(telhado(x), -4)
         if "[shouts]" in tg: x *= 10 ** (2 / 20)
         lv = 10 ** (-6 / 20)  # limitador suave da voz: o grito nunca passa o impacto principal
         if np.max(np.abs(x)) > lv: x = np.tanh(x / lv) * lv

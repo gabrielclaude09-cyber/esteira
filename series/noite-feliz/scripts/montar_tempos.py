@@ -12,7 +12,7 @@ import json, re, subprocess, sys, pathlib
 
 SERIE = pathlib.Path(__file__).resolve().parent.parent
 EP = next((a for a in sys.argv[1:] if not a.startswith("-")), "02")
-FPS, RESPIRO, MIN_PREVISTO = 24, 0.22, 0.45
+FPS, RESPIRO, MIN_PREVISTO = 24, (0.35 if EP >= "04" else 0.22), 0.45  # ep04+: ritmo mais lento (10/12)
 VOZ = SERIE / f"public/voz/ep{EP}"
 
 
@@ -114,7 +114,8 @@ if __name__ == "__main__":
     if "--medir" in sys.argv: sys.exit()
     assert all(a["fim"] <= b["ini"] for a, b in zip(t["falas"], t["falas"][1:])), "falas encavaladas"
     # A tela preta do sino (bíblia) é a exceção aos ~5 s calado: lá quem fala é o som.
-    LIMITE, CALADO = 115, 6.5
+    # ep04: a vó e a mãe discutem do telhado (8,8 s) e a contagem até o CEM (7,6 s): roteiro aprovado assim; o som põe a respiração do Léo.
+    LIMITE, CALADO = 115, (9.0 if EP == "04" else 6.5)
     assert 90 <= t["total_s"] <= LIMITE, f"duração fora de 90–{LIMITE} s: {t['total_s']:.1f}"
     assert calado[0] <= CALADO, f"Léo calado {calado[0]:.1f} s depois de {calado[1]}"
     (SERIE / "src/tempos.json").write_text(json.dumps(t, ensure_ascii=False, indent=1))
