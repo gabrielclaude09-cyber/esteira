@@ -12,6 +12,7 @@ import { Celular } from "./cenas/ep02";
 import { GRAD } from "./mundo/pecas";
 import { Luz, Sombras } from "./mundo/acabamento";
 import { BracoPOV, Mao, Personagem } from "./mundo/Personagem";
+import { CartaGrande, LuzSala4, OLHOS4, Sala4 } from "./mundo/Sala4";
 
 type V3 = [number, number, number];
 /** Câmera parada; `pov` fica preso à câmera (mãos do Léo, em coordenadas de câmera: −z à frente). */
@@ -22,7 +23,7 @@ const Cam = ({ pos, alvo, fov, pov }: { pos: V3; alvo: V3; fov: number; pov?: Re
 };
 
 type Cena = {
-  nome: string; arq?: string; onde: "vo" | "corredor" | "hospedes" | "cama"; pos: V3; alvo: V3; fov?: number;
+  nome: string; arq?: string; onde: "vo" | "corredor" | "hospedes" | "cama" | "sala"; pos: V3; alvo: V3; fov?: number;
   armario?: number; vo?: EstadoVo; elenco?: React.ReactNode; pov?: React.ReactNode; levanta?: [number, number]; lata?: boolean; luz?: React.ReactNode; velas?: number;
 };
 const NOEL = <Personagem tipo="noel" p={[0.9, 0, -10]} ry={Math.PI / 2} curva={0.22} cabeca={[0.15, 0, 0]} bracoD={[0.5, 0.15]} />;
@@ -213,7 +214,22 @@ const CENAS_EP03: Cena[] = [
     luz: <Luz pos={[1.05, 0.2, 0.05]} alvo={[1.12, 0.1, -0.3]} intensidade={1.2} cor="#F4F6FF" angulo={0.7} /> },
 ];
 
-export const LISTAS = { ep02: CENAS_EP02, ep03: CENAS_EP03 };
+const ESTATUA = (x: number, z: number, lado: 1 | -1, cab: V3 = [0, 0, 0]) => <Personagem tipo="ajudante" p={[x, 0, z]} ry={lado * Math.PI / 2} cabeca={cab} bracoE={[0, 0.08]} bracoD={[0, 0.08]} />;
+const CENAS_EP04: Cena[] = [
+  { nome: "Parte 4: o corredor de estátuas (os ajudantes parados, rostos para a parede)", arq: "1-corredor-estatuas", onde: "corredor", pos: [0, 1.6, -1.9], alvo: [0, 1.05, -7.0], fov: 72,
+    elenco: <>{ESTATUA(0.36, -4.0, 1)}{ESTATUA(-0.36, -5.0, -1)}{ESTATUA(0.36, -6.2, 1, [0, 0.9, 0])}</>,
+    luz: <><pointLight position={[0, 1.9, -6.9]} intensity={1.6} color="#9FC4FF" decay={1.5} distance={5} /><ambientLight intensity={0.12} /></> },
+  { nome: "Parte 4: a sala — a roda de ajudantes, a árvore e a carta no galho", arq: "2-sala-arvore-roda", onde: "sala", pos: [-0.3, 1.8, -1.7], alvo: [-2.75, 1.0, -0.2], fov: 74 },
+  { nome: "Parte 4: a sala de jantar e, ao fundo, a porta dos fundos com a escada", arq: "3-sala-jantar-escada", onde: "sala", pos: [4.3, 1.55, -0.3], alvo: [5.8, 1.0, -3.1], fov: 62 },
+  { nome: "Parte 4: atrás do sofá, a carta da Nina na lanterna", arq: "4-carta-da-nina", onde: "sala", pos: OLHOS4.atras_sofa, alvo: [0.35, 0.35, 2.4], fov: 70,
+    pov: <>
+      <CartaGrande p={[0, -0.045, -0.27]} r={[-0.15, 0, 0.02]} w={0.16} />
+    </>,
+    luz: <Luz pos={[0.35, 0.95, 2.95]} alvo={[0.35, 0.5, 2.5]} intensidade={1.2} cor="#F4F6FF" angulo={0.7} /> },
+];
+
+export const LISTAS = { ep02: CENAS_EP02, ep03: CENAS_EP03, ep04: CENAS_EP04 };
+export const NOMES_EP04 = CENAS_EP04.map((c) => c.arq!);
 export const NOMES_EP03 = CENAS_EP03.map((c) => c.arq!);
 
 export const Cenarios = ({ lista = "ep02" }: { lista?: keyof typeof LISTAS; nomes?: string[] }) => {
@@ -229,6 +245,7 @@ export const Cenarios = ({ lista = "ep02" }: { lista?: keyof typeof LISTAS; nome
         {p3 && <><CamaAlta levanta={c.levanta} /><ExtrasVo t={t} fita={c.vo?.fita} /><DebaixoCama t={t} lata={c.lata ?? true} /></>}
         {c.onde === "cama" && <LuzDebaixo />}
         {c.onde === "corredor" && <><LuzCorredor t={t} /><Corredor t={t} /><QuartoVo t={t} /></>}
+        {c.onde === "sala" && <><LuzSala4 t={t} /><Sala4 t={t} carta={c.arq !== "4-carta-da-nina"} /></>}
         {c.onde === "hospedes" && <><LuzHospedes armario={c.armario} /><Hospedes t={t} armario={c.armario} /></>}
         {c.luz}
         {c.elenco}

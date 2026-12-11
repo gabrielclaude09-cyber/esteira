@@ -11,7 +11,7 @@ const NUVEM = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-she
 const BROWSER = existsSync(NUVEM) ? NUVEM : null;
 const [ep, ...so] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/cenarios-entry.tsx") });
-const opts = { serveUrl, id: ep === "ep03" ? "CenariosEp03" : "Cenarios", browserExecutable: BROWSER, chromiumOptions: { gl: BROWSER ? "swangle" : "angle" } };
+const opts = { serveUrl, id: ep === "ep03" ? "CenariosEp03" : ep === "ep04" ? "CenariosEp04" : "Cenarios", browserExecutable: BROWSER, chromiumOptions: { gl: BROWSER ? "swangle" : "angle" } };
 const composition = await selectComposition(opts);
 const nomes = composition.props.nomes;
 fs.mkdirSync("qa/cenarios", { recursive: true });

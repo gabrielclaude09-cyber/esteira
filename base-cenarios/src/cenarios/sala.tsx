@@ -187,7 +187,8 @@ const Abandono = () => (
 );
 
 /** A sala inteira. `tela` vai dentro da TV. `mapa` tira o teto (plano de cima da aprovação). */
-export const Sala = ({ hora, estado = "normal", luzes, t = 0, tela, mapa }: { hora: Hora; estado?: EstadoCasa; luzes?: boolean; t?: number; tela?: React.ReactNode; mapa?: boolean }) => {
+/** `portaCozinha`: quanto a porta da cozinha está aberta (radianos; 0,55 = a base de sempre, 1,5 = escancarada). */
+export const Sala = ({ hora, estado = "normal", luzes, t = 0, tela, mapa, portaCozinha = 0.55 }: { hora: Hora; estado?: EstadoCasa; luzes?: boolean; t?: number; tela?: React.ReactNode; mapa?: boolean; portaCozinha?: number }) => {
   const acesas = luzes ?? (hora === "noite" || hora === "entardecer");
   const papel = T.papel(), taco = T.taco();
   return <group>
@@ -206,7 +207,7 @@ export const Sala = ({ hora, estado = "normal", luzes, t = 0, tela, mapa }: { ho
     {!mapa && [1.85, 2.95].map((x) => <Plano key={x} p={[x, 1.35, 4.2]} r={[0, Math.PI / 2, 0]} w={2.4} h={2.7} cor="#8A7A5A" map={papel} lado={THREE.DoubleSide} />)}
     <Porta p={[-1.6, 0, -2.5]} ry={0} olho />
     <Bx p={[-1.6, 0.006, -2.15]} s={[0.7, 0.012, 0.4]} cor="#7A5A3A" />{/* capacho */}
-    <Porta p={[5.6, 0, -2.5]} ry={0} aberta={0.55} cor="#E8E2D0" />
+    <Porta p={[5.6, 0, -2.5]} ry={0} aberta={portaCozinha} cor="#E8E2D0" />
     {!mapa && <Plano p={[5.6, 1.1, -3.2]} w={1.2} h={2.4} cor="#1A1814" />}{/* a cozinha no escuro */}
     <Janela p={[2.1, 1.5, -2.5]} ry={0} />
     {/* móveis */}

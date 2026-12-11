@@ -41,3 +41,8 @@ Regra da casa (08/12/2026): série sem número fixo de episódios; continua enqu
 
 ## Parte 4 (ep04)
 Penúltimo episódio (a série fecha no ep05). Começou em 11/12/2026 no ramo claude/project-thread-0athng (a partir de claude/project-thread-wixtgq).
+| Etapa | Situação | Data | Observação |
+|---|---|---|---|
+| Desempenho | Parte 3: venceu 🔴 OLHAR PRA ELE E DIZER "NÃO" | 2026-12-11 | escolha do Gabriel no card |
+| A2 Roteiro | aguardando o Gabriel; revisor-roteiro APROVADO (3ª rodada) | 2026-12-11 | "A carta da Nina": 32 falas, ~156 palavras, ~94 s; 4 falas são a contagem do Noel no telhado (1-2-3, 41-42, 98-99, CEM). Cartão 🔵 QUEIMAR A CARTA NA VELA DO PRESÉPIO / 🔴 SUBIR A ESCADA COM A CARTA. Cópia: /mnt/project-files/noite-feliz/roteiro-ep04.md. Bíblia: regra 6 (o "não" faz ele recontar até cem; um "não" por pessoa), voz do Léo pela regra de 10/12, Problemas já usados, Desfecho da Parte 5. |
+| A7 Lugares novos | aguardando o Gabriel (junto com o roteiro); revisor-quadros APROVADO (2ª rodada) | 2026-12-11 | `src/mundo/Sala4.tsx` sobre a base fixa copiada em `src/mundo/cenarios/` (sala estado natal, luz cortada): carta no galho, presépio com vela, roda de 5 ajudantes, porta dos fundos com a escada ao luar, `CartaGrande` (inserto). Corredor de estátuas = `Corredor` da Parte 2 + 3 ajudantes. Base: `Sala` ganhou a prop opcional `portaCozinha` (padrão 0,55, nada muda para quem já usa); a Parte 4 usa −1,45. Folhas: `node scripts/cenarios.mjs ep04` → qa/cenarios/ep04-*.jpg; leves em /mnt/project-files/noite-feliz/cenario/ep04-*.jpg. Elenco sem personagem novo (fichas da Parte 2 valem). |

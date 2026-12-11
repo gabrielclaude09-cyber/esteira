@@ -15,7 +15,7 @@ Foi a cartinha da Nina que o chamou. E a vó já brincou disso antes, em 1979.
 3. **O Papai Noel enxerga.** Ele só vê quem está de olhos abertos. **O sino grande tocou = feche os olhos e finja que dorme.** Um "ho, ho, ho" baixinho = ele está no mesmo cômodo.
 4. **Quem é achado vai "passear no trenó":** some sem deixar nada e depois aparece como voz no telhado, feliz demais, chamando os outros para "subir também".
 5. **Ele nunca entra no quarto da vó.** A porta tem uma fita vermelha amarrada na maçaneta. Ninguém sabe por quê.
-6. **Ele não pode mentir e não aceita "não".** Se alguém disser "não" a ele, perde a vez.
+6. **Ele não pode mentir e não aceita "não".** Se alguém disser "não" a ele, perde a vez: volta ao telhado e recomeça a contar até cem, em voz alta, enquanto os ajudantes ficam parados como estátuas (que ainda escutam). Cada um só tem **um** "não" na noite.
 
 **Perguntas em aberto:** o que a vó fez em 1979? Quem ele levou daquela vez? O que a Nina escreveu na carta? Onde está o tio Beto de verdade?
 
@@ -30,7 +30,7 @@ Foi a cartinha da Nina que o chamou. E a vó já brincou disso antes, em 1979.
 ## Elenco (cor de roupa fixa, voz fixa e cor de legenda fixa)
 | Personagem | Quem é | Visual | Voz (Gemini) | Legenda |
 |---|---|---|---|---|
-| **LÉO (você)** | 16 anos, medroso e piadista de nervoso, fala o tempo todo (quase sempre sussurrando, porque os ajudantes escutam) | **moletom vermelho com estampa de rena `#B8322B`**, bermuda jeans, chinelo; pele morena-clara `#C99272` | **Puck** (rapaz, rápido, exclamações altas) | branco, *itálico* |
+| **LÉO (você)** | 16 anos, medroso e piadista de nervoso, fala o tempo todo, baixo mas com voz normal e sólida (os ajudantes escutam); sussurro só quando pensa (regra de 10/12/2026) | **moletom vermelho com estampa de rena `#B8322B`**, bermuda jeans, chinelo; pele morena-clara `#C99272` | **Puck** (rapaz, voz firme, ritmo lento; exclamação só nos picos) | branco, *itálico* |
 | **MÃE (Sandra)** | prática, ri de tudo, a primeira que não acredita | blusa verde-garrafa `#2F6B4F`, brinco de bolinha de Natal | **Despina** | verde-claro `#8FE0A8` |
 | **PAI (Marcos)** | o palhaço da família, adora o Papai Noel | camisa estampada de rena `#3A6FB0`, gorro de Natal torto | **Sadachbia** (animado) | laranja `#FFB347` |
 | **NINA** | 7 anos, irmã do Léo, encantada com ele; foi ela quem escreveu a carta | vestido branco `#F4F1EA`, **tiara de chifre de rena** | **Leda** (estilo criança) | rosa `#FF9CC8` |
@@ -69,19 +69,33 @@ Geografia debaixo da cama (decupagem): **à esquerda** do Léo, ao alcance da m�
 - **Longe (pelo vão, a ~0,5 m ou mais):** livros empilhados, sapatos do vô, bola de Natal caída, caixa de costura e a tomada com fio no rodapé, nos lados · 27 pés de feltro dos 3 ajudantes e os chinelos da vó · 28 um ajudante ajoelhado, rosto de botão no chão · 29 as botas do Noel na faixa gelada; a luva branca levantando a barra e o sino de bronze na outra mão · 30 o rosto da vó de ponta-cabeça sob a barra levantada, à luz da vela · 31 a luz gelada sob a porta e o quarto em fatias (tapete, criado-mudo, cadeira).
 - **Dentro da lata (inserto, luz da lanterna do celular):** a **foto de 1979** (a vó jovem de xale dourado, o Beto com 8 anos de camisa listrada e, atrás, o MESMO Papai Noel, olhos brilhando `#CFE9FF`; legenda "Natal 1979 — Cida e Betinho", sem risco nem vinco) e o **bilhete** com a letra da vó ("Querido Papai Noel, pode levar o Beto. Mas devolve no ano que vem. — Cida, 1979"). Para o inserto do bilhete, `BilheteGrande` (letra grande, lida em 1 s).
 
+## Visual: lugares novos da Parte 4 (regra dos 20 elementos)
+Código: `src/mundo/Sala4.tsx` (camada da série) sobre a base fixa `src/mundo/cenarios/sala.tsx` (`<Sala hora="noite" estado="natal" luzes={false} portaCozinha={-1.45} />`: luz cortada, porta da cozinha escancarada para dentro da cozinha). Folhas: `node scripts/cenarios.mjs ep04` → `qa/cenarios/ep04-*.jpg`.
+Geografia: o corredor (Parte 2) desemboca na sala; a árvore fica no canto livre (−2,45; 0; 0,5), a estante com o presépio na parede da esquerda, a porta da frente ao fundo, a sala de jantar à direita, e pela porta da cozinha se vê a porta dos fundos aberta com o quintal ao luar.
+
+### Sala e sala de jantar (Parte 4: 40 elementos + elenco)
+- **Base fixa (28):** sofá, mesa de centro, tapete redondo de barbante, rack com TV, estante com livros, poltrona, cadeira de balanço, telefone, abajur apagado, vaso de planta, relógio cuco, quadro de casamento oval, quadro de santo, quadro de paisagem, folhinha do mercadinho, tomadas, ventilador de teto, porta da frente com olho mágico e capacho, janela com cortina, porta da cozinha, mesa de jantar com toalha xadrez, cadeiras, fruteira, quadro do jantar, forro de madeira, papel de parede, chão de taco, papéis no chão.
+- **Camada da Parte 4 (12):** árvore de Natal com pisca-pisca piscando sozinho e estrela · presentes embaixo da árvore · **a carta da Nina** pendurada num galho alto por um barbante vermelho ("PAPAI NOEL / da Nina") · **presépio** na estante (estábulo, manjedoura, 4 figuras, carneirinho, estrela) · **a vela acesa** do presépio · **os ajudantes de mãos dadas em roda** em volta da árvore, rostos para dentro · a porta dos fundos aberta ao fundo da cozinha · o quintal ao luar: pé de manga, varal, edícula de telha e **a escada de pedreiro** · lua e estrelas.
+- **Inserto:** a carta aberta (`CartaGrande`): "Querido Papai Noel, quero minha família junta pra sempre." + desenho da família de palitinho de mãos dadas em cima do telhado, o trenó e o Noel com olhos `#CFE9FF`, estrelas, "Nina ♥".
+- **Luz:** pisca-pisca (alternando quente e frio), a vela do presépio quente, luar `#9FC4FF` pela janela, luar gelado pela porta dos fundos.
+
+### Corredor de estátuas (Parte 4)
+O corredor da Parte 2 (`Corredor` em `Casa.tsx`: passadeira, aparador com o telefone, fotos da família, lustre apagado, porta do banheiro aberta, boca da sala com o pisca-pisca) + 3 ajudantes parados como estátuas, rostos para a parede, alternando os lados; o último vira a cabeça para o som.
+
 ## Como o terror funciona na câmera
 - **Olhos fechados = tela preta.** Quando o sino toca, o Léo fecha os olhos e a imagem some. Ficam só os passos, o sino, a respiração e o "ho, ho, ho" sussurrado perto do seu rosto. Para espiar, a imagem volta **por uma fresta** entre os cílios, com uma faixa fina no meio da tela e borda escura tremendo.
 - **Frestas do armário:** a casa vista em fatias pela veneziana.
 - **Guizos:** o som vem de um lado, e a cabeça vira devagar para lá.
 - **Sem corte e sem zoom:** dentro do mesmo lugar, a cabeça vira, abaixa e espia.
 - **O som:** ventilador e grilos de verão no começo, "Noite Feliz" cantarolada por ele (só a melodia, sem letra), o cuco, os guizos e ~1 s de silêncio total antes de cada susto grande.
-- **O Léo fala o tempo todo,** quase sempre sussurrando. As exclamações altas são poucas e custam caro, porque atraem os ajudantes.
+- **O Léo fala o tempo todo,** baixo e firme (sussurro só nos pensamentos). As exclamações altas são poucas e custam caro, porque atraem os ajudantes.
 
 ## Problemas já usados
 | Parte | Problema central |
 |---|---|
 | 1 — "A visita" | o Papai Noel perfeito chega e propõe o esconde-esconde até a meia-noite; esconder no armário |
 | 2 — "O quarto da vó" | trancados com a vó, que sabe de algo; o pai é levado pro telhado; o tio Beto (que escreveu ao Noel em 1979) liga e diz para não confiar nela; a fita da porta cai |
+| 4 — "A carta da Nina" | o "não" funciona: ele perde a vez e reconta até cem do telhado; ajudantes viram estátuas que escutam; a carta da Nina pedia a família "junta pra sempre"; vó e mãe, do telhado, mandam o contrário |
 | 3 — "Debaixo da cama" | os ajudantes entram no quarto e só escutam (a Nina de soluço); a vó sai com ele por vontade própria; a lata de 1979 (ela pediu pra ele levar o Beto); o "tio" no telefone era o Noel; sem a fita e sem a vó, ele entra no quarto |
 
-**Ideias de problemas futuros:** quem está no telefone de verdade; o que a vó fez com o Beto em 1979; os ajudantes que só escutam (silêncio como arma); o telhado e quem já foi levado chamando de lá.
+**Desfecho (Parte 5, a última):** o telhado ou a vela; onde está o Beto de verdade; o pacto de 1979 ("devolve no ano que vem") e o pedido da Nina se resolvem juntos; a meia-noite no cuco.
