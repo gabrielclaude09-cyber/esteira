@@ -18,13 +18,15 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 BASE = {"noel": "deep, slow, warm-too-warm and uncanny voice", "vo": "old Brazilian grandmother, firm",
         "nina": "7-year-old little girl",
         # Gabriel (08/12): o R do Léo saía caipira, "puxado". Sotaque neutro de capital, R de fim de sílaba leve.
-        "leo": "16-year-old boy, fast and nervous, neutral Brazilian Portuguese accent from São Paulo city (paulistano), "
+        # Gabriel (10/12): voz normal e sólida, sem pressa e sem voz fina; emoção só onde o roteiro marca.
+        "leo": "16-year-old boy, normal, solid and grounded voice, slightly deep for his age, unhurried conversational pace, neutral Brazilian Portuguese accent from São Paulo city (paulistano), "
                "the R at the end of syllables is a light tap, never the curled retroflex caipira or interior R"}
 ESTADO = {  # tag do roteiro -> direção contínua (style)
     "calm": "calm, steady, clear", "serious": "serious, grounded, firm", "whispers": "whispering", "shouts": "shouting", "scared": "scared, trembling", "angry": "angry",
     "excited": "excited", "crying": "crying, voice breaking", "showman": "booming game-show host, theatrical",
     "sweetly": "sickly sweet, fake kindness", "cold": "cold, flat and menacing", "mocking": "mocking, sarcastic",
     "eerie": "eerily over-cheerful, unnaturally happy, sing-song", "phone": "urgent, fast, talking on a bad phone line",
+    "thinking": "inner thought, quiet and close to the ear, slow",
 }
 SOM = {"laughs": "<laugh>", "sighs": "<sigh>", "gasps": "<gasp>"}  # som curto -> tag no começo
 
