@@ -27,6 +27,7 @@ Regra da casa (08/12/2026): série sem número fixo de episódios; continua enqu
 |---|---|---|---|
 | Parte 1 | (perguntar ao Gabriel) | 🔴 CORRER PRO QUARTO DA VÓ | 2026-12-08 |
 | Parte 2 | foco total do Gabriel na série (09/12); Show de Calouros encerrada por fraca | 🔵 ESCONDER DEBAIXO DA CAMA DA VÓ | 2026-12-09 |
+| Parte 3 | renderizada no PC (11/12). Decisão do Gabriel (10/12): a série termina no ep05 | (perguntado ao Gabriel em 11/12) | 2026-12-11 |
 
 ## Parte 3 (ep03)
 | Etapa | Situação | Data | Observação |
@@ -37,3 +38,6 @@ Regra da casa (08/12/2026): série sem número fixo de episódios; continua enqu
 | A6 Som | **aprovado pelo Gabriel** | 2026-12-09 | `scripts/som.py 03` → public/sons/ep03/mix.wav: -18,1 LUFS, pico -2,1 dBFS; porta estourando (0:03) é o impacto; voz 6,2 dB acima do fundo no pior trecho (leo-20), 14 dB na mediana. Sons novos: soluço, estrado, passinhos de feltro, lata, sininho. Voz com limitador suave a -6 dBFS. Cópia: /mnt/project-files/noite-feliz/som-ep03-mix.mp3 |
 | A8/A9 Animação + edição | **pronta para render no PC**; revisor-quadros APROVADO na 3ª rodada (sem prévia, decisão do Gabriel 09/12) | 2026-12-09 | `src/cenas/ep03.tsx` (câmera deitada em OLHO_CAMA, mãos, elenco, luz) + `src/Episodio3.tsx` (legendas, selo PARTE 3, glitch, pulso, cartão). Composições `Ep03` e `Ep03Limpo` (o Ep02 saiu do Root: o tempos.json é do ep03). Revisão de quadros: qa/folha-ep03-a.jpg e -b.jpg (2 quadros por plano). Render: skill render-pc, `Ep03`. |
 | A10 Thumbnail | **aprovada (revisor-quadros, 3ª rodada)** | 2026-12-09 | Quadro 590 de `Ep03Limpo` (o ajudante no vão) → qa/thumb-frame-ep03.png + `scripts/thumbnail.py` (CX0 98, CY0 −133, Z 1,1: o título fica acima do gorro; sombras azul-noite em vez de verde-petróleo; brilho 1,15; conferida a 270 px): "PARTE 3" / "NOITE FELIZ" / "DEBAIXO DA CAMA" / "ELES SÓ" + "ESCUTAM". out/thumb-ep03.jpg; cópia em /mnt/project-files/noite-feliz/thumb-ep03.jpg |
+
+## Parte 4 (ep04)
+Penúltimo episódio (a série fecha no ep05). Começou em 11/12/2026 no ramo claude/project-thread-0athng (a partir de claude/project-thread-wixtgq).
