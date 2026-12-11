@@ -38,7 +38,7 @@ type Olhar = V3 | [number, number];
 const NOEL_ROSTO: V3 = [1.2, 0.2, -1.2];
 const ALVO: Record<string, Olhar> = {
   rosto_noel: NOEL_ROSTO, vao: [0, -2], botas: [14, -2], porta_baixo: [24, -2], nina: [-82, 8], estrado: [-50, 52], estrado_meio: [-20, 58],
-  celular: [14, -16], estrado_perto: [-5, 62],
+  celular: [14, -16], estrado_perto: [-20, 58],
   porta: [0.0, 1.4, -2.8], corredor_fim: [0, 1.25, -8.6], ajudante_3: [0.36, 0.95, -6.2], dentro_sala: S([-1.0, 1.1, 0.7]),
   porta_fundos: S(PORTA_FUNDOS), arvore: S([-2.45, 1.05, 0.5]), carta_galho: S(CARTA_GALHO),
   vela: S(VELA), porta_frente: S([0.4, 1.25, -2.5]),
@@ -46,7 +46,7 @@ const ALVO: Record<string, Olhar> = {
   carta_mao: SD(10, -40), recua: SD(105, -28),
 };
 /** Trilha do corpo: [t, posição, suave?]. Entre dois pontos o corpo anda em linha reta (suave = acelera e freia). */
-const OLHO = OLHO_CAMA, APOIADO: V3 = [1.12, 0.25, -0.32], ARRASTA: V3 = [1.12, 0.2, -0.42], OLHO2: V3 = [1.12, 0.13, -0.42];
+const OLHO = OLHO_CAMA, APOIADO: V3 = [1.12, 0.25, -0.32], ARRASTA: V3 = [1.12, 0.15, -0.42], OLHO2: V3 = [1.12, 0.13, -0.42];
 const ALCANCE = S([-1.5, 1.5, 0.15]);
 const TRILHA: [number, V3, boolean?][] = [
   [0, OLHO], [14.8, OLHO], [15.1, APOIADO, true], [18.3, APOIADO], [18.6, OLHO, true],
@@ -344,6 +344,7 @@ const ExtrasCorredor = ({ t }: { t: number }) => {
   return <group>
     {/* porta de hóspedes fechada, guirlanda e capacho */}
     <Bx p={[0, 1.05, -8.57]} s={[0.86, 2.1, 0.04]} cor="#D8CCB0" />
+    <Bx p={[0, 2.35, -8.6]} s={[1.2, 0.5, 0.03]} cor="#B9AE96" />{[-1, 1].map((l) => <Bx key={l} p={[l * 0.515, 1.05, -8.6]} s={[0.17, 2.1, 0.03]} cor="#B9AE96" />)}
     <Esf p={[0.32, 1.0, -8.53]} r={0.03} cor="#C8A24A" />
     <mesh position={[0, 1.55, -8.52]}><torusGeometry args={[0.18, 0.06, 10, 24]} /><meshToonMaterial color="#1E4A2A" /></mesh>
     {[0, 1, 2, 3, 4, 5].map((i) => <Esf key={i} p={[0.18 * Math.cos(i), 1.55 + 0.18 * Math.sin(i), -8.48]} r={0.025} cor={i % 2 ? "#C8302C" : "#D8A531"} />)}
@@ -374,10 +375,8 @@ const ExtrasCorredor = ({ t }: { t: number }) => {
     {[-3.0, -6.6].map((z) => <Bx key={z} p={[0.589, 0.32, z]} s={[0.01, 0.1, 0.07]} cor="#F4F1E8" />)}
   </group>;
 };
-/** Debaixo da cama, preso nas ripas e no chão: teia, um envelope com fita, um chinelo e um carrinho velho. */
+/** Debaixo da cama, preso nas ripas e no chão: teia, um chinelo e um carrinho velho. */
 const ExtrasEstrado = () => <group>
-  <Bx p={[1.08, 0.428, -0.53]} s={[0.16, 0.004, 0.11]} cor="#EDE6D6" r={[0, -0.4, 0]} />
-  <Bx p={[1.08, 0.425, -0.53]} s={[0.05, 0.006, 0.13]} cor="#D8C890" r={[0, -0.4, 0]} />
   {[0, 1, 2, 3, 4, 5].map((i) => <mesh key={i} position={[0.62, 0.38, -0.55]} rotation={[0, 0, (i * Math.PI) / 6]}><boxGeometry args={[0.22, 0.002, 0.002]} /><meshBasicMaterial color="#DCD8CC" transparent opacity={0.6} /></mesh>)}
   <mesh position={[0.62, 0.38, -0.55]}><torusGeometry args={[0.06, 0.001, 4, 20]} /><meshBasicMaterial color="#DCD8CC" transparent opacity={0.6} /></mesh>
   <Bx p={[1.7, 0.02, 0.35]} s={[0.1, 0.03, 0.25]} cor="#7A4A6A" r={[0, 0.5, 0]} />
@@ -415,7 +414,7 @@ export const Mundo = ({ t }: { t: number }) => {
       </>}
       {corredor && <>
         <LuzCorredor t={t} />
-        <pointLight position={[0, 1.9, -8.3]} intensity={1.4} color="#9FC4FF" decay={1.5} distance={6} />
+        <pointLight position={[0, 2.3, -6.6]} intensity={1.1} color="#9FC4FF" decay={1.2} distance={9} />
       </>}
       {(quarto || corredor) && <><Corredor t={t} boca={false} /><ExtrasCorredor t={t} /></>}
       {(t > 5 || corredor) && <Ajudantes t={t} />}
