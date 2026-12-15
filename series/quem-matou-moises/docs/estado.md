@@ -31,3 +31,4 @@ Cenário: "base-favela" (QUARTO → escada de ferro → LAJE → escada de cimen
   - O sósia (Sorridente) tem que ser parecido de verdade com o Moyses (mesmo rosto, cabelo e roupa). No ep01 ele não parecia em nada.
   - As falas precisam fazer sentido na cena: no ep01, o Moyses olha para o sorridente e pergunta "onde?", e isso não fez sentido.
   - Levado para as skills roteirista, vozes, diretor-de-cena, diretor-de-arte, animador e para os revisores de roteiro, decupagem e quadros.
+| Limpeza | eps antigos | feita | 2026-12-15 | modelos/limpar_episodios.py (pedido do Gabriel) |
