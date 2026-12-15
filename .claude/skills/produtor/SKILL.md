@@ -39,7 +39,7 @@ O animador precisa do `tempos.json` de A5 para sincronizar a boca e os planos, e
 2. Carregue a skill do agente da etapa e siga-a.
 3. Se a etapa é do Gabriel, mostre a entrega (o arquivo, o áudio, a imagem ou o vídeo) e pergunte só: aprova ou quer ajuste? Pare e espere.
    - **Ajuste:** o mesmo agente refaz o que foi pedido e a entrega volta para o Gabriel. Não avance com ajuste pendente.
-   - **Aprovado:** registre em `docs/estado.md` (etapa, data, o que foi aprovado) e siga.
+   - **Aprovado:** registre em `docs/estado.md` (etapa, data, o que foi aprovado) e siga. Se foi o vídeo final (A9), faça a limpeza dos eps anteriores (seção "Limpeza depois do vídeo final aprovado").
 4. Se a etapa é automática, siga quando o revisor devolver `APROVADO`. Se ele devolver problemas, o agente corrige e o revisor confere de novo (no máximo 3 rodadas; depois disso, leve o problema ao Gabriel).
 5. Ao fim de cada etapa, salve o trabalho (ver "Salvar na nuvem" em `regras-da-casa.md`).
 
@@ -71,6 +71,15 @@ O Gabriel sempre cria séries novas, e a série **não tem número fixo de epis�
 
 ## Render final no PC do Gabriel (decisão dele, 08/12/2026)
 O render final roda no PC dele, com a placa de vídeo e na qualidade máxima, pela skill `render-pc`. Na nuvem, o editor vai até a revisão de quadros (`revisor-quadros` APROVADO) e a thumbnail; aí salve tudo (commit e push) e mande ao Gabriel: "Pronto para renderizar: <série>, epNN, ramo <ramo>". Ele roda a sessão de render no PC e confere o vídeo (A9). Só renderize na nuvem se ele pedir.
+
+## Limpeza depois do vídeo final aprovado (decisão do Gabriel, 15/12/2026)
+Para a série não acumular arquivos pesados (e as conversas lerem menos), quando o Gabriel aprovar o vídeo final (A9) do epNN, apague os intermediários dos episódios **anteriores** a ele. Faça também ao começar um episódio novo, se o anterior já foi aprovado e a limpeza ainda não aparece no `docs/estado.md`.
+1. Da raiz do repo: `python3 modelos/limpar_episodios.py <serie> <N>` mostra o que sairia (simulação).
+2. Confira a lista: só itens de eps menores que N, nada da base fixa, nenhuma bíblia, estado ou roteiro. Se aparecer algo estranho, não apague e avise o Gabriel.
+3. `python3 modelos/limpar_episodios.py <serie> <N> --apagar`, anote no `docs/estado.md` a linha `| Limpeza | eps < NN | feita | <data> | <total> |`, commit e push.
+4. Diga ao Gabriel numa linha o que saiu (ex.: "Limpei os eps 01–02: 27 MB"). Não precisa pedir aprovação: tudo continua no histórico do git.
+
+O que sai: vozes por fala e brutos (`public/voz/epNN/`), sons e mixes (`public/sons/epNN/`), decupagem, código de cena que nada mais usa, quadros de revisão (`qa/`) e as cópias de revisão do ep na pasta do projeto (narração, som, quadros, prévias, folhas). O que fica: bíblia, `estado.md`, roteiros, `scripts/`, `src/mundo/`, `qa/fichas/`, `qa/cenarios/`, thumbnails, e na pasta do projeto o vídeo final, a thumbnail e o roteiro. O ep aprovado fica inteiro até o próximo ser aprovado. A base fixa (`base-cenarios/`, `base-personagens/`) nunca entra. Na sessão do PC (render-pc) não rode a limpeza: ela é da nuvem, e o PC recebe as remoções no `git pull`.
 
 ## Fora da esteira (por enquanto)
 O agendamento dos posts não está coberto. Quando o vídeo final for aprovado e a thumbnail estiver pronta, entregue o vídeo e a thumbnail ao Gabriel e encerre o episódio.

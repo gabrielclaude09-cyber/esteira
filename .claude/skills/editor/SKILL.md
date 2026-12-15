@@ -43,3 +43,5 @@ Chame o subagente `revisor-quadros` com o id da composição e os tempos do ganc
 1. Em segundo plano: `npx remotion render <Id> out/epNN.mp4 --gl=swangle`.
 2. Folha com um quadro a cada 5 s: `ffmpeg -i out/epNN.mp4 -vf "fps=1/5,scale=216:-1,tile=7x4" qa/folha-epNN.jpg`. Use o ffmpeg completo (o `npx remotion ffmpeg` não tem `fps`, `tile` nem `select`).
 3. Confira com `ffprobe` o item 7. Copie o vídeo e a folha para `/mnt/project-files/<serie>/` e leve ao produtor.
+
+Depois que o Gabriel aprovar o vídeo final, o produtor limpa os eps anteriores (`modelos/limpar_episodios.py`). Dê aos quadros de revisão nomes com o ep (`qa/folha-epNN-...jpg`), para a limpeza saber de qual ep são.

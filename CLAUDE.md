@@ -24,6 +24,7 @@ Para qualquer pedido de série ou episódio ("faz o ep3", "continua de onde paro
 - O Gabriel revisa pelo CELULAR: entregue MP4 H.264 leve (720x1280, crf 24, `+faststart`), MP3 e JPG.
 - Apagar = mandar para a Lixeira. Nunca copiar a referência ZUMBIDO. Moyses aparece só no @ e no nome do banner.
 - Commit e push depois de cada etapa.
+- Vídeo final (A9) aprovado: limpar os eps anteriores com `modelos/limpar_episodios.py` (passo do produtor). Conversas autocompactam em 150 mil tokens (`.claude/settings.json` no PC; variável `CLAUDE_CODE_AUTO_COMPACT_WINDOW` no ambiente da nuvem).
 
 ## Vida das séries (decisão do Gabriel, 08/12/2026)
 - Séries não têm número fixo de episódios. Série fraca: 2 a 3 eps; se algum performar, continua.
