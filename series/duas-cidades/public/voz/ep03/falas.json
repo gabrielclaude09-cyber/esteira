@@ -1,0 +1,282 @@
+[
+ {
+  "id": "davi-01",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Pula, Bento! PULA!",
+  "prev_ini": 0.2,
+  "prev_fim": 2.4
+ },
+ {
+  "id": "prefeito-01",
+  "personagem": "prefeito",
+  "voice_id": "Algieba",
+  "texto": "[excited] Molhado não entra, querido!",
+  "prev_ini": 2.7,
+  "prev_fim": 5.2
+ },
+ {
+  "id": "davi-02",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Todo mundo parou de bater palma.",
+  "prev_ini": 5.8,
+  "prev_fim": 8.0
+ },
+ {
+  "id": "davi-03",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Tão olhando pra capa dele.",
+  "prev_ini": 8.3,
+  "prev_fim": 10.8
+ },
+ {
+  "id": "bento-01",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[scared] Davi… as flores tão morrendo.",
+  "prev_ini": 11.2,
+  "prev_fim": 13.6
+ },
+ {
+  "id": "davi-04",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] É a tua água… o mar veio junto.",
+  "prev_ini": 13.9,
+  "prev_fim": 16.4
+ },
+ {
+  "id": "prefeito-02",
+  "personagem": "prefeito",
+  "voice_id": "Algieba",
+  "texto": "[excited] Devolvam o menino ao mar, queridos.",
+  "prev_ini": 17.2,
+  "prev_fim": 19.8
+ },
+ {
+  "id": "davi-05",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Corre, Bento! Pra prefeitura!",
+  "prev_ini": 20.1,
+  "prev_fim": 22.2
+ },
+ {
+  "id": "davi-06",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared][shouts] Mil novecentos e vinte e seis!",
+  "prev_ini": 22.9,
+  "prev_fim": 25.4
+ },
+ {
+  "id": "davi-07",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] É ele em todos!",
+  "prev_ini": 25.7,
+  "prev_fim": 28.0
+ },
+ {
+  "id": "davi-08",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Sônia, nove anos… fugiu pelo túnel.",
+  "prev_ini": 28.6,
+  "prev_fim": 31.0
+ },
+ {
+  "id": "bento-02",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[scared] A mamãe já foi pagamento?",
+  "prev_ini": 31.3,
+  "prev_fim": 33.6
+ },
+ {
+  "id": "davi-09",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Foi… e o mar veio cobrar.",
+  "prev_ini": 33.9,
+  "prev_fim": 36.0
+ },
+ {
+  "id": "bento-03",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[excited] Davi! A manivela do farol!",
+  "prev_ini": 36.6,
+  "prev_fim": 38.8
+ },
+ {
+  "id": "davi-10",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Dez voltas… e a gente sai!",
+  "prev_ini": 39.1,
+  "prev_fim": 41.4
+ },
+ {
+  "id": "davi-11",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Vem, Bento! Corre!",
+  "prev_ini": 42.0,
+  "prev_fim": 44.0
+ },
+ {
+  "id": "davi-12",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared][shouts] O bondinho desce até o farol!",
+  "prev_ini": 45.3,
+  "prev_fim": 47.8
+ },
+ {
+  "id": "bento-04",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[scared] Tão olhando pra cima, Davi.",
+  "prev_ini": 49.0,
+  "prev_fim": 51.2
+ },
+ {
+  "id": "davi-13",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared][shouts] Cinco fileiras… quatro… não pisca!",
+  "prev_ini": 51.5,
+  "prev_fim": 53.8
+ },
+ {
+  "id": "prefeito-03",
+  "personagem": "prefeito",
+  "voice_id": "Algieba",
+  "texto": "[excited] Ninguém que desceu voltou, querido!",
+  "prev_ini": 54.4,
+  "prev_fim": 57.0
+ },
+ {
+  "id": "davi-14",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Eu vou ser o primeiro!",
+  "prev_ini": 57.3,
+  "prev_fim": 59.4
+ },
+ {
+  "id": "davi-15",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Três fileiras… tão chegando.",
+  "prev_ini": 59.9,
+  "prev_fim": 62.4
+ },
+ {
+  "id": "bento-05",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[scared] Não sinto meus dedos, Davi.",
+  "prev_ini": 64.3,
+  "prev_fim": 66.6
+ },
+ {
+  "id": "davi-16",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Aguenta. Só mais uma escada.",
+  "prev_ini": 66.9,
+  "prev_fim": 69.4
+ },
+ {
+  "id": "mae-01",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[shouts] Davi! Cê achou a manivela!",
+  "prev_ini": 70.5,
+  "prev_fim": 72.6
+ },
+ {
+  "id": "davi-17",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[crying][shouts] Mãe! Cê sabia de tudo!",
+  "prev_ini": 72.9,
+  "prev_fim": 75.0
+ },
+ {
+  "id": "mae-02",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[sighs] Eu fugi daqui com nove anos.",
+  "prev_ini": 75.6,
+  "prev_fim": 78.0
+ },
+ {
+  "id": "davi-18",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[crying] Por isso cê sabia a regra.",
+  "prev_ini": 78.3,
+  "prev_fim": 80.6
+ },
+ {
+  "id": "mae-03",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[shouts] Dez voltas, filho! Acende!",
+  "prev_ini": 81.2,
+  "prev_fim": 84.0
+ },
+ {
+  "id": "davi-19",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Uma… duas… três… quatro…",
+  "prev_ini": 85.2,
+  "prev_fim": 87.6
+ },
+ {
+  "id": "davi-20",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Oito… nove… DEZ!",
+  "prev_ini": 88.0,
+  "prev_fim": 90.2
+ },
+ {
+  "id": "molhados-01",
+  "personagem": "molhados",
+  "voice_id": "Enceladus",
+  "texto": "[whispers] Obrigado… agora é a vez deles.",
+  "prev_ini": 90.7,
+  "prev_fim": 93.0
+ },
+ {
+  "id": "davi-21",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Ele piscou! O Prefeito piscou!",
+  "prev_ini": 93.4,
+  "prev_fim": 95.4
+ },
+ {
+  "id": "davi-22",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[crying][shouts] Bento! Tua mão secou!",
+  "prev_ini": 95.7,
+  "prev_fim": 97.6
+ },
+ {
+  "id": "mae-04",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[sighs] Vamos pra casa, filho.",
+  "prev_ini": 98.0,
+  "prev_fim": 100.3
+ }
+]

@@ -19,6 +19,7 @@ Os caminhos da bíblia, do roteiro aprovado e da decupagem (`docs/03-decupagem-e
    - **Geografia:** alvos com nome listados e coerentes com a bíblia (a porta não troca de lado);
    - **POV:** as ações são feitas pelas mãos; personagem a mais de ~1,2 m da câmera; quem fala com você olha para a lente;
    - **Leitura:** cada plano tem uma ideia só; objetos do dilema aparecem antes;
+   - **Sentido:** a fala de cada plano combina com o que a câmera mostra nele; todo objeto que o protagonista pega tem uso (pegou a bebida, bebe), nada segurado à toa;
    - **Tempos:** os planos cobrem do 0 ao fim sem buracos nem sobreposição, e o cartão fica nos últimos ~4,7 s.
 
 ## O que devolver

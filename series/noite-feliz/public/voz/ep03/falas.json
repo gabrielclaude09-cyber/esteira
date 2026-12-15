@@ -1,0 +1,266 @@
+[
+ {
+  "id": "leo-01",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[shouts][scared] Nina, pro chão!",
+  "prev_ini": 0.2,
+  "prev_fim": 1.6
+ },
+ {
+  "id": "leo-02",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Passaram reto pela vó…",
+  "prev_ini": 4.4,
+  "prev_fim": 6.3
+ },
+ {
+  "id": "nina-01",
+  "personagem": "nina",
+  "voice_id": "Leda",
+  "texto": "[whispers][scared] Hic… desculpa… hic.",
+  "prev_ini": 9.4,
+  "prev_fim": 11.0
+ },
+ {
+  "id": "leo-03",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Soluço. Agora não, Nina…",
+  "prev_ini": 11.3,
+  "prev_fim": 13.4
+ },
+ {
+  "id": "vo-01",
+  "personagem": "vo",
+  "voice_id": "Gacrux",
+  "texto": "[whispers] Tapa a boca dela. Eles só escutam.",
+  "prev_ini": 13.8,
+  "prev_fim": 16.3
+ },
+ {
+  "id": "leo-04",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Tô tapando… tô tapando.",
+  "prev_ini": 16.6,
+  "prev_fim": 18.4
+ },
+ {
+  "id": "leo-05",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Quarenta e um minutos. Respira pelo nariz.",
+  "prev_ini": 19.0,
+  "prev_fim": 21.8
+ },
+ {
+  "id": "leo-06",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Não respira… não respira…",
+  "prev_ini": 23.6,
+  "prev_fim": 25.8
+ },
+ {
+  "id": "noel-01",
+  "personagem": "noel",
+  "voice_id": "Algenib",
+  "texto": "[whispers] Cidinha… vem dar uma volta comigo?",
+  "prev_ini": 28.0,
+  "prev_fim": 30.6
+ },
+ {
+  "id": "leo-07",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Ele quer a vó…",
+  "prev_ini": 30.9,
+  "prev_fim": 32.3
+ },
+ {
+  "id": "vo-02",
+  "personagem": "vo",
+  "voice_id": "Gacrux",
+  "texto": "[sighs] Eu vou. Mas deixa as crianças.",
+  "prev_ini": 32.6,
+  "prev_fim": 35.1
+ },
+ {
+  "id": "leo-08",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Vó, não… fica.",
+  "prev_ini": 35.4,
+  "prev_fim": 36.8
+ },
+ {
+  "id": "vo-03",
+  "personagem": "vo",
+  "voice_id": "Gacrux",
+  "texto": "[whispers] Se ele te achar, diz \"não\". Só uma vez.",
+  "prev_ini": 37.2,
+  "prev_fim": 40.2
+ },
+ {
+  "id": "leo-09",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Dizer não? Ele não aceita não…",
+  "prev_ini": 40.5,
+  "prev_fim": 42.8
+ },
+ {
+  "id": "leo-10",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[crying][whispers] Ela foi… ela foi com ele.",
+  "prev_ini": 43.6,
+  "prev_fim": 46.0
+ },
+ {
+  "id": "pai-01",
+  "personagem": "pai",
+  "voice_id": "Sadachbia",
+  "texto": "[eerie][excited] Léo! Sobe! Só faltam vocês!",
+  "prev_ini": 47.0,
+  "prev_fim": 49.2
+ },
+ {
+  "id": "leo-11",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Trinta e oito minutos… e só falta a gente.",
+  "prev_ini": 49.5,
+  "prev_fim": 52.3
+ },
+ {
+  "id": "leo-12",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Uma lata… escrito setenta e nove.",
+  "prev_ini": 53.3,
+  "prev_fim": 55.6
+ },
+ {
+  "id": "nina-02",
+  "personagem": "nina",
+  "voice_id": "Leda",
+  "texto": "[whispers] Abre… hic.",
+  "prev_ini": 55.9,
+  "prev_fim": 57.1
+ },
+ {
+  "id": "leo-13",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[gasps][whispers] É ele. Igualzinho. Não envelheceu nada.",
+  "prev_ini": 57.8,
+  "prev_fim": 60.4
+ },
+ {
+  "id": "leo-14",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Vó… você entregou o tio?",
+  "prev_ini": 61.1,
+  "prev_fim": 63.1
+ },
+ {
+  "id": "leo-15",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Tio… achei a carta da vó.",
+  "prev_ini": 64.2,
+  "prev_fim": 66.4
+ },
+ {
+  "id": "tio-01",
+  "personagem": "tio",
+  "voice_id": "Iapetus",
+  "texto": "[phone][whispers] Então você sabe. Eu nunca voltei, Léo.",
+  "prev_ini": 66.7,
+  "prev_fim": 69.5
+ },
+ {
+  "id": "leo-16",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Nunca voltou? Mas… quem tá falando?",
+  "prev_ini": 69.8,
+  "prev_fim": 72.2
+ },
+ {
+  "id": "tio-02",
+  "personagem": "tio",
+  "voice_id": "Algenib",
+  "texto": "[phone][laughs] Ho… ho…",
+  "prev_ini": 72.6,
+  "prev_fim": 74.2
+ },
+ {
+  "id": "leo-17",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][crying] Era ele. O tempo todo.",
+  "prev_ini": 74.8,
+  "prev_fim": 77.0
+ },
+ {
+  "id": "nina-03",
+  "personagem": "nina",
+  "voice_id": "Leda",
+  "texto": "[crying][whispers] Cadê o tio de verdade?",
+  "prev_ini": 77.3,
+  "prev_fim": 79.4
+ },
+ {
+  "id": "leo-18",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Ele entrou… ele entrou no quarto.",
+  "prev_ini": 81.8,
+  "prev_fim": 84.2
+ },
+ {
+  "id": "noel-02",
+  "personagem": "noel",
+  "voice_id": "Algenib",
+  "texto": "[whispers] Sem a Cidinha, a casa é toda minha.",
+  "prev_ini": 84.5,
+  "prev_fim": 87.2
+ },
+ {
+  "id": "leo-19",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers][scared] Não respira, Nina…",
+  "prev_ini": 87.5,
+  "prev_fim": 89.0
+ },
+ {
+  "id": "noel-03",
+  "personagem": "noel",
+  "voice_id": "Algenib",
+  "texto": "[whispers] Achei vocês? Me diz que não, Léo.",
+  "prev_ini": 89.4,
+  "prev_fim": 92.1
+ },
+ {
+  "id": "nina-04",
+  "personagem": "nina",
+  "voice_id": "Leda",
+  "texto": "[crying][whispers] Fecha o olho, Léo…",
+  "prev_ini": 92.4,
+  "prev_fim": 94.1
+ },
+ {
+  "id": "leo-20",
+  "personagem": "leo",
+  "voice_id": "Puck",
+  "texto": "[whispers] Fecha o olho… ou diz não?",
+  "prev_ini": 94.4,
+  "prev_fim": 96.9
+ }
+]

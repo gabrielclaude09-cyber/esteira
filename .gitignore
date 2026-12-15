@@ -2,3 +2,7 @@ node_modules/
 .env
 **/out/
 *.mp4
+__pycache__/
+entregas/
+base-personagens/node_modules
+series/*/node_modules

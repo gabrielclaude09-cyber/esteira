@@ -1,0 +1,282 @@
+[
+ {
+  "id": "davi-01",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] SOLTA ELE!",
+  "prev_ini": 0.2,
+  "prev_fim": 1.9
+ },
+ {
+  "id": "davi-02",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Pra escadaria! AGORA!",
+  "prev_ini": 2.1,
+  "prev_fim": 4.0
+ },
+ {
+  "id": "molhados-01",
+  "personagem": "molhados",
+  "voice_id": "Enceladus",
+  "texto": "[whispers] Não vai embora… a janta esfria…",
+  "prev_ini": 4.3,
+  "prev_fim": 6.6
+ },
+ {
+  "id": "davi-03",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared][shouts] Eles viraram. Todos eles viraram!",
+  "prev_ini": 6.9,
+  "prev_fim": 9.0
+ },
+ {
+  "id": "bento-01",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[whispers] Davi… minha mão não seca.",
+  "prev_ini": 9.3,
+  "prev_fim": 11.4
+ },
+ {
+  "id": "davi-04",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared][shouts] Que isso no teu dedo?!",
+  "prev_ini": 11.7,
+  "prev_fim": 13.6
+ },
+ {
+  "id": "bento-02",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[scared] Tô ouvindo o mar aqui dentro.",
+  "prev_ini": 13.9,
+  "prev_fim": 15.7
+ },
+ {
+  "id": "prefeito-01",
+  "personagem": "prefeito",
+  "voice_id": "Algieba",
+  "texto": "[excited] Subam, meus queridos! Contem os degraus!",
+  "prev_ini": 15.9,
+  "prev_fim": 18.3
+ },
+ {
+  "id": "davi-05",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Contar… pra quê?",
+  "prev_ini": 18.5,
+  "prev_fim": 20.6
+ },
+ {
+  "id": "mae-01",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[shouts] Sobe de costas! Olha pra eles!",
+  "prev_ini": 21.5,
+  "prev_fim": 23.8
+ },
+ {
+  "id": "davi-06",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared][shouts] Trezentos degraus… DE COSTAS?!",
+  "prev_ini": 24.1,
+  "prev_fim": 26.4
+ },
+ {
+  "id": "mae-02",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[whispers] Três segundos, filho. Nunca mais que três.",
+  "prev_ini": 26.7,
+  "prev_fim": 29.0
+ },
+ {
+  "id": "davi-07",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Um… dois… três…",
+  "prev_ini": 29.3,
+  "prev_fim": 31.4
+ },
+ {
+  "id": "bento-03",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[whispers] Eles tão esperando a gente piscar.",
+  "prev_ini": 31.7,
+  "prev_fim": 33.6
+ },
+ {
+  "id": "davi-08",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Quarenta… quarenta e um…",
+  "prev_ini": 34.0,
+  "prev_fim": 36.1
+ },
+ {
+  "id": "davi-09",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] EITA! Subiram dez!",
+  "prev_ini": 38.3,
+  "prev_fim": 40.2
+ },
+ {
+  "id": "mae-03",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[shouts] Olha pra eles! Eu te guio!",
+  "prev_ini": 40.5,
+  "prev_fim": 42.6
+ },
+ {
+  "id": "davi-10",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared] Noventa… noventa e um…",
+  "prev_ini": 42.9,
+  "prev_fim": 45.0
+ },
+ {
+  "id": "davi-11",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Mãe? MÃE!",
+  "prev_ini": 46.4,
+  "prev_fim": 48.2
+ },
+ {
+  "id": "mae-04",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[far][shouts] Sobe! Leva teu irmão!",
+  "prev_ini": 48.5,
+  "prev_fim": 50.9
+ },
+ {
+  "id": "davi-12",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[crying] Não, não, não… Bento, sobe comigo.",
+  "prev_ini": 51.4,
+  "prev_fim": 54.0
+ },
+ {
+  "id": "davi-13",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Duzentos. Faltam cem, Bento. Só cem.",
+  "prev_ini": 55.3,
+  "prev_fim": 57.9
+ },
+ {
+  "id": "bento-04",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[whispers] Davi… o mar parou de respirar.",
+  "prev_ini": 58.2,
+  "prev_fim": 60.4
+ },
+ {
+  "id": "davi-14",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] Isso é bom… né? Isso é bom?",
+  "prev_ini": 61.7,
+  "prev_fim": 64.0
+ },
+ {
+  "id": "mae-05",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[sweetly][whispers] Davi… volta, filho. Aqui embaixo é seguro.",
+  "prev_ini": 64.6,
+  "prev_fim": 67.2
+ },
+ {
+  "id": "davi-15",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[scared][shouts] Mãe? Cê mandou subir!",
+  "prev_ini": 67.5,
+  "prev_fim": 69.4
+ },
+ {
+  "id": "bento-05",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[scared] Essa não é a voz dela…",
+  "prev_ini": 69.7,
+  "prev_fim": 71.7
+ },
+ {
+  "id": "davi-16",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[whispers] É sim… não é?",
+  "prev_ini": 72.0,
+  "prev_fim": 73.9
+ },
+ {
+  "id": "mae-06",
+  "personagem": "mae",
+  "voice_id": "Kore",
+  "texto": "[sweetly][whispers] A casa tá aberta. A mesa tá posta.",
+  "prev_ini": 74.2,
+  "prev_fim": 76.6
+ },
+ {
+  "id": "davi-17",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Sobe, Bento! SOBE!",
+  "prev_ini": 77.0,
+  "prev_fim": 79.3
+ },
+ {
+  "id": "prefeito-02",
+  "personagem": "prefeito",
+  "voice_id": "Algieba",
+  "texto": "[excited] Bem-vindo, Davi! Você pode entrar.",
+  "prev_ini": 80.0,
+  "prev_fim": 82.4
+ },
+ {
+  "id": "davi-18",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] E o Bento? Abre pra ele!",
+  "prev_ini": 82.7,
+  "prev_fim": 84.8
+ },
+ {
+  "id": "prefeito-03",
+  "personagem": "prefeito",
+  "voice_id": "Algieba",
+  "texto": "[sweetly][whispers] Molhado não sobe. Ele é o pagamento.",
+  "prev_ini": 85.2,
+  "prev_fim": 88.0
+ },
+ {
+  "id": "davi-19",
+  "personagem": "davi",
+  "voice_id": "Fenrir",
+  "texto": "[shouts] Eu não largo ele!",
+  "prev_ini": 88.3,
+  "prev_fim": 90.0
+ },
+ {
+  "id": "bento-06",
+  "personagem": "bento",
+  "voice_id": "Leda",
+  "texto": "[crying] Davi… não me deixa aqui.",
+  "prev_ini": 90.8,
+  "prev_fim": 93.2
+ }
+]

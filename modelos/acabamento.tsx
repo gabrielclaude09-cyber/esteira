@@ -4,6 +4,10 @@
 import { useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
+import { getInputProps } from "remotion";
+
+/** Render de qualidade máxima (PC com placa de vídeo): --props='{"qualidade":"maxima"}'. Sombras 4096 e supersampling 2x no canvas. */
+export const MAXIMA = (getInputProps() as { qualidade?: string }).qualidade === "maxima";
 
 type V3 = [number, number, number];
 
@@ -16,7 +20,7 @@ export const Luz = ({ pos, alvo, intensidade, cor, angulo = 1.15 }: { pos: V3; a
     <>
       <primitive object={alvoObj} />
       <spotLight position={pos} target={alvoObj} intensity={intensidade} color={cor} angle={angulo} penumbra={0.5} decay={0} distance={0}
-        castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-camera-near={0.2} shadow-camera-far={12} />
+        castShadow shadow-mapSize-width={MAXIMA ? 4096 : 2048} shadow-mapSize-height={MAXIMA ? 4096 : 2048} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-camera-near={0.2} shadow-camera-far={12} />
     </>
   );
 };

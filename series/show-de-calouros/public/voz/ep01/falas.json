@@ -1,0 +1,532 @@
+[
+ {
+  "id": "tio-01",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[whispers] Atenção, calouro...",
+  "prev_ini": 0.2,
+  "prev_fim": 1.5
+ },
+ {
+  "id": "dudu-01",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[shouts] Não, não, não, não!",
+  "prev_ini": 1.5,
+  "prev_fim": 2.5
+ },
+ {
+  "id": "dudu-02",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[sighs] Véio, qual é a senha do wifi?",
+  "prev_ini": 3.4,
+  "prev_fim": 4.7
+ },
+ {
+  "id": "vo-01",
+  "personagem": "vo",
+  "voice_id": "RGbeQtiShYRDVCrd9b9w",
+  "texto": "[laughs] Totó noventa e oito, moleque.",
+  "prev_ini": 4.7,
+  "prev_fim": 5.9
+ },
+ {
+  "id": "bia-01",
+  "personagem": "bia",
+  "voice_id": "Z9LM7NBnQ8aOZKIXkd5S",
+  "texto": "[excited] Quem é Totó?!",
+  "prev_ini": 5.9,
+  "prev_fim": 6.9
+ },
+ {
+  "id": "mae-01",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[sighs] Cachorro que morreu, filha.",
+  "prev_ini": 6.9,
+  "prev_fim": 8.0
+ },
+ {
+  "id": "vo-02",
+  "personagem": "vo",
+  "voice_id": "RGbeQtiShYRDVCrd9b9w",
+  "texto": "[whispers] Essa é a música da Lurdes...",
+  "prev_ini": 8.0,
+  "prev_fim": 9.4
+ },
+ {
+  "id": "dudu-03",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Véio? Cê ouviu isso?",
+  "prev_ini": 9.4,
+  "prev_fim": 10.4
+ },
+ {
+  "id": "mae-02",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[angry][shouts] Eduardo, pipoca no sofá da sua vó!",
+  "prev_ini": 10.6,
+  "prev_fim": 12.0
+ },
+ {
+  "id": "dudu-04",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[shouts] Mãe, a TV tá tocando gaita!",
+  "prev_ini": 12.0,
+  "prev_fim": 13.2
+ },
+ {
+  "id": "bia-02",
+  "personagem": "bia",
+  "voice_id": "Z9LM7NBnQ8aOZKIXkd5S",
+  "texto": "[excited] Olha! Um palhaço na TV!",
+  "prev_ini": 13.2,
+  "prev_fim": 14.4
+ },
+ {
+  "id": "mae-03",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[angry] Desliga essa TV, Eduardo. Agora.",
+  "prev_ini": 14.4,
+  "prev_fim": 15.8
+ },
+ {
+  "id": "dudu-05",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[sighs] Pô, esse controle tá embrulhado.",
+  "prev_ini": 15.8,
+  "prev_fim": 17.0
+ },
+ {
+  "id": "vo-03",
+  "personagem": "vo",
+  "voice_id": "RGbeQtiShYRDVCrd9b9w",
+  "texto": "[laughs][excited] É pra durar, moleque!",
+  "prev_ini": 17.0,
+  "prev_fim": 18.2
+ },
+ {
+  "id": "dudu-06",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared][shouts] Não desliga, véio! Não desliga!",
+  "prev_ini": 18.2,
+  "prev_fim": 19.4
+ },
+ {
+  "id": "tio-02",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[showman] Ôôô, família!",
+  "prev_ini": 21.0,
+  "prev_fim": 22.4
+ },
+ {
+  "id": "dudu-07",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[gasps] Ele... ele tá olhando pra gente?",
+  "prev_ini": 22.4,
+  "prev_fim": 23.4
+ },
+ {
+  "id": "tio-03",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[sweetly] Boa noite, Dona Cláudia.",
+  "prev_ini": 23.4,
+  "prev_fim": 24.8
+ },
+ {
+  "id": "mae-04",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[scared] Pai... tira da tomada.",
+  "prev_ini": 25.0,
+  "prev_fim": 26.2
+ },
+ {
+  "id": "dudu-08",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Ele falou teu nome, mãe.",
+  "prev_ini": 26.2,
+  "prev_fim": 27.4
+ },
+ {
+  "id": "vo-04",
+  "personagem": "vo",
+  "voice_id": "RGbeQtiShYRDVCrd9b9w",
+  "texto": "[angry][shouts] Na casa da Lurdes, não!",
+  "prev_ini": 27.4,
+  "prev_fim": 28.8
+ },
+ {
+  "id": "dudu-09",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Tá desligada... e tá ligada.",
+  "prev_ini": 28.8,
+  "prev_fim": 30.2
+ },
+ {
+  "id": "dudu-10",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[whispers] Calouros restantes... quatro. Somos quatro.",
+  "prev_ini": 30.2,
+  "prev_fim": 31.6
+ },
+ {
+  "id": "tio-04",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[showman] Primeiro calouro... Antônio Souza!",
+  "prev_ini": 31.6,
+  "prev_fim": 33.2
+ },
+ {
+  "id": "dudu-11",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[shouts] Véio! Sai daí!",
+  "prev_ini": 33.2,
+  "prev_fim": 34.4
+ },
+ {
+  "id": "mae-05",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[shouts] Todo mundo pra cozinha!",
+  "prev_ini": 34.4,
+  "prev_fim": 35.6
+ },
+ {
+  "id": "vo-05",
+  "personagem": "vo",
+  "voice_id": "RGbeQtiShYRDVCrd9b9w",
+  "texto": "[sighs] Vai, moleque. Leva tua irmã.",
+  "prev_ini": 35.6,
+  "prev_fim": 37.0
+ },
+ {
+  "id": "tio-05",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[cold] Se apresente, calouro.",
+  "prev_ini": 37.0,
+  "prev_fim": 38.4
+ },
+ {
+  "id": "dudu-12",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[crying] Véio... é a música da vó.",
+  "prev_ini": 38.6,
+  "prev_fim": 40.0
+ },
+ {
+  "id": "tio-06",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[whispers] Quem não aplaude...",
+  "prev_ini": 40.0,
+  "prev_fim": 41.2
+ },
+ {
+  "id": "dudu-13",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[shouts] NÃO! VÔ!",
+  "prev_ini": 41.4,
+  "prev_fim": 42.4
+ },
+ {
+  "id": "dudu-14",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Ele tá... ele tá batendo palma.",
+  "prev_ini": 42.6,
+  "prev_fim": 44.0
+ },
+ {
+  "id": "dudu-15",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[whispers] Restantes... três.",
+  "prev_ini": 44.0,
+  "prev_fim": 45.0
+ },
+ {
+  "id": "mae-06",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[whispers] Respira. Respira comigo, Bia.",
+  "prev_ini": 45.4,
+  "prev_fim": 46.8
+ },
+ {
+  "id": "dudu-16",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[crying][shouts] Mãe, o véio sumiu! Sumiu, mãe!",
+  "prev_ini": 46.8,
+  "prev_fim": 48.4
+ },
+ {
+  "id": "bia-03",
+  "personagem": "bia",
+  "voice_id": "Z9LM7NBnQ8aOZKIXkd5S",
+  "texto": "[whispers] Ele tava sorrindo... igual o palhaço.",
+  "prev_ini": 48.4,
+  "prev_fim": 49.8
+ },
+ {
+  "id": "mae-07",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[crying] Seu avô não sorri assim.",
+  "prev_ini": 49.8,
+  "prev_fim": 51.0
+ },
+ {
+  "id": "dudu-17",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Aquela coisa sabia teu nome, mãe.",
+  "prev_ini": 51.0,
+  "prev_fim": 52.4
+ },
+ {
+  "id": "bia-04",
+  "personagem": "bia",
+  "voice_id": "Z9LM7NBnQ8aOZKIXkd5S",
+  "texto": "[crying] Eu não gosto mais de palhaço.",
+  "prev_ini": 52.4,
+  "prev_fim": 53.8
+ },
+ {
+  "id": "dudu-18",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[gasps][excited] É o pai!",
+  "prev_ini": 54.0,
+  "prev_fim": 55.0
+ },
+ {
+  "id": "pai-01",
+  "personagem": "pai",
+  "voice_id": "29Pm0vQJJRoVfMCsUKB6",
+  "texto": "[scared] Dudu. Cês tão no canal 13?",
+  "prev_ini": 55.2,
+  "prev_fim": 56.6
+ },
+ {
+  "id": "dudu-19",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[crying] Pai, a TV pegou o vô.",
+  "prev_ini": 56.6,
+  "prev_fim": 58.0
+ },
+ {
+  "id": "pai-02",
+  "personagem": "pai",
+  "voice_id": "29Pm0vQJJRoVfMCsUKB6",
+  "texto": "[whispers] Ele chamou alguém pelo nome?",
+  "prev_ini": 58.0,
+  "prev_fim": 59.4
+ },
+ {
+  "id": "dudu-20",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Como cê sabe disso?",
+  "prev_ini": 59.4,
+  "prev_fim": 60.4
+ },
+ {
+  "id": "pai-03",
+  "personagem": "pai",
+  "voice_id": "29Pm0vQJJRoVfMCsUKB6",
+  "texto": "[sighs] Eu já vi esse programa, filho.",
+  "prev_ini": 60.4,
+  "prev_fim": 61.8
+ },
+ {
+  "id": "mae-08",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[shouts] Marcos, que história é essa?!",
+  "prev_ini": 61.8,
+  "prev_fim": 63.0
+ },
+ {
+  "id": "pai-04",
+  "personagem": "pai",
+  "voice_id": "29Pm0vQJJRoVfMCsUKB6",
+  "texto": "[scared] Desce no porão. Disjuntor geral.",
+  "prev_ini": 63.0,
+  "prev_fim": 64.6
+ },
+ {
+  "id": "dudu-21",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Porão? Pai, cê tá de sacanagem?",
+  "prev_ini": 64.6,
+  "prev_fim": 65.8
+ },
+ {
+  "id": "mae-09",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[angry][shouts] Ninguém sai dessa cozinha!",
+  "prev_ini": 65.8,
+  "prev_fim": 67.0
+ },
+ {
+  "id": "pai-05",
+  "personagem": "pai",
+  "voice_id": "29Pm0vQJJRoVfMCsUKB6",
+  "texto": "[whispers] Desliga tudo, Dudu. Antes que ele...",
+  "prev_ini": 67.0,
+  "prev_fim": 68.2
+ },
+ {
+  "id": "tio-07",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[mocking] Rá. Rá. Rá. Senha: Totó noventa e oito.",
+  "prev_ini": 68.8,
+  "prev_fim": 70.2
+ },
+ {
+  "id": "dudu-22",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[shouts] Sai do meu celular!",
+  "prev_ini": 70.2,
+  "prev_fim": 71.2
+ },
+ {
+  "id": "tio-08",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[sweetly] Seu pai saiu antes do fim do show.",
+  "prev_ini": 71.2,
+  "prev_fim": 72.6
+ },
+ {
+  "id": "dudu-23",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Mãe... o pai já foi calouro?",
+  "prev_ini": 72.8,
+  "prev_fim": 74.2
+ },
+ {
+  "id": "bia-05",
+  "personagem": "bia",
+  "voice_id": "Z9LM7NBnQ8aOZKIXkd5S",
+  "texto": "[gasps][shouts] A TV da cozinha, Dudu!",
+  "prev_ini": 75.2,
+  "prev_fim": 76.4
+ },
+ {
+  "id": "tio-09",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[showman] Próximo calouro... Eduardo Souza!",
+  "prev_ini": 76.4,
+  "prev_fim": 78.0
+ },
+ {
+  "id": "dudu-24",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] Eu? Por que eu?",
+  "prev_ini": 78.0,
+  "prev_fim": 79.2
+ },
+ {
+  "id": "mae-10",
+  "personagem": "mae",
+  "voice_id": "Jcktwk9Pl4yzm5vqSdT1",
+  "texto": "[angry][shouts] Você não vai, Eduardo!",
+  "prev_ini": 79.2,
+  "prev_fim": 80.4
+ },
+ {
+  "id": "tio-10",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[cold] Se o calouro não vem... chamo a Beatriz.",
+  "prev_ini": 80.4,
+  "prev_fim": 82.0
+ },
+ {
+  "id": "dudu-25",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[shouts] Bia, fica atrás de mim!",
+  "prev_ini": 82.0,
+  "prev_fim": 83.0
+ },
+ {
+  "id": "bia-06",
+  "personagem": "bia",
+  "voice_id": "Z9LM7NBnQ8aOZKIXkd5S",
+  "texto": "[crying] Dudu...",
+  "prev_ini": 83.0,
+  "prev_fim": 83.8
+ },
+ {
+  "id": "pai-06",
+  "personagem": "pai",
+  "voice_id": "29Pm0vQJJRoVfMCsUKB6",
+  "texto": "[whispers] Porão... Dudu... o disjuntor...",
+  "prev_ini": 83.8,
+  "prev_fim": 85.0
+ },
+ {
+  "id": "dudu-26",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[scared] O porão... ou o palco?",
+  "prev_ini": 85.0,
+  "prev_fim": 86.2
+ },
+ {
+  "id": "tio-11",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[whispers] Quem aplaude, fica, calouro.",
+  "prev_ini": 86.2,
+  "prev_fim": 87.2
+ },
+ {
+  "id": "tio-12",
+  "personagem": "tio",
+  "voice_id": "r4jY5hfuHMGDRJvImtRm",
+  "texto": "[whispers] Atenção, calouro...",
+  "prev_ini": 87.2,
+  "prev_fim": 88.4,
+  "igual_a": "tio-01"
+ },
+ {
+  "id": "dudu-27",
+  "personagem": "dudu",
+  "voice_id": "O4zHchxaTYyyLhoM3tNt",
+  "texto": "[shouts] Não, não, não, não!",
+  "prev_ini": 88.4,
+  "prev_fim": 89.2,
+  "igual_a": "dudu-01"
+ }
+]

@@ -5,7 +5,7 @@ description: Finaliza um episódio POV - junta a animação e o mix de som, põe
 
 # Editor
 
-Você fecha o episódio. Leia antes `.claude/skills/produtor/regras-da-casa.md`, o roteiro (texto do cartão), a bíblia (cores da legenda) e o `src/tempos.json`. Só comece com o som (A6) e a prévia (A8) aprovados. Entrega: **A9 Vídeo final (Gabriel aprova):** `out/epNN.mp4`, mais a folha de revisão.
+Você fecha o episódio. Leia antes `.claude/skills/produtor/regras-da-casa.md`, o roteiro (texto do cartão), a bíblia (cores da legenda) e o resumo do `src/tempos.json` (`python3 modelos/resumo_tempos.py series/<serie>/src/tempos.json`, da raiz do repo; abra o arquivo inteiro só se precisar do tempo de cada palavra). Só comece com o som (A6) e a prévia (A8) aprovados. Entrega: **A9 Vídeo final (Gabriel aprova):** `out/epNN.mp4`, mais a folha de revisão.
 
 Tudo aqui é HTML por cima do 3D (`referencias/3d-remotion.md`, seção 6). Texto contornado: `WebkitTextStroke` com `paintOrder: "stroke fill"` e `whiteSpace: "nowrap"`.
 
