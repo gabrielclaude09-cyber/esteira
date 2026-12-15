@@ -116,6 +116,24 @@ Vozes escolhidas na biblioteca do ElevenLabs (modelo Eleven v3, flow `t7UWQn0bUR
   - nas primeiras fileiras, quem foi levado há pouco.
 - **Vinheta:** pipocas animadas estourando, formando o nome do programa, com metais e palmas.
 
+## Visual (diretor de arte, 08/12/2026)
+Código: `src/mundo/Personagem.tsx` (tabelas `VISUAL` e `TRAJE`). Fichas: `qa/fichas/`.
+
+**Proporções** (altura · cabeças):
+- DUDU 1,68 m · 4,6 · MÃE 1,62 m · 5,0 · BIA 1,22 m · 3,5 · VÔ 1,66 m · 4,8 (barriga) · PAI 1,78 m · 5,0 (barriga) · TIO PIPOCA 1,80 m · 4,5. O Tio só é maior quando cola o rosto no vidro.
+
+**Trajes (hex fixos na série):**
+- DUDU (POV): moletom com capuz #4E5B31, punho puído #7C8656, jeans #2E3A55, tênis #E8E2D6 com sola #B33A2E, celular com capinha #1F2A36, pulseira de miçanga no punho esquerdo (vermelho, amarelo, azul, menta, rosa). Pele #C98E62, cabelo #2A1D15.
+- MÃE: blusa de tricô #A8452F, calça #3A3440, pano de prato #E9E4DA com listras #C24A3A no ombro esquerdo, coque com caneta #2F62A3. Pele #B97A52, cabelo #3B2418.
+- BIA: pijama #F2C94C com estrelas #FFF6D8, chinelo de coelhinho #F4A6C0, maria-chiquinha com elástico #FF7AC6, potinho do dente #E08A2E. Janelinha no sorriso. Pele #C98E62, cabelo #4A2E1E.
+- VÔ TONHO: camisa xadrez #3D6FA8 / #22416B, calça #8C7A5B, cinto #4A3020, óculos #6B4A2E com esparadrapo #EDE3CF, gaita #C9CED6 no bolso, chinelo de couro #7A4E2D. Careca com coroa e bigode brancos #E4E1DA. Pele #D19A70.
+- PAI: uniforme de vigia #6F747B com bolsos e insígnia #D8B23A, calça #4A4E55, lanterna #1E1E22 no peito, botina #3A2A1F, barba por fazer. Pele #A86F48.
+- TIO PIPOCA: pele de tinta rachada #EDE6DA, sorriso pintado #C8102E de orelha a orelha (a boca de verdade fica por baixo), íris rosa #FF5FB0 que brilha, cabelo de pipoca #FFF1CF / #F2D27A, terno de lantejoulas #5B2A86 (faltando algumas), calça #3E1B5E, gravata-borboleta #FF2E93, flor de lapela #FF7AC6, luvas #F7F5EF com manchas de manteiga #E8C66A, microfone dourado #D4A93A com fio enrolado.
+
+**Luz:** a casa é âmbar (abajur #FFB866, sombra marrom); a TV joga rosa-choque #FF3FA4 e ciano #3FE0FF na sala só quando o Tio age. A plateia e quem é puxado ficam em preto e branco (`pb`).
+
+**Legendas:** DUDU #FFFFFF · MÃE #F4A38C · BIA #F5D76E · VÔ #9CC8F5 · PAI #8FD5C9 · TIO PIPOCA #FF7AC6.
+
 ## Paleta
 - **Casa (seguro):** âmbar, mostarda, marrom e madeira.
 - **Mistério:** **rosa-choque + ciano** da TV. Só aparece quando o Tio Pipoca age e, a cada episódio, invade mais a casa.
